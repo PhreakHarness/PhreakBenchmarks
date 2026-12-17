@@ -1,7 +1,8 @@
 """The structural validator of this repository.
 
-It checks the metrics schema files and every task stub by structure. It uses the
-standard library only, so the check runs on a bare Python 3.12 or later.
+It checks the metrics schema files, every task stub and every eval-run record by
+structure. It uses the standard library only, so the check runs on a bare Python 3.12
+or later.
 
 Rules:
 - A schema file parses and carries its format tag in the title. The v1 file
@@ -12,9 +13,13 @@ Rules:
 - A task stub names its class from the taxonomy: simple, medium or complex.
 - A task stub carries the members every task must carry since the 2026-12-17
   extension: provisioning, canary and scoring.
-- The scoring member carries named assertions. Nothing scores that the suite
-  does not declare.
+- The scoring member carries named assertions. Nothing scores that the suite does not
+  declare.
 - The optional members held_out and faults are checked by shape when present.
+- The suite lock file tasks/suite-lock.json is skipped by the task rules and checked
+  by the lock rules.
+- A record file records/**/record.json validates against the v2 schema with the
+  structural validator of this module.
 """
 
 from __future__ import annotations
@@ -23,12 +28,14 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 SCHEMA_FORMATS = {
     "metrics.v1.json": "phreak.eval-run/v1",
     "metrics.v2.json": "phreak.eval-run/v2",
 }
 TASK_FORMAT = "phreak.task/v1"
+LOCK_FORMAT = "phreak.suite-lock/v1"
 SLUG = re.compile(r"^phreak\.task:[a-z0-9]+(-[a-z0-9]+)*$")
 CLASSES = {"simple", "medium", "complex"}
 FAULT_KINDS = {"tool_error", "consent_denied", "reservation_conflict"}
@@ -44,6 +51,8 @@ TASK_REQUIRED = [
     "scoring",
 ]
 VARIANT_KEYS = {"fixture", "live"}
+LOCK_NAME = "suite-lock.json"
+DATETIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$")
 
 
 def fail(messages: list[str], message: str) -> None:
@@ -169,28 +178,168 @@ def check_task(path: Path, messages: list[str]) -> None:
                 fail(messages, f"{path}: variant '{key}' is not one of {sorted(VARIANT_KEYS)} with a bool")
 
 
+def check_lock(path: Path, messages: list[str]) -> None:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        fail(messages, f"{path}: does not parse: {error}")
+        return
+    if data.get("format") != LOCK_FORMAT:
+        fail(messages, f"{path}: format must be '{LOCK_FORMAT}'")
+    files = data.get("files")
+    if not isinstance(files, dict) or not files:
+        fail(messages, f"{path}: files must be a non-empty object of path to digest")
+        return
+    for name, digest in files.items():
+        if not isinstance(digest, str) or re.fullmatch(r"sha256:[0-9a-f]{64}", digest) is None:
+            fail(messages, f"{path}: file '{name}' carries no sha256 digest")
+    digest = data.get("digest")
+    if not isinstance(digest, str) or re.fullmatch(r"sha256:[0-9a-f]{64}", digest) is None:
+        fail(messages, f"{path}: digest must be a sha256 digest")
+    version = data.get("suite_version")
+    if not isinstance(version, str) or re.fullmatch(r"[0-9]+\.[0-9]+", version) is None:
+        fail(messages, f"{path}: suite_version must match major.minor")
+
+
+# ----- the structural validator for the record schema -----
+
+TYPES = {
+    "object": dict,
+    "string": str,
+    "boolean": bool,
+    "array": list,
+    "null": type(None),
+}
+
+
+def _type_ok(value: Any, name: str) -> bool:
+    if name == "integer":
+        return isinstance(value, int) and not isinstance(value, bool)
+    if name == "number":
+        return isinstance(value, (int, float)) and not isinstance(value, bool)
+    expected = TYPES.get(name)
+    if expected is None:
+        return False
+    return isinstance(value, expected)
+
+
+def validate_instance(value: Any, schema: dict, defs: dict, where: str) -> list[str]:
+    """Validate one value against one schema subset. Returns the findings."""
+    findings: list[str] = []
+    ref = schema.get("$ref")
+    if isinstance(ref, str) and ref.startswith("#/$defs/"):
+        name = ref.rsplit("/", 1)[1]
+        target = defs.get(name)
+        if not isinstance(target, dict):
+            return [f"{where}: unknown $defs target '{ref}'"]
+        return validate_instance(value, target, defs, where)
+    types = schema.get("type")
+    if types is not None:
+        names = types if isinstance(types, list) else [types]
+        if not any(_type_ok(value, name) for name in names):
+            # A wrong type carries no shape to check further.
+            return [f"{where}: type is not one of {names}"]
+    if "const" in schema and value != schema["const"]:
+        findings.append(f"{where}: value is not the const {schema['const']!r}")
+    if "enum" in schema and value not in schema["enum"]:
+        findings.append(f"{where}: value is not in {schema['enum']}")
+    if isinstance(value, str):
+        pattern = schema.get("pattern")
+        if pattern is not None and re.search(pattern, value) is None:
+            findings.append(f"{where}: value does not match {pattern}")
+        if schema.get("format") == "date-time" and DATETIME.fullmatch(value) is None:
+            findings.append(f"{where}: value is not an ISO date-time")
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        minimum = schema.get("minimum")
+        if minimum is not None and value < minimum:
+            findings.append(f"{where}: value is below the minimum {minimum}")
+    if isinstance(value, list):
+        min_items = schema.get("minItems")
+        if min_items is not None and len(value) < min_items:
+            findings.append(f"{where}: list holds fewer than {min_items} items")
+        items = schema.get("items")
+        if isinstance(items, dict):
+            for index, item in enumerate(value):
+                findings.extend(validate_instance(item, items, defs, f"{where}[{index}]"))
+    if isinstance(value, dict):
+        for key in schema.get("required", []):
+            if key not in value:
+                findings.append(f"{where}: no '{key}' member")
+        properties = schema.get("properties", {})
+        additional = schema.get("additionalProperties", True)
+        for key, item in value.items():
+            if key in properties:
+                findings.extend(validate_instance(item, properties[key], defs, f"{where}.{key}"))
+            elif additional is False:
+                findings.append(f"{where}: member '{key}' is not allowed")
+            elif isinstance(additional, dict):
+                findings.extend(validate_instance(item, additional, defs, f"{where}.{key}"))
+    return findings
+
+
+def load_schema(root: Path, name: str) -> tuple[dict, dict] | None:
+    path = root / "schema" / name
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data, data.get("$defs", {})
+
+
+def check_record(path: Path, schema: tuple[dict, dict] | None, messages: list[str]) -> None:
+    if schema is None:
+        fail(messages, f"{path}: the v2 schema is missing, so the record is uncheckable")
+        return
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        fail(messages, f"{path}: does not parse: {error}")
+        return
+    if data.get("format") != "phreak.eval-run/v2":
+        fail(messages, f"{path}: format must be 'phreak.eval-run/v2'")
+    body, defs = schema
+    for finding in validate_instance(data, body, defs, path.name):
+        fail(messages, finding)
+
+
 def main() -> int:
     root = Path(__file__).resolve().parent.parent
     messages: list[str] = []
     schema_count = 0
+    schemas: dict[str, tuple[dict, dict]] = {}
     for name, expected in sorted(SCHEMA_FORMATS.items()):
         schema = root / "schema" / name
         if schema.exists():
             check_schema(schema, expected, messages)
+            data = json.loads(schema.read_text(encoding="utf-8"))
+            schemas[name] = (data, data.get("$defs", {}))
             schema_count += 1
         else:
             fail(messages, f"{schema}: missing")
     tasks = sorted((root / "tasks").rglob("*.json"))
-    if not tasks:
+    stubs = [path for path in tasks if path.name != LOCK_NAME]
+    locks = [path for path in tasks if path.name == LOCK_NAME]
+    if not stubs:
         fail(messages, "tasks: no task stub found")
-    for path in tasks:
+    for path in stubs:
         check_task(path, messages)
+    for path in locks:
+        check_lock(path, messages)
+    v2 = schemas.get("metrics.v2.json")
+    records = sorted((root / "records").rglob("record.json"))
+    for path in records:
+        check_record(path, v2, messages)
     for message in messages:
         print(message)
     if messages:
         print(f"json structure: {len(messages)} finding(s)")
         return 1
-    print(f"json structure: clean over {schema_count} schemas and {len(tasks)} task stubs")
+    parts = [f"{schema_count} schemas", f"{len(stubs)} task stubs"]
+    if locks:
+        parts.append(f"{len(locks)} suite lock")
+    if records:
+        parts.append(f"{len(records)} record")
+    print(f"json structure: clean over {', '.join(parts)}")
     return 0
 
 

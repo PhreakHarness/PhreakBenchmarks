@@ -2,9 +2,11 @@
 
 The house writing standard is Simplified Technical English (ASD-STE100). The working
 rules for this box are: short sentences, the active voice, no semicolons, no em dashes,
-no en dashes, no double hyphens used as dashes and no contractions. This tool reads
-every Markdown and JSON file in the tree and refuses a banned shape. It states the file,
-the line and the rule for every finding, so a writer can repair the text at once.
+no en dashes, no double hyphens used as dashes and no contractions. A fenced code
+block holds command syntax and never prose, so its lines carry no banned shape. This
+tool reads every Markdown and JSON file in the tree and refuses a banned shape. It
+states the file, the line and the rule for every finding, so a writer can repair the
+text at once.
 """
 
 from __future__ import annotations
@@ -45,7 +47,15 @@ def check_file(path: Path) -> list[str]:
     except UnicodeDecodeError:
         return [f"{path}: file is not UTF-8"]
     rules = JSON_BANNED if path.suffix == ".json" else BANNED
+    fenced = False
     for line_number, line in enumerate(text.splitlines(), start=1):
+        # A fenced code block holds command syntax and never prose. A double hyphen
+        # there is a command switch and not a dash, so the shape rules do not apply.
+        if path.suffix == ".md" and line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
         separator = TABLE_SEPARATOR.fullmatch(line) is not None
         for name, needle in rules:
             if needle in line and not (separator and needle == "--"):
