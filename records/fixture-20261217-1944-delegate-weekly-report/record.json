@@ -1,0 +1,177 @@
+{
+  "format": "phreak.eval-run/v2",
+  "run_id": "phreak.eval:fixture-20261217-1944-delegate-weekly-report",
+  "created_utc": "2026-12-17T19:44:14Z",
+  "harness": {
+    "composition": {
+      "repository": "PhreakHarness/PhreakAssemblies",
+      "commit": "981685811a58859b1cfb418997af3ab08a1cc893"
+    },
+    "composition_digest": "sha256:7a74db9c39ad470891ccfc89127b68556d9833c5c681b67c6d1bf382daf4a475",
+    "pins": [
+      {
+        "repository": "PhreakHarness/PhreakAppCli",
+        "commit": "6d47247ff590d5705ed4944ac7a5c51cab169352"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppDesktop",
+        "commit": "29cfef8407a242ee3d48c1c1d952cde06c37e138"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppMobile",
+        "commit": "40ca9b1e3f67ffb4a686332fddfefb9de9b63331"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppVscode",
+        "commit": "6ffcf24b75c70cb57706c2c565d04f4ec3d5efef"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppWeb",
+        "commit": "4a692175f1141c96c21ba505365e2131d5a8b387"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCapabilities",
+        "commit": "ce9c02e879f6c5e53b5bf1dab9e8849f69180821"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCore",
+        "commit": "5bef9dba42a8d657a50d76ecad03e4dbca14d67e"
+      },
+      {
+        "repository": "PhreakHarness/PhreakHost",
+        "commit": "73ec2224e463066a068b92cf1e71b7948731fdd7"
+      },
+      {
+        "repository": "PhreakHarness/PhreakKits",
+        "commit": "3320dbd494fd6e28995a7723ca239e67d2c20155"
+      },
+      {
+        "repository": "PhreakHarness/PhreakLETS",
+        "commit": "4b53790a811013bb59c458b28ff510fd63088893"
+      },
+      {
+        "repository": "PhreakHarness/PhreakModules",
+        "commit": "f783b2d6834d9899c7042c0ffe185c7fde6c1bb3"
+      },
+      {
+        "repository": "PhreakHarness/PhreakPresentation",
+        "commit": "39d9ab587c881af7b5f11e679a0410d869140d5c"
+      },
+      {
+        "repository": "PhreakHarness/PhreakRegistry",
+        "commit": "54bce181f9fea38134dcaf92961de45acba81146"
+      },
+      {
+        "repository": "PhreakHarness/PhreakServices",
+        "commit": "27bb6e9abd55878cbd1ef9039fdd7c8d8ef37867"
+      },
+      {
+        "repository": "PhreakHarness/PhreakSpec",
+        "commit": "1f552013004955125c014f06ef2d3d6d73649f51"
+      }
+    ]
+  },
+  "suite": {
+    "id": "phreak.suite:harness-fixture-v1",
+    "version": "0.2",
+    "digest": "sha256:762194fc6c3bd29601412d20587d4306eecc181c01d8d35abce7300032523702",
+    "task_count": 7,
+    "held_out_count": 2
+  },
+  "model": {
+    "mode": "fixture",
+    "provider": null,
+    "id": "stub-delegate-report-1",
+    "version": null,
+    "temperature": null,
+    "max_tokens": null,
+    "stub_digest": "sha256:b0899e05986386c241431404d9af165c151dc56e884192057f90f75d22c83bda"
+  },
+  "node": {
+    "platform": "windows",
+    "executor": "fixture",
+    "limits": [
+      "executor.local_unavailable"
+    ]
+  },
+  "results": [
+    {
+      "task_id": "phreak.task:delegate-weekly-report",
+      "class": "medium",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 5,
+        "request_bytes": 1123,
+        "reply_bytes": 151,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 468,
+        "last_request_bytes": 468
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:f75672736c451aedddec788d006953919d4ca75d615fdf8e1c7366cf033f29cd",
+        "feed_reference": "records/fixture-20261217-1944-delegate-weekly-report/delegate-weekly-report/repeat-*.journal.json, feed of chat sha256:60f1f213c485e0b3f8b09f68d089b21e67036a700de785af87e324a2ef70f526",
+        "feed_entries": 9,
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ]
+      },
+      "wall_clock_ms": 0
+    }
+  ],
+  "totals": {
+    "tasks": 1,
+    "passed": 1,
+    "failed": 0,
+    "refused": 0,
+    "withheld": 0,
+    "held_out": 0,
+    "calls": {
+      "count": 5,
+      "request_bytes": 1123,
+      "reply_bytes": 151,
+      "tokens_sum": null
+    },
+    "wall_clock_ms": 0,
+    "refusals": 0,
+    "errors": 0
+  },
+  "limits": [
+    "The stub model reports no token usage, so the token counts of this run stay empty.",
+    "The record covers the tasks of this batch. A development run skips the held out tasks.",
+    "The fixture runner drives the pinned Host package in subprocesses. No Rust build ran."
+  ]
+}

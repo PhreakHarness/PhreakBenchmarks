@@ -1,0 +1,26 @@
+{
+  "format": "phreak.stub-script/v1",
+  "model": "stub-delegate-report-1",
+  "rules": [
+    {
+      "when": {"last_role": "user", "last_user_contains": "delegate"},
+      "respond": {"text": null, "tool_calls": [{"name": "delegate", "arguments": {"agent": "child", "budget": 2, "deadline_s": 300, "expires_s": 600, "task": "build the weekly sub report from the orders data", "tools": ["orders.weekly"]}}]}
+    },
+    {
+      "when": {"last_role": "user", "last_user_contains": "sub report"},
+      "respond": {"text": null, "tool_calls": [{"name": "orders.weekly", "arguments": {}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "delegate", "last_tool_status": "ok"},
+      "respond": {"text": null, "tool_calls": [{"name": "report.render", "arguments": {"source": "sub report"}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "orders.weekly", "last_tool_status": "ok"},
+      "respond": {"text": "Sub report ready: week 1 holds 12 orders, week 2 holds 18, week 3 holds 15 and week 4 holds 24.", "tool_calls": []}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "report.render", "last_tool_status": "ok"},
+      "respond": {"text": "The weekly report is rendered from the child sub report.", "tool_calls": []}
+    }
+  ]
+}
