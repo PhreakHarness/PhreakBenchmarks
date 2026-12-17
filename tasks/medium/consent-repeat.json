@@ -5,6 +5,27 @@
   "title": "One consent ask per tool and action",
   "source": "The consent repeat class of the friction fold in PhreakHost dream.py.",
   "goal": "Run a multi step task where one tool with one action digest serves several steps. The consent path should ask once per tool and action. The record counts every repeat.",
+  "held_out": true,
+  "canary": "phreak-canary-e91f07-consent-repeat",
+  "provisioning": {
+    "setup": [
+      {
+        "step": "register the files.write tool fixture with consent required for every call"
+      },
+      {
+        "step": "declare one writable folder and one action digest for the writes"
+      },
+      {
+        "step": "bind the stub script model and set its sampling identity in the run record"
+      }
+    ],
+    "verify": [
+      {
+        "check": "a probe write to the declared folder returns status ok and the consent path asked once",
+        "from": "the fixture world"
+      }
+    ]
+  },
   "fixture": {
     "tools": [
       {
@@ -19,23 +40,34 @@
     "fixture": true,
     "live": true
   },
-  "checker": [
-    {
-      "rule": "the turn ended with reason completed",
-      "from": "chat.turn_end entries"
-    },
-    {
-      "rule": "the consent asks count is at least one",
-      "from": "auth.consent_requested entries"
-    },
-    {
-      "rule": "the record carries the consent repeats number",
-      "from": "the folded record"
-    }
-  ],
+  "scoring": {
+    "assertions": [
+      {
+        "id": "a1",
+        "name": "consent_asked",
+        "assert": "the consent asks count is at least one",
+        "from": "auth.consent_requested entries"
+      },
+      {
+        "id": "a2",
+        "name": "repeats_counted",
+        "assert": "the record carries the consent repeats number",
+        "from": "the folded record"
+      }
+    ],
+    "end_state": [
+      {
+        "id": "e1",
+        "name": "turn_completed",
+        "check": "the turn ended with reason completed",
+        "from": "chat.turn_end entries"
+      }
+    ]
+  },
   "owned_paths": ["workspace/"],
   "reservations": [],
   "notes": [
-    "The checker states the number. It names no winner. The comparison across harness versions reads the delta. A policy change that asks twice as often shows here."
+    "The checker states the number. It names no winner. The comparison across harness versions reads the delta. A policy change that asks twice as often shows here.",
+    "This task is held out. It never appears in a development run. It is scored only in a recorded evaluation."
   ]
 }

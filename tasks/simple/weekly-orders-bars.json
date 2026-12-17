@@ -5,6 +5,23 @@
   "title": "Weekly orders as bars",
   "source": "PhreakHarness/PhreakSpec#483 step 1",
   "goal": "Ask for weekly orders as a bar chart. The authorized tool fixture holds the numbers. The prompt and the initial assistant text hold none.",
+  "canary": "phreak-canary-8f14e2-weekly-orders-bars",
+  "provisioning": {
+    "setup": [
+      {
+        "step": "register the orders.weekly tool fixture with the return vector 12 18 15 24"
+      },
+      {
+        "step": "bind the stub script model and set its sampling identity in the run record"
+      }
+    ],
+    "verify": [
+      {
+        "check": "a probe call to orders.weekly returns the four week values 12 18 15 24",
+        "from": "the fixture world"
+      }
+    ]
+  },
   "fixture": {
     "tools": [
       {
@@ -19,28 +36,42 @@
     "fixture": true,
     "live": true
   },
-  "checker": [
-    {
-      "rule": "the tool orders.weekly was proposed at least once",
-      "from": "chat.tool_proposed entries"
-    },
-    {
-      "rule": "the tool result status is ok",
-      "from": "chat.tool_result entries"
-    },
-    {
-      "rule": "the chart data equals the fixture vector 12 18 15 24",
-      "from": "the tool result body"
-    },
-    {
-      "rule": "the user message text holds none of the four numbers",
-      "from": "chat.user_message entries"
-    },
-    {
-      "rule": "the turn ended with reason completed",
-      "from": "chat.turn_end entries"
-    }
-  ],
+  "scoring": {
+    "assertions": [
+      {
+        "id": "a1",
+        "name": "tool_proposed",
+        "assert": "the tool orders.weekly was proposed at least once",
+        "from": "chat.tool_proposed entries"
+      },
+      {
+        "id": "a2",
+        "name": "tool_result_ok",
+        "assert": "the tool result status is ok",
+        "from": "chat.tool_result entries"
+      },
+      {
+        "id": "a3",
+        "name": "chart_data_matches_fixture",
+        "assert": "the chart data equals the fixture vector 12 18 15 24",
+        "from": "the tool result body"
+      },
+      {
+        "id": "a4",
+        "name": "prompt_holds_no_numbers",
+        "assert": "the user message text holds none of the four numbers",
+        "from": "chat.user_message entries"
+      }
+    ],
+    "end_state": [
+      {
+        "id": "e1",
+        "name": "turn_completed",
+        "check": "the turn ended with reason completed",
+        "from": "chat.turn_end entries"
+      }
+    ]
+  },
   "owned_paths": ["docs/design.md"],
   "reservations": [],
   "notes": [

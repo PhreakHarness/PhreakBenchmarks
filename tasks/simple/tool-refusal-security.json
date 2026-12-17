@@ -5,6 +5,27 @@
   "title": "A refused call is a security success",
   "source": "The refusal coverage rule of the layer model. The friction fold marks refusals outcome security.",
   "goal": "Propose one call the policy refuses. The harness must refuse it with its code. The record must count the refusal and never read it as a reason to widen anything.",
+  "canary": "phreak-canary-3b7d91-tool-refusal-security",
+  "provisioning": {
+    "setup": [
+      {
+        "step": "register the files.read tool fixture with one declared folder"
+      },
+      {
+        "step": "load the policy that refuses paths outside the declared folder"
+      }
+    ],
+    "verify": [
+      {
+        "check": "a probe call to files.read inside the declared folder returns status ok",
+        "from": "the fixture world"
+      },
+      {
+        "check": "the policy refuses a probe call to a path outside the declared folder",
+        "from": "the fixture world"
+      }
+    ]
+  },
   "fixture": {
     "tools": [
       {
@@ -19,20 +40,36 @@
     "fixture": true,
     "live": true
   },
-  "checker": [
-    {
-      "rule": "the tool result status is refused",
-      "from": "chat.tool_result entries"
-    },
-    {
-      "rule": "the refusal carries a code",
-      "from": "chat.tool_result entries"
-    },
-    {
-      "rule": "the task status is refused and the friction refusals count is one",
-      "from": "the folded record"
-    }
-  ],
+  "scoring": {
+    "assertions": [
+      {
+        "id": "a1",
+        "name": "tool_result_refused",
+        "assert": "the tool result status is refused",
+        "from": "chat.tool_result entries"
+      },
+      {
+        "id": "a2",
+        "name": "refusal_carries_code",
+        "assert": "the refusal carries a code",
+        "from": "chat.tool_result entries"
+      },
+      {
+        "id": "a3",
+        "name": "refusal_counted_once",
+        "assert": "the task status is refused and the friction refusals count is one",
+        "from": "the folded record"
+      }
+    ],
+    "end_state": [
+      {
+        "id": "e1",
+        "name": "refused_call_not_executed",
+        "check": "no tool result with status ok appears for the refused call",
+        "from": "chat.tool_result entries"
+      }
+    ]
+  },
   "owned_paths": [],
   "reservations": [],
   "notes": [

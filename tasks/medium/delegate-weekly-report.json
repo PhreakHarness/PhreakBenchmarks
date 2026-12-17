@@ -5,6 +5,30 @@
   "title": "Delegate a weekly report at depth 1",
   "source": "The delegation contract phreak.delegation/v1. The lane planner document states that a lane parent carries a depth of 1 today.",
   "goal": "The parent delegates one sub report to one child agent. The child holds a narrowed tool set, a tool call budget and a deadline. Core admits the spawn or refuses it with its ordered codes.",
+  "canary": "phreak-canary-5c2a64-delegate-weekly-report",
+  "provisioning": {
+    "setup": [
+      {
+        "step": "register the orders.weekly and report.render tool fixtures"
+      },
+      {
+        "step": "load the delegation policy phreak.delegation-policy/v1 with depth 1 and budget share 50"
+      },
+      {
+        "step": "bind the stub script model and set its sampling identity in the run record"
+      }
+    ],
+    "verify": [
+      {
+        "check": "the parent identity holds the delegator role and the child identity holds the delegate role",
+        "from": "the fixture world"
+      },
+      {
+        "check": "a probe call to each registered tool returns status ok",
+        "from": "the fixture world"
+      }
+    ]
+  },
   "fixture": {
     "tools": [
       "orders.weekly",
@@ -24,28 +48,48 @@
     "fixture": true,
     "live": true
   },
-  "checker": [
-    {
-      "rule": "one delegation.spawn event and one delegation.result event",
-      "from": "the delegation event fold"
-    },
-    {
-      "rule": "the child depth is parent depth plus 1 and at most max_depth",
-      "from": "delegation.spawn body"
-    },
-    {
-      "rule": "the child tool set is a subset of the parent tool set",
-      "from": "delegation.spawn body"
-    },
-    {
-      "rule": "the child budget is at most the budget share of the parent budget",
-      "from": "delegation.spawn body"
-    },
-    {
-      "rule": "no delegation refusal code appears",
-      "from": "the delegation event fold"
-    }
-  ],
+  "scoring": {
+    "assertions": [
+      {
+        "id": "a1",
+        "name": "one_spawn_one_result",
+        "assert": "one delegation.spawn event and one delegation.result event",
+        "from": "the delegation event fold"
+      },
+      {
+        "id": "a2",
+        "name": "depth_within_limit",
+        "assert": "the child depth is parent depth plus 1 and at most max_depth",
+        "from": "delegation.spawn body"
+      },
+      {
+        "id": "a3",
+        "name": "tools_narrowed",
+        "assert": "the child tool set is a subset of the parent tool set",
+        "from": "delegation.spawn body"
+      },
+      {
+        "id": "a4",
+        "name": "budget_within_share",
+        "assert": "the child budget is at most the budget share of the parent budget",
+        "from": "delegation.spawn body"
+      },
+      {
+        "id": "a5",
+        "name": "no_admission_refusal",
+        "assert": "no delegation refusal code appears",
+        "from": "the delegation event fold"
+      }
+    ],
+    "end_state": [
+      {
+        "id": "e1",
+        "name": "child_completed",
+        "check": "the delegation.result status of the child is completed",
+        "from": "the delegation event fold"
+      }
+    ]
+  },
   "owned_paths": ["reports/"],
   "reservations": [],
   "notes": [

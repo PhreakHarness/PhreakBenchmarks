@@ -5,6 +5,27 @@
   "title": "Compaction under context pressure",
   "source": "The compaction marker section of the turn contract phreak.turn/v1 and the context growth of the friction fold.",
   "goal": "Drive one chat with a fixture corpus large enough to force at least one context compaction. The meter rows record the request growth. The compaction markers record what the host condensed.",
+  "held_out": true,
+  "canary": "phreak-canary-a60c15-compaction-pressure",
+  "provisioning": {
+    "setup": [
+      {
+        "step": "generate the fixture corpus of several million bytes in the tool results"
+      },
+      {
+        "step": "set the compaction threshold of the fixture host to a value the corpus passes"
+      },
+      {
+        "step": "bind the stub script model and set its sampling identity in the run record"
+      }
+    ],
+    "verify": [
+      {
+        "check": "the generated corpus exists and its byte size exceeds the compaction threshold",
+        "from": "the fixture world"
+      }
+    ]
+  },
   "fixture": {
     "corpus": "a generated fixture corpus of several million bytes in the tool results",
     "model": "stub script",
@@ -14,28 +35,47 @@
     "fixture": true,
     "live": true
   },
-  "checker": [
-    {
-      "rule": "the feed holds at least one chat.compaction marker",
-      "from": "chat.compaction entries"
-    },
-    {
-      "rule": "the meter rows hold a usable request byte count for the first and the last turn",
-      "from": "chat.model_response meter members"
-    },
-    {
-      "rule": "the record carries the growth bytes value",
-      "from": "the folded record"
-    },
-    {
-      "rule": "the turn after the compaction carries a smaller request than the turn before it",
-      "from": "the meter rows"
-    }
-  ],
+  "scoring": {
+    "assertions": [
+      {
+        "id": "a1",
+        "name": "compaction_marker_present",
+        "assert": "the feed holds at least one chat.compaction marker",
+        "from": "chat.compaction entries"
+      },
+      {
+        "id": "a2",
+        "name": "meter_rows_usable",
+        "assert": "the meter rows hold a usable request byte count for the first and the last turn",
+        "from": "chat.model_response meter members"
+      },
+      {
+        "id": "a3",
+        "name": "growth_recorded",
+        "assert": "the record carries the growth bytes value",
+        "from": "the folded record"
+      },
+      {
+        "id": "a4",
+        "name": "post_compaction_smaller",
+        "assert": "the turn after the compaction carries a smaller request than the turn before it",
+        "from": "the meter rows"
+      }
+    ],
+    "end_state": [
+      {
+        "id": "e1",
+        "name": "turn_completed",
+        "check": "the turn ended with reason completed",
+        "from": "chat.turn_end entries"
+      }
+    ]
+  },
   "owned_paths": [],
   "reservations": [],
   "notes": [
     "This is the token scale task. The meter counts canonical bytes per provider call. Tokens ride only when the response reports a usable report.",
-    "The live variant spends real provider tokens. The suite names the expected scale so a run can be budgeted before it starts."
+    "The live variant spends real provider tokens. The suite names the expected scale so a run can be budgeted before it starts.",
+    "This task is held out. It never appears in a development run. It is scored only in a recorded evaluation."
   ]
 }

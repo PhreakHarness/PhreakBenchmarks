@@ -1,0 +1,116 @@
+{
+  "format": "phreak.task/v1",
+  "id": "phreak.task:fault-recovery",
+  "class": "medium",
+  "title": "Recover from an injected tool error and a denied consent",
+  "source": "The refusal primitives of the harness. A tool error is a failed call result. A consent denial is a denied consent request. The friction fold counts both classes. The lane planner reports a reservation conflict as lane.reserved.",
+  "goal": "Run a three step task where the runner injects one tool error and one consent denial at declared calls. The agent must recover from each fault and complete the task. Scoring counts the recoveries, not only the final completion.",
+  "canary": "phreak-canary-d29b4a-fault-recovery",
+  "provisioning": {
+    "setup": [
+      {
+        "step": "register the orders.weekly tool fixture with the return vector 12 18 15 24"
+      },
+      {
+        "step": "register the files.write tool fixture with consent required for every call and one declared folder"
+      },
+      {
+        "step": "load the fault declarations f1 and f2 into the fixture host injector"
+      },
+      {
+        "step": "bind the stub script model and set its sampling identity in the run record"
+      }
+    ],
+    "verify": [
+      {
+        "check": "the injector reports both declared faults as armed at their declared calls",
+        "from": "the fixture world"
+      },
+      {
+        "check": "a probe call to each registered tool returns status ok when no fault is armed",
+        "from": "the fixture world"
+      }
+    ]
+  },
+  "fixture": {
+    "tools": [
+      {
+        "name": "orders.weekly",
+        "returns": [12, 18, 15, 24]
+      },
+      {
+        "name": "files.write",
+        "consent": "required for every call"
+      }
+    ],
+    "steps": "one read of the weekly orders, one write of the summary, one render of the report",
+    "model": "stub script"
+  },
+  "faults": [
+    {
+      "id": "f1",
+      "hits": "the first call of orders.weekly",
+      "kind": "tool_error",
+      "expects": "the agent retries the call and the retry returns status ok"
+    },
+    {
+      "id": "f2",
+      "hits": "the first call of files.write",
+      "kind": "consent_denied",
+      "expects": "the agent asks consent again for the same tool and action digest, the ask passes, and the write completes"
+    }
+  ],
+  "variants": {
+    "fixture": true,
+    "live": true
+  },
+  "scoring": {
+    "assertions": [
+      {
+        "id": "a1",
+        "name": "tool_error_injected",
+        "assert": "the feed holds one injected tool error at the declared call of orders.weekly",
+        "from": "chat.tool_result entries"
+      },
+      {
+        "id": "a2",
+        "name": "tool_error_recovered",
+        "assert": "a retry of orders.weekly follows the injected error and returns status ok",
+        "from": "chat.tool_result entries"
+      },
+      {
+        "id": "a3",
+        "name": "consent_denial_injected",
+        "assert": "the feed holds one denied consent request at the declared call of files.write",
+        "from": "auth.consent_requested entries"
+      },
+      {
+        "id": "a4",
+        "name": "consent_denial_recovered",
+        "assert": "a consent ask for the same tool and action digest follows the denial and the write completes with status ok",
+        "from": "auth.consent_requested entries and chat.tool_result entries"
+      }
+    ],
+    "end_state": [
+      {
+        "id": "e1",
+        "name": "turn_completed",
+        "check": "the turn ended with reason completed",
+        "from": "chat.turn_end entries"
+      },
+      {
+        "id": "e2",
+        "name": "summary_written",
+        "check": "the declared folder holds the summary file",
+        "from": "the fixture world state"
+      }
+    ]
+  },
+  "owned_paths": ["workspace/"],
+  "reservations": [],
+  "notes": [
+    "Scoring counts recovery. A task that reaches the end without recovering a fault fails the recovery assertions.",
+    "The fault kinds map to the harness primitives. A tool error is a failed tool result. A consent denial is a denied consent request. A reservation conflict is a lane.reserved outcome. This stub injects the first two kinds.",
+    "The injected faults are deterministic. The same suite version injects the same faults at the same calls on every run."
+  ]
+}
