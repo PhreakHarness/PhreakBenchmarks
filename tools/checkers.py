@@ -223,7 +223,8 @@ def check_fault_recovery(task: Result, journal: Result) -> Result:
     completed = [
         body for body in _bodies(feed, "chat.turn_end") if body.get("reason") == "completed"
     ]
-    world = journal.get("world") or {}
+    world = journal.get("journal") or {}
+    world = world.get("world") if isinstance(world.get("world"), dict) else {}
     files = world.get("files") if isinstance(world.get("files"), dict) else {}
     folder = world.get("folder", "")
     summary = [path for path in files if isinstance(path, str) and path.startswith(folder + "/")]
@@ -264,7 +265,8 @@ def check_delegate_report(task: Result, journal: Result) -> Result:
     results = _bodies(feed, "delegation.result")
     policy = task["fixture"]["policy"]
     parent_tools = list(task["fixture"]["tools"])
-    world = journal.get("world") if isinstance(journal.get("world"), dict) else {}
+    inner = journal.get("journal") or {}
+    world = inner.get("world") if isinstance(inner.get("world"), dict) else {}
     parent_depth = world.get("parent_depth", 0)
     parent_budget = world.get("parent_budget")
     depth_ok = False

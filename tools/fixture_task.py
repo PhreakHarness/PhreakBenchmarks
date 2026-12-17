@@ -211,12 +211,16 @@ class FixtureRuntime:
             if calls:
                 for proposed in calls:
                     name = proposed.get("name")
-                    call_id = self.append(
+                    # One call id rides through the proposal body, the decision, the
+                    # consent entries and the result, as the turn contract orders. The
+                    # friction fold resolves the tool of a result through this id.
+                    call_id = digest_of({"turn": turn, "n": len(self.entries), "name": name})
+                    self.append(
                         "chat.tool_proposed",
                         {
                             "turn": turn,
                             "chat": chat,
-                            "call": digest_of({"turn": turn, "n": len(self.entries), "name": name}),
+                            "call": call_id,
                             "name": name,
                             "arguments": proposed.get("arguments", {}),
                         },

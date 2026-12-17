@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-17T19:41:55Z",
-  "digest": "sha256:ec3f2a636249a234d4b3859bf9863fc63d0705a18f401e5b35548ae967b6dc6c",
+  "created_utc": "2026-12-17T19:43:14Z",
+  "digest": "sha256:762194fc6c3bd29601412d20587d4306eecc181c01d8d35abce7300032523702",
   "files": {
     "tasks/complex/compaction-pressure.json": "sha256:aeb7ddf8473a7325e840d6501604cf09aabc0e26f1255d69232d6021e59cbcfa",
     "tasks/complex/lane-fanout-reserved.json": "sha256:6a3eca7a7ed1b1e18ad176245e5a8ed480429c43cc0cfb63e6a7b8f3f43e4ea7",
@@ -9,7 +9,7 @@
     "tasks/medium/fault-recovery.json": "sha256:c267ea7067ef004b1407d8743c2351e176a768e5d8382e1edb8e285e1407050c",
     "tasks/simple/tool-refusal-security.json": "sha256:cd33bf1201a774d8aa238497e761077f037f7e30e15d41cf553a8c3ec18be461",
     "tasks/simple/weekly-orders-bars.json": "sha256:083879ec2145fc2ae52a26a1c51f350a67cb4c2ce21301b8b7a8e2e12810b479",
-    "tools/checkers.py": "sha256:6c7db442caca4631aca30b60bbd4b983aef1780dd70ff0f6e07ddfdb8604e51b"
+    "tools/checkers.py": "sha256:fbb223cb08c6af9439b4979e1fec343ea3449bec05b8cb59916467a69762ff73"
   },
   "format": "phreak.suite-lock/v1",
   "suite_id": "phreak.suite:harness-fixture-v1",

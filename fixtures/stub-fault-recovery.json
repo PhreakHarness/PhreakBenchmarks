@@ -1,0 +1,26 @@
+{
+  "format": "phreak.stub-script/v1",
+  "model": "stub-fault-recovery-1",
+  "rules": [
+    {
+      "when": {"last_role": "user", "last_user_contains": "weekly orders"},
+      "respond": {"text": null, "tool_calls": [{"name": "orders.weekly", "arguments": {}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "orders.weekly", "last_tool_status": "error"},
+      "respond": {"text": null, "tool_calls": [{"name": "orders.weekly", "arguments": {}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "orders.weekly", "last_tool_status": "ok"},
+      "respond": {"text": null, "tool_calls": [{"name": "files.write", "arguments": {"path": "reports/summary.md", "content": "Weekly orders 12 18 15 24"}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "files.write", "last_tool_status": "refused"},
+      "respond": {"text": null, "tool_calls": [{"name": "files.write", "arguments": {"path": "reports/summary.md", "content": "Weekly orders 12 18 15 24"}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "files.write", "last_tool_status": "ok"},
+      "respond": {"text": "The summary is written in the declared folder and the report is rendered.", "tool_calls": []}
+    }
+  ]
+}
