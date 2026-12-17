@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" role="img" aria-label="Task coverage by class">
+<text x="24.00" y="36" font-size="16" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Task coverage by class</text>
+<circle cx="150" cy="192" r="92" fill="none" stroke="#2563eb" stroke-width="40" stroke-dasharray="162.16 415.90" stroke-dashoffset="-1.50" transform="rotate(-90 150 192)"/>
+<circle cx="150" cy="192" r="92" fill="none" stroke="#8b5cf6" stroke-width="40" stroke-dasharray="244.74 333.32" stroke-dashoffset="-166.66" transform="rotate(-90 150 192)"/>
+<circle cx="150" cy="192" r="92" fill="none" stroke="#0d9488" stroke-width="40" stroke-dasharray="162.16 415.90" stroke-dashoffset="-414.40" transform="rotate(-90 150 192)"/>
+<text x="150.00" y="188" font-size="34" fill="#1f2937" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">7</text>
+<text x="150.00" y="210" font-size="13" fill="#6b7280" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">tasks</text>
+<rect x="300" y="138" width="14.00" height="14" rx="3" fill="#2563eb"/>
+<text x="322.00" y="150" font-size="13" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">simple 2</text>
+<rect x="300" y="168" width="14.00" height="14" rx="3" fill="#8b5cf6"/>
+<text x="322.00" y="180" font-size="13" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">medium 3</text>
+<rect x="300" y="198" width="14.00" height="14" rx="3" fill="#0d9488"/>
+<text x="322.00" y="210" font-size="13" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">complex 2</text>
+<rect x="300" y="228" width="14.00" height="14" rx="3" fill="#334155"/>
+<text x="322.00" y="240" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">held out 2</text>
+<text x="322.00" y="258" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Scored only in a recorded evaluation.</text>
+<text x="24.00" y="318" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Comparisons require equal suite digest.</text>
+<text x="696.00" y="318" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="end" font-family="system-ui, Segoe UI, sans-serif">State of 2026-12-17. Source: docs/state/readme-state.json</text>
+</svg>
