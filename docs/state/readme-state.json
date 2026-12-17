@@ -21,7 +21,7 @@
       "fixture": "designed",
       "live": "designed"
     },
-    "suite_digest": "sha256:c67ac5f966b73aac90cd15d8652ecfee614fec6738f35a531b92562fccee1ca6",
+    "suite_digest": "sha256:dcede8cab287caa131f61141469f04f0072ad03bda3b16ed68f1eeecd3bea601",
     "digest_note": "The runner froze the suite and computed the digest."
   },
   "gaps": {
@@ -48,7 +48,7 @@
   },
   "runner": {
     "status": "fixture_runner",
-    "note": "The fixture runner tools/run_eval.py executes the fixture tasks against the pinned Host package and emits phreak.eval-run/v2 records. The live mode and the full batch wait for the harness lanes."
+    "note": "The fixture runner tools/run_eval.py executes the runnable fixture set against the pinned Host package and emits phreak.eval-run/v2 records. The live mode waits for the harness lanes."
   },
   "components": [
     {
@@ -56,7 +56,7 @@
       "landed": [
         {
           "repository": "PhreakCore",
-          "commit": "651536f"
+          "commit": "7630929"
         }
       ],
       "level": "full",
@@ -67,7 +67,7 @@
       "landed": [
         {
           "repository": "PhreakHost",
-          "commit": "a48980f"
+          "commit": "cf0efc9"
         }
       ],
       "level": "full",
@@ -78,15 +78,15 @@
       "landed": [
         {
           "repository": "PhreakSpec",
-          "commit": "1f55201"
+          "commit": "8d15fef"
         },
         {
           "repository": "PhreakCore",
-          "commit": "651536f"
+          "commit": "7630929"
         },
         {
           "repository": "PhreakHost",
-          "commit": "ba7add6"
+          "commit": "cf0efc9"
         }
       ],
       "level": "full",
@@ -97,7 +97,7 @@
       "landed": [
         {
           "repository": "PhreakHost",
-          "commit": "fd648d4"
+          "commit": "cf0efc9"
         }
       ],
       "level": "full",
@@ -108,7 +108,7 @@
       "landed": [
         {
           "repository": "PhreakHost",
-          "commit": "785b3f8"
+          "commit": "cf0efc9"
         }
       ],
       "level": "full",
@@ -119,7 +119,7 @@
       "landed": [
         {
           "repository": "PhreakCore",
-          "commit": "5bef9dba"
+          "commit": "7630929"
         }
       ],
       "level": "partial",
@@ -147,15 +147,15 @@
     },
     {
       "stage": "Runner",
-      "progress": 60,
+      "progress": 80,
       "status": "staged",
-      "note": "The fixture runner executes one task batch end to end. The live mode, the remaining scenarios and the comparison table wait."
+      "note": "The fixture runner executes the runnable set of four tasks end to end with folds, scoring and records. The live mode and the comparison table wait."
     },
     {
       "stage": "First eval-run",
-      "progress": 30,
-      "status": "staged",
-      "note": "The first fixture record landed for one simple task. The full 7 task run waits for the harness lanes and the final pins train."
+      "progress": 100,
+      "status": "complete",
+      "note": "The runnable fixture set of four tasks passed end to end on the final pins train at composition 9bb98e1c. The held out tasks and the live variant wait for a recorded evaluation."
     },
     {
       "stage": "PanAtlas mapping",
@@ -165,7 +165,7 @@
     }
   ],
   "notes": [
-    "The first eval-run record holds one fixture task. Six tasks wait for the harness lanes.",
+    "The latest eval-run record holds the runnable set of four fixture tasks on the final pins train.",
     "The charts show readiness, coverage and the landed fixture record. They show no live model score.",
     "Each component commit names the main commit where the capability landed."
   ],
@@ -190,27 +190,94 @@
             "request_bytes": 193
           }
         ]
+      },
+      {
+        "run_id": "phreak.eval:fixture-20261217-1944-suite",
+        "path": "records/fixture-20261217-1944-suite/record.json",
+        "date": "2026-12-17",
+        "suite_digest": "sha256:dcede8cab287caa131f61141469f04f0072ad03bda3b16ed68f1eeecd3bea601",
+        "tasks": 4,
+        "passed": 3,
+        "refused": 1,
+        "withheld": 0,
+        "wall_clock_ms": 3,
+        "request_bytes": 2730,
+        "results": [
+          {
+            "task": "delegate-weekly-report",
+            "status": "pass",
+            "wall_clock_ms": 1,
+            "request_bytes": 1123
+          },
+          {
+            "task": "fault-recovery",
+            "status": "pass",
+            "wall_clock_ms": 1,
+            "request_bytes": 985
+          },
+          {
+            "task": "tool-refusal-security",
+            "status": "refused",
+            "wall_clock_ms": 1,
+            "request_bytes": 429
+          },
+          {
+            "task": "weekly-orders-bars",
+            "status": "pass",
+            "wall_clock_ms": 0,
+            "request_bytes": 193
+          }
+        ]
+      },
+      {
+        "run_id": "phreak.eval:fixture-20261217-2043-suite",
+        "path": "records/fixture-20261217-2043-suite/record.json",
+        "date": "2026-12-17",
+        "suite_digest": "sha256:dcede8cab287caa131f61141469f04f0072ad03bda3b16ed68f1eeecd3bea601",
+        "tasks": 4,
+        "passed": 3,
+        "refused": 1,
+        "withheld": 0,
+        "wall_clock_ms": 1,
+        "request_bytes": 2730,
+        "results": [
+          {
+            "task": "delegate-weekly-report",
+            "status": "pass",
+            "wall_clock_ms": 0,
+            "request_bytes": 1123
+          },
+          {
+            "task": "fault-recovery",
+            "status": "pass",
+            "wall_clock_ms": 1,
+            "request_bytes": 985
+          },
+          {
+            "task": "tool-refusal-security",
+            "status": "refused",
+            "wall_clock_ms": 0,
+            "request_bytes": 429
+          },
+          {
+            "task": "weekly-orders-bars",
+            "status": "pass",
+            "wall_clock_ms": 0,
+            "request_bytes": 193
+          }
+        ]
       }
     ],
     "tasks_run": [
+      "phreak.task:delegate-weekly-report",
+      "phreak.task:fault-recovery",
+      "phreak.task:tool-refusal-security",
       "phreak.task:weekly-orders-bars"
     ],
     "tasks_pending": [
       {
-        "task": "phreak.task:delegate-weekly-report",
-        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
-      },
-      {
-        "task": "phreak.task:fault-recovery",
-        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
-      },
-      {
         "task": "phreak.task:lane-fanout-reserved",
-        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
-      },
-      {
-        "task": "phreak.task:tool-refusal-security",
-        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
+        "reason": "The composition pin of PhreakHost carries no lane planner. The exercise needs a native fixture-world build at the design cited Host state. That build reads the working trees of PhreakServices and PhreakCore, which sit on in flight lanes of other agents, so its inputs stay unpinned. The runner drives the pinned Host package in subprocesses and never builds Rust. Register the scenario when the composition pins a Host state whose lane exercise builds from pinned sibling states."
       },
       {
         "task": "phreak.task:compaction-pressure",

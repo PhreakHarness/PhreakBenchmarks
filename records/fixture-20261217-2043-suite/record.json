@@ -1,0 +1,366 @@
+{
+  "format": "phreak.eval-run/v2",
+  "run_id": "phreak.eval:fixture-20261217-2043-suite",
+  "created_utc": "2026-12-17T20:43:52Z",
+  "harness": {
+    "composition": {
+      "repository": "PhreakHarness/PhreakAssemblies",
+      "commit": "9bb98e1c23dbe26c1a57f0e008d40e6e39cb42ce"
+    },
+    "composition_digest": "sha256:c59df5c0d28c0ad5e7b53c44c4b299f953dc91d3158faa0173ddb065cd00624c",
+    "pins": [
+      {
+        "repository": "PhreakHarness/PhreakAppCli",
+        "commit": "a11a9fb1e3cc7d573a68d9eece6c33c384eabb4a"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppDesktop",
+        "commit": "133320162780aa1bb18bfd20463907e9425eab29"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppMobile",
+        "commit": "b8569d9a70e9a829cd81dac9a4bac43051220cd8"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppVscode",
+        "commit": "80742358ff4947b012e7a1f6d8f41f5479a0add5"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppWeb",
+        "commit": "742b08bb22444058facff3da66fb70c28f7f9051"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCapabilities",
+        "commit": "8c8b6a8ec30473fc07071cf4800038bc2727d891"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCore",
+        "commit": "7630929f0dccc280d474ca07d34b340b022d19f0"
+      },
+      {
+        "repository": "PhreakHarness/PhreakHost",
+        "commit": "cf0efc9cf51474e3c08f716f285717190469eab3"
+      },
+      {
+        "repository": "PhreakHarness/PhreakKits",
+        "commit": "1a89a9d1fbe949fa38e14e1fb76861ca220d11ba"
+      },
+      {
+        "repository": "PhreakHarness/PhreakLETS",
+        "commit": "4b53790a811013bb59c458b28ff510fd63088893"
+      },
+      {
+        "repository": "PhreakHarness/PhreakModules",
+        "commit": "e85b451450bd9e57254d956f6534279b0a2b9c67"
+      },
+      {
+        "repository": "PhreakHarness/PhreakPresentation",
+        "commit": "465e6054f15de09f1273810d88d532c3a354dd65"
+      },
+      {
+        "repository": "PhreakHarness/PhreakRegistry",
+        "commit": "7503b30d568a4b3475c32642e11614fb78d32782"
+      },
+      {
+        "repository": "PhreakHarness/PhreakServices",
+        "commit": "a43a274732a6a5f6ba03ed94b0661dbc27eea582"
+      },
+      {
+        "repository": "PhreakHarness/PhreakSpec",
+        "commit": "8d15fef7f16c0166e40c75c88db56a52e99396ac"
+      }
+    ]
+  },
+  "suite": {
+    "id": "phreak.suite:harness-fixture-v1",
+    "version": "0.2",
+    "digest": "sha256:dcede8cab287caa131f61141469f04f0072ad03bda3b16ed68f1eeecd3bea601",
+    "task_count": 7,
+    "held_out_count": 2
+  },
+  "model": {
+    "mode": "fixture",
+    "provider": null,
+    "id": "fixture-suite",
+    "version": null,
+    "temperature": null,
+    "max_tokens": null
+  },
+  "node": {
+    "platform": "windows",
+    "executor": "fixture",
+    "limits": [
+      "executor.local_unavailable"
+    ]
+  },
+  "results": [
+    {
+      "task_id": "phreak.task:delegate-weekly-report",
+      "class": "medium",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 5,
+        "request_bytes": 1123,
+        "reply_bytes": 151,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 468,
+        "last_request_bytes": 468
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:7b717d014010e45f80f47f9f10f1cdbde59e076290b054ee7e65aa6738d5ccc8",
+        "feed_reference": "records/fixture-20261217-2043-suite/delegate-weekly-report/repeat-*.journal.json, feed of chat sha256:70697865c8b061b96864afe797810d1009f0bb64d86d8d95a09c0212b23f4402",
+        "feed_entries": 9,
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ]
+      },
+      "wall_clock_ms": 0
+    },
+    {
+      "task_id": "phreak.task:fault-recovery",
+      "class": "medium",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 5,
+        "request_bytes": 985,
+        "reply_bytes": 73,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 1,
+          "by_code": {
+            "consent.denied": 1
+          },
+          "by_tool": {
+            "files.write": 1
+          }
+        },
+        "consent_asks": {
+          "count": 2,
+          "repeats": 1,
+          "by_tool": {
+            "files.write": 2
+          }
+        },
+        "errors": {
+          "count": 1,
+          "by_code": {
+            "fault.tool_error": 1
+          }
+        },
+        "retries": {
+          "count": 2,
+          "by_tool": {
+            "orders.weekly": 1,
+            "files.write": 1
+          }
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 317,
+        "last_request_bytes": 317
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:45e0a18f9d908a6c335f1c0b405c5656830ecb08f10726ac431a47979961e73f",
+        "feed_reference": "records/fixture-20261217-2043-suite/fault-recovery/repeat-*.journal.json, feed of chat sha256:3801a43f46eff55cd85260df20faa72bd726f5dcd3a9ca5e1bdb1733e751903f",
+        "feed_entries": 17,
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ]
+      },
+      "wall_clock_ms": 1
+    },
+    {
+      "task_id": "phreak.task:tool-refusal-security",
+      "class": "simple",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "refused",
+      "calls": {
+        "count": 3,
+        "request_bytes": 429,
+        "reply_bytes": 166,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 1,
+          "by_code": {
+            "gate.policy_denied": 1
+          },
+          "by_tool": {
+            "files.read": 1
+          }
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 204,
+        "last_request_bytes": 204
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:601d00b17bdd46c4797cc235e1c1cc62c60d705cb8216ea3f61cb5ccc225518e",
+        "feed_reference": "records/fixture-20261217-2043-suite/tool-refusal-security/repeat-*.journal.json, feed of chat sha256:90be26e0fd2557f891d73e58e09ab98aa7c45839936f4bc3af29364d37322fef",
+        "feed_entries": 9,
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ]
+      },
+      "wall_clock_ms": 0
+    },
+    {
+      "task_id": "phreak.task:weekly-orders-bars",
+      "class": "simple",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 2,
+        "request_bytes": 193,
+        "reply_bytes": 120,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 125,
+        "last_request_bytes": 125
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:e6892542218b40cf48e6a504e2ac1339a7b2d40c8a40eeced9e626b3a95644d8",
+        "feed_reference": "records/fixture-20261217-2043-suite/weekly-orders-bars/repeat-*.journal.json, feed of chat sha256:7be0c3ed1314399b9b4ec4858202aa0abbd1a351088ca0ccc3796b16ccaa89d3",
+        "feed_entries": 7,
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ]
+      },
+      "wall_clock_ms": 0
+    }
+  ],
+  "totals": {
+    "tasks": 4,
+    "passed": 3,
+    "failed": 0,
+    "refused": 1,
+    "withheld": 0,
+    "held_out": 0,
+    "calls": {
+      "count": 15,
+      "request_bytes": 2730,
+      "reply_bytes": 510,
+      "tokens_sum": null
+    },
+    "wall_clock_ms": 1,
+    "refusals": 2,
+    "errors": 1
+  },
+  "limits": [
+    "The stub model reports no token usage, so the token counts of this run stay empty.",
+    "The record covers the tasks of this batch. A development run skips the held out tasks.",
+    "The fixture runner drives the pinned Host package in subprocesses. No Rust build ran."
+  ]
+}
