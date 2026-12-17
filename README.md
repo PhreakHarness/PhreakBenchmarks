@@ -14,7 +14,7 @@ Phreak is an agentic harness. A model proposes. Deterministic code gates, execut
 
 ## Benchmark stats
 
-The charts show the state of the suite, the harness parts under evaluation and the landed eval-run records. The fixture runner executed the first task batch on 2026-12-17. The record names the exact composition pins, the suite digest and the stub model identity. Six tasks wait for the harness lanes and the final pins train round.
+The charts show the state of the suite, the harness parts under evaluation and the landed eval-run records. The fixture runner executed the full seven task suite as one recorded evaluation on 2026-12-17, the two held out tasks included. The record names the exact composition pins, the suite digest and the stub model identity. The live variant waits for a recorded live run.
 
 ![Eval-run results](docs/assets/eval-run.svg)
 
@@ -40,7 +40,13 @@ The fixture runner is `tools/run_eval.py`. It resolves the composition pins, fre
 python tools/run_eval.py --task weekly-orders-bars --update-state
 ```
 
-The runner needs the Python of the PhreakHost virtual environment, because the fold library imports the built core binding. The command above shows the form. The full argument set is in the module docstring.
+A development run skips the held out tasks. A recorded evaluation adds the flag:
+
+```powershell
+python tools/run_eval.py --include-held-out --update-state
+```
+
+The lane fan out task builds the pinned Host native test binary from throwaway sibling worktrees at the composition pins and runs the on demand exercise of `native/fixtures/lane_fanout.rs`. The recipe is in the task file. The runner needs the Python of the PhreakHost virtual environment, because the fold library imports the built core binding. The full argument set is in the module docstring.
 
 ## The method in one paragraph
 
@@ -72,7 +78,7 @@ A change to the harness is a candidate. Examples are a compaction rule, a delega
 | Task taxonomy and task stubs | Yes | Yes | Yes | No |
 | Fixture runner | Yes | Yes | Yes | No |
 | First eval-run record, one fixture task | Yes | Yes | Yes | No |
-| Full suite run, seven tasks | Yes | No | No | No |
+| Full suite run, seven tasks | Yes | Yes | Yes | No |
 
 ## Check
 

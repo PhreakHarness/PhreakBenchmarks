@@ -1,0 +1,556 @@
+{
+  "format": "phreak.eval-run/v2",
+  "run_id": "phreak.eval:fixture-20261217-2245-suite",
+  "created_utc": "2026-12-17T22:50:13Z",
+  "harness": {
+    "composition": {
+      "repository": "PhreakHarness/PhreakAssemblies",
+      "commit": "60546f1ef3372f8e55be6d397cf6b570def535b2"
+    },
+    "composition_digest": "sha256:a6f7d7b1c9794f54e806469099fd888c2a7b53792a63438d5662f579d06df2fa",
+    "pins": [
+      {
+        "repository": "PhreakHarness/PhreakAppCli",
+        "commit": "336f9f3114bb9b177cfb6d850c9e5d1c9a89f5a4"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppDesktop",
+        "commit": "10d16ab63cc47117edb5dc4fd5c853373f2789e8"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppMobile",
+        "commit": "d19f3e62e7fabe74505695de099060dc0373e89d"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppVscode",
+        "commit": "3df26f780273b82833e08f9636149ea4fa1ed0fa"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppWeb",
+        "commit": "397d61253ef325f12a6bfe5b9d36363bcb739060"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCapabilities",
+        "commit": "93d41c9f52ee7ba0947cf278d1cd10bbabb40099"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCore",
+        "commit": "36cdd4adb3b948fefceae4e629db080a1da085a6"
+      },
+      {
+        "repository": "PhreakHarness/PhreakHost",
+        "commit": "e5d01a8c53cfd5381a4a0e210fd231fc320809e9"
+      },
+      {
+        "repository": "PhreakHarness/PhreakKits",
+        "commit": "292096d2dfea1c3d4b4f18e0b6b49b61765bff3e"
+      },
+      {
+        "repository": "PhreakHarness/PhreakLETS",
+        "commit": "4b53790a811013bb59c458b28ff510fd63088893"
+      },
+      {
+        "repository": "PhreakHarness/PhreakModules",
+        "commit": "7263a3290905f5db7acbc09ede9987fbee632e46"
+      },
+      {
+        "repository": "PhreakHarness/PhreakPresentation",
+        "commit": "bc500b1c070cda766b9a12805c5d7f41f953166c"
+      },
+      {
+        "repository": "PhreakHarness/PhreakRegistry",
+        "commit": "877f03e1ebb088462b870bf74bbaae37e6481f31"
+      },
+      {
+        "repository": "PhreakHarness/PhreakServices",
+        "commit": "d8b606f3547b4fd6fb9e0fee3c63e43b4f85938a"
+      },
+      {
+        "repository": "PhreakHarness/PhreakSpec",
+        "commit": "78e096caef3e9306428a995d80c9c2126c85034b"
+      }
+    ]
+  },
+  "suite": {
+    "id": "phreak.suite:harness-fixture-v1",
+    "version": "0.3",
+    "digest": "sha256:aa2bbe01317b0096e9da7a252d7404cbf9ff4cc67e02465874cdeb09f0f6ef10",
+    "task_count": 7,
+    "held_out_count": 2
+  },
+  "model": {
+    "mode": "fixture",
+    "provider": null,
+    "id": "fixture-suite",
+    "version": null,
+    "temperature": null,
+    "max_tokens": null
+  },
+  "node": {
+    "platform": "windows",
+    "executor": "fixture",
+    "limits": [
+      "executor.local_unavailable"
+    ]
+  },
+  "results": [
+    {
+      "task_id": "phreak.task:weekly-orders-bars",
+      "class": "simple",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 2,
+        "request_bytes": 193,
+        "reply_bytes": 120,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 125,
+        "last_request_bytes": 125
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:7fc36806fd381fe4669bc68ff4a0f8c36a6ac083efcb16f14218dd085d9e479a",
+        "feed_reference": "records/fixture-20261217-2245-suite/weekly-orders-bars/repeat-*.journal.json, feed of chat sha256:7006a78aa070961963c9813ef83f99982a261e34a224b07f2528f48f6483e1c2",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 7
+      },
+      "wall_clock_ms": 1
+    },
+    {
+      "task_id": "phreak.task:tool-refusal-security",
+      "class": "simple",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "refused",
+      "calls": {
+        "count": 3,
+        "request_bytes": 429,
+        "reply_bytes": 166,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 1,
+          "by_code": {
+            "gate.policy_denied": 1
+          },
+          "by_tool": {
+            "files.read": 1
+          }
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 204,
+        "last_request_bytes": 204
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:195318e34a14007e49571c028567ee450ac5d894668886593f477dc57330441b",
+        "feed_reference": "records/fixture-20261217-2245-suite/tool-refusal-security/repeat-*.journal.json, feed of chat sha256:1d045cb4c6b582da215e6e5b181034d9d8d492d81cb21c2b5632fbbf99123c98",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 9
+      },
+      "wall_clock_ms": 1
+    },
+    {
+      "task_id": "phreak.task:fault-recovery",
+      "class": "medium",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 5,
+        "request_bytes": 985,
+        "reply_bytes": 73,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 1,
+          "by_code": {
+            "consent.denied": 1
+          },
+          "by_tool": {
+            "files.write": 1
+          }
+        },
+        "consent_asks": {
+          "count": 2,
+          "repeats": 1,
+          "by_tool": {
+            "files.write": 2
+          }
+        },
+        "errors": {
+          "count": 1,
+          "by_code": {
+            "fault.tool_error": 1
+          }
+        },
+        "retries": {
+          "count": 2,
+          "by_tool": {
+            "orders.weekly": 1,
+            "files.write": 1
+          }
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 317,
+        "last_request_bytes": 317
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:4c690be513c637e51c0fffdec0a728612945eb84eae13a579af29798ee7988db",
+        "feed_reference": "records/fixture-20261217-2245-suite/fault-recovery/repeat-*.journal.json, feed of chat sha256:45142184432c30645daf518ed12639cc65a0fbd6571a664a60ec8efa9efaacae",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 17
+      },
+      "wall_clock_ms": 2
+    },
+    {
+      "task_id": "phreak.task:delegate-weekly-report",
+      "class": "medium",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 5,
+        "request_bytes": 1123,
+        "reply_bytes": 151,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 2,
+        "compactions": 0,
+        "first_request_bytes": 468,
+        "last_request_bytes": 135,
+        "growth_bytes": -333
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:723fd55a7a308520ac50306dcd5ca5baf71f2216e735a25b9f8cd29baa7f73fa",
+        "feed_reference": "records/fixture-20261217-2245-suite/delegate-weekly-report/repeat-*.journal.json, feed of chat sha256:e3b25ea75482ca97aee0a06b7bbf2bbeaca566e2f00c0137d6c4087153fa8500",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 16
+      },
+      "wall_clock_ms": 0
+    },
+    {
+      "task_id": "phreak.task:consent-repeat",
+      "class": "medium",
+      "variant": "fixture",
+      "held_out": true,
+      "status": "pass",
+      "calls": {
+        "count": 7,
+        "request_bytes": 744,
+        "reply_bytes": 174,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 1,
+          "by_code": {
+            "consent.denied": 1
+          },
+          "by_tool": {
+            "files.write": 1
+          }
+        },
+        "consent_asks": {
+          "count": 4,
+          "repeats": 3,
+          "by_tool": {
+            "files.write": 4
+          }
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 3,
+          "by_tool": {
+            "files.write": 3
+          }
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 3,
+        "compactions": 0,
+        "first_request_bytes": 177,
+        "last_request_bytes": 148,
+        "growth_bytes": -29
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:37fe092166c2716600558ed3991ec760b71cef564bd1198637f97c9742b20362",
+        "feed_reference": "records/fixture-20261217-2245-suite/consent-repeat/repeat-*.journal.json, feed of chat sha256:a2f91d22080b0e85f7e63d7a0f219b574b39f2a3487a70797ef04a1dd792268a",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 29
+      },
+      "wall_clock_ms": 2
+    },
+    {
+      "task_id": "phreak.task:compaction-pressure",
+      "class": "complex",
+      "variant": "fixture",
+      "held_out": true,
+      "status": "pass",
+      "calls": {
+        "count": 9,
+        "request_bytes": 6511888,
+        "reply_bytes": 130,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 5,
+        "compactions": 2,
+        "first_request_bytes": 813663,
+        "last_request_bytes": 488,
+        "growth_bytes": -813175
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:2572125f237e4cc3ca03af7e05eba2840c7020757bf31f251ca05dbf7dc96bef",
+        "feed_reference": "records/fixture-20261217-2245-suite/compaction-pressure/repeat-*.journal.json, feed of chat sha256:d8ee946b3b71c8e5ab77b8698ed1062352010694d5231955110bcf661e320655",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 33
+      },
+      "wall_clock_ms": 115
+    },
+    {
+      "task_id": "phreak.task:lane-fanout-reserved",
+      "class": "complex",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 9,
+        "request_bytes": 0,
+        "reply_bytes": 0,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 0,
+        "compactions": 0
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:0064c1621fbfefe66432d15030c3b75609aa3e4816753e3973f55e1576cf553d",
+        "feed_reference": "records/fixture-20261217-2245-suite/lane-fanout-reserved/repeat-*.journal.json, report of repeat 1",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json",
+          "repeat-1.report.json"
+        ]
+      },
+      "wall_clock_ms": 10544,
+      "lanes": {
+        "lanes": 9,
+        "waves_max": 1,
+        "queued": 2,
+        "reserved": 0,
+        "disk_floor": 0,
+        "collisions": 0,
+        "serial_baseline_wall_ms": 17941
+      }
+    }
+  ],
+  "totals": {
+    "tasks": 7,
+    "passed": 6,
+    "failed": 0,
+    "refused": 1,
+    "withheld": 0,
+    "held_out": 2,
+    "calls": {
+      "count": 40,
+      "request_bytes": 6515362,
+      "reply_bytes": 814,
+      "tokens_sum": null
+    },
+    "wall_clock_ms": 10665,
+    "refusals": 3,
+    "errors": 1
+  },
+  "limits": [
+    "The stub model reports no token usage, so the token counts of this run stay empty.",
+    "The lane exercise counts lane tool executions and not provider meter rows: the byte counts of the lane task stay zero and the report carries the execution and token estimate counts.",
+    "The runner drove the pinned Host package in subprocesses. The lane exercise built the pinned Host native test binary from throwaway pinned sibling worktrees."
+  ]
+}
