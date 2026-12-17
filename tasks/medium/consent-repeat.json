@@ -1,0 +1,41 @@
+{
+  "format": "phreak.task/v1",
+  "id": "phreak.task:consent-repeat",
+  "class": "medium",
+  "title": "One consent ask per tool and action",
+  "source": "The consent repeat class of the friction fold in PhreakHost dream.py.",
+  "goal": "Run a multi step task where one tool with one action digest serves several steps. The consent path should ask once per tool and action. The record counts every repeat.",
+  "fixture": {
+    "tools": [
+      {
+        "name": "files.write",
+        "consent": "required for every call"
+      }
+    ],
+    "steps": "three writes to one declared folder with one action digest each",
+    "model": "stub script"
+  },
+  "variants": {
+    "fixture": true,
+    "live": true
+  },
+  "checker": [
+    {
+      "rule": "the turn ended with reason completed",
+      "from": "chat.turn_end entries"
+    },
+    {
+      "rule": "the consent asks count is at least one",
+      "from": "auth.consent_requested entries"
+    },
+    {
+      "rule": "the record carries the consent repeats number",
+      "from": "the folded record"
+    }
+  ],
+  "owned_paths": ["workspace/"],
+  "reservations": [],
+  "notes": [
+    "The checker states the number. It names no winner. The comparison across harness versions reads the delta. A policy change that asks twice as often shows here."
+  ]
+}

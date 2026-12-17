@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Runs every check of this repository: the prose gate and the JSON structure checks.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+echo "== prose"
+python3 tools/check_prose.py
+
+echo "== json structure"
+python3 tools/validate_json.py

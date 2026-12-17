@@ -1,0 +1,41 @@
+{
+  "format": "phreak.task/v1",
+  "id": "phreak.task:compaction-pressure",
+  "class": "complex",
+  "title": "Compaction under context pressure",
+  "source": "The compaction marker section of the turn contract phreak.turn/v1 and the context growth of the friction fold.",
+  "goal": "Drive one chat with a fixture corpus large enough to force at least one context compaction. The meter rows record the request growth. The compaction markers record what the host condensed.",
+  "fixture": {
+    "corpus": "a generated fixture corpus of several million bytes in the tool results",
+    "model": "stub script",
+    "turns": "enough turns that the request bytes pass the compaction threshold"
+  },
+  "variants": {
+    "fixture": true,
+    "live": true
+  },
+  "checker": [
+    {
+      "rule": "the feed holds at least one chat.compaction marker",
+      "from": "chat.compaction entries"
+    },
+    {
+      "rule": "the meter rows hold a usable request byte count for the first and the last turn",
+      "from": "chat.model_response meter members"
+    },
+    {
+      "rule": "the record carries the growth bytes value",
+      "from": "the folded record"
+    },
+    {
+      "rule": "the turn after the compaction carries a smaller request than the turn before it",
+      "from": "the meter rows"
+    }
+  ],
+  "owned_paths": [],
+  "reservations": [],
+  "notes": [
+    "This is the token scale task. The meter counts canonical bytes per provider call. Tokens ride only when the response reports a usable report.",
+    "The live variant spends real provider tokens. The suite names the expected scale so a run can be budgeted before it starts."
+  ]
+}

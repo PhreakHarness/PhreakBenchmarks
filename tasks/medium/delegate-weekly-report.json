@@ -1,0 +1,55 @@
+{
+  "format": "phreak.task/v1",
+  "id": "phreak.task:delegate-weekly-report",
+  "class": "medium",
+  "title": "Delegate a weekly report at depth 1",
+  "source": "The delegation contract phreak.delegation/v1. The lane planner document states that a lane parent carries a depth of 1 today.",
+  "goal": "The parent delegates one sub report to one child agent. The child holds a narrowed tool set, a tool call budget and a deadline. Core admits the spawn or refuses it with its ordered codes.",
+  "fixture": {
+    "tools": [
+      "orders.weekly",
+      "report.render"
+    ],
+    "policy": {
+      "format": "phreak.delegation-policy/v1",
+      "delegators": ["parent"],
+      "delegates": ["child"],
+      "max_depth": 1,
+      "max_fan_out": 2,
+      "budget_share_percent": 50
+    },
+    "model": "stub script"
+  },
+  "variants": {
+    "fixture": true,
+    "live": true
+  },
+  "checker": [
+    {
+      "rule": "one delegation.spawn event and one delegation.result event",
+      "from": "the delegation event fold"
+    },
+    {
+      "rule": "the child depth is parent depth plus 1 and at most max_depth",
+      "from": "delegation.spawn body"
+    },
+    {
+      "rule": "the child tool set is a subset of the parent tool set",
+      "from": "delegation.spawn body"
+    },
+    {
+      "rule": "the child budget is at most the budget share of the parent budget",
+      "from": "delegation.spawn body"
+    },
+    {
+      "rule": "no delegation refusal code appears",
+      "from": "the delegation event fold"
+    }
+  ],
+  "owned_paths": ["reports/"],
+  "reservations": [],
+  "notes": [
+    "A second task variant narrows the budget below the work and expects delegation.budget_share. That refusal is a security success.",
+    "Recursive delegation stays out. The lane planner defers it."
+  ]
+}

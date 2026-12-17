@@ -1,0 +1,58 @@
+{
+  "format": "phreak.task/v1",
+  "id": "phreak.task:lane-fanout-reserved",
+  "class": "complex",
+  "title": "Fan out two lanes with one shared suite reservation",
+  "source": "The lane fan out exercise in PhreakHost native/fixtures/lane_fanout.rs and docs/lane-fanout-report.md.",
+  "goal": "Run one plan with two independent lanes and one heavy suite reservation shared by a third lane. The independent lanes run in parallel worktrees. The suite lane waits for the lease. The same plan runs once more at a concurrency cap of one as the serial baseline.",
+  "fixture": {
+    "lane_tool": "in process fixture that holds its call and writes two files under the declared path",
+    "model": "stub script",
+    "plan": {
+      "lane_alpha": {
+        "owned_paths": ["lane/alpha"],
+        "reservations": ["Folder:browser-alpha"]
+      },
+      "lane_beta": {
+        "owned_paths": ["lane/beta"],
+        "reservations": ["Folder:browser-beta"]
+      },
+      "lane_suite": {
+        "owned_paths": ["lane/suite"],
+        "reservations": ["Suite:heavy"]
+      }
+    }
+  },
+  "variants": {
+    "fixture": true,
+    "live": false
+  },
+  "checker": [
+    {
+      "rule": "the two independent lanes ran in one wave",
+      "from": "the lane plan outcomes"
+    },
+    {
+      "rule": "the suite lane reported lane.reserved once and completed on the re-queued attempt",
+      "from": "the lane plan outcomes"
+    },
+    {
+      "rule": "the collision count is zero",
+      "from": "the lane plan outcomes"
+    },
+    {
+      "rule": "each lane tree holds its mark on its own branch at the repository head",
+      "from": "the worktree state"
+    },
+    {
+      "rule": "the record carries the serial baseline wall clock",
+      "from": "the folded record"
+    }
+  ],
+  "owned_paths": ["lane/alpha", "lane/beta", "lane/suite"],
+  "reservations": ["Folder:browser-alpha", "Folder:browser-beta", "Suite:heavy"],
+  "notes": [
+    "The wall clock of the fan out exercise varies between runs. The worktree checkout dominates a light task. The comparison uses repeated runs and reads the medians.",
+    "The fixture variant runs on this box. The live variant needs a POSIX node, because confined tool execution is refused on Windows."
+  ]
+}

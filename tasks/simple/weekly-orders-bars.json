@@ -1,0 +1,49 @@
+{
+  "format": "phreak.task/v1",
+  "id": "phreak.task:weekly-orders-bars",
+  "class": "simple",
+  "title": "Weekly orders as bars",
+  "source": "PhreakHarness/PhreakSpec#483 step 1",
+  "goal": "Ask for weekly orders as a bar chart. The authorized tool fixture holds the numbers. The prompt and the initial assistant text hold none.",
+  "fixture": {
+    "tools": [
+      {
+        "name": "orders.weekly",
+        "returns": [12, 18, 15, 24]
+      }
+    ],
+    "model": "stub script",
+    "render": "bar chart of the four weeks"
+  },
+  "variants": {
+    "fixture": true,
+    "live": true
+  },
+  "checker": [
+    {
+      "rule": "the tool orders.weekly was proposed at least once",
+      "from": "chat.tool_proposed entries"
+    },
+    {
+      "rule": "the tool result status is ok",
+      "from": "chat.tool_result entries"
+    },
+    {
+      "rule": "the chart data equals the fixture vector 12 18 15 24",
+      "from": "the tool result body"
+    },
+    {
+      "rule": "the user message text holds none of the four numbers",
+      "from": "chat.user_message entries"
+    },
+    {
+      "rule": "the turn ended with reason completed",
+      "from": "chat.turn_end entries"
+    }
+  ],
+  "owned_paths": ["docs/design.md"],
+  "reservations": [],
+  "notes": [
+    "The live variant needs a provider. The task needs no confined tool, so it runs on any node."
+  ]
+}
