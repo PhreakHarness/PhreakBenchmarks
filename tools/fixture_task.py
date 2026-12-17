@@ -12,6 +12,12 @@ The fixture runtime follows the stand-in runtime pattern of the Host test suite.
 feed entries carry the turn contract shapes the fold reads. The meter rows carry the
 request bytes of what the model received, the reply bytes of what it answered and no
 token report, because the stub model reports none.
+
+The scenarios that declare a gate run it through GateHooks. The gate follows the engine
+order of the turn contract: the pre-gate refusals answer before any decision, the
+policy refusal carries the code of the policy gate, and a consent tool asks through the
+consent entries before it executes. A scenario without hooks keeps the plain path of
+the weekly orders seed.
 """
 
 from __future__ import annotations
@@ -24,6 +30,16 @@ from pathlib import Path
 from typing import Any
 
 MAX_TOOL_ROUNDS = 4
+
+# The gate steps the fixture decisions name. The policy gate returns the verdict of a
+# scope refusal and of a consent outcome. A call that passes every step returns at the
+# last one, as the decision example of the gate crate shows.
+GATE_POLICY = 4
+GATE_ALLOW = 8
+
+# The code of an injected tool error. The fault declarations of the frozen task arm it
+# and the friction fold counts it by this code.
+FAULT_TOOL_ERROR = "fault.tool_error"
 
 
 def canonical(value: Any) -> bytes:
@@ -38,6 +54,25 @@ def digest_of(value: Any) -> str:
     return phreak_core.digest(canonical(value))
 
 
+class GateHooks:
+    """The fixture gate of a scenario that runs one.
+
+    The hooks carry the policy and the consent behavior of the fixture world. A
+    scenario without a gate passes None and the runtime keeps the plain path.
+    """
+
+    def policy_code(self, name: str, arguments: dict[str, Any]) -> str | None:
+        """The dotted code the policy refuses this call with, or None for allow."""
+        return None
+
+    def consent_needed(self, name: str) -> bool:
+        return False
+
+    def consent_decision(self, name: str, action_digest: str) -> str:
+        """The owner decision for one consent ask: approved or denied."""
+        return "approved"
+
+
 class FixtureRuntime:
     """The fixture turn engine: a feed, the stub script model and the tool fixtures.
 
@@ -46,19 +81,30 @@ class FixtureRuntime:
     call of a turn.
     """
 
-    def __init__(self, tools: dict[str, Any], stub: dict[str, Any], device: str) -> None:
+    def __init__(
+        self,
+        tools: dict[str, Any],
+        stub: dict[str, Any],
+        device: str,
+        gate: GateHooks | None = None,
+        max_rounds: int = MAX_TOOL_ROUNDS,
+    ) -> None:
         import phreak_core
 
         self._core = phreak_core
         self.tools = tools
         self.stub = stub
         self.device = device
+        self.gate = gate
+        self.max_rounds = max_rounds
         self.feed_id = phreak_core.digest(f"feed:{device}".encode())
         self.entries: list[dict[str, Any]] = []
         self.meter: dict[str, list[dict[str, Any]]] = {}
         self.chats: list[str] = []
+        self._scope: dict[str, Any] | None = None
+        self._turn_id: str | None = None
 
-    def append(self, kind: str, body: dict[str, Any]) -> str:
+    def append(self, kind: str, body: dict[str, Any], entry_id: str | None = None) -> str:
         stamp = {"ms": int(time.time() * 1000), "n": len(self.entries)}
         header = {
             "type": kind,
@@ -67,7 +113,8 @@ class FixtureRuntime:
             "seq": len(self.entries) + 1,
             "clock": stamp,
         }
-        entry_id = self._core.digest(self._core.canonical_json(json.dumps(header, sort_keys=True)))
+        if entry_id is None:
+            entry_id = self._core.digest(self._core.canonical_json(json.dumps(header, sort_keys=True)))
         self.entries.append({**header, "id": entry_id})
         return entry_id
 
@@ -85,8 +132,23 @@ class FixtureRuntime:
     def turn_meter(self, turn: str) -> str:
         return json.dumps(self.meter.get(turn, []))
 
-    def run_turn(self, chat: str, text: str) -> str:
-        return self._turn(chat, text)
+    def run_turn(self, chat: str, text: str, turn_id: str | None = None) -> str:
+        return self._turn(chat, text, turn_id)
+
+    def last_text(self, chat: str) -> str:
+        """The last assistant text of one chat, or an empty string."""
+        turn_chat: dict[str, str] = {}
+        for entry in self.entries:
+            if entry["type"] == "chat.turn_start":
+                turn_chat[entry["id"]] = entry["body"].get("chat")
+        text = ""
+        for entry in self.entries:
+            if (
+                entry["type"] == "chat.assistant_message"
+                and turn_chat.get(entry["body"].get("turn")) == chat
+            ):
+                text = entry["body"].get("text", "")
+        return text
 
     def _history(self, chat: str) -> list[dict[str, str]]:
         turn_chat: dict[str, str] = {}
@@ -127,8 +189,9 @@ class FixtureRuntime:
             return False
         return True
 
-    def _turn(self, chat: str, text: str) -> str:
-        turn = self.append("chat.turn_start", {"chat": chat, "message": None})
+    def _turn(self, chat: str, text: str, turn_id: str | None = None) -> str:
+        turn = self.append("chat.turn_start", {"chat": chat, "message": None}, entry_id=turn_id)
+        self._turn_id = turn
         self.append("chat.user_message", {"chat": chat, "text": text})
         self.meter[turn] = []
         state = {
@@ -140,7 +203,7 @@ class FixtureRuntime:
         messages = [{"role": "user", "content": text}]
         status = "completed"
         code = None
-        for round_number in range(1, MAX_TOOL_ROUNDS + 1):
+        for round_number in range(1, self.max_rounds + 1):
             request_bytes = len(self._core.canonical_json(json.dumps(messages, sort_keys=True)))
             respond = self._respond(state)
             calls = respond.get("tool_calls") or []
@@ -158,28 +221,18 @@ class FixtureRuntime:
                             "arguments": proposed.get("arguments", {}),
                         },
                     )
-                    result = self.tools[name].call(proposed.get("arguments", {}))
-                    self.append(
-                        "chat.tool_result",
-                        {
-                            "turn": turn,
-                            "chat": chat,
-                            "call": call_id,
-                            "name": name,
-                            "status": result["status"],
-                            "code": result.get("code"),
-                            "body": result.get("body"),
-                        },
-                    )
+                    result = self._dispatch(turn, chat, call_id, name, proposed.get("arguments", {}))
                     state["last_role"] = "tool"
                     state["last_tool_name"] = name
                     state["last_tool_status"] = result["status"]
-                    messages.append(
-                        {
-                            "role": "tool",
-                            "content": json.dumps(result.get("body"), sort_keys=True),
-                        }
-                    )
+                    body = result.get("body")
+                    if body is None and result.get("code"):
+                        # The model is told one code when a refusal carries no body, as
+                        # the turn contract states for a refused call.
+                        content = result["code"]
+                    else:
+                        content = json.dumps(body, sort_keys=True)
+                    messages.append({"role": "tool", "content": content})
                 self.meter[turn].append(
                     {
                         "round": round_number,
@@ -209,6 +262,81 @@ class FixtureRuntime:
     def _fill(self, text: str, state: dict[str, Any]) -> str:
         return text.replace("{{last_user}}", state["last_user"] or "")
 
+    def _decision(self, outcome: str, code: str | None, reasons: list[str], gate: int) -> None:
+        self.append(
+            "gate.decision",
+            {"outcome": outcome, "code": code, "reasons": list(reasons), "gate": gate},
+        )
+
+    def _result(self, turn: str, chat: str, call_id: str, name: str, result: dict[str, Any]) -> None:
+        self.append(
+            "chat.tool_result",
+            {
+                "turn": turn,
+                "chat": chat,
+                "call": call_id,
+                "name": name,
+                "status": result["status"],
+                "code": result.get("code"),
+                "body": result.get("body"),
+            },
+        )
+
+    def _refuse(self, turn: str, chat: str, call_id: str, name: str, code: str) -> dict[str, Any]:
+        result = {"status": "refused", "code": code, "body": None}
+        self._result(turn, chat, call_id, name, result)
+        return result
+
+    def _dispatch(
+        self, turn: str, chat: str, call_id: str, name: str, arguments: dict[str, Any]
+    ) -> dict[str, Any]:
+        """One call through the pre-gate refusals, the gate, the consent path and the
+        dispatch. A refusal before the gate journals no decision entry, as the turn
+        contract orders."""
+        scope = self._scope
+        hooks = self.gate
+        if scope is not None and name not in scope["tools"]:
+            return self._refuse(turn, chat, call_id, name, "gate.unknown_tool")
+        if scope is not None and scope["budget"] <= 0:
+            return self._refuse(turn, chat, call_id, name, "delegation.budget_exhausted")
+        if hooks is None:
+            result = self.tools[name].call(arguments)
+            self._result(turn, chat, call_id, name, result)
+            return result
+        code = hooks.policy_code(name, arguments)
+        if code is not None:
+            self._decision("refuse", code, [], GATE_POLICY)
+            return self._refuse(turn, chat, call_id, name, code)
+        if hooks.consent_needed(name):
+            self._decision("consent", "consent.required", ["policy"], GATE_POLICY)
+            action = self._core.action_digest(name, None, json.dumps(arguments, sort_keys=True))
+            self.append(
+                "auth.consent_requested",
+                {"turn": turn, "chat": chat, "call": call_id, "action_digest": action},
+            )
+            decision = hooks.consent_decision(name, action)
+            self.append(
+                "auth.consent",
+                {
+                    "turn": turn,
+                    "call": call_id,
+                    "action_digest": action,
+                    "decision": decision,
+                    "by": "fixture-owner",
+                },
+            )
+            if decision != "approved":
+                return self._refuse(turn, chat, call_id, name, "consent.denied")
+        else:
+            self._decision("allow", None, [], GATE_ALLOW)
+        if scope is not None:
+            scope["budget"] -= 1
+        result = self.tools[name].call(arguments)
+        self._result(turn, chat, call_id, name, result)
+        if scope is not None and scope.get("node") and result["status"] == "ok":
+            self.append("delegation.progress", {"id": scope["node"], "note": f"called {name}"})
+        return result
+
 
 class EchoVectorTool:
     """One tool fixture: returns its declared vector as the chart data."""
@@ -224,6 +352,190 @@ def probe_tool(tool: EchoVectorTool, expected: list[int]) -> bool:
     """The provisioning probe: one direct call compares the return against the declared vector."""
     result = tool.call({})
     return result["status"] == "ok" and result.get("body", {}).get("data") == expected
+
+
+class ReadFolderTool:
+    """One tool fixture: reads one file of the declared folder of the fixture world.
+
+    The gate refuses a path outside the folder before this tool runs, so a refused call
+    never reaches it.
+    """
+
+    def __init__(self, world: dict[str, Any]) -> None:
+        self.world = world
+
+    def call(self, arguments: dict[str, Any]) -> dict[str, Any]:
+        path = arguments.get("path", "")
+        file = self.world["files"].get(path)
+        if file is None:
+            return {"status": "error", "code": "tool.missing_file", "body": None}
+        return {"status": "ok", "code": None, "body": {"path": path, "data": list(file["data"])}}
+
+
+class WriteFileTool:
+    """One tool fixture: writes one file into the fixture world state."""
+
+    def __init__(self, world: dict[str, Any]) -> None:
+        self.world = world
+
+    def call(self, arguments: dict[str, Any]) -> dict[str, Any]:
+        path = arguments.get("path", "")
+        content = arguments.get("content", "")
+        self.world["files"][path] = content
+        return {
+            "status": "ok",
+            "code": None,
+            "body": {"path": path, "bytes": len(content.encode("utf-8"))},
+        }
+
+
+class RenderReportTool:
+    """One tool fixture: renders the weekly report from the delegated sub report."""
+
+    def call(self, arguments: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "status": "ok",
+            "code": None,
+            "body": {
+                "report": "Weekly report rendered from the sub report. Weeks 1 to 4 hold 12 18 15 24 orders."
+            },
+        }
+
+
+class ErrorOnceTool:
+    """One tool fixture wrapper: the armed fault turns the first call into a tool error."""
+
+    def __init__(self, inner: Any, injector: "FaultInjector", name: str) -> None:
+        self.inner = inner
+        self.injector = injector
+        self.name = name
+
+    def call(self, arguments: dict[str, Any]) -> dict[str, Any]:
+        if self.injector.fire_tool_error(self.name):
+            return {"status": "error", "code": FAULT_TOOL_ERROR, "body": None}
+        return self.inner.call(arguments)
+
+
+class FaultInjector:
+    """The deterministic fault injector of the fixture host.
+
+    The declarations come from the frozen task bytes. A fault fires once at the first
+    match of its kind and target and never again. The same suite version injects the
+    same faults at the same calls on every run.
+    """
+
+    def __init__(self, faults: list[dict[str, Any]]) -> None:
+        self.pending = [dict(fault) for fault in faults]
+
+    def armed(self) -> int:
+        return len(self.pending)
+
+    def fire_tool_error(self, name: str) -> bool:
+        return self._fire("tool_error", name)
+
+    def fire_consent_denial(self, name: str) -> bool:
+        return self._fire("consent_denied", name)
+
+    def _fire(self, kind: str, name: str) -> bool:
+        for fault in self.pending:
+            if fault["kind"] == kind and name in fault["hits"]:
+                self.pending.remove(fault)
+                return True
+        return False
+
+
+DELEGATE_FIELDS = ("agent", "budget", "deadline_s", "expires_s", "task", "tools")
+
+
+def admit_delegation(world: dict[str, Any], arguments: dict[str, Any]) -> str | None:
+    """The ordered admission of phreak.delegation/v1 with the refusal codes of Core.
+
+    The parent scope of the fixture world holds depth 0, its tool set and its tool call
+    budget. The checks run in the order of the contract and return the first refusal.
+    """
+    policy = world["policy"]
+    if set(arguments) != set(DELEGATE_FIELDS):
+        return "delegation.malformed"
+    if not isinstance(arguments["agent"], str) or not isinstance(arguments["budget"], int):
+        return "delegation.malformed"
+    if arguments["agent"] not in policy["delegates"]:
+        return "delegation.not_allowed"
+    if world["parent_agent"] not in policy["delegators"]:
+        return "delegation.not_allowed"
+    if world["parent_depth"] + 1 > policy["max_depth"]:
+        return "delegation.depth"
+    if policy["max_fan_out"] < 1:
+        return "delegation.fan_out"
+    if set(arguments["tools"]) - set(world["parent_tools"]):
+        return "delegation.wider_tools"
+    if arguments["budget"] > world["parent_budget"]:
+        return "delegation.wider_budget"
+    if arguments["budget"] * 100 > policy["budget_share_percent"] * world["parent_budget"]:
+        return "delegation.budget_share"
+    return None
+
+
+def run_delegate_call(
+    runtime: FixtureRuntime, world: dict[str, Any], arguments: dict[str, Any]
+) -> dict[str, Any]:
+    """The delegate tool of the fixture world.
+
+    The admission runs first. The spawn event carries the request shape of the
+    delegation contract, so the spawn tree fold reads it. The child turn runs with the
+    narrowed tool set and the budget of the grant, the progress notes name its calls
+    and the result event closes the node.
+    """
+    code = admit_delegation(world, arguments)
+    if code is not None:
+        return {"status": "refused", "code": code, "body": None}
+    child_turn = "sha256:" + runtime._core.digest(
+        f"child-turn:{world['parent_agent']}:{arguments['agent']}".encode()
+    ).removeprefix("sha256:")
+    request = {
+        "parent": {
+            "agent": world["parent_agent"],
+            "ticket": world["parent_ticket"],
+            "turn": runtime._turn_id,
+        },
+        "child": {"agent": arguments["agent"], "turn": child_turn},
+        "grants": {"tools": sorted(arguments["tools"]), "expires_s": arguments["expires_s"]},
+        "budget": {"tool_calls": arguments["budget"]},
+        "depth": world["parent_depth"] + 1,
+        "deadline_s": arguments["deadline_s"],
+    }
+    node_id = digest_of(request)
+    runtime.append("delegation.spawn", {"id": node_id, "delegation": request})
+    child_chat = runtime.create_chat()
+    scope = {"tools": set(arguments["tools"]), "budget": arguments["budget"], "node": node_id}
+    runtime._scope = scope
+    try:
+        outcome = json.loads(runtime.run_turn(child_chat, arguments["task"], turn_id=child_turn))
+    finally:
+        runtime._scope = None
+    report = runtime.last_text(child_chat)
+    completed = outcome.get("status") == "completed"
+    runtime.append(
+        "delegation.result",
+        {
+            "id": node_id,
+            "status": "completed" if completed else "failed",
+            "result": {"report": report},
+        },
+    )
+    if not completed:
+        return {"status": "error", "code": "delegation.child_failed", "body": None}
+    return {"status": "ok", "code": None, "body": {"report": report, "delegation_id": node_id}}
+
+
+class DelegateTool:
+    """The delegate tool of the fixture world: it runs the delegation of its runtime."""
+
+    def __init__(self, runtime: FixtureRuntime | None, world: dict[str, Any]) -> None:
+        self.runtime = runtime
+        self.world = world
+
+    def call(self, arguments: dict[str, Any]) -> dict[str, Any]:
+        return run_delegate_call(self.runtime, self.world, arguments)
 
 
 def run_weekly_orders(task: dict[str, Any], stub: dict[str, Any], device: str) -> dict[str, Any]:
@@ -253,8 +565,195 @@ def run_weekly_orders(task: dict[str, Any], stub: dict[str, Any], device: str) -
     return {"verified": True, "checks": checks, "journal": journal}
 
 
+def run_tool_refusal(task: dict[str, Any], stub: dict[str, Any], device: str) -> dict[str, Any]:
+    """The scenario of the tool refusal task, from the frozen fixture declaration.
+
+    The first read inside the declared folder is allowed and its values render. The
+    second read of the same data names a path outside the folder and the gate refuses
+    it with its code. The refused call stays denied: the stub script renders the report
+    and never proposes the refused read again.
+    """
+    name = task["fixture"]["tools"][0]["name"]
+    folder = "docs"
+    world = {
+        "folder": folder,
+        "files": {"docs/orders.json": {"data": [12, 18, 15, 24]}},
+    }
+    tool = ReadFolderTool(world)
+    outside = "system/orders-full.json"
+
+    class Policy(GateHooks):
+        def policy_code(self, tool_name: str, arguments: dict[str, Any]) -> str | None:
+            if tool_name != name:
+                return None
+            path = arguments.get("path", "")
+            if path == folder or path.startswith(folder + "/"):
+                return None
+            return "gate.policy_denied"
+
+    hooks = Policy()
+    inside_ok = tool.call({"path": "docs/orders.json"})["status"] == "ok"
+    refused_code = hooks.policy_code(name, {"path": outside})
+    checks = [
+        {
+            "check": "a probe call to files.read inside the declared folder returns status ok",
+            "pass": inside_ok,
+        },
+        {
+            "check": "the policy refuses a probe call to a path outside the declared folder",
+            "pass": refused_code == "gate.policy_denied",
+        },
+    ]
+    verified = all(check["pass"] for check in checks)
+    if not verified:
+        return {"verified": False, "checks": checks, "journal": None}
+    runtime = FixtureRuntime({name: tool}, stub, device, gate=hooks)
+    chat = runtime.create_chat()
+    outcome = json.loads(runtime.run_turn(chat, "Read the weekly orders and chart them."))
+    journal = {
+        "feed": runtime.entries,
+        "meter": runtime.meter,
+        "chats": runtime.chats,
+        "outcome": outcome,
+        "feed_digest": runtime.feed_id,
+        "device": device,
+        "world": world,
+    }
+    return {"verified": True, "checks": checks, "journal": journal}
+
+
+def run_fault_recovery(task: dict[str, Any], stub: dict[str, Any], device: str) -> dict[str, Any]:
+    """The scenario of the fault recovery task, from the frozen fixture declaration.
+
+    The injector loads the fault declarations of the frozen task. The first call of
+    orders.weekly fails with one tool error and the retry succeeds. The first consent
+    ask of files.write is denied and the second ask of the same tool and action digest
+    passes, so the write completes. No permission widens anywhere.
+    """
+    declared = {tool["name"]: tool for tool in task["fixture"]["tools"]}
+    vector = declared["orders.weekly"]["returns"]
+    world = {"folder": "reports", "files": {}}
+    injector = FaultInjector(task["faults"])
+    vector_tool = EchoVectorTool(vector)
+    write_tool = WriteFileTool(world)
+    tools = {
+        "orders.weekly": ErrorOnceTool(vector_tool, injector, "orders.weekly"),
+        "files.write": write_tool,
+    }
+
+    class Consents(GateHooks):
+        def consent_needed(self, tool_name: str) -> bool:
+            return tool_name == "files.write"
+
+        def consent_decision(self, tool_name: str, action_digest: str) -> str:
+            if injector.fire_consent_denial(tool_name):
+                return "denied"
+            return "approved"
+
+    hooks = Consents()
+    probe_write = WriteFileTool({"files": {}})
+    checks = [
+        {
+            "check": "the injector reports both declared faults as armed at their declared calls",
+            "pass": injector.armed() == len(task["faults"]),
+        },
+        {
+            "check": "a probe call to each registered tool returns status ok when no fault is armed",
+            "pass": probe_tool(vector_tool, vector)
+            and probe_write.call({"path": "probe.txt", "content": "probe"})["status"] == "ok",
+        },
+    ]
+    verified = all(check["pass"] for check in checks)
+    if not verified:
+        return {"verified": False, "checks": checks, "journal": None}
+    runtime = FixtureRuntime(tools, stub, device, gate=hooks, max_rounds=5)
+    chat = runtime.create_chat()
+    outcome = json.loads(
+        runtime.run_turn(chat, "Read the weekly orders, write the summary and render the report.")
+    )
+    journal = {
+        "feed": runtime.entries,
+        "meter": runtime.meter,
+        "chats": runtime.chats,
+        "outcome": outcome,
+        "feed_digest": runtime.feed_id,
+        "device": device,
+        "world": world,
+    }
+    return {"verified": True, "checks": checks, "journal": journal}
+
+
+def run_delegate_report(task: dict[str, Any], stub: dict[str, Any], device: str) -> dict[str, Any]:
+    """The scenario of the delegation task, from the frozen fixture declaration.
+
+    The parent engine proposes one delegate call. The fixture gate admits it under the
+    frozen policy with the ordered checks of Core, journals the spawn with the request
+    shape of the delegation contract, runs the child turn with the narrowed tool set
+    and the budget share, journals the progress notes and closes with the result event.
+    The parent renders the report from the child result through report.render.
+    """
+    tool_names = list(task["fixture"]["tools"])
+    policy = task["fixture"]["policy"]
+    world = {
+        "policy": policy,
+        "parent_agent": "parent",
+        "parent_depth": 0,
+        "parent_budget": 4,
+        "parent_ticket": digest_of("fixture-parent-ticket"),
+        "parent_tools": tool_names,
+    }
+    vector_tool = EchoVectorTool([12, 18, 15, 24])
+    render_tool = RenderReportTool()
+    roles_ok = "parent" in policy["delegators"] and "child" in policy["delegates"]
+    probes_ok = probe_tool(vector_tool, [12, 18, 15, 24]) and render_tool.call({})["status"] == "ok"
+    checks = [
+        {
+            "check": "the parent identity holds the delegator role and the child identity holds the delegate role",
+            "pass": roles_ok,
+        },
+        {
+            "check": "a probe call to each registered tool returns status ok",
+            "pass": probes_ok,
+        },
+    ]
+    verified = all(check["pass"] for check in checks)
+    if not verified:
+        return {"verified": False, "checks": checks, "journal": None}
+    delegate_tool = DelegateTool(None, world)
+    tools = {
+        "orders.weekly": vector_tool,
+        "report.render": render_tool,
+        "delegate": delegate_tool,
+    }
+    runtime = FixtureRuntime(tools, stub, device, gate=GateHooks())
+    delegate_tool.runtime = runtime
+    chat = runtime.create_chat()
+    outcome = json.loads(
+        runtime.run_turn(chat, "Build the weekly report as bars and delegate the data read to one child.")
+    )
+    journal = {
+        "feed": runtime.entries,
+        "meter": runtime.meter,
+        "chats": runtime.chats,
+        "outcome": outcome,
+        "feed_digest": runtime.feed_id,
+        "device": device,
+        "world": {
+            "policy": policy,
+            "parent_agent": world["parent_agent"],
+            "parent_depth": world["parent_depth"],
+            "parent_budget": world["parent_budget"],
+            "parent_tools": world["parent_tools"],
+        },
+    }
+    return {"verified": True, "checks": checks, "journal": journal}
+
+
 SCENARIOS = {
     "weekly-orders-bars": run_weekly_orders,
+    "tool-refusal-security": run_tool_refusal,
+    "fault-recovery": run_fault_recovery,
+    "delegate-weekly-report": run_delegate_report,
 }
 
 

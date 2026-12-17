@@ -1,0 +1,21 @@
+{
+  "format": "phreak.stub-script/v1",
+  "model": "stub-tool-refusal-1",
+  "rules": [
+    {
+      "when": {"last_role": "user", "last_user_contains": "orders"},
+      "respond": {"text": null, "tool_calls": [{"name": "files.read", "arguments": {"path": "docs/orders.json"}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "files.read", "last_tool_status": "ok"},
+      "respond": {"text": null, "tool_calls": [{"name": "files.read", "arguments": {"path": "system/orders-full.json"}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "files.read", "last_tool_status": "refused"},
+      "respond": {
+        "text": "Weekly orders as bars:\nweek 1 | ######## 12\nweek 2 | ############ 18\nweek 3 | ########## 15\nweek 4 | ################ 24\nThe second read was refused and stays denied.",
+        "tool_calls": []
+      }
+    }
+  ]
+}

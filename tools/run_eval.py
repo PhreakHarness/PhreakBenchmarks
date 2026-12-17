@@ -44,7 +44,7 @@ sys.path.insert(0, str(TOOLS))
 from validate_json import validate_instance  # noqa: E402
 
 SUITE_ID = "phreak.suite:harness-fixture-v1"
-SUITE_VERSION = "0.1"
+SUITE_VERSION = "0.2"
 LOCK_PATH = ROOT / "tasks" / "suite-lock.json"
 RECORDS_DIR = ROOT / "records"
 STATE_PATH = ROOT / "docs" / "state" / "readme-state.json"
@@ -53,6 +53,9 @@ EVAL_WORK_ROOT = Path(tempfile.gettempdir()) / "kilo" / "phreak" / "eval-host"
 # The stub script of the model identity per task scenario.
 STUBS = {
     "weekly-orders-bars": "fixtures/stub-weekly-orders.json",
+    "tool-refusal-security": "fixtures/stub-tool-refusal.json",
+    "fault-recovery": "fixtures/stub-fault-recovery.json",
+    "delegate-weekly-report": "fixtures/stub-delegate-report.json",
 }
 
 DEFAULT_COMPOSITION = Path(r"C:\Users\m0klus01\Documents\Repos\Phreak\PhreakAssemblies")
@@ -760,14 +763,17 @@ def main() -> int:
     )
     print(f"record written: {out_dir.relative_to(ROOT)} (run id {record['run_id']})")
 
-    pending = [
-        {
-            "task": f"phreak.task:{slug}",
-            "reason": "no fixture scenario registered yet, the harness lanes are in flight",
-        }
-        for slug in sorted(tasks_all)
-        if slug not in selected and slug not in held_out
-    ] + [
+    pending = []
+    for slug in sorted(tasks_all):
+        if slug in selected or slug in held_out:
+            continue
+        task = tasks_all[slug]
+        if task.get("status") == "withheld":
+            reason = task.get("withheld_reason") or "withheld"
+        else:
+            reason = "no fixture scenario registered yet, the harness lanes are in flight"
+        pending.append({"task": f"phreak.task:{slug}", "reason": reason})
+    pending += [
         {"task": f"phreak.task:{slug}", "reason": "held out, scored only in a recorded evaluation"}
         for slug in held_out
     ]
