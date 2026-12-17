@@ -34,11 +34,19 @@ The suite holds three classes. Each class has a fixture variant and a live varia
 
 The suite reuses the demo scenarios of the harness before it invents new ones. The weekly orders case of Spec issue 483 is the seed of the simple class. The lane fan out exercise of Host is the seed of the complex fan out class.
 
-A task obeys five rules. The checker reads only journals and the fixture corpus. The suite version pins the checker. A correct refusal is a security success. An incomplete journal withholds the task. A task reuses an existing demo scenario where one fits.
+A task obeys six rules. The checker reads only journals and the fixture corpus. The suite version pins the scoring member. A correct refusal is a security success. An incomplete journal withholds the task. A task whose provisioning verification fails is never run. A task reuses an existing demo scenario where one fits.
+
+A task declares its scoring member. The scoring member names the assertions and the end state checks. Weights are optional and default to equal. A checker implements the scoring member. Nothing scores that the suite does not declare.
+
+A task declares its provisioning member. The runner runs the setup steps and then the verification checks, before execution. A task whose verification fails is recorded as `environment.failed` and never silently run.
+
+A task carries `held_out` and `canary`. A held out task never appears in a development run. It is scored only in a recorded evaluation. The canary is a unique string per task. tasks/README.md states the rotation policy.
+
+A task may declare faults. A fault declares the call it hits, its kind and the expected recovery. The kinds are a tool error, a consent denial and a reservation conflict. The fault recovery stub of the medium class injects the first two kinds. Scoring counts recovery, not only completion.
 
 ## 4. The metrics
 
-Every number comes from journals. The schema is `schema/metrics.v1.json`, format `phreak.eval-run/v1`. The sources are the meter, the friction fold, the delegation fold, the lane planner, the run service, the compaction markers and the warden port.
+Every number comes from journals. New records validate against `schema/metrics.v2.json`, format `phreak.eval-run/v2`. The file `schema/metrics.v1.json` stays for the records that exist. Section 10 states the migration rule. The sources are the meter, the friction fold, the delegation fold, the lane planner, the run service, the compaction markers and the warden port.
 
 ### 4.1 The meter
 
@@ -106,6 +114,14 @@ The meter always carries byte counts. Tokens ride only when the response reports
 
 Prices are not in the meter. A cost estimate needs an external table keyed by provider and model. The design admits estimates under two rules. The record marks an estimated cost as an estimate. A run with no price table publishes no cost column at all. A byte count is never presented as a cost.
 
+### 4.9 The model identity
+
+The record names the model identity and the sampling parameters. The model block carries the mode, the provider, the id, the version, the temperature, the max tokens and the seed. The seed is optional where the provider lacks one. For a fixture run the stub script and its parameters are the identity. The id names the stub script. The stub digest pins the bytes. A comparison between two records of different model identities is invalid.
+
+### 4.10 The environment and the trajectory
+
+Each task result carries an environment block. The block names the node, the executor class and the provisioning verification result. A failed verification records the code `environment.failed`. The task never ran. Each task result also carries a trajectory block. The block holds the journal digest, the feed reference and the artifact paths. The aggregates stay linked to the raw evidence. The v1 evidence block became the trajectory block in v2.
+
 ## 5. The runner
 
 The runner is not implemented. This section states its shape.
@@ -128,20 +144,27 @@ The Windows disposition stands as a node fact, not a method limit. The executor 
 1. Resolve the composition. Read the composition pins. Verify each pin commit exists. Record the pin set.
 2. Freeze the suite. Compute the suite digest. Refuse to run when a task file differs from its pinned digest.
 3. Boot the node. Fixture mode provisions the fixture world. Live mode boots with the enrolled provider configuration.
-4. Execute the tasks in suite order. One task is one session or one plan. The task checker runs after each task.
-5. Fold the journals. Read the feed, the run journals, the meter rows, the delegation events and the lane outcomes. Run the friction fold classes.
-6. Emit the record. Validate it against `schema/metrics.v1.json`. Write it with its run id and journal digest.
-7. Compare on request. Load a baseline record of the same suite digest. Emit the delta table.
+4. Provision each task environment. Run the setup steps of the task. Run the verification checks. A task whose verification fails is not run. The record carries the task with status withheld and code `environment.failed`.
+5. Execute the tasks in suite order. One task is one session or one plan. A development run skips the held out tasks. The task checker runs after each task.
+6. Fold the journals. Read the feed, the run journals, the meter rows, the delegation events and the lane outcomes. Run the friction fold classes.
+7. Emit the record. Validate it against `schema/metrics.v2.json`. Write it with its run id and journal digest.
+8. Compare on request. Load a baseline record of the same suite digest. Emit the paired delta table.
 
 The fold reuses the fold code of the harness where it exists. The friction fold, the delegation fold and the spawn tree fold run as libraries. The runner writes no scoring logic of its own.
 
 ### 5.3 Judging stays out of reach
 
-The checker rules load from the frozen suite, never from the candidate tree. The suite digest pins the checkers. A candidate harness cannot change the rules that judge it. This is the judge separation the verification practice requires.
+The checker rules load from the frozen suite, never from the candidate tree. The suite digest pins the scoring members. A candidate harness cannot change the rules that judge it. This is the judge separation the verification practice requires.
+
+### 5.4 The provisioning gate
+
+The task declares its setup steps and its verification checks. A fixture task provisions the fixture world slice it needs. The runner runs the setup and then the verification. The gate closes before execution. A task whose verification fails is recorded as `environment.failed`. It is never silently run. The environment block of the task result names the node, the executor class and the verification result.
 
 ## 6. Comparison across harness versions
 
-A comparison holds when three things match. The suite digest is equal. The task set is equal. The mode is equal. A fixture record never compares against a live record.
+A comparison holds when four things match. The schema version is equal. The suite digest is equal. The task set is equal. The mode and the model identity are equal. A fixture record never compares against a live record. A v1 record never compares against a v2 record.
+
+Paired task comparison is the rule. The comparison pairs the results of the same task ids across the two versions. A task id with no pair stays out of the paired deltas. The record names it. The schema carries the paired flag, the missing task ids and the per task deltas.
 
 The delta table carries named deltas. Each value is candidate minus baseline. The first comparisons of interest:
 
@@ -151,8 +174,13 @@ The delta table carries named deltas. Each value is candidate minus baseline. Th
 - Delegation refusals by code.
 - Lane waits, reservations and collisions.
 - Compaction counts and growth bytes.
+- Pass rate and fault recoveries.
 
-Wall clock varies between runs. The fan out report shows two runs of the same exercise minutes apart with a spread of seconds. The design answers with repetition. A suite declares a repeat count. The comparison reads medians. The record carries the repeat count.
+A pass rate delta carries a bootstrap confidence interval. The method: resample the paired task outcomes with replacement 10000 times. Read the 2.5 and the 97.5 percentiles of the delta. Those percentiles are the 95 percent interval. The schema carries the interval as low and high. The method is the designed default. No code computes it yet.
+
+Wall clock is the one metric that needs repetition. The fan out report shows two runs of the same exercise minutes apart with a spread of seconds. A suite declares a repeat count. The comparison reads medians of the repeats. Three runs is the default. The record carries the repeat count. Counts and pass rates need no repeats. They read the paired deltas of one run.
+
+Pass rate comparisons state the sample size. Rule of thumb: the 95 percent margin of a pass rate is at most 0.98 divided by the square root of the paired task count. The margin follows the binomial standard error and is largest at a pass rate of one half. About 100 tasks give a 10 point margin. Under 30 paired tasks a pass rate delta states a direction, not a result.
 
 ## 7. Delegation through LETS
 
@@ -197,12 +225,12 @@ The conventions this design maps to:
 | PanAtlas convention | The harness evaluation record |
 |---|---|
 | Stable id, minted once, never reused | The run id `phreak.eval:<slug>` and the task id `phreak.task:<slug>` |
-| Schema tag | The format tag `phreak.eval-run/v1` |
+| Schema tag | The format tag of the record, `phreak.eval-run/v2` for new runs |
 | Result record of one model on one benchmark | One record of one harness composition on one suite version |
 | Checkpoint pinning | The composition pins, repository and commit each |
 | `verified` with date and method | The checker set of the suite version and the journal digest |
 | `withheld` and `withheld_note` | The task status `withheld` with the reason in the record |
-| `held_out` with a failure reason | A task with status `error` stays out of the pass totals |
+| `held_out` with a failure reason | The `held_out` member of a task. A task with status `error` stays out of the pass totals |
 | `eval_source` | This repository, the runner of the record |
 | Provenance pointers such as job ids | The run id and the journal digest |
 
@@ -228,8 +256,9 @@ The write path into PanAtlas is not deployed. The site accepts proposals through
 
 ## 10. Versioning
 
-- The record format is `phreak.eval-run/v1`. The schema file is the normative copy. A change that breaks a reader raises the version.
-- The task format is `phreak.task/v1`. The same rule holds.
+- The record format of an existing record is `phreak.eval-run/v1`. The schema file `schema/metrics.v1.json` is the normative copy for it. New runs emit `phreak.eval-run/v2`. The schema file `schema/metrics.v2.json` is the normative copy for it.
+- The migration rule: a v1 record stays valid. New runs emit v2. A comparison requires an equal schema version and an equal suite digest.
+- The task format is `phreak.task/v1`. The same rule holds. The extension of 2026-12-17 added `provisioning`, `held_out`, `canary`, `faults` and `scoring` inside the same tag. No v1 task record exists, so the stubs adopt the extension in place. The tasks README states the members a new task must carry. The `checker` member became the `scoring` member in the same change.
 - A suite version is frozen. A change to one task or one checker raises the suite version. The suite digest names the frozen bytes.
 - The record ids follow the house identifier rules. Lowercase letters, digits and single hyphens. Minted once. Never reused.
 
@@ -255,4 +284,20 @@ The owner answered the open questions on 2026-12-17. These decisions supersede a
 2. **PanAtlas compatibility only.** The exact PanAtlas integration is not decided. The record format stays compatible with pushing and pulling PanAtlas records. No intake wiring lands now.
 3. **The benchmarks are living.** A record names the exact suite version it ran, and a comparison holds only between records of the same suite digest. The suite evolves when better evaluation methods are identified: a change raises the suite version, old records stay comparable against each other, and no claim of improvement crosses a suite change. The checkers load from the frozen suite, never from the candidate tree, so a candidate cannot game the benchmark that scores it.
 4. **Repetition.** A suite declares its repeat count and the comparison reads medians. Three runs is the working default until a suite says otherwise.
-5. **Cost stays raw.** The record carries byte and token counts. Provider rates change frequently, so no rate table is tracked here. A report may apply a rate at presentation time when the user supplies one; the stored record never bakes a rate in.
+5. **Cost stays raw.** The record carries byte and token counts. Provider rates change frequently, so no rate table is tracked here. A report may apply a rate at presentation time when the user supplies one. The stored record never bakes a rate in.
+
+## 13. Standard-techniques alignment
+
+The owner reviewed the design against standard agent benchmarking practice on 2026-12-17. The direction was to implement the features that close the gaps. The table names each borrowed technique and its source practice. The section numbers refer to this document.
+
+| Technique | Source practice | Where it landed |
+|---|---|---|
+| Hermetic per task environments | SWE-bench runs each task in a fresh container. OSWorld declares per task setup and verifies the provisioned state. | The `provisioning` member of a task. The environment block of a record. The gate in section 5.4. |
+| Model identity and sampling parameters | lm-evaluation-harness records the model id and the generation arguments with every result. | The model block of a record. Section 4.9. |
+| Held out split | The METR task standard separates development tasks from held out tasks. SWE-bench keeps its test split out of development. | The `held_out` member of a task. The rotation policy in tasks/README.md. |
+| Canary strings | SWE-bench embeds canary strings to trace the provenance of its data. | The `canary` member of a task. The canary rules in tasks/README.md. |
+| Explicit scoring functions | The METR task standard declares scoring in the task, not in the harness. | The `scoring` member of a task. The rule that nothing scores what the suite does not declare. |
+| Task registry and versioned results | lm-evaluation-harness versions its task registry and its results. | The suite version and digest of section 2. The version rules of section 10. |
+| User simulation and policy checks | tau-bench scores policy compliance in a conversation with a simulated user. | The consent path and the refusal scoring rules of section 3. |
+| Fault injection | OSWorld and the wider agent benchmarking practice inject failures to measure recovery. | The `faults` member of a task. The fault recovery stub of the medium class. |
+| Paired comparisons with intervals | lm-evaluation-harness publishes per task results. Standard practice pairs tasks across versions and bootstraps the interval. | Section 6. The paired flag and the `ci95` fields of the v2 schema. |

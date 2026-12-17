@@ -18,8 +18,9 @@ A change to the harness is a candidate. Examples are a compaction rule, a delega
 
 ## What is here
 
-- `docs/design.md` holds the design. It covers the task taxonomy, the metrics, the runner, the record shape, the PanAtlas mapping, the delegation scenarios and the limits.
-- `schema/metrics.v1.json` holds the JSON Schema of a run record. The format tag is `phreak.eval-run/v1`.
+- `docs/design.md` holds the design. It covers the task taxonomy, the metrics, the runner, the record shape, the PanAtlas mapping, the delegation scenarios, the limits and the standard-techniques alignment.
+- `schema/metrics.v1.json` holds the JSON Schema of a run record in the v1 format. The format tag is `phreak.eval-run/v1`.
+- `schema/metrics.v2.json` holds the JSON Schema of a run record in the v2 format. The format tag is `phreak.eval-run/v2`. New runs emit v2. The design doc states the migration rule.
 - `tasks/` holds the task taxonomy and the task stubs.
 - `tools/check_prose.py` is the prose gate. It refuses semicolons, dashes of the em and en kinds, double hyphens and contractions in the documents.
 - `tools/validate_json.py` validates the schema file and the task stubs by structure.
@@ -30,6 +31,7 @@ A change to the harness is a candidate. Examples are a compaction rule, a delega
 | Part | Specified | Implemented | Test-passing | Live-verified |
 |---|---|---|---|---|
 | Metrics record schema `phreak.eval-run/v1` | Yes | No | No | No |
+| Metrics record schema `phreak.eval-run/v2` | Yes | No | No | No |
 | Task taxonomy and task stubs | Yes | No | No | No |
 | Runner | No | No | No | No |
 
