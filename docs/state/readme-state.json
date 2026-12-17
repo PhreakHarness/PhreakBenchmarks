@@ -1,0 +1,172 @@
+{
+  "format": "phreak.bench-state/v1",
+  "generated": "2026-12-17",
+  "description": "The single data source of the README benchmark charts. The chart tool reads this file and renders the SVGs in docs/assets. The charts update only through this file.",
+  "suite": {
+    "record_schema": "phreak.eval-run/v2",
+    "task_format": "phreak.task/v1",
+    "stubbed": true,
+    "tasks_total": 7,
+    "by_class": {
+      "simple": 2,
+      "medium": 3,
+      "complex": 2
+    },
+    "held_out_total": 2,
+    "held_out_tasks": [
+      "phreak.task:consent-repeat",
+      "phreak.task:compaction-pressure"
+    ],
+    "variants": {
+      "fixture": "designed",
+      "live": "designed"
+    },
+    "suite_digest": null,
+    "digest_note": "The runner computes the suite digest when it freezes a suite. No digest exists yet."
+  },
+  "gaps": {
+    "status": "closed",
+    "closed_on": "2026-12-17",
+    "items": [
+      {
+        "name": "Model identity and sampling parameters",
+        "where": "design section 4.9 and the model block of schema v2"
+      },
+      {
+        "name": "Per task environment and trajectory with the provisioning gate",
+        "where": "design sections 4.10 and 5.4"
+      },
+      {
+        "name": "Held out split, canaries, scoring and fault declarations",
+        "where": "design section 3 and the task format"
+      },
+      {
+        "name": "Paired comparisons with confidence intervals",
+        "where": "design section 6"
+      }
+    ]
+  },
+  "runner": {
+    "status": "not_implemented",
+    "note": "The runner is not implemented. Design doc section 5 states the shape. No eval-run record exists."
+  },
+  "components": [
+    {
+      "name": "Context meter",
+      "landed": [
+        {
+          "repository": "PhreakCore",
+          "commit": "651536f"
+        }
+      ],
+      "level": "full",
+      "note": "The meter member revision 7 journals request bytes, reply bytes and tokens per provider call."
+    },
+    {
+      "name": "Compaction trigger",
+      "landed": [
+        {
+          "repository": "PhreakHost",
+          "commit": "a48980f"
+        }
+      ],
+      "level": "full",
+      "note": "The run driver triggers compaction at a context threshold and the chat compactor folds the entries."
+    },
+    {
+      "name": "Compaction marker chat.compaction",
+      "landed": [
+        {
+          "repository": "PhreakSpec",
+          "commit": "1f55201"
+        },
+        {
+          "repository": "PhreakCore",
+          "commit": "651536f"
+        },
+        {
+          "repository": "PhreakHost",
+          "commit": "ba7add6"
+        }
+      ],
+      "level": "full",
+      "note": "The turn contract section 20 marker with the engine producer and the host emission."
+    },
+    {
+      "name": "Lane planner and reservations",
+      "landed": [
+        {
+          "repository": "PhreakHost",
+          "commit": "fd648d4"
+        }
+      ],
+      "level": "full",
+      "note": "Independence waves, lane worktrees, run leases and typed reservations."
+    },
+    {
+      "name": "Friction fold and dream staging",
+      "landed": [
+        {
+          "repository": "PhreakHost",
+          "commit": "785b3f8"
+        }
+      ],
+      "level": "full",
+      "note": "The deterministic fold classes over a finished session run inside the dream pass."
+    },
+    {
+      "name": "Warden and LETS in delegation",
+      "landed": [
+        {
+          "repository": "PhreakCore",
+          "commit": "5bef9dba"
+        }
+      ],
+      "level": "partial",
+      "note": "Delegation consumes no LETS artifact. Recorded as PhreakCore issue 442. Warden adapters run at loopback maturity."
+    }
+  ],
+  "roadmap": [
+    {
+      "stage": "Design",
+      "progress": 100,
+      "status": "complete",
+      "note": "The design doc covers the method, the taxonomy, the metrics, the runner shape, the record and the limits."
+    },
+    {
+      "stage": "Schema v2",
+      "progress": 100,
+      "status": "complete",
+      "note": "The record format phreak.eval-run/v2 is specified and validated by structure."
+    },
+    {
+      "stage": "Task suite",
+      "progress": 100,
+      "status": "complete",
+      "note": "Seven task stubs carry scoring, provisioning, canaries, faults and the held out split. Fixture and live variants are designed."
+    },
+    {
+      "stage": "Runner",
+      "progress": 0,
+      "status": "not started",
+      "note": "Design doc section 5 states the shape. No code exists."
+    },
+    {
+      "stage": "First eval-run",
+      "progress": 0,
+      "status": "not started",
+      "note": "Waits for the runner. Eval-run stats appear here as runs land."
+    },
+    {
+      "stage": "PanAtlas mapping",
+      "progress": 50,
+      "status": "staged",
+      "note": "The mapping is specified in design section 8. The write path into PanAtlas is not deployed."
+    }
+  ],
+  "notes": [
+    "No eval-run record exists. The runner is unimplemented.",
+    "The charts show readiness and coverage. They show no benchmark score.",
+    "Each component commit names the main commit where the capability landed."
+  ]
+}
