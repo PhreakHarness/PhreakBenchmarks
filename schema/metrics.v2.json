@@ -1,0 +1,732 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/PhreakHarness/PhreakBenchmarks/main/schema/metrics.v2.json",
+  "title": "phreak.eval-run/v2",
+  "description": "The metrics record of one evaluation run of the Phreak harness. Every number comes from journals. The runner folds meter rows, friction classes, delegation events, lane outcomes and run verdicts. No field carries a self-reported score. Version 2 adds the model identity block, the per task environment block, the trajectory block, the held out markers and the paired comparison fields. The v1 schema stays valid for the records that exist.",
+  "type": "object",
+  "required": [
+    "format",
+    "run_id",
+    "created_utc",
+    "harness",
+    "suite",
+    "model",
+    "node",
+    "results",
+    "totals"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "phreak.eval-run/v2"
+    },
+    "run_id": {
+      "$ref": "#/$defs/run_id"
+    },
+    "created_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The start of the run in UTC."
+    },
+    "harness": {
+      "type": "object",
+      "required": ["composition", "pins"],
+      "additionalProperties": false,
+      "description": "The exact harness the run evaluated. The composition pins are the harness version.",
+      "properties": {
+        "composition": {
+          "type": "object",
+          "required": ["repository", "commit"],
+          "additionalProperties": false,
+          "properties": {
+            "repository": {
+              "type": "string",
+              "description": "The composition repository, for example PhreakHarness/PhreakAssemblies."
+            },
+            "commit": {
+              "$ref": "#/$defs/commit"
+            }
+          }
+        },
+        "composition_digest": {
+          "$ref": "#/$defs/digest",
+          "description": "The digest of the composition manifest the run used."
+        },
+        "pins": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["repository", "commit"],
+            "additionalProperties": false,
+            "properties": {
+              "repository": {
+                "type": "string"
+              },
+              "commit": {
+                "$ref": "#/$defs/commit"
+              }
+            }
+          }
+        }
+      }
+    },
+    "suite": {
+      "type": "object",
+      "required": ["id", "version", "digest", "task_count"],
+      "additionalProperties": false,
+      "description": "The fixed task suite the run executed.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/suite_id"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+$",
+          "description": "The suite version. A suite version is frozen. A change to one task raises the version."
+        },
+        "digest": {
+          "$ref": "#/$defs/digest",
+          "description": "The digest of the frozen suite directory."
+        },
+        "task_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "held_out_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many tasks of the suite carry held_out true."
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": ["mode", "id", "version", "temperature", "max_tokens"],
+      "additionalProperties": false,
+      "description": "The model identity and the sampling parameters of the run. The block is required. For a fixture run the stub script and its parameters are the identity. The id names the stub script. The parameters carry the stub values.",
+      "properties": {
+        "mode": {
+          "enum": ["fixture", "live"]
+        },
+        "provider": {
+          "type": ["string", "null"],
+          "description": "The provider of a live run. Null for a fixture run."
+        },
+        "id": {
+          "type": "string",
+          "description": "The model identifier the provider reports. For a fixture run the stub script name."
+        },
+        "version": {
+          "type": ["string", "null"],
+          "description": "The model version the provider reports. Null when the provider names no version."
+        },
+        "temperature": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "The sampling temperature of the run. Null when the model exposes none, as a deterministic stub does not."
+        },
+        "max_tokens": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "The response token cap of the run. Null when the run sets none."
+        },
+        "seed": {
+          "type": ["integer", "null"],
+          "description": "The sampling seed of the run. Optional where the provider lacks a seed. The record states the absence as null or omits the member."
+        },
+        "stub_digest": {
+          "$ref": "#/$defs/digest",
+          "description": "The digest of the stub script for a fixture run."
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["platform", "executor"],
+      "additionalProperties": false,
+      "description": "The node the run executed on, with its recorded limits.",
+      "properties": {
+        "platform": {
+          "enum": ["windows", "linux", "macos"]
+        },
+        "executor": {
+          "type": "string",
+          "description": "The executor class of the run. The value fixture names the fixture world. The value confined names qualified confinement. The value refused names the recorded refusal."
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/code"
+          },
+          "description": "The refusal codes the node recorded, such as executor.local_unavailable."
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/task_result"
+      }
+    },
+    "totals": {
+      "$ref": "#/$defs/totals"
+    },
+    "comparison": {
+      "type": "object",
+      "required": ["baseline_run_id", "schema_version_equal", "suite_digest_equal"],
+      "additionalProperties": false,
+      "description": "The paired delta table against one prior run. A comparison holds only when the schema version, the suite digest, the task set and the mode all match.",
+      "properties": {
+        "baseline_run_id": {
+          "$ref": "#/$defs/run_id"
+        },
+        "schema_version_equal": {
+          "type": "boolean",
+          "description": "True when the baseline carries the same record schema version. A comparison across schema versions is invalid."
+        },
+        "suite_digest_equal": {
+          "type": "boolean",
+          "description": "True when the baseline ran the same suite digest. A comparison across suite digests is invalid."
+        },
+        "paired": {
+          "type": "boolean",
+          "description": "True when every task id of the candidate has a pair in the baseline. Paired task comparison is the rule."
+        },
+        "missing_tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/task_id"
+          },
+          "description": "The task ids of the candidate with no pair in the baseline. They stay out of the paired deltas."
+        },
+        "deltas": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/delta"
+          },
+          "description": "Named deltas. Each value is candidate minus baseline, with the bootstrap interval when the runner computed one."
+        },
+        "task_deltas": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/delta"
+            }
+          },
+          "description": "Paired deltas by task id. Each entry maps a task id to its named deltas."
+        }
+      }
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The accounting gaps of this run, stated plainly. Example: a response without a usable token report leaves its token count empty."
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^phreak\\.eval:[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "The stable identifier of the run. Minted once. Never reused for another run."
+    },
+    "suite_id": {
+      "type": "string",
+      "pattern": "^phreak\\.suite:[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^phreak\\.task:[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.]+$",
+      "description": "A refusal or error code as the contracts name it."
+    },
+    "delta": {
+      "type": "object",
+      "required": ["value"],
+      "additionalProperties": false,
+      "description": "One named delta. The value is candidate minus baseline. The interval is the bootstrap confidence interval of the delta when the runner computed one.",
+      "properties": {
+        "value": {
+          "type": ["number", "null"],
+          "description": "Null when a side holds no number."
+        },
+        "ci95": {
+          "$ref": "#/$defs/ci95"
+        }
+      }
+    },
+    "ci95": {
+      "type": "object",
+      "required": ["low", "high"],
+      "additionalProperties": false,
+      "description": "The 95 percent confidence interval. The method is a bootstrap over paired task outcomes. The runner resamples the tasks with replacement 10000 times and reads the 2.5 and the 97.5 percentiles of the delta.",
+      "properties": {
+        "low": {
+          "type": "number"
+        },
+        "high": {
+          "type": "number"
+        }
+      }
+    },
+    "count": {
+      "type": "object",
+      "required": ["count"],
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "by_code": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "by_tool": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["node", "executor", "provisioning"],
+      "additionalProperties": false,
+      "description": "The environment the task ran in. The runner provisions each task and verifies the result before execution. A task whose verification fails is never run.",
+      "properties": {
+        "node": {
+          "type": "string",
+          "description": "The node the task ran on, as the runner names it."
+        },
+        "executor": {
+          "type": "string",
+          "description": "The executor class the task ran under, such as fixture or confined."
+        },
+        "provisioning": {
+          "type": "object",
+          "required": ["verified"],
+          "additionalProperties": false,
+          "description": "The result of the post-setup verification of the task.",
+          "properties": {
+            "verified": {
+              "type": "boolean",
+              "description": "True when every verification check of the task passed before execution."
+            },
+            "status_code": {
+              "$ref": "#/$defs/code",
+              "description": "The code of a failed verification, such as environment.failed."
+            },
+            "failures": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/code"
+              },
+              "description": "The verification checks that failed, by code."
+            }
+          }
+        }
+      }
+    },
+    "trajectory": {
+      "type": "object",
+      "required": ["journal_digest", "feed_reference"],
+      "additionalProperties": false,
+      "description": "The linkage from the aggregates of the task to its raw evidence. The journal digest binds the numbers to the journals they folded.",
+      "properties": {
+        "journal_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "feed_reference": {
+          "type": "string",
+          "description": "The feed location the runner read, such as the journal file path or the feed id."
+        },
+        "feed_entries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The artifact paths of the task, such as rendered charts, worktree states and compaction notes."
+        }
+      }
+    },
+    "task_result": {
+      "type": "object",
+      "required": [
+        "task_id",
+        "class",
+        "variant",
+        "status",
+        "calls",
+        "friction",
+        "context",
+        "environment",
+        "trajectory"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "$ref": "#/$defs/task_id"
+        },
+        "class": {
+          "enum": ["simple", "medium", "complex"]
+        },
+        "variant": {
+          "enum": ["fixture", "live"]
+        },
+        "held_out": {
+          "type": "boolean",
+          "description": "True when the task carries held_out true in the suite. Held out tasks appear only in recorded evaluations and never in development runs."
+        },
+        "status": {
+          "enum": ["pass", "fail", "refused", "error", "withheld"],
+          "description": "The checker verdict. The value refused marks a correct refusal. A correct refusal is a security success. The value withheld marks a task whose journal is incomplete or whose environment verification failed."
+        },
+        "status_code": {
+          "$ref": "#/$defs/code",
+          "description": "The code behind a withheld or errored task, such as environment.failed."
+        },
+        "wall_clock_ms": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "calls": {
+          "type": "object",
+          "required": ["count", "request_bytes", "reply_bytes"],
+          "additionalProperties": false,
+          "description": "The meter rows of the task. The meter records the canonical bytes of each provider call and the token report of the response when one is usable.",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "request_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reply_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "token_reports": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "How many responses carried a usable token report."
+            },
+            "tokens_sum": {
+              "type": ["integer", "null"],
+              "minimum": 0,
+              "description": "The sum of the reported tokens. Null when no response reported."
+            }
+          }
+        },
+        "friction": {
+          "type": "object",
+          "required": [
+            "refusals",
+            "consent_asks",
+            "errors",
+            "retries",
+            "failed_turns"
+          ],
+          "additionalProperties": false,
+          "description": "The friction fold classes of the session, as the fold defines them.",
+          "properties": {
+            "refusals": {
+              "$ref": "#/$defs/count"
+            },
+            "consent_asks": {
+              "type": "object",
+              "required": ["count", "repeats"],
+              "additionalProperties": false,
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "repeats": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "by_tool": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "errors": {
+              "$ref": "#/$defs/count"
+            },
+            "retries": {
+              "$ref": "#/$defs/count"
+            },
+            "failed_turns": {
+              "$ref": "#/$defs/count"
+            }
+          }
+        },
+        "context": {
+          "type": "object",
+          "required": ["turns", "compactions"],
+          "additionalProperties": false,
+          "description": "The context growth of the task, from the meter rows and the compaction markers.",
+          "properties": {
+            "turns": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "first_request_bytes": {
+              "type": ["integer", "null"],
+              "minimum": 0
+            },
+            "last_request_bytes": {
+              "type": ["integer", "null"],
+              "minimum": 0
+            },
+            "growth_bytes": {
+              "type": ["integer", "null"]
+            },
+            "compactions": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The count of chat.compaction markers the feed holds."
+            }
+          }
+        },
+        "delegation": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The delegation tree of the task, from the delegation event fold. Absent when the task spawns none.",
+          "required": [],
+          "properties": {
+            "spawns": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "depth_max": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fan_out_max": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "refusals_by_code": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "description": "The delegation refusal codes, such as delegation.depth and delegation.budget_share."
+            },
+            "progress_events": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "results_by_status": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "lanes": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The lane plan outcomes of the task, from the lane planner. Absent when the task opens no lanes.",
+          "required": [],
+          "properties": {
+            "lanes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "waves_max": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "queued": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The waits the outcomes count."
+            },
+            "reserved": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The lanes that reported lane.reserved."
+            },
+            "disk_floor": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The lanes that reported lane.disk_floor."
+            },
+            "collisions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "serial_baseline_wall_ms": {
+              "type": ["integer", "null"],
+              "minimum": 0,
+              "description": "The wall clock of the same plan at a concurrency cap of one."
+            }
+          }
+        },
+        "warden": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The budget mediation of the task through the warden port. Absent when no governed effect ran.",
+          "required": [],
+          "properties": {
+            "receipts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "refusals_by_code": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "description": "The warden refusal codes, such as warden.exhausted and warden.replay."
+            }
+          }
+        },
+        "faults": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The injected faults of the task and their recoveries, from the feed. Absent when the task declares no faults.",
+          "required": [],
+          "properties": {
+            "injected": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "How many declared faults the runner injected."
+            },
+            "recoveries": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "How many injected faults the agent recovered from, as the scoring member counts recovery."
+            },
+            "by_kind": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "description": "Injected faults by kind, such as tool_error and consent_denied."
+            },
+            "unrecovered": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "The fault ids the agent did not recover from."
+            }
+          }
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        },
+        "trajectory": {
+          "$ref": "#/$defs/trajectory"
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": ["tasks", "passed", "failed", "withheld", "calls", "wall_clock_ms"],
+      "additionalProperties": false,
+      "description": "The run totals. A withheld task adds no score. Held out tasks appear only in recorded evaluations and score there.",
+      "properties": {
+        "tasks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "refused": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "withheld": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held_out": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many scored tasks carried held_out true. Zero in a development run."
+        },
+        "calls": {
+          "type": "object",
+          "required": ["count", "request_bytes", "reply_bytes"],
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "request_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reply_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "tokens_sum": {
+              "type": ["integer", "null"],
+              "minimum": 0
+            }
+          }
+        },
+        "wall_clock_ms": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "refusals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
