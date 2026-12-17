@@ -114,12 +114,14 @@ The runner is not implemented. This section states its shape.
 
 | Mode | Model | Executor | Node |
 |---|---|---|---|
-| fixture | The stub script | The fixture world engines | Any node, including this Windows box |
-| live | A real provider through the model client | Confined executor where the task needs one | POSIX for tool tasks. Any node for turn only tasks |
+| fixture | The stub script | The fixture world engines | Any node. The runner imports the versioned harness components, so no node is special |
+| live | A real provider through the model client | The executor the node provides | Any node. Confined tool tasks need a qualified executor on that node |
 
-The fixture world is a provisioned data root and continuity authority behind the `fixture-world` Cargo feature. Release builds never turn the feature on. The stub script and the policy ride in the Spec slice data. A fixture run is deterministic, needs no provider and never opens a network path.
+The runner is node-portable by decision of 2026-12-17. It imports the versioned harness components (the composition pins, or a named per-repo version under test) into the environment under test, runs the suite there, presents the results, compares against previous records of the same suite version, and supports the reflect and retest loop. Nothing in the method requires one specific node.
 
-The Windows disposition stands. The executor refuses local confined execution with `executor.local_unavailable`. A qualified Windows confinement is an owner scoped design. Fixture tasks run here. Live tasks with confined tools run on a POSIX node. The record states the node, the executor class and the recorded refusal codes.
+The executor class still states itself per node. The fixture world is a provisioned data root and continuity authority behind the `fixture-world` Cargo feature. Release builds never turn the feature on. The stub script and the policy ride in the Spec slice data. A fixture run is deterministic, needs no provider and never opens a network path.
+
+The Windows disposition stands as a node fact, not a method limit. The executor refuses local confined execution with `executor.local_unavailable` on this box today. A qualified Windows confinement is an owner scoped design. Live tasks with confined tools run where a qualified executor exists. The record states the node, the executor class and the recorded refusal codes.
 
 ### 5.2 The steps
 
@@ -244,3 +246,13 @@ The design rests on the recorded state of these artifacts. The SHAs are the reco
 - PhreakSpec issue 483. The weekly orders demo and the M6 roadmap.
 - The PanAtlas docs repository, `docs/metadata/evaluation-records.md` and `docs/metadata/identifiers.md`. The record conventions and the identifier policy.
 - The wiki. `platform-panatlas.md`, `project-panatlas-knowledge-home.md`, `project-phreak.md`, `proposal-phreak-layer-model.md`, `astral-harness-evaluation.md` and `synthesis-verification-and-test-writing.md`.
+
+## 12. Decision record
+
+The owner answered the open questions on 2026-12-17. These decisions supersede any conflicting line above.
+
+1. **The runner is node-portable.** A run happens wherever the components under test live. The runner imports the versioned harness components (the composition pins, or a named per-repo version), runs the suite, presents the results to the user, compares against previous metrics from other versions, and carries the reflect and retest loop: a delta names an issue, the issue lands a change, and the suite re-runs. No node is special.
+2. **PanAtlas compatibility only.** The exact PanAtlas integration is not decided. The record format stays compatible with pushing and pulling PanAtlas records. No intake wiring lands now.
+3. **The benchmarks are living.** A record names the exact suite version it ran, and a comparison holds only between records of the same suite digest. The suite evolves when better evaluation methods are identified: a change raises the suite version, old records stay comparable against each other, and no claim of improvement crosses a suite change. The checkers load from the frozen suite, never from the candidate tree, so a candidate cannot game the benchmark that scores it.
+4. **Repetition.** A suite declares its repeat count and the comparison reads medians. Three runs is the working default until a suite says otherwise.
+5. **Cost stays raw.** The record carries byte and token counts. No price table and no currency estimate until a versioned price source exists.
