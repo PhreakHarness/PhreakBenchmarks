@@ -51,6 +51,8 @@
     "fixture": true,
     "live": false
   },
+  "status": "withheld",
+  "withheld_reason": "The composition pin of PhreakHost carries no lane planner. The exercise needs a native fixture-world build at the design cited Host state. That build reads the working trees of PhreakServices and PhreakCore, which sit on in flight lanes of other agents, so its inputs stay unpinned. The runner drives the pinned Host package in subprocesses and never builds Rust. Register the scenario when the composition pins a Host state whose lane exercise builds from pinned sibling states.",
   "scoring": {
     "assertions": [
       {
@@ -97,6 +99,7 @@
   "reservations": ["Folder:browser-alpha", "Folder:browser-beta", "Suite:heavy"],
   "notes": [
     "The wall clock of the fan out exercise varies between runs. The worktree checkout dominates a light task. The comparison uses repeated runs and reads the medians.",
-    "The fixture variant runs on this box. The live variant needs a POSIX node, because confined tool execution is refused on Windows."
+    "The fixture variant runs on this box. The live variant needs a POSIX node, because confined tool execution is refused on Windows.",
+    "The scenario stays withheld until the harness lanes land a Host state the runner can drive. No journal is faked for it."
   ]
 }
