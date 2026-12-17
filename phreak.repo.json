@@ -1,7 +1,7 @@
 {
   "format": "phreak.repo/v1",
   "name": "PhreakBenchmarks",
-  "layer": "evaluation",
+  "layer": "benchmark",
   "role": "The evaluation playground. Fixed task suites and journal-derived metrics for harness changes.",
   "check": "./check",
   "depends_on": []
