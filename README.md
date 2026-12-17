@@ -14,7 +14,9 @@ Phreak is an agentic harness. A model proposes. Deterministic code gates, execut
 
 ## Benchmark stats
 
-The charts show the state of the suite and the harness parts under evaluation. No eval-run record exists yet. The runner is unimplemented. Design doc section 5 states the runner shape. Eval-run metrics appear here as runs land.
+The charts show the state of the suite, the harness parts under evaluation and the landed eval-run records. The fixture runner executed the first task batch on 2026-12-17. The record names the exact composition pins, the suite digest and the stub model identity. Six tasks wait for the harness lanes and the final pins train round.
+
+![Eval-run results](docs/assets/eval-run.svg)
 
 ![Task coverage by class](docs/assets/tasks-coverage.svg)
 
@@ -28,7 +30,17 @@ Regenerate the charts after a state change:
 python tools/render_charts.py
 ```
 
-The charts render from `docs/state/readme-state.json`. That file is the single data source. The SVGs in `docs/assets/` update only through it.
+The charts render from `docs/state/readme-state.json`. That file is the single data source. The SVGs in `docs/assets/` update only through it. The runner updates the eval-run section when a record lands.
+
+## The runner
+
+The fixture runner is `tools/run_eval.py`. It resolves the composition pins, freezes the suite against `tasks/suite-lock.json`, drives the pinned PhreakHost fixture machinery in subprocesses, folds the journals with the friction fold of the Host and writes one `phreak.eval-run/v2` record under `records/`. The fold and the verdicts carry no runner logic of their own. The checker implements the scoring member of the frozen task. Run one task batch:
+
+```powershell
+python tools/run_eval.py --task weekly-orders-bars --update-state
+```
+
+The runner needs the Python of the PhreakHost virtual environment, because the fold library imports the built core binding. The command above shows the form. The full argument set is in the module docstring.
 
 ## The method in one paragraph
 
@@ -39,10 +51,15 @@ A change to the harness is a candidate. Examples are a compaction rule, a delega
 - `docs/design.md` holds the design. It covers the task taxonomy, the metrics, the runner, the record shape, the PanAtlas mapping, the delegation scenarios, the limits and the standard-techniques alignment.
 - `schema/metrics.v1.json` holds the JSON Schema of a run record in the v1 format. The format tag is `phreak.eval-run/v1`.
 - `schema/metrics.v2.json` holds the JSON Schema of a run record in the v2 format. The format tag is `phreak.eval-run/v2`. New runs emit v2. The design doc states the migration rule.
-- `tasks/` holds the task taxonomy and the task stubs.
+- `tasks/` holds the task taxonomy and the task stubs. `tasks/suite-lock.json` holds the frozen digests of the suite.
+- `fixtures/` holds the stub scripts of the fixture model identity.
+- `records/` holds the run records with the journals they folded.
 - `docs/state/readme-state.json` holds the data behind the benchmark charts. The charts in `docs/assets/` render from it.
+- `tools/run_eval.py` is the fixture runner. It resolves the composition, freezes the suite, executes the tasks and emits the record.
+- `tools/fixture_task.py` is the subprocess driver of one repeat. It boots the fixture runtime and writes the journal.
+- `tools/checkers.py` implements the scoring member of each task. Nothing scores that the suite does not declare.
 - `tools/check_prose.py` is the prose gate. It refuses semicolons, dashes of the em and en kinds, double hyphens and contractions in the documents.
-- `tools/validate_json.py` validates the schema file and the task stubs by structure.
+- `tools/validate_json.py` validates the schema files, the task stubs, the suite lock and the records by structure.
 - `tools/render_charts.py` renders the chart SVGs from the state file.
 - `check` is the one command. It runs both tools.
 
@@ -51,9 +68,11 @@ A change to the harness is a candidate. Examples are a compaction rule, a delega
 | Part | Specified | Implemented | Test-passing | Live-verified |
 |---|---|---|---|---|
 | Metrics record schema `phreak.eval-run/v1` | Yes | No | No | No |
-| Metrics record schema `phreak.eval-run/v2` | Yes | No | No | No |
-| Task taxonomy and task stubs | Yes | No | No | No |
-| Runner | No | No | No | No |
+| Metrics record schema `phreak.eval-run/v2` | Yes | Yes | Yes | No |
+| Task taxonomy and task stubs | Yes | Yes | Yes | No |
+| Fixture runner | Yes | Yes | Yes | No |
+| First eval-run record, one fixture task | Yes | Yes | Yes | No |
+| Full suite run, seven tasks | Yes | No | No | No |
 
 ## Check
 

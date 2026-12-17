@@ -193,6 +193,50 @@ def render_components(state: dict) -> str:
     return svg_document(400, "Harness component coverage", "\n".join(parts))
 
 
+def render_eval_run(state: dict) -> str:
+    """The chart of the landed eval-run records. Rendered only when the state carries
+    an eval_run section, so the chart shows real records and never a placeholder."""
+    eval_run = state["eval_run"]
+    records = eval_run.get("records") or []
+    newest = records[-1]
+    generated = state["generated"]
+    rows = newest.get("results") or []
+    parts = [title(36, "Eval-run results (fixture)")]
+    parts.append(text(24, 60, f"Run {newest['run_id']}", size=12, mono=True))
+    parts.append(
+        text(24, 78, f"Record of {newest['date']}. Fixture mode. The stub model reports no tokens.", size=11, fill=MUTED)
+    )
+    y = 104
+    for row in rows:
+        parts.append(text(24, y + 17, row["task"], weight="600"))
+        parts.append(text(24, y + 34, f"wall {row['wall_clock_ms']} ms, request {row['request_bytes']} bytes", size=11, fill=MUTED))
+        color = FULL if row["status"] == "pass" else ("#9ca3af" if row["status"] == "withheld" else PARTIAL)
+        parts.append(rect(620, y + 2, 76, 18, color, rx=9))
+        parts.append(
+            text(658, y + 15, row["status"], size=11, fill="#ffffff", weight="600", anchor="middle")
+        )
+        parts.append(
+            f'<line x1="24" y1="{y + 44}" x2="{WIDTH - 24}" y2="{y + 44}" '
+            f'stroke="{LINE}" stroke-width="1"/>'
+        )
+        y += 46
+    parts.append(
+        text(
+            24,
+            y + 20,
+            f"Tasks {newest['tasks']}, passed {newest['passed']}, withheld {newest['withheld']}, "
+            f"request bytes {newest['request_bytes']}.",
+            size=12,
+            weight="600",
+        )
+    )
+    parts.append(
+        text(24, y + 38, "Every number comes from the journals the fixture runs wrote.", size=11, fill=MUTED)
+    )
+    parts.append(footer(y + 62, generated))
+    return svg_document(y + 74, "Eval-run results (fixture)", "\n".join(parts))
+
+
 def write_chart(path: Path, document: str) -> None:
     path.write_bytes(document.encode("utf-8"))
 
@@ -213,6 +257,8 @@ def main() -> int:
         "roadmap-progress.svg": render_roadmap(state),
         "harness-coverage.svg": render_components(state),
     }
+    if "eval_run" in state and state["eval_run"].get("records"):
+        charts["eval-run.svg"] = render_eval_run(state)
     for name, document in charts.items():
         write_chart(ASSETS_DIR / name, document)
     print(f"rendered {len(charts)} charts from state of {state['generated']}")

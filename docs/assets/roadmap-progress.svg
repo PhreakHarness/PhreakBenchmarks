@@ -16,13 +16,15 @@
 <rect x="200" y="152" width="380.00" height="14" rx="7" fill="#16a34a"/>
 <text x="592.00" y="164" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">100%</text>
 <text x="24.00" y="204" font-size="13" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Runner</text>
-<text x="24.00" y="218" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">not started</text>
+<text x="24.00" y="218" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">staged</text>
 <rect x="200" y="192" width="380.00" height="14" rx="7" fill="#e5e7eb"/>
-<text x="592.00" y="204" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">0%</text>
+<rect x="200" y="192" width="228.00" height="14" rx="7" fill="#d97706"/>
+<text x="592.00" y="204" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">60%</text>
 <text x="24.00" y="244" font-size="13" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">First eval-run</text>
-<text x="24.00" y="258" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">not started</text>
+<text x="24.00" y="258" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">staged</text>
 <rect x="200" y="232" width="380.00" height="14" rx="7" fill="#e5e7eb"/>
-<text x="592.00" y="244" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">0%</text>
+<rect x="200" y="232" width="114.00" height="14" rx="7" fill="#d97706"/>
+<text x="592.00" y="244" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">30%</text>
 <text x="24.00" y="284" font-size="13" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">PanAtlas mapping</text>
 <text x="24.00" y="298" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">staged</text>
 <rect x="200" y="272" width="380.00" height="14" rx="7" fill="#e5e7eb"/>
