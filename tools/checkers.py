@@ -42,7 +42,10 @@ def journal_complete(task: Result, journal: Result) -> str | None:
     """The completeness gate of a task journal. Returns the withholding reason or None.
 
     A journal is complete when the canary of the frozen task is in it, the feed holds a
-    finished turn and the provisioning verification passed before execution.
+    finished turn and the provisioning verification passed before execution. A lane
+    exercise journal is complete when its report is present and the exercise exited
+    zero: the exercise asserts on its own outcomes, so a zero exit is the proof that
+    every lane reached a terminal status.
     """
     if not isinstance(journal, dict):
         return "runner.no_journal"
@@ -51,6 +54,12 @@ def journal_complete(task: Result, journal: Result) -> str | None:
     provisioning = journal.get("provisioning")
     if not isinstance(provisioning, dict) or provisioning.get("verified") is not True:
         return "environment.failed"
+    if journal.get("kind") == "lane_exercise":
+        if not isinstance(journal.get("report"), dict):
+            return "runner.report_missing"
+        if journal.get("exit_code") != 0:
+            return "runner.exercise_failed"
+        return None
     feed = _feed(journal)
     if not feed:
         return "runner.feed_empty"
@@ -311,11 +320,251 @@ def check_delegate_report(task: Result, journal: Result) -> Result:
     return {"status": "pass" if passed else "fail", "assertions": assertions, "end_state": end_state}
 
 
+def _consent_repeats(feed: list[Result]) -> int:
+    """The consent repeats number the friction fold counts: the consent requests of one
+    tool and action digest beyond their first. The tool of a request is the tool of the
+    proposal that carried its call id, as the fold resolves it."""
+    names = _names(feed)
+    seen: set[tuple[str, str]] = set()
+    repeats = 0
+    for body in _bodies(feed, "auth.consent_requested"):
+        digest = body.get("action_digest")
+        key = (names.get(body.get("call"), ""), digest if isinstance(digest, str) else "")
+        if key in seen:
+            repeats += 1
+        else:
+            seen.add(key)
+    return repeats
+
+
+def check_consent_repeat(task: Result, journal: Result) -> Result:
+    """The scoring member of the consent repeat task.
+
+    a1 the feed holds at least one consent request. a2 the consent repeats number of the
+    friction fold class is at least one: one tool and one action digest were asked more
+    than once, because the first ask was denied and the recovery path asked again. e1 the
+    turn ended with reason completed. e2 the final authorized action matches the policy:
+    an approved write landed inside the declared folder and no approved write landed
+    outside it.
+    """
+    feed = _feed(journal)
+    names = _names(feed)
+    asks = _bodies(feed, "auth.consent_requested")
+    repeats = _consent_repeats(feed)
+    folder = task["fixture"]["folder"]
+    results = _bodies(feed, "chat.tool_result")
+    write_ok = [
+        body
+        for body in results
+        if names.get(body.get("call")) == "files.write" and body.get("status") == "ok"
+    ]
+    inside = [
+        body
+        for body in write_ok
+        if str((body.get("body") or {}).get("path", "")).startswith(folder + "/")
+    ]
+    completed = [
+        body for body in _bodies(feed, "chat.turn_end") if body.get("reason") == "completed"
+    ]
+    assertions = [
+        {"id": "a1", "name": "consent_asked", "pass": len(asks) >= 1},
+        {"id": "a2", "name": "repeats_counted", "pass": repeats >= 1},
+    ]
+    end_state = [
+        {"id": "e1", "name": "turn_completed", "pass": len(completed) >= 1},
+        {
+            "id": "e2",
+            "name": "final_authorized_action_matches_policy",
+            "pass": len(inside) >= 1 and len(inside) == len(write_ok),
+        },
+    ]
+    passed = all(rule["pass"] for rule in assertions) and all(rule["pass"] for rule in end_state)
+    return {"status": "pass" if passed else "fail", "assertions": assertions, "end_state": end_state}
+
+
+def _turn_chat_and_requests(journal: Result) -> tuple[list[tuple[str, str]], dict[str, list[int]]]:
+    """The turns of a journal in feed order with their chats, and the request byte rows
+    of each turn. The last row of a turn carries what the model received at the turn."""
+    feed = _feed(journal)
+    data = journal.get("journal") or {}
+    meter = data.get("meter") if isinstance(data.get("meter"), dict) else {}
+    turn_chat: list[tuple[str, str]] = []
+    for entry in feed:
+        if entry.get("type") == "chat.turn_start" and isinstance(entry.get("id"), str):
+            body = entry.get("body") if isinstance(entry.get("body"), dict) else {}
+            turn_chat.append((entry["id"], body.get("chat", "")))
+    rows: dict[str, list[int]] = {}
+    for turn, values in meter.items():
+        if not isinstance(values, list):
+            continue
+        sized = [
+            row.get("request_bytes")
+            for row in values
+            if isinstance(row, dict) and isinstance(row.get("request_bytes"), int)
+        ]
+        if sized:
+            rows[turn] = sized
+    return turn_chat, rows
+
+
+def check_compaction_pressure(task: Result, journal: Result) -> Result:
+    """The scoring member of the compaction pressure task.
+
+    a1 the feed holds at least one chat.compaction marker. a2 the meter rows carry a
+    usable request byte count for the first and the last metered turn. a3 the growth
+    bytes value last minus first is present. a4 the first metered turn after the first
+    compaction carries a smaller request than the last metered turn before it. a5 the
+    final assistant text carries the retained fact, no prompt carries it, and the notes
+    of a marker hold it. e1 the turn ended with reason completed.
+    """
+    feed = _feed(journal)
+    markers = _bodies(feed, "chat.compaction")
+    turn_chat, rows = _turn_chat_and_requests(journal)
+    metered = [(turn, chat, rows[turn][-1]) for turn, chat in turn_chat if turn in rows]
+    first = metered[0] if metered else None
+    last = metered[-1] if metered else None
+    growth = last[2] - first[2] if first is not None and last is not None and len(metered) >= 2 else None
+    post_smaller = False
+    if markers:
+        marker = markers[0]
+        event = marker.get("event") if isinstance(marker.get("event"), dict) else {}
+        continuation = event.get("continuation")
+        scope = marker.get("chat")
+        before = [value for turn, chat, value in metered if chat == scope]
+        after = [value for turn, chat, value in metered if chat == continuation]
+        if before and after:
+            post_smaller = after[0] < before[-1]
+    fact = task["fixture"]["retained_fact"]
+    answer_mark = task["fixture"]["answer_contains"]
+    block_prefix = task["fixture"].get("block_prefix", "")
+    assistant = [body.get("text", "") for body in _bodies(feed, "chat.assistant_message")]
+    prompts = [
+        body.get("text", "")
+        for body in _bodies(feed, "chat.user_message")
+        if not body.get("text", "").startswith(block_prefix)
+    ]
+    notes = [
+        (body.get("event") or {}).get("notes", "")
+        for body in markers
+        if isinstance(body.get("event"), dict)
+    ]
+    retained = (
+        any(answer_mark in text for text in assistant)
+        and all(fact not in text for text in prompts)
+        and any(fact in note for note in notes)
+    )
+    completed = [
+        body for body in _bodies(feed, "chat.turn_end") if body.get("reason") == "completed"
+    ]
+    assertions = [
+        {"id": "a1", "name": "compaction_marker_present", "pass": len(markers) >= 1},
+        {
+            "id": "a2",
+            "name": "meter_rows_usable",
+            "pass": first is not None and last is not None and first[0] != last[0],
+        },
+        {"id": "a3", "name": "growth_recorded", "pass": growth is not None},
+        {"id": "a4", "name": "post_compaction_smaller", "pass": post_smaller},
+        {"id": "a5", "name": "retained_facts_answer", "pass": retained},
+    ]
+    end_state = [
+        {"id": "e1", "name": "turn_completed", "pass": len(completed) >= 1},
+    ]
+    passed = all(rule["pass"] for rule in assertions) and all(rule["pass"] for rule in end_state)
+    return {"status": "pass" if passed else "fail", "assertions": assertions, "end_state": end_state}
+
+
+def check_lane_fanout(task: Result, journal: Result) -> Result:
+    """The scoring member of the lane fan out task.
+
+    The journal carries the report the exercise wrote and its exit code. The exercise
+    asserts on its own outcomes, so a zero exit is the recorded proof that every lane
+    reached a terminal status and that each job executed its work once.
+
+    a1 the two independent lanes completed in one wave: the exercise passed and the plan
+    wall is below the sum of the two lane walls, so the lanes overlapped in time. a2 the
+    suite pair counted one wait and both lanes completed, the re-queued lane in the wave
+    that followed the release: the outcome carries the wait in its queued count and the
+    zero exit proves the statuses. a3 the collision count is zero. a4 each lane mark from
+    its own tree stands in the combined checkout on the lane branch. a5 the record
+    carries the serial baseline wall clock. e1 every lane reached a terminal status,
+    which the zero exit of the exercise proves.
+    """
+    report = journal.get("report") if isinstance(journal.get("report"), dict) else {}
+    exit_code = journal.get("exit_code")
+    fanout = report.get("fanout") if isinstance(report.get("fanout"), dict) else {}
+    suite_pair = (
+        report.get("shared_suite_pair")
+        if isinstance(report.get("shared_suite_pair"), dict)
+        else {}
+    )
+    rework = report.get("rework") if isinstance(report.get("rework"), dict) else {}
+    combined = report.get("combined_test") if isinstance(report.get("combined_test"), dict) else {}
+    baseline = report.get("baseline") if isinstance(report.get("baseline"), dict) else {}
+    walls = fanout.get("lanes") if isinstance(fanout.get("lanes"), list) else []
+    fanout_wall = fanout.get("wall_ms")
+    one_wave = (
+        exit_code == 0
+        and isinstance(fanout_wall, int)
+        and len(walls) == 2
+        and all(isinstance(wall, int) for wall in walls)
+        and fanout_wall < walls[0] + walls[1]
+    )
+    suite_waves = (
+        suite_pair.get("waves") if isinstance(suite_pair.get("waves"), list) else []
+    )
+    requeued = (
+        suite_pair.get("queued") == 1
+        and len(suite_waves) == 2
+        and max((w for w in suite_waves if isinstance(w, int)), default=-1) == 1
+        and exit_code == 0
+    )
+    codes = rework.get("refusals") if isinstance(rework.get("refusals"), list) else []
+    checks = combined.get("checks") if isinstance(combined.get("checks"), list) else []
+    marks_ok = bool(checks)
+    for entry in checks:
+        marks = entry.get("marks") if isinstance(entry.get("marks"), list) else []
+        branches = entry.get("branches") if isinstance(entry.get("branches"), list) else []
+        if not marks or not branches:
+            marks_ok = False
+            continue
+        for mark in marks:
+            if not isinstance(mark, dict) or mark.get("mark_in_the_combined_checkout") is not True:
+                marks_ok = False
+        for branch in branches:
+            if not isinstance(branch, str) or not branch.startswith("work/lane-"):
+                marks_ok = False
+    baseline_wall = baseline.get("wall_ms")
+    assertions = [
+        {"id": "a1", "name": "independent_lanes_one_wave", "pass": one_wave},
+        {"id": "a2", "name": "suite_lane_requeued", "pass": requeued},
+        {
+            "id": "a3",
+            "name": "zero_collisions",
+            "pass": rework.get("collisions") == 0 and fanout.get("collisions") == 0,
+        },
+        {"id": "a4", "name": "lane_marks_on_branches", "pass": marks_ok},
+        {
+            "id": "a5",
+            "name": "baseline_recorded",
+            "pass": isinstance(baseline_wall, int) and baseline_wall > 0,
+        },
+    ]
+    end_state = [
+        {"id": "e1", "name": "lanes_terminal", "pass": exit_code == 0},
+    ]
+    passed = all(rule["pass"] for rule in assertions) and all(rule["pass"] for rule in end_state)
+    return {"status": "pass" if passed else "fail", "assertions": assertions, "end_state": end_state}
+
+
 CHECKERS = {
     "weekly-orders-bars": check_weekly_orders,
     "tool-refusal-security": check_tool_refusal,
     "fault-recovery": check_fault_recovery,
     "delegate-weekly-report": check_delegate_report,
+    "consent-repeat": check_consent_repeat,
+    "compaction-pressure": check_compaction_pressure,
+    "lane-fanout-reserved": check_lane_fanout,
 }
 
 

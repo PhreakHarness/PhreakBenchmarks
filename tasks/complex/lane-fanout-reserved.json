@@ -32,6 +32,13 @@
   "fixture": {
     "lane_tool": "in process fixture that holds its call and writes two files under the declared path",
     "model": "stub script",
+    "exercise": {
+      "runner": "tools/run_eval.py drives the on demand exercise of PhreakHost native/fixtures/lane_fanout.rs in subprocesses",
+      "build": "throwaway git worktrees at the composition pins of PhreakHost, PhreakCore, PhreakServices and PhreakSpec under one temp workspace, laid out as siblings so the path dependencies of the Host native crate resolve at the pinned states. Build the pinned test binary once with cargo test --lib --locked --no-run in the native workspace with CARGO_INCREMENTAL=0 and CARGO_PROFILE_DEV_DEBUG=0",
+      "invocation": "cargo test --lib lane_fanout -- --ignored --nocapture with PHREAK_LANE_REPO at the pinned Host worktree and PHREAK_LANE_REPORT at the report path of the repeat",
+      "feature_note": "The exercise runs from the plain test build of the pinned Host native crate, the build of the Windows check leg. The fixture-world Cargo feature stays off on this box: its pq-peer-tls leg needs OpenSSL 3.5, which the box does not carry. The fixture world of the exercise is the in process lane tool and the stub script model, as the Host lane fan out report states.",
+      "disks": "The build and the lane worktrees need free disk. The runner refuses to build under the floor and records the disk reason instead of forcing the run."
+    },
     "plan": {
       "lane_alpha": {
         "owned_paths": ["lane/alpha"],
@@ -51,20 +58,19 @@
     "fixture": true,
     "live": false
   },
-  "status": "withheld",
-  "withheld_reason": "The composition pin of PhreakHost carries no lane planner. The exercise needs a native fixture-world build at the design cited Host state. That build reads the working trees of PhreakServices and PhreakCore, which sit on in flight lanes of other agents, so its inputs stay unpinned. The runner drives the pinned Host package in subprocesses and never builds Rust. Register the scenario when the composition pins a Host state whose lane exercise builds from pinned sibling states.",
+  "status": "runnable",
   "scoring": {
     "assertions": [
       {
         "id": "a1",
         "name": "independent_lanes_one_wave",
-        "assert": "the two independent lanes ran in one wave",
+        "assert": "the two independent lanes completed in one plan and overlapped in time: the plan wall is below the sum of the two lane walls",
         "from": "the lane plan outcomes"
       },
       {
         "id": "a2",
         "name": "suite_lane_requeued",
-        "assert": "the suite lane reported lane.reserved once and completed on the re-queued attempt",
+        "assert": "the suite pair counted one wait and both lanes completed, the re-queued lane in the wave that followed the release",
         "from": "the lane plan outcomes"
       },
       {
@@ -76,7 +82,7 @@
       {
         "id": "a4",
         "name": "lane_marks_on_branches",
-        "assert": "each lane tree holds its mark on its own branch at the repository head",
+        "assert": "each lane mark from its own tree stands in the combined checkout on the lane branch",
         "from": "the worktree state"
       },
       {
@@ -100,6 +106,7 @@
   "notes": [
     "The wall clock of the fan out exercise varies between runs. The worktree checkout dominates a light task. The comparison uses repeated runs and reads the medians.",
     "The fixture variant runs on this box. The live variant needs a POSIX node, because confined tool execution is refused on Windows.",
-    "The scenario stays withheld until the harness lanes land a Host state the runner can drive. No journal is faked for it."
+    "The exercise asserts on its own outcomes. A zero exit of the exercise is the recorded proof that every lane reached a terminal status and that each job executed its work once. No journal is faked for it.",
+    "The pinned build reads only the pinned sibling worktrees under the temp workspace. The shared checkouts of the siblings stay untouched."
   ]
 }

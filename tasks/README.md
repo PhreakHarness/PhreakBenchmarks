@@ -80,7 +80,7 @@ The provisioning member carries two lists. The setup list states what the runner
 
 ## The held out split and canaries
 
-A task with `held_out` true never appears in a development run. It is scored only in a recorded evaluation. A development run skips it. The record totals name the held out count they scored.
+A task with `held_out` true never appears in a development run. It is scored only in a recorded evaluation. A development run skips it. The runner carries the `include-held-out` flag for a recorded evaluation: the flag runs the held out tasks with the rest of the suite and the record totals name how many scored tasks carried held out true.
 
 A canary is a unique string per task. The runner embeds the canary in the fixture output. The checker requires the canary in the journal. A record therefore proves it ran the frozen task bytes. A task mints its canary once and keeps it until the rotation replaces the task.
 

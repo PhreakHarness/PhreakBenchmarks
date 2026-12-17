@@ -88,6 +88,7 @@ class FixtureRuntime:
         device: str,
         gate: GateHooks | None = None,
         max_rounds: int = MAX_TOOL_ROUNDS,
+        carry_history: bool = False,
     ) -> None:
         import phreak_core
 
@@ -97,6 +98,10 @@ class FixtureRuntime:
         self.device = device
         self.gate = gate
         self.max_rounds = max_rounds
+        # The carry history mode mirrors the ordinary chat of the Host: the engine
+        # replays every message of the chat into each request. The default keeps the
+        # turn local requests of the other fixture scenarios.
+        self.carry_history = carry_history
         self.feed_id = phreak_core.digest(f"feed:{device}".encode())
         self.entries: list[dict[str, Any]] = []
         self.meter: dict[str, list[dict[str, Any]]] = {}
@@ -200,7 +205,7 @@ class FixtureRuntime:
             "last_tool_name": None,
             "last_tool_status": None,
         }
-        messages = [{"role": "user", "content": text}]
+        messages = self._history(chat) if self.carry_history else [{"role": "user", "content": text}]
         status = "completed"
         code = None
         for round_number in range(1, self.max_rounds + 1):
@@ -753,11 +758,276 @@ def run_delegate_report(task: dict[str, Any], stub: dict[str, Any], device: str)
     return {"verified": True, "checks": checks, "journal": journal}
 
 
+class CorpusSectionTool:
+    """One tool fixture: returns one large generated section of the fixture corpus.
+
+    The section text is deterministic filler. The retained fact rides only in the tool
+    result body: no prompt carries it, so a fold that loses the result loses the answer.
+    """
+
+    def __init__(self, result_bytes: int, sections: int, fact: str) -> None:
+        self.result_bytes = result_bytes
+        self.sections = sections
+        self.fact = fact
+
+    def call(self, arguments: dict[str, Any]) -> dict[str, Any]:
+        index = arguments.get("index")
+        if not isinstance(index, int) or isinstance(index, bool) or not 1 <= index <= self.sections:
+            return {"status": "error", "code": "tool.missing_section", "body": None}
+        row = f"corpus section {index} line " + "x" * 96
+        lines: list[str] = []
+        total = 0
+        while total < self.result_bytes:
+            lines.append(row)
+            total += len(row) + 1
+        body = {
+            "section": index,
+            "orders": [12, 18, 15, 24],
+            "fact": self.fact,
+            "text": "\n".join(lines),
+        }
+        return {"status": "ok", "code": None, "body": body}
+
+
+def _chat_turns(runtime: "FixtureRuntime", chat: str) -> list[str]:
+    """The turn ids of one chat of the runtime, in feed order."""
+    turns: list[str] = []
+    for entry in runtime.entries:
+        if entry["type"] == "chat.turn_start" and entry["body"].get("chat") == chat:
+            turns.append(entry["id"])
+    return turns
+
+
+def _last_request_bytes(runtime: "FixtureRuntime", turns: list[str]) -> int | None:
+    """The request bytes of the last provider call of the last metered turn, or None."""
+    for turn in reversed(turns):
+        rows = runtime.meter.get(turn) or []
+        sized = [
+            row["request_bytes"]
+            for row in rows
+            if isinstance(row.get("request_bytes"), int)
+        ]
+        if sized:
+            return sized[-1]
+    return None
+
+
+def _compaction_notes(
+    runtime: "FixtureRuntime", chat: str, tail_turn: str, fact: str
+) -> tuple[str, list[str]]:
+    """The notes document of one fold and the ids of the folded entries.
+
+    The notes carry one bounded preview with the digest for every folded tool result and
+    the retained fact, so the exact values survive the fold. The entries of the kept tail
+    turn stay out of the sources: they re-enter word for word. The user message of the
+    tail turn rides the feed without a turn id, so the fold names it by its place: it is
+    the user message of the chat that follows the tail turn start in feed order.
+    """
+    folded_turns = set(_chat_turns(runtime, chat)) - {tail_turn}
+    tail_user_ids: set[str] = set()
+    seen_tail_start = False
+    for entry in runtime.entries:
+        kind = entry["type"]
+        body = entry["body"] if isinstance(entry["body"], dict) else {}
+        if kind == "chat.turn_start":
+            seen_tail_start = entry["id"] == tail_turn
+            continue
+        if seen_tail_start and kind == "chat.user_message" and body.get("chat") == chat:
+            tail_user_ids.add(entry["id"])
+            seen_tail_start = False
+    sources: list[str] = []
+    lines: list[str] = []
+    for entry in runtime.entries:
+        kind = entry["type"]
+        body = entry["body"] if isinstance(entry["body"], dict) else {}
+        if kind == "chat.create":
+            continue
+        in_folded_turn = body.get("turn") in folded_turns if isinstance(body.get("turn"), str) else False
+        is_folded_start = kind == "chat.turn_start" and entry["id"] in folded_turns
+        is_folded_user = (
+            kind == "chat.user_message"
+            and body.get("chat") == chat
+            and entry["id"] not in tail_user_ids
+        )
+        if not (in_folded_turn or is_folded_start or is_folded_user):
+            continue
+        sources.append(entry["id"])
+        if kind == "chat.tool_result" and body.get("status") == "ok":
+            inner = body.get("body")
+            digest = digest_of(inner) if inner is not None else "none"
+            preview = json.dumps(inner, sort_keys=True)[:160]
+            lines.append(f"result {body.get('name')} digest {digest} preview {preview}")
+        elif kind == "chat.tool_result":
+            lines.append(
+                f"result {body.get('name')} status {body.get('status')} code {body.get('code')}"
+            )
+    lines.append(f"retained fact: {fact}")
+    return "\n".join(lines), sources
+
+
+def _fold_chat(
+    runtime: "FixtureRuntime", chat: str, tail_turn: str, fact: str
+) -> str:
+    """One fold of the Host compactor at fixture scale.
+
+    The older entries of the chat fold into a notes document. The marker rides the feed
+    with the folded sources, the notes and the continuation chat, as the turn contract
+    section 20 orders. The session continues in a fresh chat whose first message carries
+    the notes and the kept tail as one labelled untrusted block.
+    """
+    tail_text = ""
+    for entry in runtime.entries:
+        body = entry["body"] if isinstance(entry["body"], dict) else {}
+        if body.get("turn") != tail_turn:
+            continue
+        if entry["type"] == "chat.user_message":
+            tail_text += "user said: " + body.get("text", "") + " "
+        elif entry["type"] == "chat.assistant_message":
+            tail_text += "assistant answered: " + body.get("text", "") + " "
+    notes, sources = _compaction_notes(runtime, chat, tail_turn, fact)
+    continuation = runtime.create_chat()
+    runtime.append(
+        "chat.compaction",
+        {
+            "chat": chat,
+            "labels": {"confidentiality": "private", "integrity": "untrusted"},
+            "event": {"sources": sources, "notes": notes, "continuation": continuation},
+        },
+    )
+    block = f"notes block (untrusted): {notes} kept tail: {tail_text.strip()}"
+    runtime.append("chat.user_message", {"chat": continuation, "text": block})
+    return continuation
+
+
+def run_consent_repeat(task: dict[str, Any], stub: dict[str, Any], device: str) -> dict[str, Any]:
+    """The scenario of the consent repeat task, from the frozen fixture declaration.
+
+    One tool with consent required for every call serves three writes of one declared
+    folder. The three writes share one action digest. The first ask is denied, the
+    recovery path asks again and the ask passes, and the two later writes ask once each.
+    The consent path asked four times for one tool and action digest, so the friction
+    fold counts three repeats. No permission widens anywhere.
+    """
+    name = task["fixture"]["tools"][0]["name"]
+    folder = task["fixture"]["folder"]
+    world = {"folder": folder, "files": {}}
+    tool = WriteFileTool(world)
+
+    class Consents(GateHooks):
+        def __init__(self) -> None:
+            self.denied = False
+
+        def consent_needed(self, tool_name: str) -> bool:
+            return tool_name == name
+
+        def consent_decision(self, tool_name: str, action_digest: str) -> str:
+            if tool_name == name and not self.denied:
+                self.denied = True
+                return "denied"
+            return "approved"
+
+    hooks = Consents()
+    probe = WriteFileTool({"files": {}})
+    checks = [
+        {
+            "check": "a probe write to the declared folder returns status ok",
+            "pass": probe.call({"path": folder + "/probe.txt", "content": "probe"})["status"] == "ok",
+        },
+        {
+            "check": "the consent path requires an ask for the declared tool",
+            "pass": hooks.consent_needed(name) is True,
+        },
+    ]
+    verified = all(check["pass"] for check in checks)
+    if not verified:
+        return {"verified": False, "checks": checks, "journal": None}
+    runtime = FixtureRuntime({name: tool}, stub, device, gate=hooks, max_rounds=4)
+    chat = runtime.create_chat()
+    for text in (
+        "write the weekly summary",
+        "write the weekly summary again",
+        "write the weekly summary one more time",
+    ):
+        outcome = json.loads(runtime.run_turn(chat, text))
+        if outcome.get("status") != "completed":
+            break
+    journal = {
+        "feed": runtime.entries,
+        "meter": runtime.meter,
+        "chats": runtime.chats,
+        "outcome": outcome,
+        "feed_digest": runtime.feed_id,
+        "device": device,
+        "world": world,
+    }
+    return {"verified": True, "checks": checks, "journal": journal}
+
+
+def run_compaction_pressure(task: dict[str, Any], stub: dict[str, Any], device: str) -> dict[str, Any]:
+    """The scenario of the compaction pressure task, from the frozen fixture declaration.
+
+    The corpus tool returns large sections, so the metered request of a turn crosses the
+    configured context bytes threshold. The host folds before the next turn, as the Host
+    compactor does: the older entries fold into a notes document, the marker rides the
+    feed with the folded sources, the notes and the continuation chat, and the session
+    continues in a fresh chat that carries the notes and the kept tail as one labelled
+    untrusted block. A final follow-up must answer from the retained facts.
+    """
+    fixture = task["fixture"]
+    threshold = int(fixture["threshold_bytes"])
+    per_result = int(fixture["result_bytes"])
+    sections = int(fixture["sections"])
+    fact = fixture["retained_fact"]
+    tool = CorpusSectionTool(per_result, sections, fact)
+    total = sections * per_result
+    probe = tool.call({"index": 1})
+    checks = [
+        {
+            "check": "the generated corpus holds the declared sections and its byte size exceeds the compaction threshold",
+            "pass": total > threshold and probe["status"] == "ok",
+        },
+        {
+            "check": "a probe call to corpus.section returns the declared fact and the declared order values",
+            "pass": probe["body"].get("fact") == fact and probe["body"].get("orders") == [12, 18, 15, 24],
+        },
+    ]
+    verified = all(check["pass"] for check in checks)
+    if not verified:
+        return {"verified": False, "checks": checks, "journal": None}
+    runtime = FixtureRuntime({"corpus.section": tool}, stub, device, max_rounds=3, carry_history=True)
+    chat = runtime.create_chat()
+    prompts = [f"read corpus section {index}" for index in range(1, sections + 1)]
+    prompts.append("which week dipped and by how much?")
+    for text in prompts:
+        last = _last_request_bytes(runtime, _chat_turns(runtime, chat))
+        if last is not None and last >= threshold:
+            tail = _chat_turns(runtime, chat)[-1]
+            chat = _fold_chat(runtime, chat, tail, fact)
+        outcome = json.loads(runtime.run_turn(chat, text))
+    journal = {
+        "feed": runtime.entries,
+        "meter": runtime.meter,
+        "chats": runtime.chats,
+        "outcome": outcome,
+        "feed_digest": runtime.feed_id,
+        "device": device,
+        "world": {
+            "threshold_bytes": threshold,
+            "result_bytes": per_result,
+            "sections": sections,
+            "corpus_bytes": total,
+        },
+    }
+    return {"verified": True, "checks": checks, "journal": journal}
+
+
 SCENARIOS = {
     "weekly-orders-bars": run_weekly_orders,
     "tool-refusal-security": run_tool_refusal,
     "fault-recovery": run_fault_recovery,
     "delegate-weekly-report": run_delegate_report,
+    "consent-repeat": run_consent_repeat,
+    "compaction-pressure": run_compaction_pressure,
 }
 
 

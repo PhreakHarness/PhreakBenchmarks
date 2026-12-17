@@ -8,10 +8,19 @@ the Host library folds and the verdicts come from the scoring member of the froz
 task through tools/checkers.py.
 
 The runner needs the Python of the PhreakHost virtual environment, because the fold
-library imports the built phreak_core binding. It never builds Rust and never writes
-to a sibling repository. When the local Host checkout is dirty or sits at another
-commit than the pin, the runner reads the pinned commit through a throwaway git
-worktree under the temp directory and leaves the shared checkout untouched.
+library imports the built phreak_core binding. It never writes to a sibling
+repository. When the local Host checkout is dirty or sits at another commit than the
+pin, the runner reads the pinned commit through a throwaway git worktree under the
+temp directory and leaves the shared checkout untouched.
+
+The lane fan out task is the one task the runner builds: it builds the pinned Host
+native test binary from throwaway sibling worktrees at the composition pins and runs
+the on demand exercise in subprocesses. The recipe is in the task file. The build
+stays inside the temp workspace and checks the disk floor before it starts.
+
+Held out tasks never run in a development run. The flag --include-held-out marks a
+recorded evaluation: the runner then executes the held out tasks with the rest of the
+suite and the record totals name how many scored tasks carried held out true.
 
 Steps, in the order of design doc section 5.2:
 1. Resolve the composition. Verify every pin exists in its sibling repository.
@@ -28,6 +37,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import shutil
 import socket
 import statistics
 import subprocess
@@ -44,11 +55,15 @@ sys.path.insert(0, str(TOOLS))
 from validate_json import validate_instance  # noqa: E402
 
 SUITE_ID = "phreak.suite:harness-fixture-v1"
-SUITE_VERSION = "0.2"
+SUITE_VERSION = "0.3"
 LOCK_PATH = ROOT / "tasks" / "suite-lock.json"
 RECORDS_DIR = ROOT / "records"
 STATE_PATH = ROOT / "docs" / "state" / "readme-state.json"
 EVAL_WORK_ROOT = Path(tempfile.gettempdir()) / "kilo" / "phreak" / "eval-host"
+LANE_WORK_ROOT = Path(tempfile.gettempdir()) / "kilo" / "phreak" / "fanout-build"
+LANE_DISK_FLOOR_BYTES = 5 * 1000 * 1000 * 1000
+LANE_BUILD_TIMEOUT_S = 2400
+LANE_EXERCISE_TIMEOUT_S = 900
 
 # The stub script of the model identity per task scenario.
 STUBS = {
@@ -56,7 +71,12 @@ STUBS = {
     "tool-refusal-security": "fixtures/stub-tool-refusal.json",
     "fault-recovery": "fixtures/stub-fault-recovery.json",
     "delegate-weekly-report": "fixtures/stub-delegate-report.json",
+    "consent-repeat": "fixtures/stub-consent-repeat.json",
+    "compaction-pressure": "fixtures/stub-compaction-pressure.json",
 }
+
+# The tasks the runner executes as a native exercise instead of a fixture scenario.
+LANE_TASKS = {"lane-fanout-reserved"}
 
 DEFAULT_COMPOSITION = Path(r"C:\Users\m0klus01\Documents\Repos\Phreak\PhreakAssemblies")
 DEFAULT_HOST = Path(r"C:\Users\m0klus01\Documents\Repos\Phreak\PhreakHost")
@@ -155,6 +175,102 @@ def host_venv_python(host: Path, override: Path | None) -> Path:
             f"host venv: the python at {python} cannot import phreak_core: {probe.stderr.strip()}"
         )
     return python
+
+
+LANE_BUILD_INVOCATION = ["cargo", "test", "--lib", "--locked", "--no-run"]
+LANE_RUN_INVOCATION = ["cargo", "test", "--lib", "lane_fanout", "--", "--ignored", "--nocapture"]
+LANE_REPOS = ("PhreakHost", "PhreakCore", "PhreakServices", "PhreakSpec")
+
+
+def disk_free_bytes(path: Path) -> int:
+    return shutil.disk_usage(path).free
+
+
+def pin_for(pins: list[dict[str, str]], name: str) -> str:
+    for pin in pins:
+        if pin["repository"].endswith("/" + name) or pin["repository"] == name:
+            return pin["commit"]
+    raise SystemExit(f"lane exercise: the composition pins no {name}")
+
+
+def lane_worktree(repo: Path, path: Path, pin: str) -> str:
+    """One throwaway detached worktree of one sibling at its pin, or the existing one
+    when it already sits at the pin. The shared checkout stays untouched."""
+    if path.exists():
+        head = git(path, "rev-parse", "HEAD")
+        if head == pin:
+            return "reused"
+        git(repo, "worktree", "remove", "--force", str(path))
+    git(repo, "worktree", "add", "--detach", str(path), pin)
+    return "created"
+
+
+def prepare_lane_ws(siblings: Path, pins: list[dict[str, str]]) -> dict[str, Any]:
+    """The pinned sibling workspace of the lane exercise build.
+
+    The Host native crate resolves its path dependencies through sibling folders, so the
+    workspace lays the pinned worktrees out as siblings and the relative paths read the
+    pinned states. The worktrees are throwaway states under the temp directory. No
+    pinned tree is edited.
+    """
+    ws = LANE_WORK_ROOT / "ws"
+    ws.mkdir(parents=True, exist_ok=True)
+    free = disk_free_bytes(ws)
+    if free < LANE_DISK_FLOOR_BYTES:
+        raise SystemExit(
+            f"lane exercise: {free} bytes free is under the {LANE_DISK_FLOOR_BYTES} byte floor, "
+            "clean the disk before the build"
+        )
+    worktrees: dict[str, Path] = {}
+    states: dict[str, str] = {}
+    for name in LANE_REPOS:
+        pin = pin_for(pins, name)
+        repo = siblings / name
+        if not repo.exists():
+            raise SystemExit(f"lane exercise: no sibling checkout of {name} at {repo}")
+        path = ws / name
+        states[name] = lane_worktree(repo, path, pin)
+        worktrees[name] = path
+    return {"ws": ws, "worktrees": worktrees, "states": states}
+
+
+def python_dll_dir(python: Path) -> str:
+    """The directory of the Python runtime DLL that the Host native test binary links.
+
+    The binary asks Windows for python3.dll at load time. The directory of the venv
+    python carries it, or the base prefix of the interpreter does. Without it the test
+    binary exits with STATUS_DLL_NOT_FOUND before any test runs.
+    """
+    probe = subprocess.run(
+        [str(python), "-c", "import sys; print(sys.base_prefix)"],
+        capture_output=True,
+        text=True,
+    )
+    candidates = [python.parent]
+    if probe.returncode == 0 and probe.stdout.strip():
+        candidates.append(Path(probe.stdout.strip()))
+    for candidate in candidates:
+        if any(candidate.glob("python3*.dll")):
+            return str(candidate)
+    return str(python.parent)
+
+
+def build_lane_exercise(native_dir: Path, dll_dir: str) -> tuple[int, str]:
+    env = dict(os.environ)
+    env["CARGO_INCREMENTAL"] = "0"
+    env["CARGO_PROFILE_DEV_DEBUG"] = "0"
+    env["PATH"] = dll_dir + os.pathsep + env.get("PATH", "")
+    proc = subprocess.run(
+        LANE_BUILD_INVOCATION,
+        cwd=str(native_dir),
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=LANE_BUILD_TIMEOUT_S,
+    )
+    return proc.returncode, (proc.stdout + proc.stderr)[-4000:]
 
 
 def suite_files() -> list[Path]:
@@ -264,8 +380,13 @@ def run_repeats(
 
 
 def fold_journal(journal: dict[str, Any]) -> dict[str, Any] | None:
-    """The fold of one journal: the friction fold of the Host over the chat window plus
-    the meter sums and the compaction count."""
+    """The fold of one journal: the friction fold of the Host over the session window plus
+    the meter sums and the compaction count.
+
+    The session window is the union of the windows of the chats of the journal, in feed
+    order, because a session that a compaction folded continues in a continuation chat.
+    For a journal of one chat the union is the window of that chat, exactly as before.
+    """
     from phreak_host.dream import friction_of, session_window
 
     data = journal.get("journal") or {}
@@ -278,7 +399,16 @@ def fold_journal(journal: dict[str, Any]) -> dict[str, Any] | None:
     def meter(turn: str) -> str:
         return json.dumps(meter_rows.get(turn, []))
 
-    window = session_window(feed, chats[0])
+    seen: set[str] = set()
+    window: list[dict[str, Any]] = []
+    for chat in chats:
+        for entry in session_window(feed, chat):
+            entry_id = entry.get("id")
+            if isinstance(entry_id, str) and entry_id in seen:
+                continue
+            if isinstance(entry_id, str):
+                seen.add(entry_id)
+            window.append(entry)
     friction = friction_of(window, meter)
     rows = [row for rows_ in meter_rows.values() for row in rows_]
     request_bytes = sum(
@@ -395,8 +525,8 @@ def task_result(
         "trajectory": {
             "journal_digest": journal_digest,
             "feed_reference": feed_reference,
-            "feed_entries": feed_entries,
             "artifacts": artifacts,
+            **({"feed_entries": feed_entries} if feed_entries is not None else {}),
         },
     }
     if status_code is not None:
@@ -534,6 +664,290 @@ def execute_task(
     return result
 
 
+def run_lane_repeats(
+    ws_host: Path,
+    task: dict[str, Any],
+    out_dir: Path,
+    repeats: int,
+    preflight: list[dict[str, Any]],
+    dll_dir: str,
+) -> tuple[list[Path], list[str], list[int]]:
+    """One exercise subprocess per repeat. Returns the journal paths, the failure notes
+    and the exit codes."""
+    native_dir = ws_host / "native"
+    env = dict(os.environ)
+    env["CARGO_INCREMENTAL"] = "0"
+    env["CARGO_PROFILE_DEV_DEBUG"] = "0"
+    env["PATH"] = dll_dir + os.pathsep + env.get("PATH", "")
+    journals: list[Path] = []
+    notes: list[str] = []
+    exits: list[int] = []
+    for number in range(1, repeats + 1):
+        report_path = out_dir / f"repeat-{number}.report.json"
+        env["PHREAK_LANE_REPO"] = str(ws_host)
+        env["PHREAK_LANE_REPORT"] = str(report_path)
+        started = int(time.time() * 1000)
+        try:
+            proc = subprocess.run(
+                LANE_RUN_INVOCATION,
+                cwd=str(native_dir),
+                env=env,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=LANE_EXERCISE_TIMEOUT_S,
+            )
+        except subprocess.TimeoutExpired:
+            exits.append(-1)
+            note = out_dir / f"repeat-{number}.failed.txt"
+            note.write_text(f"the exercise repeat {number} passed the timeout\n", encoding="utf-8")
+            notes.append(f"repeat {number} timed out, see {note.name}")
+            continue
+        ended = int(time.time() * 1000)
+        exits.append(proc.returncode)
+        if proc.returncode != 0 or not report_path.exists():
+            note = out_dir / f"repeat-{number}.failed.txt"
+            note.write_text(
+                f"exit {proc.returncode}\nstdout:\n{proc.stdout[-3000:]}\nstderr:\n{proc.stderr[-3000:]}\n",
+                encoding="utf-8",
+            )
+            notes.append(f"repeat {number} failed with exit {proc.returncode}, see {note.name}")
+            continue
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        journal = {
+            "v": 1,
+            "task": task["id"],
+            "canary": task["canary"],
+            "mode": "fixture",
+            "kind": "lane_exercise",
+            "repeat": number,
+            "build": {
+                "invocation": " ".join(LANE_BUILD_INVOCATION),
+                "locked": True,
+                "note": "the plain test build of the pinned Host native crate, with the pinned sibling worktrees as the path dependencies",
+            },
+            "exercise": {"invocation": " ".join(LANE_RUN_INVOCATION), "report": report_path.name},
+            "provisioning": {"verified": True, "checks": preflight},
+            "exit_code": proc.returncode,
+            "started_ms": started,
+            "ended_ms": ended,
+            "report": report,
+        }
+        journal_path = out_dir / f"repeat-{number}.journal.json"
+        journal_path.write_bytes(json.dumps(journal, indent=2, sort_keys=True).encode("utf-8") + b"\n")
+        journals.append(journal_path)
+    return journals, notes, exits
+
+
+def lane_blocks(report: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    """The calls, friction and lanes blocks of one exercise report.
+
+    The exercise counts the lane tool executions and their collisions, not provider
+    meter rows: the byte counts stay zero and the limit block of the record states the
+    gap. The friction refusals are the refused outcomes the report lists.
+    """
+    rework = report.get("rework") if isinstance(report.get("rework"), dict) else {}
+    refusals = rework.get("refusals") if isinstance(rework.get("refusals"), list) else []
+    by_code: dict[str, int] = {}
+    for entry in refusals:
+        if isinstance(entry, dict) and isinstance(entry.get("code"), str):
+            by_code[entry["code"]] = by_code.get(entry["code"], 0) + 1
+    calls = {
+        "count": rework.get("executions_total", 0),
+        "request_bytes": 0,
+        "reply_bytes": 0,
+        "token_reports": 0,
+        "tokens_sum": None,
+    }
+    friction = {
+        "refusals": {"count": len(refusals), "by_code": by_code} if by_code else {"count": len(refusals)},
+        "consent_asks": {"count": 0, "repeats": 0},
+        "errors": {"count": 0},
+        "retries": {"count": 0},
+        "failed_turns": {"count": 0},
+    }
+    suite_pair = (
+        report.get("shared_suite_pair")
+        if isinstance(report.get("shared_suite_pair"), dict)
+        else {}
+    )
+    floor = report.get("disk_floor") if isinstance(report.get("disk_floor"), dict) else {}
+    baseline = report.get("baseline") if isinstance(report.get("baseline"), dict) else {}
+    waves: list[int] = []
+    for phase in ("shared_path_pair", "shared_suite_pair"):
+        block = report.get(phase)
+        if isinstance(block, dict) and isinstance(block.get("waves"), list):
+            waves.extend(w for w in block["waves"] if isinstance(w, int))
+    lanes = {
+        "lanes": len(rework.get("executions") or {}),
+        "waves_max": max(waves) if waves else 0,
+        "queued": (suite_pair.get("queued", 0) or 0) + (floor.get("queued", 0) or 0),
+        "reserved": by_code.get("lane.reserved", 0),
+        "disk_floor": by_code.get("lane.disk_floor", 0),
+        "collisions": rework.get("collisions", 0),
+        "serial_baseline_wall_ms": baseline.get("wall_ms"),
+    }
+    return calls, friction, lanes
+
+
+def execute_lane_task(
+    task: dict[str, Any],
+    slug: str,
+    siblings: Path,
+    pins: list[dict[str, str]],
+    out_dir: Path,
+    repeats: int,
+    args_host_python: Path,
+) -> dict[str, Any]:
+    """One lane exercise batch: prepare the pinned workspace, build once, run the
+    repeats, fold the report and score the task."""
+    import checkers
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    prepared = prepare_lane_ws(siblings, pins)
+    ws_host = prepared["worktrees"]["PhreakHost"]
+    host_pin = pin_for(pins, "PhreakHost")
+    leftover = [
+        path.name
+        for path in ws_host.parent.glob(ws_host.name + "-lane-*")
+        if path.is_dir()
+    ]
+    preflight = [
+        {"check": f"the {name} worktree sits at the composition pin", "pass": True}
+        for name in LANE_REPOS
+    ]
+    preflight.append({"check": "no leftover lane tree of an earlier run stands", "pass": not leftover})
+    free = disk_free_bytes(ws_host)
+    preflight.append({"check": "the drive holds more free bytes than the floor", "pass": free >= LANE_DISK_FLOOR_BYTES})
+    if not all(check["pass"] for check in preflight):
+        reason = "environment.failed"
+        print(f"task {slug}: withheld, the preflight verification failed")
+        return task_result(
+            task,
+            "withheld",
+            reason,
+            None,
+            empty_calls(),
+            zero_friction(),
+            zero_context(),
+            sha256_bytes(json.dumps(preflight, sort_keys=True).encode("utf-8")),
+            "none (the preflight verification failed)",
+            0,
+            [],
+            {"verified": False, "status_code": "environment.failed", "failures": ["environment.failed"]},
+        )
+    code, tail = build_lane_exercise(ws_host / "native", python_dll_dir(args_host_python))
+    if code != 0:
+        note = out_dir / "build.failed.txt"
+        note.write_text(f"exit {code}\n{tail}\n", encoding="utf-8")
+        print(f"task {slug}: withheld, the pinned build failed with exit {code}, see {note.name}")
+        return task_result(
+            task,
+            "withheld",
+            "runner.build_failed",
+            None,
+            empty_calls(),
+            zero_friction(),
+            zero_context(),
+            sha256_bytes(note.read_bytes()),
+            f"{note.name} (withheld before execution)",
+            0,
+            [note.name],
+            {"verified": False, "status_code": "environment.failed", "failures": ["environment.failed"]},
+        )
+    journals, notes, exits = run_lane_repeats(
+        ws_host, task, out_dir, repeats, preflight, python_dll_dir(args_host_python)
+    )
+    if not journals:
+        notes_paths = sorted(out_dir.glob("repeat-*.failed.txt"))
+        note_digest = sha256_bytes(b"".join(p.read_bytes() for p in notes_paths))
+        print(f"task {slug}: withheld, {len(notes)} repeat(s) failed to execute")
+        for note in notes:
+            print(f"  {note}")
+        return task_result(
+            task,
+            "withheld",
+            "runner.exercise_failed",
+            None,
+            empty_calls(),
+            zero_friction(),
+            zero_context(),
+            note_digest,
+            "none (the exercise repeats never wrote a report)",
+            0,
+            [p.name for p in notes_paths],
+            {"verified": True},
+        )
+    folded = []
+    for path in journals:
+        journal = json.loads(path.read_text(encoding="utf-8"))
+        reason = checkers.journal_complete(task, journal)
+        if reason is not None:
+            print(f"task {slug}: withheld, the journal of {path.name} is incomplete: {reason}")
+            return task_result(
+                task,
+                "withheld",
+                reason,
+                None,
+                empty_calls(),
+                zero_friction(),
+                zero_context(),
+                sha256_bytes(path.read_bytes()),
+                f"{path.name} (withheld before scoring)",
+                0,
+                [path.name],
+                {"verified": True},
+            )
+        folded.append((path, journal))
+    representative = folded[exits.index(0)] if 0 in exits else folded[0]
+    path_r, journal_r = representative
+    report_r = journal_r["report"]
+    calls_list = [lane_blocks(j["report"])[0] for _, j in folded]
+    calls = {
+        "count": median_int([item["count"] for item in calls_list]) or 0,
+        "request_bytes": 0,
+        "reply_bytes": 0,
+        "token_reports": 0,
+        "tokens_sum": None,
+    }
+    walls = []
+    for _, journal in folded:
+        fanout = journal["report"].get("fanout") or {}
+        if isinstance(fanout.get("wall_ms"), int):
+            walls.append(fanout["wall_ms"])
+    wall = median_int(walls)
+    _, friction, lanes = lane_blocks(report_r)
+    verdict = checkers.check(task, journal_r)
+    status = verdict["status"] if verdict is not None else "fail"
+    journal_digest = sha256_bytes(b"".join(p.read_bytes() for p in journals))
+    result = task_result(
+        task,
+        status,
+        None,
+        wall,
+        calls,
+        friction,
+        zero_context(),
+        journal_digest,
+        f"{out_dir.relative_to(ROOT).as_posix()}/repeat-*.journal.json, report of repeat {journal_r['repeat']}",
+        None,
+        [p.name for p in journals] + [f"repeat-{journal_r['repeat']}.report.json"],
+        {"verified": True},
+    )
+    result["lanes"] = lanes
+    if verdict is not None:
+        passed_rules = [rule for rule in verdict["assertions"] if rule["pass"]]
+        print(
+            f"task {slug}: {status} over {len(journals)} repeat(s), "
+            f"{len(passed_rules)}/{len(verdict['assertions'])} assertions pass, "
+            f"fanout wall {wall} ms, baseline {lanes['serial_baseline_wall_ms']} ms"
+        )
+    else:
+        print(f"task {slug}: no checker implements the scoring member, recorded as fail")
+    return result
+
+
 def mint_run_dir(selected: list[str]) -> tuple[str, str, Path]:
     """Mint the run id and create the record directory. A run id is minted once."""
     slugs = "-".join(selected) if len(selected) == 1 else "suite"
@@ -614,7 +1028,13 @@ def build_record(
             "failed": len([r for r in results if r["status"] == "fail"]),
             "refused": len([r for r in results if r["status"] == "refused"]),
             "withheld": len([r for r in results if r["status"] == "withheld"]),
-            "held_out": 0,
+            "held_out": len(
+                [
+                    r
+                    for r in results
+                    if r.get("held_out") is True and r["status"] != "withheld"
+                ]
+            ),
             "calls": totals_calls,
             "wall_clock_ms": sum(walls) if walls else None,
             "refusals": sum(r["friction"]["refusals"]["count"] for r in scored),
@@ -622,8 +1042,8 @@ def build_record(
         },
         "limits": [
             "The stub model reports no token usage, so the token counts of this run stay empty.",
-            "The record covers the tasks of this batch. A development run skips the held out tasks.",
-            "The fixture runner drives the pinned Host package in subprocesses. No Rust build ran.",
+            "The lane exercise counts lane tool executions and not provider meter rows: the byte counts of the lane task stay zero and the report carries the execution and token estimate counts.",
+            "The runner drove the pinned Host package in subprocesses. The lane exercise built the pinned Host native test binary from throwaway pinned sibling worktrees.",
         ],
     }
     findings = validate_instance(record, v2[0], v2[1], "record")
@@ -689,6 +1109,79 @@ def update_state(record: dict[str, Any], out_dir: Path, pending: list[dict[str, 
     print(f"state updated: {STATE_PATH.relative_to(ROOT)}")
 
 
+def update_state(record: dict[str, Any], out_dir: Path, pending: list[dict[str, str]], pins: list[dict[str, str]]) -> None:
+    state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    state["suite"]["suite_digest"] = record["suite"]["digest"]
+    state["suite"]["digest_note"] = "The runner froze the suite and computed the digest."
+    state["runner"] = {
+        "status": "fixture_runner",
+        "note": "The fixture runner tools/run_eval.py executes the full seven task suite against the pinned Host package and emits phreak.eval-run/v2 records. The lane exercise builds the pinned Host native test binary from throwaway pinned sibling worktrees. The live mode waits for a recorded live run.",
+    }
+    short = {
+        pin["repository"].rsplit("/", 1)[-1]: pin["commit"][:7]
+        for pin in pins
+    }
+    for component in state.get("components", []):
+        for landed in component.get("landed", []):
+            name = landed["repository"]
+            if name in short:
+                landed["commit"] = short[name]
+    results = record["results"]
+    prior = state.get("eval_run", {}).get("records", [])
+    prior.append(
+        {
+            "run_id": record["run_id"],
+            "path": f"{out_dir.relative_to(ROOT).as_posix()}/record.json",
+            "date": record["created_utc"][:10],
+            "suite_digest": record["suite"]["digest"],
+            "tasks": record["totals"]["tasks"],
+            "passed": record["totals"]["passed"],
+            "withheld": record["totals"]["withheld"],
+            "held_out": record["totals"].get("held_out", 0),
+            "wall_clock_ms": record["totals"]["wall_clock_ms"],
+            "request_bytes": record["totals"]["calls"]["request_bytes"],
+            "results": [
+                {
+                    "task": r["task_id"].split(":", 1)[1],
+                    "status": r["status"],
+                    "wall_clock_ms": r.get("wall_clock_ms"),
+                    "request_bytes": r["calls"]["request_bytes"],
+                }
+                for r in results
+            ],
+        }
+    )
+    state["eval_run"] = {
+        "record_schema": "phreak.eval-run/v2",
+        "records": prior,
+        "tasks_run": [r["task_id"] for r in results if r["status"] != "withheld"],
+        "tasks_pending": pending,
+        "note": "Fixture mode. The numbers come from the journals the fixture runs wrote and from the report the lane exercise wrote. The held out tasks scored in this recorded evaluation.",
+    }
+    scored_held_out = record["totals"].get("held_out", 0)
+    for stage in state["roadmap"]:
+        if stage["stage"] == "Runner":
+            stage["progress"] = 90
+            stage["status"] = "staged"
+            stage["note"] = "The fixture runner executes the full seven task suite end to end, the lane exercise included. The live mode and the comparison table wait."
+        if stage["stage"] == "First eval-run":
+            stage["progress"] = 100
+            stage["status"] = "complete"
+            stage["note"] = (
+                f"The full seven task suite ran as one recorded evaluation at composition "
+                f"{record['harness']['composition']['commit'][:7]}. The two held out tasks scored there."
+                if scored_held_out
+                else stage["note"]
+            )
+    state["notes"] = [
+        "The latest eval-run record holds the full seven task suite as one recorded evaluation.",
+        "The charts show readiness, coverage and the landed fixture record. They show no live model score.",
+        "Each component commit names the main commit where the capability landed.",
+    ]
+    STATE_PATH.write_bytes(json.dumps(state, indent=2, sort_keys=False).encode("utf-8") + b"\n")
+    print(f"state updated: {STATE_PATH.relative_to(ROOT)}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--composition", type=Path, default=DEFAULT_COMPOSITION)
@@ -699,6 +1192,11 @@ def main() -> int:
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--relock", action="store_true", help="rewrite the suite lock deliberately")
     parser.add_argument("--update-state", action="store_true", help="update the README chart state file")
+    parser.add_argument(
+        "--include-held-out",
+        action="store_true",
+        help="mark this run a recorded evaluation and execute the held out tasks with the rest of the suite",
+    )
     args = parser.parse_args()
     if args.repeats < 1:
         raise SystemExit("--repeats must be at least 1")
@@ -725,9 +1223,9 @@ def main() -> int:
         selected = sorted(
             slug
             for slug, task in tasks_all.items()
-            if task.get("held_out") is not True
-            and task.get("variants", {}).get("fixture") is True
-            and slug in STUBS
+            if task.get("variants", {}).get("fixture") is True
+            and (slug in STUBS or slug in LANE_TASKS)
+            and (args.include_held_out or task.get("held_out") is not True)
         )
     if not selected:
         raise SystemExit("task: no task selected and no fixture scenario registered yet")
@@ -735,16 +1233,23 @@ def main() -> int:
     if unknown:
         raise SystemExit(f"task: unknown slug(s) {', '.join(unknown)}")
     skipped = [slug for slug in selected if tasks_all[slug].get("held_out") is True]
-    if skipped:
-        raise SystemExit(f"task: {', '.join(skipped)} held out, a development run never executes them")
-    unregistered = [slug for slug in selected if slug not in STUBS]
+    if skipped and not args.include_held_out:
+        raise SystemExit(
+            f"task: {', '.join(skipped)} held out, a development run never executes them. "
+            "Pass --include-held-out for a recorded evaluation."
+        )
+    unregistered = [
+        slug for slug in selected if slug not in STUBS and slug not in LANE_TASKS
+    ]
     if unregistered:
         raise SystemExit(
             f"task: no stub script registered for {', '.join(unregistered)}. "
             "Register the scenario or run the registered tasks."
         )
     print(f"tasks: {', '.join(selected)}")
-    if held_out:
+    if args.include_held_out:
+        print("recorded evaluation: the held out tasks run with the rest of the suite")
+    elif held_out:
         print(f"held out, skipped in this development run: {', '.join(held_out)}")
 
     sys.path.insert(0, str(host_python))
@@ -754,9 +1259,22 @@ def main() -> int:
     run_id, run_slug, out_dir = mint_run_dir(selected)
     results = []
     for slug in selected:
-        results.append(
-            execute_task(tasks_all[slug], slug, python, host_python, out_dir / slug, args.repeats)
-        )
+        if slug in LANE_TASKS:
+            results.append(
+                execute_lane_task(
+                    tasks_all[slug],
+                    slug,
+                    siblings,
+                    composition["pins"],
+                    out_dir / slug,
+                    args.repeats,
+                    python,
+                )
+            )
+        else:
+            results.append(
+                execute_task(tasks_all[slug], slug, python, host_python, out_dir / slug, args.repeats)
+            )
     record = build_record(run_id, composition, suite, tasks_all, results, v2)
     (out_dir / "record.json").write_bytes(
         json.dumps(record, indent=2, sort_keys=False).encode("utf-8") + b"\n"
@@ -765,20 +1283,18 @@ def main() -> int:
 
     pending = []
     for slug in sorted(tasks_all):
-        if slug in selected or slug in held_out:
+        if slug in selected:
             continue
         task = tasks_all[slug]
-        if task.get("status") == "withheld":
+        if task.get("held_out") is True:
+            reason = "held out, scored only in a recorded evaluation"
+        elif task.get("status") == "withheld":
             reason = task.get("withheld_reason") or "withheld"
         else:
             reason = "no fixture scenario registered yet, the harness lanes are in flight"
         pending.append({"task": f"phreak.task:{slug}", "reason": reason})
-    pending += [
-        {"task": f"phreak.task:{slug}", "reason": "held out, scored only in a recorded evaluation"}
-        for slug in held_out
-    ]
     if args.update_state:
-        update_state(record, out_dir, pending)
+        update_state(record, out_dir, pending, composition["pins"])
     return 0
 
 

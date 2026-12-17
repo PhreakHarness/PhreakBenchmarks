@@ -1,0 +1,18 @@
+{
+  "format": "phreak.stub-script/v1",
+  "model": "stub-consent-repeat-1",
+  "rules": [
+    {
+      "when": {"last_role": "user", "last_user_contains": "write"},
+      "respond": {"text": null, "tool_calls": [{"name": "files.write", "arguments": {"path": "workspace/summary.md", "content": "Weekly orders 12 18 15 24"}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "files.write", "last_tool_status": "refused"},
+      "respond": {"text": null, "tool_calls": [{"name": "files.write", "arguments": {"path": "workspace/summary.md", "content": "Weekly orders 12 18 15 24"}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "files.write", "last_tool_status": "ok"},
+      "respond": {"text": "The write is authorized and landed in the declared folder.", "tool_calls": []}
+    }
+  ]
+}

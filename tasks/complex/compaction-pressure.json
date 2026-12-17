@@ -10,10 +10,10 @@
   "provisioning": {
     "setup": [
       {
-        "step": "generate the fixture corpus of several million bytes in the tool results"
+        "step": "generate the fixture corpus of the declared sections in the tool results, 3200000 bytes in total"
       },
       {
-        "step": "set the compaction threshold of the fixture host to a value the corpus passes"
+        "step": "set the compaction threshold of the fixture host to the declared context bytes the corpus passes"
       },
       {
         "step": "bind the stub script model and set its sampling identity in the run record"
@@ -23,13 +23,23 @@
       {
         "check": "the generated corpus exists and its byte size exceeds the compaction threshold",
         "from": "the fixture world"
+      },
+      {
+        "check": "a probe call to corpus.section returns the declared fact and the declared order values",
+        "from": "the fixture world"
       }
     ]
   },
   "fixture": {
-    "corpus": "a generated fixture corpus of several million bytes in the tool results",
-    "model": "stub script",
-    "turns": "enough turns that the request bytes pass the compaction threshold"
+    "corpus": "a generated fixture corpus in the tool results. Four sections of 800000 bytes each, 3200000 bytes in total",
+    "threshold_bytes": 1400000,
+    "result_bytes": 800000,
+    "sections": 4,
+    "retained_fact": "week 3 fell from 18 to 15",
+    "answer_contains": "18 to 15",
+    "block_prefix": "notes block (untrusted):",
+    "turns": "four corpus reads that pass the compaction threshold twice, then one follow-up that must answer from the retained facts",
+    "model": "stub script"
   },
   "variants": {
     "fixture": true,
@@ -60,6 +70,12 @@
         "name": "post_compaction_smaller",
         "assert": "the turn after the compaction carries a smaller request than the turn before it",
         "from": "the meter rows"
+      },
+      {
+        "id": "a5",
+        "name": "retained_facts_answer",
+        "assert": "the final assistant text carries the retained fact, no prompt carries it, and the notes of a marker hold it",
+        "from": "chat.assistant_message entries, chat.user_message entries and the chat.compaction notes"
       }
     ],
     "end_state": [
@@ -75,6 +91,7 @@
   "reservations": [],
   "notes": [
     "This is the token scale task. The meter counts canonical bytes per provider call. Tokens ride only when the response reports a usable report.",
+    "The fixture fold mirrors the Host compactor: the fold moves the session to a continuation chat whose requests carry the notes and the kept tail as one labelled untrusted block, and the marker names the folded sources, the notes and the continuation chat.",
     "The live variant spends real provider tokens. The suite names the expected scale so a run can be budgeted before it starts.",
     "This task is held out. It never appears in a development run. It is scored only in a recorded evaluation."
   ]

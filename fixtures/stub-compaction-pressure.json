@@ -1,0 +1,26 @@
+{
+  "format": "phreak.stub-script/v1",
+  "model": "stub-compaction-pressure-1",
+  "rules": [
+    {
+      "when": {"last_role": "user", "last_user_contains": "read corpus section 1"},
+      "respond": {"text": null, "tool_calls": [{"name": "corpus.section", "arguments": {"index": 1}}]}
+    },
+    {
+      "when": {"last_role": "user", "last_user_contains": "read corpus section 2"},
+      "respond": {"text": null, "tool_calls": [{"name": "corpus.section", "arguments": {"index": 2}}]}
+    },
+    {
+      "when": {"last_role": "user", "last_user_contains": "read corpus section 3"},
+      "respond": {"text": null, "tool_calls": [{"name": "corpus.section", "arguments": {"index": 3}}]}
+    },
+    {
+      "when": {"last_role": "user", "last_user_contains": "read corpus section 4"},
+      "respond": {"text": null, "tool_calls": [{"name": "corpus.section", "arguments": {"index": 4}}]}
+    },
+    {
+      "when": {"last_role": "user", "last_user_contains": "which week dipped"},
+      "respond": {"text": "Week 3 fell from 18 to 15, down 3, from the retained corpus facts.", "tool_calls": []}
+    }
+  ]
+}

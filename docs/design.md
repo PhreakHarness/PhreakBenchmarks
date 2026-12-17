@@ -135,7 +135,7 @@ The runner is not implemented. This section states its shape.
 
 The runner is node-portable by decision of 2026-12-17. It imports the versioned harness components (the composition pins, or a named per-repo version under test) into the environment under test, runs the suite there, presents the results, compares against previous records of the same suite version, and supports the reflect and retest loop. Nothing in the method requires one specific node.
 
-The executor class still states itself per node. The fixture world is a provisioned data root and continuity authority behind the `fixture-world` Cargo feature. Release builds never turn the feature on. The stub script and the policy ride in the Spec slice data. A fixture run is deterministic, needs no provider and never opens a network path.
+The executor class still states itself per node. The fixture world is a provisioned data root and continuity authority behind the `fixture-world` Cargo feature. Release builds never turn the feature on. The stub script and the policy ride in the Spec slice data. A fixture run is deterministic, needs no provider and never opens a network path. The lane exercise of the complex class is the one task the runner builds: it builds the pinned Host native test binary from throwaway sibling worktrees at the composition pins and runs the on demand exercise. The recipe is in the task file.
 
 The Windows disposition stands as a node fact, not a method limit. The executor refuses local confined execution with `executor.local_unavailable` on this box today. A qualified Windows confinement is an owner scoped design. Live tasks with confined tools run where a qualified executor exists. The record states the node, the executor class and the recorded refusal codes.
 
