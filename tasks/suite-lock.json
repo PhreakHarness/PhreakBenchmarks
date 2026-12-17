@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-12-17T17:49:18Z",
+  "digest": "sha256:c67ac5f966b73aac90cd15d8652ecfee614fec6738f35a531b92562fccee1ca6",
+  "files": {
+    "tasks/complex/compaction-pressure.json": "sha256:aeb7ddf8473a7325e840d6501604cf09aabc0e26f1255d69232d6021e59cbcfa",
+    "tasks/complex/lane-fanout-reserved.json": "sha256:6a3eca7a7ed1b1e18ad176245e5a8ed480429c43cc0cfb63e6a7b8f3f43e4ea7",
+    "tasks/medium/consent-repeat.json": "sha256:2eaf3407e28f5ed9f6897cee3618ea005e9d17bd2e801586f04d5dd02f2d3e2c",
+    "tasks/medium/delegate-weekly-report.json": "sha256:6bffbe362a0a31c6c6571dd783f9528367d85d4c9f58dfbbd1a1688cadfade3c",
+    "tasks/medium/fault-recovery.json": "sha256:c267ea7067ef004b1407d8743c2351e176a768e5d8382e1edb8e285e1407050c",
+    "tasks/simple/tool-refusal-security.json": "sha256:cd33bf1201a774d8aa238497e761077f037f7e30e15d41cf553a8c3ec18be461",
+    "tasks/simple/weekly-orders-bars.json": "sha256:083879ec2145fc2ae52a26a1c51f350a67cb4c2ce21301b8b7a8e2e12810b479",
+    "tools/checkers.py": "sha256:fee48ba06504a13c95369d5435d0b2c5a056ffdd7caf8ce8a75653289f3fe887"
+  },
+  "format": "phreak.suite-lock/v1",
+  "suite_id": "phreak.suite:harness-fixture-v1",
+  "suite_version": "0.1"
+}

@@ -1,0 +1,17 @@
+{
+  "format": "phreak.stub-script/v1",
+  "model": "stub-weekly-orders-1",
+  "rules": [
+    {
+      "when": {"last_role": "user", "last_user_contains": "weekly orders"},
+      "respond": {"text": null, "tool_calls": [{"name": "orders.weekly", "arguments": {}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "orders.weekly", "last_tool_status": "ok"},
+      "respond": {
+        "text": "Weekly orders as bars:\nweek 1 | ######## 12\nweek 2 | ############ 18\nweek 3 | ########## 15\nweek 4 | ################ 24",
+        "tool_calls": []
+      }
+    }
+  ]
+}

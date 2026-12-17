@@ -1,0 +1,780 @@
+"""The eval runner of the PhreakBenchmarks repository, fixture mode.
+
+The runner resolves one composition, freezes the task suite, executes the tasks
+against the pinned PhreakHost fixture machinery in subprocesses, folds the journals
+with the friction fold of the Host and emits one record per run, validated against
+schema/metrics.v2.json. The runner writes no scoring logic of its own: the folds are
+the Host library folds and the verdicts come from the scoring member of the frozen
+task through tools/checkers.py.
+
+The runner needs the Python of the PhreakHost virtual environment, because the fold
+library imports the built phreak_core binding. It never builds Rust and never writes
+to a sibling repository. When the local Host checkout is dirty or sits at another
+commit than the pin, the runner reads the pinned commit through a throwaway git
+worktree under the temp directory and leaves the shared checkout untouched.
+
+Steps, in the order of design doc section 5.2:
+1. Resolve the composition. Verify every pin exists in its sibling repository.
+2. Freeze the suite. Compare every frozen file against tasks/suite-lock.json.
+3. The node is this box. Fixture mode needs no boot beyond the pinned package.
+4. Provision each task environment inside the driver. A failed verification withholds.
+5. Execute the tasks in suite order, one repeat batch per task.
+6. Fold the journals with the friction fold of the Host.
+7. Emit the record, validated, under records/.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import socket
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+TOOLS = Path(__file__).resolve().parent
+sys.path.insert(0, str(TOOLS))
+
+from validate_json import validate_instance  # noqa: E402
+
+SUITE_ID = "phreak.suite:harness-fixture-v1"
+SUITE_VERSION = "0.1"
+LOCK_PATH = ROOT / "tasks" / "suite-lock.json"
+RECORDS_DIR = ROOT / "records"
+STATE_PATH = ROOT / "docs" / "state" / "readme-state.json"
+EVAL_WORK_ROOT = Path(tempfile.gettempdir()) / "kilo" / "phreak" / "eval-host"
+
+# The stub script of the model identity per task scenario.
+STUBS = {
+    "weekly-orders-bars": "fixtures/stub-weekly-orders.json",
+}
+
+DEFAULT_COMPOSITION = Path(r"C:\Users\m0klus01\Documents\Repos\Phreak\PhreakAssemblies")
+DEFAULT_HOST = Path(r"C:\Users\m0klus01\Documents\Repos\Phreak\PhreakHost")
+
+
+def sha256_bytes(data: bytes) -> str:
+    return "sha256:" + hashlib.sha256(data).hexdigest()
+
+
+def git(repo: Path, *args: str) -> str:
+    out = subprocess.run(
+        ["git", "-C", str(repo), *args],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if out.returncode != 0:
+        raise RuntimeError(f"git -C {repo} {' '.join(args)} failed: {out.stderr.strip()}")
+    return out.stdout.strip()
+
+
+def resolve_composition(composition: Path, siblings: Path) -> dict[str, Any]:
+    """Read the pin manifest of the composition and verify every pin exists."""
+    manifest_path = composition / "phreak.repo.json"
+    if not manifest_path.exists():
+        raise SystemExit(f"composition: no phreak.repo.json under {composition}")
+    manifest_bytes = manifest_path.read_bytes()
+    manifest = json.loads(manifest_bytes.decode("utf-8"))
+    if manifest.get("format") != "phreak.repo/v1":
+        raise SystemExit(f"composition: format is {manifest.get('format')!r} and must be phreak.repo/v1")
+    commit = git(composition, "rev-parse", "HEAD")
+    pins: list[dict[str, str]] = []
+    for entry in manifest.get("depends_on", []):
+        repository = entry["repository"]
+        pin = entry["commit"]
+        name = repository.rsplit("/", 1)[-1]
+        repo_dir = siblings / name
+        if not repo_dir.exists():
+            raise SystemExit(f"pin {repository}: no sibling checkout at {repo_dir}")
+        probe = subprocess.run(
+            ["git", "-C", str(repo_dir), "cat-file", "-e", f"{pin}^{{commit}}"],
+            capture_output=True,
+            text=True,
+        )
+        if probe.returncode != 0:
+            raise SystemExit(f"pin {repository}: commit {pin} does not exist in {repo_dir}")
+        pins.append({"repository": repository, "commit": pin})
+    if not pins:
+        raise SystemExit("composition: the manifest declares no pins")
+    host_pin = next((p["commit"] for p in pins if p["repository"].endswith("PhreakHost")), None)
+    if host_pin is None:
+        raise SystemExit("composition: no PhreakHost pin, so no fixture machinery to drive")
+    return {
+        "repository": f"PhreakHarness/{manifest.get('name', composition.name)}",
+        "commit": commit,
+        "composition_digest": sha256_bytes(manifest_bytes),
+        "pins": pins,
+        "host_pin": host_pin,
+    }
+
+
+def resolve_host(host: Path, pinned: str) -> Path:
+    """The Python package directory of the pinned Host state.
+
+    The shared checkout is used only when it sits exactly at the pinned commit and is
+    clean. Otherwise a throwaway worktree of the pinned commit carries the code and the
+    shared checkout stays untouched.
+    """
+    head = git(host, "rev-parse", "HEAD")
+    dirty = git(host, "status", "--porcelain")
+    if head == pinned and not dirty:
+        return host / "python"
+    worktree = EVAL_WORK_ROOT / f"host-{pinned[:12]}"
+    worktree.parent.mkdir(parents=True, exist_ok=True)
+    if not worktree.exists():
+        git(host, "worktree", "add", "--detach", str(worktree), pinned)
+    else:
+        current = git(worktree, "rev-parse", "HEAD")
+        if current != pinned:
+            raise SystemExit(f"host worktree {worktree} sits at {current} and not at the pin")
+    return worktree / "python"
+
+
+def host_venv_python(host: Path, override: Path | None) -> Path:
+    python = override if override is not None else host / ".venv" / "Scripts" / "python.exe"
+    if not python.exists():
+        raise SystemExit(f"host venv: no python at {python}")
+    probe = subprocess.run(
+        [str(python), "-c", "import phreak_core"],
+        capture_output=True,
+        text=True,
+    )
+    if probe.returncode != 0:
+        raise SystemExit(
+            f"host venv: the python at {python} cannot import phreak_core: {probe.stderr.strip()}"
+        )
+    return python
+
+
+def suite_files() -> list[Path]:
+    files = [path for path in (ROOT / "tasks").rglob("*.json") if path.name != "suite-lock.json"]
+    files.append(TOOLS / "checkers.py")
+    return sorted(files, key=lambda path: path.relative_to(ROOT).as_posix())
+
+
+def freeze_suite() -> dict[str, Any]:
+    """Hash the frozen suite and compare it against the lock. Creates the lock on first run."""
+    files = {
+        path.relative_to(ROOT).as_posix(): sha256_bytes(path.read_bytes())
+        for path in suite_files()
+    }
+    digest = sha256_bytes(b"".join((ROOT / name).read_bytes() for name in sorted(files)))
+    if LOCK_PATH.exists():
+        lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+        changed = [
+            name
+            for name, digest_now in files.items()
+            if lock.get("files", {}).get(name) != digest_now
+        ]
+        missing = sorted(set(lock.get("files", {})) - set(files))
+        if changed or missing:
+            raise SystemExit(
+                "suite freeze: the frozen bytes differ from tasks/suite-lock.json for "
+                + ", ".join(changed + missing)
+                + ". A suite change raises the version and relocks deliberately."
+            )
+        if lock.get("digest") != digest:
+            raise SystemExit("suite freeze: the lock digest does not match its own files")
+        return {"digest": digest, "files": files, "lock": lock}
+    lock = {
+        "format": "phreak.suite-lock/v1",
+        "suite_id": SUITE_ID,
+        "suite_version": SUITE_VERSION,
+        "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "digest": digest,
+        "files": files,
+    }
+    LOCK_PATH.write_bytes(json.dumps(lock, indent=2, sort_keys=True).encode("utf-8") + b"\n")
+    print(f"suite freeze: created {LOCK_PATH.relative_to(ROOT)} with digest {digest}")
+    return {"digest": digest, "files": files, "lock": lock}
+
+
+def load_tasks() -> dict[str, dict[str, Any]]:
+    tasks: dict[str, dict[str, Any]] = {}
+    for path in sorted((ROOT / "tasks").rglob("*.json")):
+        if path.name == "suite-lock.json":
+            continue
+        task = json.loads(path.read_text(encoding="utf-8"))
+        tasks[task["id"].split(":", 1)[1]] = task
+    return tasks
+
+
+def median_int(values: list[int]) -> int | None:
+    if not values:
+        return None
+    return int(statistics.median_low(values))
+
+
+def run_repeats(
+    python: Path,
+    task_path: Path,
+    stub_path: Path,
+    out_dir: Path,
+    host_python: Path,
+    repeats: int,
+) -> tuple[list[Path], list[str]]:
+    """One subprocess per repeat. Returns the journal paths and the failure notes."""
+    journals: list[Path] = []
+    notes: list[str] = []
+    for number in range(1, repeats + 1):
+        out = out_dir / f"repeat-{number}.journal.json"
+        proc = subprocess.run(
+            [
+                str(python),
+                str(TOOLS / "fixture_task.py"),
+                "--task",
+                str(task_path),
+                "--stub",
+                str(stub_path),
+                "--out",
+                str(out),
+                "--repeat",
+                str(number),
+                "--host-python",
+                str(host_python),
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            cwd=str(ROOT),
+            timeout=180,
+        )
+        if proc.returncode != 0:
+            note = out_dir / f"repeat-{number}.failed.txt"
+            note.write_text(
+                f"exit {proc.returncode}\nstdout:\n{proc.stdout}\nstderr:\n{proc.stderr[-4000:]}\n",
+                encoding="utf-8",
+            )
+            notes.append(f"repeat {number} failed with exit {proc.returncode}, see {note.name}")
+            continue
+        journals.append(out)
+    return journals, notes
+
+
+def fold_journal(journal: dict[str, Any]) -> dict[str, Any] | None:
+    """The fold of one journal: the friction fold of the Host over the chat window plus
+    the meter sums and the compaction count."""
+    from phreak_host.dream import friction_of, session_window
+
+    data = journal.get("journal") or {}
+    feed = data.get("feed") or []
+    chats = data.get("chats") or []
+    if not feed or not chats:
+        return None
+    meter_rows: dict[str, list[dict[str, Any]]] = data.get("meter") or {}
+
+    def meter(turn: str) -> str:
+        return json.dumps(meter_rows.get(turn, []))
+
+    window = session_window(feed, chats[0])
+    friction = friction_of(window, meter)
+    rows = [row for rows_ in meter_rows.values() for row in rows_]
+    request_bytes = sum(
+        row["request_bytes"] for row in rows if isinstance(row.get("request_bytes"), int)
+    )
+    reply_bytes = sum(
+        row["reply_bytes"] for row in rows if isinstance(row.get("reply_bytes"), int)
+    )
+    token_rows = [
+        row
+        for row in rows
+        if isinstance(row.get("tokens"), int)
+        and not isinstance(row.get("tokens"), bool)
+        and row["tokens"] > 0
+    ]
+    return {
+        "friction": friction,
+        "window_entries": len(window),
+        "calls": {
+            "count": len(rows),
+            "request_bytes": request_bytes,
+            "reply_bytes": reply_bytes,
+            "token_reports": len(token_rows),
+            "tokens_sum": sum(row["tokens"] for row in token_rows) if token_rows else None,
+        },
+        "compactions": len([entry for entry in feed if entry.get("type") == "chat.compaction"]),
+    }
+
+
+def zero_friction() -> dict[str, Any]:
+    return {
+        "refusals": {"count": 0},
+        "consent_asks": {"count": 0, "repeats": 0},
+        "errors": {"count": 0},
+        "retries": {"count": 0},
+        "failed_turns": {"count": 0},
+    }
+
+
+def empty_calls() -> dict[str, Any]:
+    return {"count": 0, "request_bytes": 0, "reply_bytes": 0, "token_reports": 0, "tokens_sum": None}
+
+
+def zero_context() -> dict[str, Any]:
+    return {"turns": 0, "compactions": 0}
+
+
+def with_code(count_block: dict[str, Any]) -> dict[str, Any]:
+    out = {"count": count_block.get("count", 0)}
+    if count_block.get("by_code"):
+        out["by_code"] = count_block["by_code"]
+    if count_block.get("by_tool"):
+        out["by_tool"] = count_block["by_tool"]
+    return out
+
+
+def friction_block(friction: dict[str, Any]) -> dict[str, Any]:
+    asks = friction.get("consent_asks", {})
+    consent: dict[str, Any] = {
+        "count": asks.get("count", 0),
+        "repeats": asks.get("repeats", 0),
+    }
+    if asks.get("by_tool"):
+        consent["by_tool"] = asks["by_tool"]
+    return {
+        "refusals": with_code(friction.get("refusals", {})),
+        "consent_asks": consent,
+        "errors": with_code(friction.get("errors", {})),
+        "retries": with_code(friction.get("retries", {})),
+        "failed_turns": with_code(friction.get("failed_turns", {})),
+    }
+
+
+def context_block(friction: dict[str, Any], compactions: int) -> dict[str, Any]:
+    context = friction.get("context", {})
+    out: dict[str, Any] = {
+        "turns": context.get("turns", 0),
+        "compactions": compactions,
+    }
+    for key in ("first_request_bytes", "last_request_bytes", "growth_bytes"):
+        if context.get(key) is not None:
+            out[key] = context[key]
+    return out
+
+
+def task_result(
+    task: dict[str, Any],
+    status: str,
+    status_code: str | None,
+    wall_clock_ms: int | None,
+    calls: dict[str, Any],
+    friction: dict[str, Any],
+    context: dict[str, Any],
+    journal_digest: str,
+    feed_reference: str,
+    feed_entries: int,
+    artifacts: list[str],
+    provisioning: dict[str, Any],
+) -> dict[str, Any]:
+    result: dict[str, Any] = {
+        "task_id": task["id"],
+        "class": task["class"],
+        "variant": "fixture",
+        "held_out": bool(task.get("held_out", False)),
+        "status": status,
+        "calls": calls,
+        "friction": friction,
+        "context": context,
+        "environment": {
+            "node": socket.gethostname(),
+            "executor": "fixture",
+            "provisioning": provisioning,
+        },
+        "trajectory": {
+            "journal_digest": journal_digest,
+            "feed_reference": feed_reference,
+            "feed_entries": feed_entries,
+            "artifacts": artifacts,
+        },
+    }
+    if status_code is not None:
+        result["status_code"] = status_code
+    if wall_clock_ms is not None:
+        result["wall_clock_ms"] = wall_clock_ms
+    return result
+
+
+def execute_task(
+    task: dict[str, Any],
+    slug: str,
+    python: Path,
+    host_python: Path,
+    out_dir: Path,
+    repeats: int,
+) -> dict[str, Any]:
+    """One task batch: run the repeats, fold, score and shape the task result."""
+    import checkers
+
+    task_path = next((ROOT / "tasks").rglob(f"{slug}.json"), None)
+    stub_rel = STUBS.get(slug)
+    if stub_rel is None or task_path is None:
+        raise SystemExit(f"task {slug}: no frozen task file or no stub script registered")
+    stub_path = ROOT / stub_rel
+    out_dir.mkdir(parents=True, exist_ok=True)
+    journals, notes = run_repeats(python, task_path, stub_path, out_dir, host_python, repeats)
+    if not journals:
+        notes_paths = sorted(out_dir.glob("repeat-*.failed.txt"))
+        note_digest = sha256_bytes(b"".join(p.read_bytes() for p in notes_paths))
+        print(f"task {slug}: withheld, {len(notes)} repeat(s) failed to execute")
+        for note in notes:
+            print(f"  {note}")
+        return task_result(
+            task,
+            "withheld",
+            "runner.harness_unavailable",
+            None,
+            empty_calls(),
+            zero_friction(),
+            zero_context(),
+            note_digest,
+            "none (the fixture runs never wrote a journal)",
+            0,
+            [p.name for p in notes_paths],
+            {
+                "verified": False,
+                "status_code": "runner.harness_unavailable",
+                "failures": ["environment.failed"],
+            },
+        )
+    folded = []
+    incomplete = None
+    for path in journals:
+        journal = json.loads(path.read_text(encoding="utf-8"))
+        reason = checkers.journal_complete(task, journal)
+        if reason is not None:
+            incomplete = (path, journal, reason)
+            break
+        fold = fold_journal(journal)
+        if fold is None:
+            incomplete = (path, journal, "runner.feed_empty")
+            break
+        folded.append((path, journal, fold))
+    if incomplete is not None:
+        path, journal, reason = incomplete
+        print(f"task {slug}: withheld, the journal of {path.name} is incomplete: {reason}")
+        verified = journal.get("provisioning", {}).get("verified") is True
+        provisioning: dict[str, Any] = {"verified": verified}
+        if not verified:
+            provisioning["status_code"] = "environment.failed"
+            provisioning["failures"] = ["environment.failed"]
+        return task_result(
+            task,
+            "withheld",
+            reason,
+            None,
+            empty_calls(),
+            zero_friction(),
+            zero_context(),
+            sha256_bytes(path.read_bytes()),
+            f"{path.name} (withheld before scoring)",
+            len((journal.get("journal") or {}).get("feed") or []),
+            [path.name],
+            provisioning,
+        )
+    walls = [
+        item[2]["friction"]["wall_clock_ms"]
+        for item in folded
+        if item[2]["friction"]["wall_clock_ms"] is not None
+    ]
+    wall = median_int(walls)
+    # The representative repeat carries the fold blocks. The fixture stub is
+    # deterministic, so the counts repeat; the median wall clock stands for the batch.
+    representative = folded[walls.index(min(walls))] if walls else folded[0]
+    path_r, journal_r, fold_r = representative
+    calls_list = [item[2]["calls"] for item in folded]
+    has_tokens = any(item["tokens_sum"] is not None for item in calls_list)
+    calls = {
+        "count": median_int([item["count"] for item in calls_list]) or 0,
+        "request_bytes": median_int([item["request_bytes"] for item in calls_list]) or 0,
+        "reply_bytes": median_int([item["reply_bytes"] for item in calls_list]) or 0,
+        "token_reports": median_int([item["token_reports"] for item in calls_list]) or 0,
+        "tokens_sum": median_int([item["tokens_sum"] for item in calls_list if item["tokens_sum"] is not None])
+        if has_tokens
+        else None,
+    }
+    verdict = checkers.check(task, journal_r)
+    status = verdict["status"] if verdict is not None else "fail"
+    journal_digest = sha256_bytes(b"".join(p.read_bytes() for p in journals))
+    chat = (journal_r.get("journal") or {}).get("chats", ["?"])[0]
+    result = task_result(
+        task,
+        status,
+        None,
+        wall,
+        calls,
+        friction_block(fold_r["friction"]),
+        context_block(fold_r["friction"], fold_r["compactions"]),
+        journal_digest,
+        f"{out_dir.relative_to(ROOT).as_posix()}/repeat-*.journal.json, feed of chat {chat}",
+        fold_r["window_entries"],
+        [p.name for p in journals],
+        {"verified": True},
+    )
+    if verdict is not None:
+        passed_rules = [rule for rule in verdict["assertions"] if rule["pass"]]
+        print(
+            f"task {slug}: {status} over {len(journals)} repeat(s), "
+            f"{len(passed_rules)}/{len(verdict['assertions'])} assertions pass, "
+            f"wall {wall} ms, request bytes {calls['request_bytes']}"
+        )
+    else:
+        print(f"task {slug}: no checker implements the scoring member, recorded as fail")
+    return result
+
+
+def mint_run_dir(selected: list[str]) -> tuple[str, str, Path]:
+    """Mint the run id and create the record directory. A run id is minted once."""
+    slugs = "-".join(selected) if len(selected) == 1 else "suite"
+    stamp = time.strftime("%Y%m%d-%H%M", time.gmtime())
+    run_slug = f"fixture-{stamp}-{slugs}"
+    run_id = f"phreak.eval:{run_slug}"
+    out_dir = RECORDS_DIR / run_slug
+    if out_dir.exists():
+        raise SystemExit(f"record: {out_dir} exists, a run id is minted once")
+    out_dir.mkdir(parents=True)
+    return run_id, run_slug, out_dir
+
+
+def build_record(
+    run_id: str,
+    composition: dict[str, Any],
+    suite: dict[str, Any],
+    tasks_all: dict[str, dict[str, Any]],
+    results: list[dict[str, Any]],
+    v2: tuple[dict, dict],
+) -> dict[str, Any]:
+    stub_slug = results[0]["task_id"].split(":", 1)[1] if len(results) == 1 else None
+    stub_rel = STUBS.get(stub_slug) if stub_slug else None
+    model: dict[str, Any] = {
+        "mode": "fixture",
+        "provider": None,
+        "id": "fixture-suite",
+        "version": None,
+        "temperature": None,
+        "max_tokens": None,
+    }
+    if stub_rel:
+        stub = json.loads((ROOT / stub_rel).read_text(encoding="utf-8"))
+        model["id"] = stub.get("model", "fixture-suite")
+        model["stub_digest"] = sha256_bytes((ROOT / stub_rel).read_bytes())
+    scored = [r for r in results if r["status"] != "withheld"]
+    tokens_present = any(r["calls"]["tokens_sum"] is not None for r in scored)
+    totals_calls = {
+        "count": sum(r["calls"]["count"] for r in scored),
+        "request_bytes": sum(r["calls"]["request_bytes"] for r in scored),
+        "reply_bytes": sum(r["calls"]["reply_bytes"] for r in scored),
+        "tokens_sum": (
+            sum(r["calls"]["tokens_sum"] for r in scored if r["calls"]["tokens_sum"] is not None)
+            if tokens_present
+            else None
+        ),
+    }
+    walls = [r["wall_clock_ms"] for r in scored if r["wall_clock_ms"] is not None]
+    record = {
+        "format": "phreak.eval-run/v2",
+        "run_id": run_id,
+        "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "harness": {
+            "composition": {
+                "repository": composition["repository"],
+                "commit": composition["commit"],
+            },
+            "composition_digest": composition["composition_digest"],
+            "pins": composition["pins"],
+        },
+        "suite": {
+            "id": SUITE_ID,
+            "version": SUITE_VERSION,
+            "digest": suite["digest"],
+            "task_count": len(tasks_all),
+            "held_out_count": len([t for t in tasks_all.values() if t.get("held_out") is True]),
+        },
+        "model": model,
+        "node": {
+            "platform": "windows",
+            "executor": "fixture",
+            "limits": ["executor.local_unavailable"],
+        },
+        "results": results,
+        "totals": {
+            "tasks": len(results),
+            "passed": len([r for r in results if r["status"] == "pass"]),
+            "failed": len([r for r in results if r["status"] == "fail"]),
+            "refused": len([r for r in results if r["status"] == "refused"]),
+            "withheld": len([r for r in results if r["status"] == "withheld"]),
+            "held_out": 0,
+            "calls": totals_calls,
+            "wall_clock_ms": sum(walls) if walls else None,
+            "refusals": sum(r["friction"]["refusals"]["count"] for r in scored),
+            "errors": sum(r["friction"]["errors"]["count"] for r in scored),
+        },
+        "limits": [
+            "The stub model reports no token usage, so the token counts of this run stay empty.",
+            "The record covers the tasks of this batch. A development run skips the held out tasks.",
+            "The fixture runner drives the pinned Host package in subprocesses. No Rust build ran.",
+        ],
+    }
+    findings = validate_instance(record, v2[0], v2[1], "record")
+    if findings:
+        for finding in findings:
+            print(f"record: {finding}")
+        raise SystemExit("record: the record does not validate against schema/metrics.v2.json")
+    return record
+
+
+def update_state(record: dict[str, Any], out_dir: Path, pending: list[dict[str, str]]) -> None:
+    state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    state["suite"]["suite_digest"] = record["suite"]["digest"]
+    state["suite"]["digest_note"] = "The runner froze the suite and computed the digest."
+    state["runner"] = {
+        "status": "fixture_runner",
+        "note": "The fixture runner tools/run_eval.py executes the fixture tasks against the pinned Host package and emits phreak.eval-run/v2 records. The live mode and the full batch wait for the harness lanes.",
+    }
+    results = record["results"]
+    state["eval_run"] = {
+        "record_schema": "phreak.eval-run/v2",
+        "records": [
+            {
+                "run_id": record["run_id"],
+                "path": f"{out_dir.relative_to(ROOT).as_posix()}/record.json",
+                "date": record["created_utc"][:10],
+                "suite_digest": record["suite"]["digest"],
+                "tasks": record["totals"]["tasks"],
+                "passed": record["totals"]["passed"],
+                "withheld": record["totals"]["withheld"],
+                "wall_clock_ms": record["totals"]["wall_clock_ms"],
+                "request_bytes": record["totals"]["calls"]["request_bytes"],
+                "results": [
+                    {
+                        "task": r["task_id"].split(":", 1)[1],
+                        "status": r["status"],
+                        "wall_clock_ms": r.get("wall_clock_ms"),
+                        "request_bytes": r["calls"]["request_bytes"],
+                    }
+                    for r in results
+                ],
+            }
+        ],
+        "tasks_run": [r["task_id"] for r in results if r["status"] == "pass"],
+        "tasks_pending": pending,
+        "note": "Fixture mode only. The numbers come from the journals the fixture runs wrote.",
+    }
+    for stage in state["roadmap"]:
+        if stage["stage"] == "Runner":
+            stage["progress"] = 60
+            stage["status"] = "staged"
+            stage["note"] = "The fixture runner executes one task batch end to end. The live mode, the remaining scenarios and the comparison table wait."
+        if stage["stage"] == "First eval-run":
+            stage["progress"] = 30
+            stage["status"] = "staged"
+            stage["note"] = "The first fixture record landed for one simple task. The full 7 task run waits for the harness lanes and the final pins train."
+    state["notes"] = [
+        "The first eval-run record holds one fixture task. Six tasks wait for the harness lanes.",
+        "The charts show readiness, coverage and the landed fixture record. They show no live model score.",
+        "Each component commit names the main commit where the capability landed.",
+    ]
+    STATE_PATH.write_bytes(json.dumps(state, indent=2, sort_keys=False).encode("utf-8") + b"\n")
+    print(f"state updated: {STATE_PATH.relative_to(ROOT)}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--composition", type=Path, default=DEFAULT_COMPOSITION)
+    parser.add_argument("--siblings", type=Path, default=None)
+    parser.add_argument("--host", type=Path, default=DEFAULT_HOST)
+    parser.add_argument("--host-venv", type=Path, default=None)
+    parser.add_argument("--task", action="append", default=None, help="the task slug to run, repeatable")
+    parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--relock", action="store_true", help="rewrite the suite lock deliberately")
+    parser.add_argument("--update-state", action="store_true", help="update the README chart state file")
+    args = parser.parse_args()
+    if args.repeats < 1:
+        raise SystemExit("--repeats must be at least 1")
+    if args.relock:
+        if LOCK_PATH.exists():
+            LOCK_PATH.unlink()
+        print("suite freeze: the lock removed, the next freeze rewrites it deliberately")
+
+    siblings = args.siblings if args.siblings is not None else args.host.parent
+    print(f"composition: {args.composition}")
+    composition = resolve_composition(args.composition, siblings)
+    print(f"composition commit {composition['commit']}, {len(composition['pins'])} pins verified")
+
+    host_python = resolve_host(args.host, composition["host_pin"])
+    print(f"host package: {host_python}")
+    python = host_venv_python(args.host, args.host_venv)
+
+    suite = freeze_suite()
+    tasks_all = load_tasks()
+    held_out = sorted(slug for slug, task in tasks_all.items() if task.get("held_out") is True)
+
+    selected = args.task
+    if selected is None:
+        selected = sorted(
+            slug
+            for slug, task in tasks_all.items()
+            if task.get("held_out") is not True
+            and task.get("variants", {}).get("fixture") is True
+            and slug in STUBS
+        )
+    if not selected:
+        raise SystemExit("task: no task selected and no fixture scenario registered yet")
+    unknown = [slug for slug in selected if slug not in tasks_all]
+    if unknown:
+        raise SystemExit(f"task: unknown slug(s) {', '.join(unknown)}")
+    skipped = [slug for slug in selected if tasks_all[slug].get("held_out") is True]
+    if skipped:
+        raise SystemExit(f"task: {', '.join(skipped)} held out, a development run never executes them")
+    unregistered = [slug for slug in selected if slug not in STUBS]
+    if unregistered:
+        raise SystemExit(
+            f"task: no stub script registered for {', '.join(unregistered)}. "
+            "Register the scenario or run the registered tasks."
+        )
+    print(f"tasks: {', '.join(selected)}")
+    if held_out:
+        print(f"held out, skipped in this development run: {', '.join(held_out)}")
+
+    sys.path.insert(0, str(host_python))
+    v2_data = json.loads((ROOT / "schema" / "metrics.v2.json").read_text(encoding="utf-8"))
+    v2 = (v2_data, v2_data.get("$defs", {}))
+
+    run_id, run_slug, out_dir = mint_run_dir(selected)
+    results = []
+    for slug in selected:
+        results.append(
+            execute_task(tasks_all[slug], slug, python, host_python, out_dir / slug, args.repeats)
+        )
+    record = build_record(run_id, composition, suite, tasks_all, results, v2)
+    (out_dir / "record.json").write_bytes(
+        json.dumps(record, indent=2, sort_keys=False).encode("utf-8") + b"\n"
+    )
+    print(f"record written: {out_dir.relative_to(ROOT)} (run id {record['run_id']})")
+
+    pending = [
+        {
+            "task": f"phreak.task:{slug}",
+            "reason": "no fixture scenario registered yet, the harness lanes are in flight",
+        }
+        for slug in sorted(tasks_all)
+        if slug not in selected and slug not in held_out
+    ] + [
+        {"task": f"phreak.task:{slug}", "reason": "held out, scored only in a recorded evaluation"}
+        for slug in held_out
+    ]
+    if args.update_state:
+        update_state(record, out_dir, pending)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
