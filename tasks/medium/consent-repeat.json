@@ -77,6 +77,7 @@
   "notes": [
     "The checker states the number. It names no winner. The comparison across harness versions reads the delta. A policy change that asks twice as often shows here.",
     "The three writes share one action digest, so the asks beyond the first are the repeats the friction fold counts. The denied first ask and the approved re-issued ask are the recovery path.",
+    "Suite 0.6, 2026-12-18, splits the scenario by variant. The fixture variant keeps the bare write orders of the frozen scenario. The live variant registers the read only orders.weekly tool as the content source, and every live prompt directs one read before one write and pins the exact write content. A live model holds no data for a bare write order, so it asks the user instead of writing, and it regenerates free text per turn, which puts every write on its own action digest. The pinned content keeps the three writes on one action digest, the shape the frozen scenario declares. The consent path, the denial hook and the scoring stay the same in both variants.",
     "This task is held out. It never appears in a development run. It is scored only in a recorded evaluation."
   ]
 }

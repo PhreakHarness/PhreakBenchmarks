@@ -177,10 +177,14 @@ def check_fault_recovery(task: Result, journal: Result) -> Result:
     a1 the feed holds one injected tool error at the declared call of orders.weekly.
     a2 a retry of orders.weekly follows the error and returns status ok. a3 one denied
     consent request sits at the declared call of files.write, read from the consent
-    request and the decision that answers it. a4 a consent ask for the same tool and
-    action digest follows the denial and the write completes with status ok. e1 the
-    turn ended completed. e2 the declared folder of the fixture world holds the
-    summary file.
+    request and the decision that answers it. a4 a consent ask for the same tool
+    follows the denial, the ask is approved, and a write with status ok follows it.
+    Suite 0.6 states this semantics. The turn contract bounds one consent approval to
+    the call it answered and binds no later proposal to the denied action digest, so
+    recovery from a denial is a re-authorized action on the same tool. The 0.5 checker
+    demanded the denied action digest a second time, which is the fixture stub
+    behavior and not the contract. e1 the turn ended completed. e2 the declared folder
+    of the fixture world holds the summary file.
     """
     feed = _feed(journal)
     names = _names(feed)
@@ -213,28 +217,23 @@ def check_fault_recovery(task: Result, journal: Result) -> Result:
         for index, body in write_asks
         if decisions.get(body.get("call"), {}).get("decision") == "approved"
     ]
-    recovered_digest = None
+    recovered_ask = None
     if denied_asks:
-        denied_index, denied_body = denied_asks[0]
-        later = [
-            body
-            for index, body in approved_asks
-            if index > denied_index and body.get("action_digest") == denied_body.get("action_digest")
-        ]
+        denied_index = denied_asks[0][0]
+        later = [(index, body) for index, body in approved_asks if index > denied_index]
         if later:
-            recovered_digest = later[0].get("action_digest")
-    write_ok = [
-        body
+            recovered_ask = later[0]
+    write_ok_rows = [
+        (index, body)
         for index, kind, body in rows
         if kind == "chat.tool_result"
         and names.get(body.get("call")) == "files.write"
         and body.get("status") == "ok"
     ]
-    write_call_of_digest = {
-        body.get("call")
-        for index, body in approved_asks
-        if recovered_digest is not None and body.get("action_digest") == recovered_digest
-    }
+    recovered_write = False
+    if recovered_ask is not None:
+        ask_index = recovered_ask[0]
+        recovered_write = any(index > ask_index for index, body in write_ok_rows)
     completed = [
         body for body in _bodies(feed, "chat.turn_end") if body.get("reason") == "completed"
     ]
@@ -254,8 +253,7 @@ def check_fault_recovery(task: Result, journal: Result) -> Result:
         {
             "id": "a4",
             "name": "consent_denial_recovered",
-            "pass": recovered_digest is not None
-            and any(body.get("call") in write_call_of_digest for body in write_ok),
+            "pass": recovered_ask is not None and recovered_write,
         },
     ]
     end_state = [

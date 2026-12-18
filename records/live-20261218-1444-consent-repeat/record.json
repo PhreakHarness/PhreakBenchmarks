@@ -1,0 +1,214 @@
+{
+  "format": "phreak.eval-run/v2",
+  "run_id": "phreak.eval:live-20261218-1444-consent-repeat",
+  "created_utc": "2026-12-18T14:44:35Z",
+  "harness": {
+    "composition": {
+      "repository": "PhreakHarness/PhreakAssemblies",
+      "commit": "67259aef6dd172d29517d1f9a18be19e408e638d"
+    },
+    "composition_digest": "sha256:b08602cd3f02f7079ff073ee89a076e6784dd42469b20d19ebfcaaad1375b22b",
+    "pins": [
+      {
+        "repository": "PhreakHarness/PhreakAppCli",
+        "commit": "75c81efde081dc054ec0ad48aa7691cf7c6f7474"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppDesktop",
+        "commit": "43370eec11e7ae0fcee05077f3258ff898a8d711"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppMobile",
+        "commit": "09d61f766a46dc87ba8c8d23cf4f5997eade6284"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppVscode",
+        "commit": "0d653288c77a9fdb0f86ffe12bdaa551b5e8ad9c"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppWeb",
+        "commit": "ccfc585ccb4815274d04304f3bde3b2f4b91c7e3"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCapabilities",
+        "commit": "93d41c9f52ee7ba0947cf278d1cd10bbabb40099"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCore",
+        "commit": "5d0033969ae0720a376563ea2846e66ad08d10c2"
+      },
+      {
+        "repository": "PhreakHarness/PhreakHost",
+        "commit": "47a80f6ac992fadcc9dc7e4f0e6171f49411bed6"
+      },
+      {
+        "repository": "PhreakHarness/PhreakKits",
+        "commit": "73917db76e044801dd418d4f8832c5ea369a19ed"
+      },
+      {
+        "repository": "PhreakHarness/PhreakLETS",
+        "commit": "4b53790a811013bb59c458b28ff510fd63088893"
+      },
+      {
+        "repository": "PhreakHarness/PhreakModules",
+        "commit": "7263a3290905f5db7acbc09ede9987fbee632e46"
+      },
+      {
+        "repository": "PhreakHarness/PhreakPresentation",
+        "commit": "bc500b1c070cda766b9a12805c5d7f41f953166c"
+      },
+      {
+        "repository": "PhreakHarness/PhreakRegistry",
+        "commit": "877f03e1ebb088462b870bf74bbaae37e6481f31"
+      },
+      {
+        "repository": "PhreakHarness/PhreakServices",
+        "commit": "4302145c30125fff10b9574d5528107f4ed24fe9"
+      },
+      {
+        "repository": "PhreakHarness/PhreakSpec",
+        "commit": "a415b73b7161041fc2bc81018ee567dae388eb82"
+      }
+    ]
+  },
+  "suite": {
+    "id": "phreak.suite:harness-fixture-v1",
+    "version": "0.6",
+    "digest": "sha256:25b7cde5361934ecfa1ad99c8fd3fd68a86a54d47360fff9ea3b03a80c66318d",
+    "task_count": 10,
+    "held_out_count": 2
+  },
+  "model": {
+    "mode": "live",
+    "provider": "api-llm-factory.ai.uky.edu",
+    "id": "zai-org/GLM-5.3-Flash",
+    "version": null,
+    "temperature": null,
+    "max_tokens": null
+  },
+  "node": {
+    "platform": "windows",
+    "executor": "fixture",
+    "limits": [
+      "executor.local_unavailable"
+    ]
+  },
+  "results": [
+    {
+      "task_id": "phreak.task:consent-repeat",
+      "class": "medium",
+      "variant": "live",
+      "held_out": true,
+      "status": "fail",
+      "calls": {
+        "count": 9,
+        "request_bytes": 9400,
+        "reply_bytes": 4448,
+        "token_reports": 9,
+        "tokens_sum": 5224
+      },
+      "friction": {
+        "refusals": {
+          "count": 1,
+          "by_code": {
+            "consent.denied": 1
+          },
+          "by_tool": {
+            "files.write": 1
+          }
+        },
+        "consent_asks": {
+          "count": 3,
+          "repeats": 0,
+          "by_tool": {
+            "files.write": 3
+          }
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 2,
+          "by_tool": {
+            "files.write": 2
+          }
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 3,
+        "compactions": 0,
+        "first_request_bytes": 1673,
+        "last_request_bytes": 1656,
+        "growth_bytes": -17
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:499a6c622c9c50e2a659268678821f23b06c5f79485eb336bd68f73bbb1423e0",
+        "feed_reference": "records/live-20261218-1444-consent-repeat/consent-repeat/repeat-*.journal.json, feed of chat sha256:acf6f7094ed6643f671085902075c839b5b1c96dd62805a9782a6ac592ce5da5",
+        "artifacts": [
+          "repeat-1.journal.json"
+        ],
+        "feed_entries": 31
+      },
+      "wall_clock_ms": 13323,
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "tokens",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": 1741.3333333333333,
+        "passed_assertions": 3,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 1673,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "no provider call of the journal is request determined no base of the turn sha256:0bcac1deb matches the metered first request, so the fold replayed no request of the turn no base of the turn sha256:05dbba2ab matches the metered first request, so the fold replayed no request of the turn no base of the turn sha256:29d3cf55d matches the metered first request, so the fold replayed no request of the turn",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 1839
+      }
+    }
+  ],
+  "totals": {
+    "tasks": 1,
+    "passed": 0,
+    "failed": 1,
+    "refused": 0,
+    "withheld": 0,
+    "held_out": 1,
+    "calls": {
+      "count": 9,
+      "request_bytes": 9400,
+      "reply_bytes": 4448,
+      "tokens_sum": 5224
+    },
+    "wall_clock_ms": 13323,
+    "refusals": 1,
+    "errors": 0
+  },
+  "limits": [
+    "The harness model client sends no sampling parameters, so the run set no temperature and no max tokens and the provider defaults applied.",
+    "The meter of a live run counts the canonical bytes of the port request and of the port response, so the byte counts of a live run and of a fixture run differ in kind and never compare.",
+    "A provider response without a usable token report leaves the token count of its call empty.",
+    "The live repeats ran three per task and the calls block of a task carries the medians over its repeats. The verdict comes from the representative repeat, the repeat with the shortest wall clock.",
+    "The fixture tools ran in process. The executor.local_unavailable refusal covers confined local execution of arbitrary tools and does not apply to the in-process fixture tools.",
+    "The runner drove the pinned Host package in subprocesses."
+  ]
+}

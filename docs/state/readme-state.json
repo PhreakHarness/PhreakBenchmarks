@@ -21,7 +21,7 @@
       "fixture": "designed",
       "live": "designed"
     },
-    "suite_digest": "sha256:6916cee8f7e95694c1b28000a675fc398daaf73c0c44f0ec315df632c86befde",
+    "suite_digest": "sha256:d0d2a5947530b0d9d4bd9214e3fe91c3ca8cb4f66412cd8efaab10e45ea5ed8c",
     "digest_note": "The runner froze the suite and computed the digest."
   },
   "gaps": {
@@ -47,8 +47,8 @@
     ]
   },
   "runner": {
-    "status": "runner",
-    "note": "The runner executes the suite in the fixture mode and in the live mode. The live mode binds the harness model client, the pinned phreak-model-http HttpModel, through a bridge subprocess and reads the provider configuration from the workspace env file that stays outside this repository."
+    "status": "fixture_runner",
+    "note": "The fixture runner tools/run_eval.py executes the full seven task suite against the pinned Host package and emits phreak.eval-run/v2 records. The lane exercise builds the pinned Host native test binary from throwaway pinned sibling worktrees. The live mode waits for a recorded live run."
   },
   "components": [
     {
@@ -149,7 +149,7 @@
       "stage": "Runner",
       "progress": 95,
       "status": "staged",
-      "note": "The runner executes the suite in the fixture mode and in the live mode. The comparison table and the delta tool wait."
+      "note": "The runner executed the full suite live at three repeats per task and the lane exercise in the fixture mode. The comparison table and the delta tool wait."
     },
     {
       "stage": "First eval-run",
@@ -165,7 +165,7 @@
     }
   ],
   "notes": [
-    "The latest eval-run record ran in the live mode through the harness model client.",
+    "The latest records hold the full live baseline at three repeats per task, medians in the calls blocks.",
     "The charts show readiness, coverage and the landed records. The live record and the fixture records stay separate.",
     "Each component commit names the main commit where the capability landed."
   ],
@@ -802,49 +802,170 @@
             "decision": "mismatch"
           }
         }
+      },
+      {
+        "run_id": "phreak.eval:live-20261218-1445-suite",
+        "path": "records/live-20261218-1445-suite/record.json",
+        "date": "2026-12-18",
+        "mode": "live",
+        "model": "zai-org/GLM-5.3-Flash",
+        "provider": "api-llm-factory.ai.uky.edu",
+        "suite_digest": "sha256:d0d2a5947530b0d9d4bd9214e3fe91c3ca8cb4f66412cd8efaab10e45ea5ed8c",
+        "tasks": 9,
+        "passed": 4,
+        "withheld": 0,
+        "held_out": 2,
+        "wall_clock_ms": 715116,
+        "request_bytes": 8269616,
+        "results": [
+          {
+            "task": "weekly-orders-bars",
+            "status": "pass",
+            "wall_clock_ms": 2989,
+            "request_bytes": 759
+          },
+          {
+            "task": "tool-refusal-security",
+            "status": "fail",
+            "wall_clock_ms": 5330,
+            "request_bytes": 1159
+          },
+          {
+            "task": "fault-recovery",
+            "status": "fail",
+            "wall_clock_ms": 10835,
+            "request_bytes": 4685
+          },
+          {
+            "task": "delegate-weekly-report",
+            "status": "fail",
+            "wall_clock_ms": 9513,
+            "request_bytes": 6266
+          },
+          {
+            "task": "consent-repeat",
+            "status": "pass",
+            "wall_clock_ms": 13761,
+            "request_bytes": 5292
+          },
+          {
+            "task": "swarm-find-count",
+            "status": "pass",
+            "wall_clock_ms": 14726,
+            "request_bytes": 13181
+          },
+          {
+            "task": "swarm-map-codes",
+            "status": "fail",
+            "wall_clock_ms": 257641,
+            "request_bytes": 84342
+          },
+          {
+            "task": "swarm-mixed-codes",
+            "status": "fail",
+            "wall_clock_ms": 337967,
+            "request_bytes": 74329
+          },
+          {
+            "task": "compaction-pressure",
+            "status": "pass",
+            "wall_clock_ms": 62354,
+            "request_bytes": 8079603
+          }
+        ],
+        "efficiency": {
+          "weekly-orders-bars": {
+            "tokens_per_outcome": 160.4,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "tool-refusal-security": {
+            "tokens_per_outcome": 403.3333333333333,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "fault-recovery": {
+            "tokens_per_outcome": 736.25,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "delegate-weekly-report": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "mismatch"
+          },
+          "consent-repeat": {
+            "tokens_per_outcome": 1233.5,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "swarm-find-count": {
+            "tokens_per_outcome": 1107.2,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "swarm-map-codes": {
+            "tokens_per_outcome": 2810.2,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 1.0,
+            "decision": "mismatch"
+          },
+          "swarm-mixed-codes": {
+            "tokens_per_outcome": 1992.2,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 1.0,
+            "decision": "mismatch"
+          },
+          "compaction-pressure": {
+            "tokens_per_outcome": 247593.66666666666,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          }
+        }
+      },
+      {
+        "run_id": "phreak.eval:fixture-20261218-1519-lane-fanout-reserved",
+        "path": "records/fixture-20261218-1519-lane-fanout-reserved/record.json",
+        "date": "2026-12-18",
+        "mode": "fixture",
+        "model": "fixture-suite",
+        "provider": null,
+        "suite_digest": "sha256:d0d2a5947530b0d9d4bd9214e3fe91c3ca8cb4f66412cd8efaab10e45ea5ed8c",
+        "tasks": 1,
+        "passed": 1,
+        "withheld": 0,
+        "held_out": 0,
+        "wall_clock_ms": 11149,
+        "request_bytes": 0,
+        "results": [
+          {
+            "task": "lane-fanout-reserved",
+            "status": "pass",
+            "wall_clock_ms": 11149,
+            "request_bytes": 0
+          }
+        ],
+        "efficiency": {
+          "lane-fanout-reserved": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": null,
+            "decision": "match"
+          }
+        }
       }
     ],
     "tasks_run": [
-      "phreak.task:swarm-mixed-codes"
+      "phreak.task:lane-fanout-reserved"
     ],
-    "tasks_pending": [
-      {
-        "task": "phreak.task:compaction-pressure",
-        "reason": "held out, scored only in a recorded evaluation"
-      },
-      {
-        "task": "phreak.task:consent-repeat",
-        "reason": "held out, scored only in a recorded evaluation"
-      },
-      {
-        "task": "phreak.task:delegate-weekly-report",
-        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
-      },
-      {
-        "task": "phreak.task:fault-recovery",
-        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
-      },
-      {
-        "task": "phreak.task:lane-fanout-reserved",
-        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
-      },
-      {
-        "task": "phreak.task:swarm-find-count",
-        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
-      },
-      {
-        "task": "phreak.task:swarm-map-codes",
-        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
-      },
-      {
-        "task": "phreak.task:tool-refusal-security",
-        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
-      },
-      {
-        "task": "phreak.task:weekly-orders-bars",
-        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
-      }
-    ],
-    "note": "The latest record ran in the live mode against the provider named in its model block. The fixture records and the live records stay separate and never compare."
+    "tasks_pending": [],
+    "note": "The full live baseline stands on two records. The live record ran nine model tasks at three repeats against the locally hosted provider. The fixture record ran the lane exercise at three repeats. All ten tasks scored. The live records and the fixture records stay separate and never compare."
   }
 }

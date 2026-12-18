@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236" role="img" aria-label="Eval-run efficiency (live)">
-<text x="24.00" y="36" font-size="16" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Eval-run efficiency (live)</text>
-<text x="24.00" y="60" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="ui-monospace, Consolas, Menlo, monospace">Run phreak.eval:live-20261218-1420-swarm-mixed-codes</text>
-<text x="24.00" y="78" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Record of 2026-12-18. Live mode. Model zai-org/GLM-5.3-Flash. Tokens per passed scoring rule.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236" role="img" aria-label="Eval-run efficiency (fixture)">
+<text x="24.00" y="36" font-size="16" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Eval-run efficiency (fixture)</text>
+<text x="24.00" y="60" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="ui-monospace, Consolas, Menlo, monospace">Run phreak.eval:fixture-20261218-1519-lane-fanout-reserved</text>
+<text x="24.00" y="78" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Record of 2026-12-18. Fixture mode. The stub model reports no tokens.</text>
 <text x="330.00" y="78" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">duplicate requests</text>
 <text x="490.00" y="78" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">coordination overhead</text>
-<rect x="24" y="106" width="280.00" height="14" rx="3" fill="#d97706"/>
-<text x="24.00" y="140" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">swarm-mixed-codes</text>
-<text x="312.00" y="117" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">2002</text>
+<rect x="24" y="106" width="280.00" height="14" rx="3" fill="#e5e7eb"/>
+<text x="24.00" y="140" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">lane-fanout-reserved</text>
+<text x="312.00" y="117" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">n a</text>
 <text x="330.00" y="117" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">n a</text>
-<text x="490.00" y="117" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">100%</text>
-<rect x="620" y="104" width="76.00" height="16" rx="8" fill="#dc2626"/>
-<text x="658.00" y="115" font-size="10" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">mismatch</text>
+<text x="490.00" y="117" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">n a</text>
+<rect x="620" y="104" width="76.00" height="16" rx="8" fill="#16a34a"/>
+<text x="658.00" y="115" font-size="10" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">match</text>
 <line x1="24" y1="150" x2="696" y2="150" stroke="#f3f4f6" stroke-width="1"/>
 <text x="24.00" y="182" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Tokens per outcome is the token sum over the passed scoring rules. Overhead is the parent spend on turns with no tool call and no answer.</text>
 <text x="24.00" y="200" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Every number folds the journals. A null member shows as n a with its reason in the record.</text>

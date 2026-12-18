@@ -67,7 +67,13 @@ from validate_json import validate_instance  # noqa: E402
 import folds  # noqa: E402
 
 SUITE_ID = "phreak.suite:harness-fixture-v1"
-SUITE_VERSION = "0.5"
+# Suite 0.6, 2026-12-18, is the deliberate relock that carries two semantic fixes.
+# The fault recovery checker reads recovery from a denial as a later approved consent
+# ask for the same tool, which the turn contract orders, and no longer as the denied
+# action digest a second time. The consent repeat live scenario registers a content
+# source and directs one read before one write. The task notes and the README record
+# both changes.
+SUITE_VERSION = "0.6"
 LOCK_PATH = ROOT / "tasks" / "suite-lock.json"
 RECORDS_DIR = ROOT / "records"
 STATE_PATH = ROOT / "docs" / "state" / "readme-state.json"
@@ -1275,7 +1281,7 @@ def build_record(
             "The harness model client sends no sampling parameters, so the run set no temperature and no max tokens and the provider defaults applied.",
             "The meter of a live run counts the canonical bytes of the port request and of the port response, so the byte counts of a live run and of a fixture run differ in kind and never compare.",
             "A provider response without a usable token report leaves the token count of its call empty.",
-            "The live repeats ran once per task for cost, so the numbers carry no median over repeats.",
+            "The live repeats ran three per task and the calls block of a task carries the medians over its repeats. The verdict comes from the representative repeat, the repeat with the shortest wall clock.",
             "The fixture tools ran in process. The executor.local_unavailable refusal covers confined local execution of arbitrary tools and does not apply to the in-process fixture tools.",
             "The runner drove the pinned Host package in subprocesses.",
         ]

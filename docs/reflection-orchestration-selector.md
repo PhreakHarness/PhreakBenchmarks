@@ -197,3 +197,21 @@ byte. That one mandated run exceeds the 200000 token ceiling of this lane by
 itself, and the record states it rather than hiding it. The selector runs
 themselves stayed small: 6564 plus 45937 plus about 16195 for the two mixed
 attempts, plus the boot probes.
+
+## 7. The full live baseline, the swarm verdicts
+
+The owner removed the spend gate and the suite ran live at three repeats per task.
+The full reflection with the table is `reflection-live-baseline.md`. The swarm
+verdicts at three repeats, record `live-20261218-1445-suite`:
+
+| Task | Repeats passed | The shape the model chose | The verdict |
+|---|---|---|---|
+| swarm-find-count | 3 of 3 | single, in every repeat | the cost model holds, 4 of 4 assertions each repeat |
+| swarm-map-codes | 1 of 3 | mapreduce in two repeats, one budget refusal fell back to single | the full pass ran 32 facets at recall 1.0, the third repeat dropped one facet to recall 0.957 |
+| swarm-mixed-codes | 1 of 3 | the proposer died in a no response window in two repeats | the first live pass landed in the second repeat, 25 facets, recall 1.0, precision 1.0, find count correct |
+
+The honest summary of the selector at three repeats: the choice is right whenever
+the proposal arrives. Every lost repeat lost its plan call to the provider window
+or to a budget refusal, never to a wrong shape. The named fixes carry forward in
+the live baseline reflection: the response bound on the proposer call, the repair
+pass for a dropped facet, and the majority verdict beside the representative.

@@ -1,0 +1,89 @@
+{
+  "baseline": {
+    "lanes": [
+      9879,
+      8980
+    ],
+    "tokens_est": 43,
+    "tool_calls": 2,
+    "wall_ms": 18861
+  },
+  "combined_test": {
+    "checks": [
+      {
+        "both_changes_in_one_checkout": true,
+        "branches": [
+          "work/lane-alpha",
+          "work/lane-beta"
+        ],
+        "checkout": "C:\\Users\\m0klus01\\AppData\\Local\\Temp\\kilo\\phreak\\fanout-build\\ws\\PhreakHost-lane-combined",
+        "lanes": [
+          "alpha",
+          "beta"
+        ],
+        "marks": [
+          {
+            "lane": "alpha",
+            "mark_in_the_combined_checkout": true
+          },
+          {
+            "lane": "beta",
+            "mark_in_the_combined_checkout": true
+          }
+        ]
+      }
+    ],
+    "green": true
+  },
+  "disk_floor": {
+    "queued": 1,
+    "status": "completed",
+    "wall_ms": 9855
+  },
+  "disposition": "the fixture world stands in for confined local tools: the Windows executor refusal executor.local_unavailable stands, and the model is the stub script",
+  "fanout": {
+    "collisions": 0,
+    "lanes": [
+      4436,
+      9599
+    ],
+    "tokens_est": 38,
+    "tool_calls": 2,
+    "wall_ms": 9600
+  },
+  "fixture_task": "each lane child makes one lane_work call that holds for 500 ms and writes two files under its declared path",
+  "rework": {
+    "collisions": 0,
+    "executions": {
+      "alpha": 1,
+      "beta": 1,
+      "delta": 1,
+      "epsilon": 1,
+      "floor": 1,
+      "gamma": 1,
+      "serial-alpha": 1,
+      "serial-beta": 1,
+      "zeta": 1
+    },
+    "executions_total": 9,
+    "redone_jobs": 0,
+    "refusals": []
+  },
+  "shared_path_pair": {
+    "overlapping_writes": 0,
+    "wall_ms": 21388,
+    "waves": [
+      0,
+      1
+    ]
+  },
+  "shared_suite_pair": {
+    "codes": [],
+    "queued": 1,
+    "wall_ms": 20348,
+    "waves": [
+      0,
+      1
+    ]
+  }
+}

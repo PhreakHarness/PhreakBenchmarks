@@ -1169,15 +1169,36 @@ def run_consent_repeat(task: dict[str, Any], stub: dict[str, Any], device: str, 
     """The scenario of the consent repeat task, from the frozen fixture declaration.
 
     One tool with consent required for every call serves three writes of one declared
-    folder. The three writes share one action digest. The first ask is denied, the
-    recovery path asks again and the ask passes, and the two later writes ask once each.
-    The consent path asked four times for one tool and action digest, so the friction
-    fold counts three repeats. No permission widens anywhere.
+    folder. The fixture variant keeps the bare write orders of the frozen scenario, and
+    the stub answers them. The live variant registers the read only orders.weekly tool
+    as the content source, and every live prompt directs one read before one write and
+    pins the exact write content, because a live model holds no data for a bare write
+    order and regenerates free text per turn. The pinned content keeps the three writes
+    on one action digest, the shape the frozen scenario declares. The consent path
+    denies the first ask of the run and approves every later ask, so the consent
+    repeats the friction fold counts ride on the asks of one tool and one digest
+    beyond their first. No permission widens anywhere.
     """
     name = task["fixture"]["tools"][0]["name"]
     folder = task["fixture"]["folder"]
     world = {"folder": folder, "files": {}}
     tool = WriteFileTool(world)
+    if live is None:
+        tools = {name: tool}
+        prompts = (
+            "write the weekly summary",
+            "write the weekly summary again",
+            "write the weekly summary one more time",
+        )
+    else:
+        target = folder + "/weekly-summary.md"
+        content = "Weekly orders summary: 12 18 15 24"
+        tools = {"orders.weekly": EchoVectorTool([12, 18, 15, 24]), name: tool}
+        prompts = (
+            "Read the weekly orders with the orders.weekly tool, then write exactly"
+            f" this content to {target} with the {name} tool and no other text:"
+            f" {content}",
+        ) * 3
 
     class Consents(GateHooks):
         def __init__(self) -> None:
@@ -1207,13 +1228,9 @@ def run_consent_repeat(task: dict[str, Any], stub: dict[str, Any], device: str, 
     verified = all(check["pass"] for check in checks)
     if not verified:
         return {"verified": False, "checks": checks, "journal": None}
-    runtime = FixtureRuntime({name: tool}, stub, device, gate=hooks, max_rounds=4, live=live)
+    runtime = FixtureRuntime(tools, stub, device, gate=hooks, max_rounds=4, live=live)
     chat = runtime.create_chat()
-    for text in (
-        "write the weekly summary",
-        "write the weekly summary again",
-        "write the weekly summary one more time",
-    ):
+    for text in prompts:
         outcome = json.loads(runtime.run_turn(chat, text))
         if outcome.get("status") != "completed":
             break

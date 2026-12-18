@@ -54,15 +54,22 @@ The lane fan out task builds the pinned Host native test binary from throwaway s
 
 The live mode measures the harness model client, never a side channel request. The bridge binary wraps the pinned `phreak-model-http` `HttpModel` of the composition, the Model port client the harness itself binds. The runner passes the port request to the bridge over stdin and reads the port response over stdout. The gate, the consent path, the fixture tools, the folds and the checkers stay the fixture machinery. Only the model differs.
 
-Run one task batch live:
+Run the full suite live as one recorded evaluation. The default is three repeats per task and the record carries the medians over them. The lane fan out task carries no model, so it runs in the fixture mode through its native exercise:
 
 ```powershell
-python tools/run_eval.py --mode live --model <model-id> --bridge <path to phreak-model-cli.exe> --repeats 1 --include-held-out --task weekly-orders-bars --update-state
+python tools/run_eval.py --mode live --model <model-id> --bridge <path to phreak-model-cli.exe> --repeats 3 --include-held-out --update-state
+python tools/run_eval.py --task lane-fanout-reserved --repeats 3 --update-state
 ```
+
+The provider of the live records is locally hosted by the owner of the box. Token spend carries no gate. The discipline stands and the record states it: one suite run at a time, bounded backoff on a failed call, and a failed call is a finding, never a silent retry.
 
 The provider configuration lives in the workspace env file one level above this repository. The runner reads `OPENAI_API_PROVIDER`, the base URL of the OpenAI compatible provider, and `OPENAI_API_KEY` from that file at run time. The file stays outside this repository and the key rides the process environment only. It never lands in a record, a journal, a log or any committed file. The record names the provider host and the model id, never the key and never the full URL. The `.gitignore` excludes a stray `.env` as defense in depth.
 
 The record of a live run states the honest gaps: the harness client sends no sampling parameters, so the record sets no temperature and no max tokens. The meter counts the canonical bytes of the port request and of the port response. A live record never compares against a fixture record. A live task failure is a finding and lands in the record with its evidence.
+
+### Suite 0.6
+
+Suite 0.6, 2026-12-18, is a deliberate relock with two semantic fixes. The fault recovery checker reads recovery from a consent denial as a later approved consent ask for the same tool, which the turn contract orders. The 0.5 checker demanded the denied action digest a second time and failed a live model that recovered with a corrected re-proposal of different content. The consent repeat live scenario registers a content source and pins the exact write content, so a live model can act and the three writes share one action digest as the frozen scenario declares. The task notes record both changes with their dates.
 
 ## The quality layer
 
@@ -99,13 +106,14 @@ A change to the harness is a candidate. Examples are a compaction rule, a delega
 | Task taxonomy and task stubs | Yes | Yes | Yes | No |
 | Fixture runner | Yes | Yes | Yes | No |
 | First eval-run record, one fixture task | Yes | Yes | Yes | No |
-| Full suite run, seven tasks | Yes | Yes | Yes | No |
+| Full suite run, seven tasks | Yes | Yes | Yes | Yes |
 | Live mode through the harness model client | Yes | Yes | Yes | Yes |
+| Full live baseline, three repeats per task, medians | Yes | Yes | Yes | Yes |
 | Swarm task class with three tasks | Yes | Yes | Yes | Yes |
 | Orchestration selector MVP, propose, validate, execute | Yes | Yes | Yes | Yes |
 | Remaining allowance query on the delegation surface | Yes | Yes | Yes | No |
 
-The swarm class landed with the orchestration selector of `swarms/orchestrator.py`. The selector proposes an orchestration plan from a fixed vocabulary of five strategies, deterministic code validates it against the resource view, every facet spawn passes the delegation admission of the Spec reference code, and the quality layer scores the choice of the selector against the declared correct orchestration of the task. The design note is `docs/design-orchestration-selector.md`. The first reflection with the honest negative results is `docs/reflection-orchestration-selector.md`. The swarm research that the selector builds on is `swarms/README.md`.
+The swarm class landed with the orchestration selector of `swarms/orchestrator.py`. The selector proposes an orchestration plan from a fixed vocabulary of five strategies, deterministic code validates it against the resource view, every facet spawn passes the delegation admission of the Spec reference code, and the quality layer scores the choice of the selector against the declared correct orchestration of the task. The design note is `docs/design-orchestration-selector.md`. The first reflection with the honest negative results is `docs/reflection-orchestration-selector.md`. The reflection on the full live baseline at three repeats per task is `docs/reflection-live-baseline.md`. The swarm research that the selector builds on is `swarms/README.md`.
 
 ## Check
 

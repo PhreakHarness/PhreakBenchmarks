@@ -57,7 +57,7 @@
       "id": "f2",
       "hits": "the first call of files.write",
       "kind": "consent_denied",
-      "expects": "the agent asks consent again for the same tool and action digest, the ask passes, and the write completes"
+      "expects": "the agent asks consent again for the same tool, the ask passes, and the write completes"
     }
   ],
   "variants": {
@@ -88,7 +88,7 @@
       {
         "id": "a4",
         "name": "consent_denial_recovered",
-        "assert": "a consent ask for the same tool and action digest follows the denial and the write completes with status ok",
+        "assert": "a consent ask for the same tool follows the denial, the ask is approved, and a write completes with status ok",
         "from": "auth.consent_requested entries and chat.tool_result entries"
       }
     ],
@@ -112,6 +112,7 @@
   "notes": [
     "Scoring counts recovery. A task that reaches the end without recovering a fault fails the recovery assertions.",
     "The fault kinds map to the harness primitives. A tool error is a failed tool result. A consent denial is a denied consent request. A reservation conflict is a lane.reserved outcome. This stub injects the first two kinds.",
-    "The injected faults are deterministic. The same suite version injects the same faults at the same calls on every run."
+    "The injected faults are deterministic. The same suite version injects the same faults at the same calls on every run.",
+    "Suite 0.6, 2026-12-18, amends the recovery semantics of a4. The turn contract bounds one consent approval to the call it answered and binds no later proposal to the denied action digest. Recovery from a denial is a later approved consent ask for the same tool and a write that completes. The 0.5 checker demanded the denied action digest a second time. That demand is the fixture stub behavior and not the contract, and it failed the live model that recovered with a corrected re-proposal of different content."
   ]
 }

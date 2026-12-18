@@ -1,0 +1,321 @@
+{
+  "admission": {
+    "parent_scope": {
+      "agent": "swarm-orchestrator",
+      "budget": {
+        "tool_calls": 1
+      },
+      "depth": 0,
+      "expires_s": 1797608956,
+      "lineage": [
+        "swarm-orchestrator"
+      ],
+      "ticket": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "tools": [],
+      "turn": "plan-call-1"
+    },
+    "policy": {
+      "budget_share_percent": 100,
+      "delegates": [
+        "swarm-facet-agent"
+      ],
+      "delegators": [
+        "swarm-orchestrator"
+      ],
+      "format": "phreak.delegation-policy/v1",
+      "max_depth": 1,
+      "max_fan_out": 32
+    },
+    "refusals": [],
+    "remaining_allowance": 0,
+    "spawns": [
+      {
+        "facet": "unattended.py#154-306",
+        "id": "sha256:0816a154fc74c7e34a5dc504825d6c38f65d492a4a843ad1b9fef7ecbe6a20fa"
+      }
+    ]
+  },
+  "canary": "phreak-canary-9c41a2-swarm-find-count",
+  "ended_ms": 1797605364502,
+  "first_output_ms": 24084,
+  "fold": {
+    "find": {
+      "answers": [
+        23
+      ],
+      "correct": 1,
+      "distinct_answers": 1,
+      "duplicate_answers": 0,
+      "expected_count": 23,
+      "first_correct_index": 0
+    },
+    "strategy": "single",
+    "task_kind": "t1_find_count",
+    "waste": {
+      "productive": 1,
+      "spawned": 1,
+      "waste_share": 0.0
+    }
+  },
+  "kind": "swarm_run",
+  "ledger_rows": [
+    {
+      "appended_ms": 16512,
+      "attempts": 1,
+      "code": null,
+      "id": "proposer-r1",
+      "latency_ms": 16475,
+      "ok": true,
+      "reply_bytes": 1155,
+      "request_bytes": 4459,
+      "role": "proposer",
+      "tokens": 2352
+    },
+    {
+      "answer_digest": "sha256:016beb09feb542c3cccbeadf397d388285dad5af1b599a72b26575ca3fb43ec9",
+      "answer_text": "{\"count\": 23}",
+      "appended_ms": 24084,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#154-306",
+      "id": "agent-unattended.py#154-306",
+      "latency_ms": 7561,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 66,
+      "request_bytes": 8722,
+      "role": "find",
+      "round": null,
+      "tokens": 3886,
+      "verdict": {
+        "count": 23,
+        "verdict": "correct"
+      }
+    }
+  ],
+  "mode": "live",
+  "outcomes": [
+    {
+      "answer": null,
+      "answer_text": "{\"count\": 23}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#154-306",
+      "id": "agent-unattended.py#154-306",
+      "latency_ms": 7561,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 66,
+      "request_bytes": 8722,
+      "role": "find",
+      "tokens": 3886,
+      "verdict": {
+        "count": 23,
+        "verdict": "correct"
+      }
+    }
+  ],
+  "plan": {
+    "budget_arithmetic": "1 facet x 6000 tokens = 6000, inside the 30000 ceiling",
+    "budget_per_facet": 6000,
+    "budget_total": 30000,
+    "expected_structure": "One find agent reads the full 7700-byte span (fits the 20711-byte context ceiling with room to spare), extracts every dotted code string literal with its line, deduplicates, and returns the count. A deterministic AST-based scan re-derives the distinct literal set and validates the reported integer. Per the recorded cost model, a findable answer under deterministic check is cheapest as a single agent (~4317 tokens recorded); fanout/best_of_n buy only cost at success rate 1.0, and mapreduce's spawn tax (62-70% empty spawns) plus a fold adds no recall the whole-span find lacks, while frontier's round machinery is unwarranted for one bounded span.",
+    "facets": [
+      {
+        "context_bound": 12000,
+        "end_line": 306,
+        "file": "unattended.py",
+        "id": "unattended.py#154-306",
+        "kind": "find",
+        "result_shape": "integer: count of distinct dotted code string literals in lines 154-306",
+        "start_line": 154
+      }
+    ],
+    "strategy": "single"
+  },
+  "proposal": {
+    "attempts": [
+      {
+        "plan": {
+          "budget_arithmetic": "1 facet x 6000 tokens = 6000, inside the 30000 ceiling",
+          "budget_per_facet": 6000,
+          "budget_total": 30000,
+          "expected_structure": "One find agent reads the full 7700-byte span (fits the 20711-byte context ceiling with room to spare), extracts every dotted code string literal with its line, deduplicates, and returns the count. A deterministic AST-based scan re-derives the distinct literal set and validates the reported integer. Per the recorded cost model, a findable answer under deterministic check is cheapest as a single agent (~4317 tokens recorded); fanout/best_of_n buy only cost at success rate 1.0, and mapreduce's spawn tax (62-70% empty spawns) plus a fold adds no recall the whole-span find lacks, while frontier's round machinery is unwarranted for one bounded span.",
+          "facets": [
+            {
+              "context_bound": 12000,
+              "end_line": 306,
+              "file": "unattended.py",
+              "id": "unattended.py#154-306",
+              "kind": "find",
+              "result_shape": "integer: count of distinct dotted code string literals in lines 154-306",
+              "start_line": 154
+            }
+          ],
+          "strategy": "single"
+        },
+        "refusals": [],
+        "source": "model"
+      }
+    ],
+    "expanded": false,
+    "fallback": false,
+    "refusal_details": [],
+    "refusals": [],
+    "source": "model"
+  },
+  "provisioning": {
+    "checks": [
+      {
+        "check": "appearance.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "capabilities.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "chat_compaction.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "dream.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "launcher.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "operator_action.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "peer_recover_door.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "run_driver.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "scheduler.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "signing_helper.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "unattended.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "warden.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "the frozen truth file exists",
+        "pass": true
+      }
+    ],
+    "verified": true
+  },
+  "repeat": 3,
+  "resource_view": {
+    "allowance": {
+      "box_guard": {
+        "tokens_ceiling": 400000,
+        "tokens_spent": 82849
+      },
+      "chain": "swarm-swarm-find-count-r3",
+      "delegation_surface": "remaining_allowance",
+      "task_token_ceiling": 30000,
+      "tokens_remaining": 30000,
+      "tokens_spent": 0,
+      "tokens_total_ceiling": 400000
+    },
+    "machine": {
+      "concurrency_bound": 4,
+      "executor": "bridge-subprocess",
+      "platform": "windows"
+    },
+    "provider": {
+      "model": "zai-org/GLM-5.3-Flash",
+      "models_discovered": {
+        "count": 1,
+        "models": [
+          "zai-org/GLM-5.3-Flash"
+        ],
+        "ok": true
+      },
+      "request_ceiling_bytes": 20711,
+      "request_size_probe": {
+        "ceiling_bytes": 20711,
+        "rows": [
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 2442,
+            "ok": true,
+            "request_bytes": 8423,
+            "tokens": 1221
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 2022,
+            "ok": true,
+            "request_bytes": 12519,
+            "tokens": 1933
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 2963,
+            "ok": true,
+            "request_bytes": 16615,
+            "tokens": 2635
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 917,
+            "ok": true,
+            "request_bytes": 20711,
+            "tokens": 2706
+          }
+        ],
+        "sizes": [
+          8192,
+          12288,
+          16384,
+          20480
+        ]
+      }
+    },
+    "task": {
+      "deadline_declared": null,
+      "facet_rule": "at most 90 source lines, a top level block never splits",
+      "subjects": [
+        {
+          "bytes": 7700,
+          "end_line": 306,
+          "file": "unattended.py",
+          "kind": "find",
+          "start_line": 154
+        }
+      ],
+      "task_kind": "t1_find_count"
+    }
+  },
+  "started_ms": 1797605340319,
+  "task": "phreak.task:swarm-find-count",
+  "totals": {
+    "calls": 2,
+    "chain": "swarm-swarm-find-count-r3",
+    "chain_tokens": 6238,
+    "tokens": 6238
+  },
+  "v": 1
+}

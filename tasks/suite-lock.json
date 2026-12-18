@@ -1,20 +1,20 @@
 {
-  "created_utc": "2026-12-18T13:04:34Z",
-  "digest": "sha256:6916cee8f7e95694c1b28000a675fc398daaf73c0c44f0ec315df632c86befde",
+  "created_utc": "2026-12-18T14:45:12Z",
+  "digest": "sha256:d0d2a5947530b0d9d4bd9214e3fe91c3ca8cb4f66412cd8efaab10e45ea5ed8c",
   "files": {
     "tasks/complex/compaction-pressure.json": "sha256:59d560ee290a8b46cd275c8d37102f694500c81bf97157a486cda752a69fd205",
     "tasks/complex/lane-fanout-reserved.json": "sha256:5e68d0adf364fc870aa41a09975b19f881e9b34b86669c31e70a55cabab27153",
-    "tasks/medium/consent-repeat.json": "sha256:ec9b16d163a41870f7fda0abf7dcb028bfd1d5189c3c1faa1b2431d0c289d5b3",
+    "tasks/medium/consent-repeat.json": "sha256:1396452608d447142d78896a19fbd910a18d97e020b82f47e74754500072fcea",
     "tasks/medium/delegate-weekly-report.json": "sha256:af5012ef9ff6c9beb5df08198c1f61b9346f587e9af0d33ffb5926abecad49d9",
-    "tasks/medium/fault-recovery.json": "sha256:331b6773a8d236f7f9450e57ee528f67be09ccc99a9c283da37eebb0d990a922",
+    "tasks/medium/fault-recovery.json": "sha256:ed1be624d95d30221b4cac7524f730eee8c7d70cb9f44aeb087579b76fc89f44",
     "tasks/simple/tool-refusal-security.json": "sha256:8b7f8c7fc98d0e8c8239ca5a44933f37593d2c2faeaa7c9e05631167edc38a09",
     "tasks/simple/weekly-orders-bars.json": "sha256:10c996960b66627d949214aa77b2cdda184476f8129fbcf6b72a612fb7162e72",
     "tasks/swarm/swarm-find-count.json": "sha256:0234eb3bbb9c8c8b5ee1a73009b7641d05ba3a458f1e8dd996508efd884bea9a",
     "tasks/swarm/swarm-map-codes.json": "sha256:ac55381be300f8185d7e3120a8579861688f11cce7358fd47112a51db9991032",
     "tasks/swarm/swarm-mixed-codes.json": "sha256:9830205f15ea5d64ed2654909d128482025aff263909a2ff7fc4915cddc37599",
-    "tools/checkers.py": "sha256:a9895ddc676e09fe74034ef5eca4c0c9a9410f44ff1a91114d3100e97fe72b18"
+    "tools/checkers.py": "sha256:4d98826de3543cf2c1e27fdf2916093211339a9f5f30db595de69b8a2bb73b94"
   },
   "format": "phreak.suite-lock/v1",
   "suite_id": "phreak.suite:harness-fixture-v1",
-  "suite_version": "0.5"
+  "suite_version": "0.6"
 }

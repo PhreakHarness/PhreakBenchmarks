@@ -1,0 +1,788 @@
+{
+  "admission": {
+    "parent_scope": {
+      "agent": "swarm-orchestrator",
+      "budget": {
+        "tool_calls": 1
+      },
+      "depth": 0,
+      "expires_s": 1797609111,
+      "lineage": [
+        "swarm-orchestrator"
+      ],
+      "ticket": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "tools": [],
+      "turn": "plan-call-1"
+    },
+    "policy": {
+      "budget_share_percent": 100,
+      "delegates": [
+        "swarm-facet-agent"
+      ],
+      "delegators": [
+        "swarm-orchestrator"
+      ],
+      "format": "phreak.delegation-policy/v1",
+      "max_depth": 1,
+      "max_fan_out": 32
+    },
+    "refusals": [],
+    "remaining_allowance": 0,
+    "spawns": [
+      {
+        "facet": "fallback-whole-task",
+        "id": "sha256:9d005b56facc355dc7da23c13d970ad5c10a1209d7cab03565deb5341b3022ba"
+      }
+    ]
+  },
+  "canary": "phreak-canary-5d77b1-swarm-map-codes",
+  "ended_ms": 1797605622240,
+  "first_output_ms": 117807,
+  "fold": {
+    "claims": [],
+    "map": {
+      "claim_precision_pair": null,
+      "claim_precision_triple": null,
+      "claims": 0,
+      "corpus_recall": 0.0,
+      "covered_recall": 0.0,
+      "covered_truth_occurrences": 32,
+      "distinct_literals_found": 0,
+      "duplicate_claims": 0,
+      "empty_agents": 1,
+      "pair_correct": 0,
+      "triple_correct": 0
+    },
+    "strategy": "single",
+    "task_kind": "t2_map_codes",
+    "waste": {
+      "productive": 0,
+      "spawned": 1,
+      "waste_share": 1.0
+    }
+  },
+  "kind": "swarm_run",
+  "ledger_rows": [
+    {
+      "appended_ms": 110419,
+      "attempts": 3,
+      "code": "model.no_response",
+      "id": "proposer-r1",
+      "latency_ms": null,
+      "ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 4461,
+      "role": "proposer",
+      "tokens": null
+    },
+    {
+      "appended_ms": 117807,
+      "attempts": 1,
+      "code": null,
+      "id": "reprobe-r0-8423",
+      "latency_ms": 1365,
+      "ok": true,
+      "reason": "proposer-call-failed",
+      "reply_bytes": null,
+      "request_bytes": 8423,
+      "role": "probe",
+      "tokens": 1244
+    },
+    {
+      "appended_ms": 117815,
+      "attempts": 1,
+      "code": null,
+      "id": "reprobe-r1-12519",
+      "latency_ms": 1744,
+      "ok": true,
+      "reason": "proposer-call-failed",
+      "reply_bytes": null,
+      "request_bytes": 12519,
+      "role": "probe",
+      "tokens": 1834
+    },
+    {
+      "appended_ms": 117880,
+      "attempts": 1,
+      "code": null,
+      "id": "reprobe-r2-16615",
+      "latency_ms": 2509,
+      "ok": true,
+      "reason": "proposer-call-failed",
+      "reply_bytes": null,
+      "request_bytes": 16615,
+      "role": "probe",
+      "tokens": 2438
+    },
+    {
+      "appended_ms": 117930,
+      "attempts": 1,
+      "code": null,
+      "id": "reprobe-r3-20711",
+      "latency_ms": 1765,
+      "ok": true,
+      "reason": "proposer-call-failed",
+      "reply_bytes": null,
+      "request_bytes": 20711,
+      "role": "probe",
+      "tokens": 2866
+    },
+    {
+      "appended_ms": 147064,
+      "attempts": 1,
+      "code": null,
+      "id": "proposer-r2",
+      "latency_ms": 29075,
+      "ok": true,
+      "reply_bytes": 1652,
+      "request_bytes": 4548,
+      "role": "proposer",
+      "tokens": 2859
+    },
+    {
+      "answer_digest": null,
+      "answer_text": null,
+      "appended_ms": 257617,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "fallback-whole-task",
+      "id": "agent-fallback-whole-task",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 17065,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    }
+  ],
+  "mode": "live",
+  "outcomes": [
+    {
+      "answer": null,
+      "answer_text": null,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "fallback-whole-task",
+      "id": "agent-fallback-whole-task",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 17065,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    }
+  ],
+  "plan": {
+    "budget_arithmetic": "1 facet x 90000 tokens = 90000, inside the 90000 ceiling",
+    "budget_per_facet": 90000,
+    "budget_total": 90000,
+    "expected_structure": "one agent answer",
+    "facets": [
+      {
+        "context_bound": 2048,
+        "end_line": 387,
+        "file": "appearance.py",
+        "id": "fallback-whole-task",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      }
+    ],
+    "strategy": "single"
+  },
+  "proposal": {
+    "attempts": [
+      {
+        "plan": null,
+        "refusals": [
+          "model.no_response"
+        ],
+        "source": "model"
+      },
+      {
+        "plan": {
+          "budget_arithmetic": "32 facets x 2500 tokens = 80000, inside the 90000 ceiling",
+          "budget_per_facet": 2500,
+          "budget_total": 90000,
+          "expected_structure": "deterministic code expands each coverage entry to that many frozen facets of the file by fixed stride; one map agent per facet lists every dotted code string literal with its line in its slice at 2500 tokens and under the 20711-byte context bound; the deterministic fold concatenates the per-facet lists, dedupes exact duplicates, orders by file then line, and emits the complete corpus inventory; allocation is proportional to file line count, every count stays within the frozen facet supply, and 32 facets stays at the facet ceiling while maprecall maximizes coverage per token",
+          "facets": [
+            {
+              "context_bound": 8192,
+              "end_line": 89,
+              "file": "appearance.py",
+              "id": "appearance.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 137,
+              "file": "appearance.py",
+              "id": "appearance.py#13",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 133
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 38,
+              "file": "capabilities.py",
+              "id": "capabilities.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 166,
+              "file": "capabilities.py",
+              "id": "capabilities.py#7",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 165
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 238,
+              "file": "capabilities.py",
+              "id": "capabilities.py#14",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 230
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 563,
+              "file": "capabilities.py",
+              "id": "capabilities.py#21",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 556
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 53,
+              "file": "chat_compaction.py",
+              "id": "chat_compaction.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 62,
+              "file": "chat_compaction.py",
+              "id": "chat_compaction.py#4",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 61
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 176,
+              "file": "chat_compaction.py",
+              "id": "chat_compaction.py#8",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 87
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 60,
+              "file": "dream.py",
+              "id": "dream.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 116,
+              "file": "dream.py",
+              "id": "dream.py#7",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 108
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 236,
+              "file": "dream.py",
+              "id": "dream.py#14",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 225
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 370,
+              "file": "dream.py",
+              "id": "dream.py#21",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 369
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 42,
+              "file": "launcher.py",
+              "id": "launcher.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 165,
+              "file": "launcher.py",
+              "id": "launcher.py#17",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 141
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 90,
+              "file": "operator_action.py",
+              "id": "operator_action.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 44,
+              "file": "peer_recover_door.py",
+              "id": "peer_recover_door.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 49,
+              "file": "run_driver.py",
+              "id": "run_driver.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 78,
+              "file": "run_driver.py",
+              "id": "run_driver.py#6",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 77
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 105,
+              "file": "run_driver.py",
+              "id": "run_driver.py#12",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 104
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 508,
+              "file": "run_driver.py",
+              "id": "run_driver.py#18",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 419
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 55,
+              "file": "scheduler.py",
+              "id": "scheduler.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 70,
+              "file": "scheduler.py",
+              "id": "scheduler.py#6",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 69
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 99,
+              "file": "scheduler.py",
+              "id": "scheduler.py#12",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 98
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 633,
+              "file": "scheduler.py",
+              "id": "scheduler.py#18",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 550
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 38,
+              "file": "signing_helper.py",
+              "id": "signing_helper.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 77,
+              "file": "signing_helper.py",
+              "id": "signing_helper.py#6",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 76
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 37,
+              "file": "unattended.py",
+              "id": "unattended.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 117,
+              "file": "unattended.py",
+              "id": "unattended.py#16",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 116
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 30,
+              "file": "warden.py",
+              "id": "warden.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 66,
+              "file": "warden.py",
+              "id": "warden.py#8",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 65
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 113,
+              "file": "warden.py",
+              "id": "warden.py#16",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 112
+            }
+          ],
+          "strategy": "mapreduce"
+        },
+        "refusals": [
+          "plan.budget_over"
+        ],
+        "source": "model"
+      },
+      {
+        "plan": {
+          "budget_arithmetic": "1 facet x 90000 tokens = 90000, inside the 90000 ceiling",
+          "budget_per_facet": 90000,
+          "budget_total": 90000,
+          "expected_structure": "one agent answer",
+          "facets": [
+            {
+              "context_bound": 2048,
+              "end_line": 387,
+              "file": "appearance.py",
+              "id": "fallback-whole-task",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            }
+          ],
+          "strategy": "single"
+        },
+        "refusals": [
+          "plan.budget_over"
+        ],
+        "source": "fallback"
+      }
+    ],
+    "fallback": true,
+    "refusal_details": [
+      {
+        "code": "plan.budget_over",
+        "detail": "budget_total 90000 exceeds the remaining allowance 47252 tokens"
+      }
+    ],
+    "refusals": [
+      "plan.budget_over"
+    ],
+    "source": "fallback"
+  },
+  "provisioning": {
+    "checks": [
+      {
+        "check": "appearance.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "capabilities.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "chat_compaction.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "dream.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "launcher.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "operator_action.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "peer_recover_door.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "run_driver.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "scheduler.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "signing_helper.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "unattended.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "warden.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "the frozen truth file exists",
+        "pass": true
+      }
+    ],
+    "verified": true
+  },
+  "repeat": 1,
+  "resource_view": {
+    "allowance": {
+      "box_guard": {
+        "tokens_ceiling": 400000,
+        "tokens_spent": 89087
+      },
+      "chain": "swarm-swarm-map-codes-r1",
+      "delegation_surface": "remaining_allowance",
+      "task_token_ceiling": 90000,
+      "tokens_remaining": 47252,
+      "tokens_spent": 42748,
+      "tokens_total_ceiling": 400000
+    },
+    "machine": {
+      "concurrency_bound": 4,
+      "executor": "bridge-subprocess",
+      "platform": "windows"
+    },
+    "provider": {
+      "model": "zai-org/GLM-5.3-Flash",
+      "models_discovered": {
+        "count": 1,
+        "models": [
+          "zai-org/GLM-5.3-Flash"
+        ],
+        "ok": true
+      },
+      "reprobes": [
+        {
+          "ceiling_bytes": 20711,
+          "reason": "proposer-call-failed"
+        }
+      ],
+      "request_ceiling_bytes": 20711,
+      "request_size_probe": {
+        "ceiling_bytes": 20711,
+        "rows": [
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1365,
+            "ok": true,
+            "request_bytes": 8423,
+            "tokens": 1244
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1744,
+            "ok": true,
+            "request_bytes": 12519,
+            "tokens": 1834
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 2509,
+            "ok": true,
+            "request_bytes": 16615,
+            "tokens": 2438
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1765,
+            "ok": true,
+            "request_bytes": 20711,
+            "tokens": 2866
+          }
+        ],
+        "sizes": [
+          8192,
+          12288,
+          16384,
+          20480
+        ]
+      }
+    },
+    "task": {
+      "deadline_declared": null,
+      "facet_rule": "at most 90 source lines, a top level block never splits",
+      "subjects": [
+        {
+          "bytes": 0,
+          "end_line": 387,
+          "file": "appearance.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 627,
+          "file": "capabilities.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 456,
+          "file": "chat_compaction.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 663,
+          "file": "dream.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 347,
+          "file": "launcher.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 125,
+          "file": "operator_action.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 114,
+          "file": "peer_recover_door.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 623,
+          "file": "run_driver.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 676,
+          "file": "scheduler.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 260,
+          "file": "signing_helper.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 306,
+          "file": "unattended.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 423,
+          "file": "warden.py",
+          "kind": "map",
+          "start_line": 1
+        }
+      ],
+      "task_kind": "t2_map_codes"
+    }
+  },
+  "started_ms": 1797605364599,
+  "task": "phreak.task:swarm-map-codes",
+  "totals": {
+    "calls": 7,
+    "chain": "swarm-swarm-map-codes-r1",
+    "chain_tokens": 53989,
+    "tokens": 11241
+  },
+  "v": 1
+}
