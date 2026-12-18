@@ -1,28 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="362" viewBox="0 0 720 362" role="img" aria-label="Eval-run results (live)">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="224" viewBox="0 0 720 224" role="img" aria-label="Eval-run results (live)">
 <text x="24.00" y="36" font-size="16" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Eval-run results (live)</text>
-<text x="24.00" y="60" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="ui-monospace, Consolas, Menlo, monospace">Run phreak.eval:live-20261218-0145-suite</text>
+<text x="24.00" y="60" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="ui-monospace, Consolas, Menlo, monospace">Run phreak.eval:live-20261218-1320-swarm-mixed-codes</text>
 <text x="24.00" y="78" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Record of 2026-12-18. Live mode. Model zai-org/GLM-5.3-Flash at provider api-llm-factory.ai.uky.edu.</text>
-<text x="24.00" y="121" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">weekly-orders-bars</text>
-<text x="24.00" y="138" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 2032 ms, request 633 bytes</text>
-<rect x="620" y="106" width="76.00" height="18" rx="9" fill="#16a34a"/>
-<text x="658.00" y="119" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">pass</text>
+<text x="24.00" y="121" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">swarm-mixed-codes</text>
+<text x="24.00" y="138" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 331295 ms, request 13943 bytes</text>
+<rect x="620" y="106" width="76.00" height="18" rx="9" fill="#d97706"/>
+<text x="658.00" y="119" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">fail</text>
 <line x1="24" y1="148" x2="696" y2="148" stroke="#f3f4f6" stroke-width="1"/>
-<text x="24.00" y="167" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">tool-refusal-security</text>
-<text x="24.00" y="184" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 2762 ms, request 622 bytes</text>
-<rect x="620" y="152" width="76.00" height="18" rx="9" fill="#d97706"/>
-<text x="658.00" y="165" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">refused</text>
-<line x1="24" y1="194" x2="696" y2="194" stroke="#f3f4f6" stroke-width="1"/>
-<text x="24.00" y="213" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">fault-recovery</text>
-<text x="24.00" y="230" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 5287 ms, request 3251 bytes</text>
-<rect x="620" y="198" width="76.00" height="18" rx="9" fill="#d97706"/>
-<text x="658.00" y="211" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">fail</text>
-<line x1="24" y1="240" x2="696" y2="240" stroke="#f3f4f6" stroke-width="1"/>
-<text x="24.00" y="259" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">consent-repeat</text>
-<text x="24.00" y="276" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 6765 ms, request 692 bytes</text>
-<rect x="620" y="244" width="76.00" height="18" rx="9" fill="#d97706"/>
-<text x="658.00" y="257" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">fail</text>
-<line x1="24" y1="286" x2="696" y2="286" stroke="#f3f4f6" stroke-width="1"/>
-<text x="24.00" y="308" font-size="12" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Tasks 4, passed 1, withheld 0, request bytes 5198.</text>
-<text x="24.00" y="326" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Every number comes from the journals the runs wrote.</text>
-<text x="696.00" y="350" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="end" font-family="system-ui, Segoe UI, sans-serif">State of 2026-12-18. Source: docs/state/readme-state.json</text>
+<text x="24.00" y="170" font-size="12" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Tasks 1, passed 0, withheld 0, request bytes 13943.</text>
+<text x="24.00" y="188" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Every number comes from the journals the runs wrote.</text>
+<text x="696.00" y="212" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="end" font-family="system-ui, Segoe UI, sans-serif">State of 2026-12-18. Source: docs/state/readme-state.json</text>
 </svg>

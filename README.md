@@ -101,6 +101,11 @@ A change to the harness is a candidate. Examples are a compaction rule, a delega
 | First eval-run record, one fixture task | Yes | Yes | Yes | No |
 | Full suite run, seven tasks | Yes | Yes | Yes | No |
 | Live mode through the harness model client | Yes | Yes | Yes | Yes |
+| Swarm task class with three tasks | Yes | Yes | Yes | Yes |
+| Orchestration selector MVP, propose, validate, execute | Yes | Yes | Yes | Yes |
+| Remaining allowance query on the delegation surface | Yes | Yes | Yes | No |
+
+The swarm class landed with the orchestration selector of `swarms/orchestrator.py`. The selector proposes an orchestration plan from a fixed vocabulary of five strategies, deterministic code validates it against the resource view, every facet spawn passes the delegation admission of the Spec reference code, and the quality layer scores the choice of the selector against the declared correct orchestration of the task. The design note is `docs/design-orchestration-selector.md`. The first reflection with the honest negative results is `docs/reflection-orchestration-selector.md`. The swarm research that the selector builds on is `swarms/README.md`.
 
 ## Check
 

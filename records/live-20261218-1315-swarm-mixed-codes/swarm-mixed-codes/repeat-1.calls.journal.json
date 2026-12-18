@@ -1,0 +1,3 @@
+{"appended_ms": 9405, "attempts": 1, "code": null, "id": "proposer-r1", "latency_ms": 9288, "ok": true, "reply_bytes": 853, "request_bytes": 2278, "role": "proposer", "tokens": 2638}
+{"appended_ms": 17772, "attempts": 1, "code": null, "id": "proposer-r2", "latency_ms": 8353, "ok": true, "reply_bytes": 695, "request_bytes": 2434, "role": "proposer", "tokens": 2417}
+{"answer_digest": null, "answer_text": null, "appended_ms": 128989, "attempts": 3, "code": "model.no_response", "facet": "fallback-whole-task", "id": "agent-fallback-whole-task", "latency_ms": null, "ok": false, "parse_ok": false, "reply_bytes": 0, "request_bytes": 8914, "role": "map", "round": null, "tokens": null, "verdict": {"verdict": "unparsed"}}

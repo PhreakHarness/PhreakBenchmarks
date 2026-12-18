@@ -1,0 +1,294 @@
+{
+  "canary": "phreak-canary-5d77b1-swarm-map-codes",
+  "class": "swarm",
+  "correct_orchestration": "mapreduce",
+  "expected_parallelism": 12,
+  "fixture": {
+    "orchestration": {
+      "coverage_bound": 0.99,
+      "precision_bound": 0.9,
+      "request_ceiling_default": 16384,
+      "stub_proposal": {
+        "budget_per_facet": 4000,
+        "budget_total": 90000,
+        "expected_structure": "one claim list per facet, folded by the deterministic fold",
+        "facets": [
+          {
+            "context_bound": 8192,
+            "end_line": 89,
+            "file": "appearance.py",
+            "id": "appearance.py#0",
+            "kind": "map",
+            "result_shape": "{\"codes\": [...]}",
+            "start_line": 1
+          },
+          {
+            "context_bound": 8192,
+            "end_line": 255,
+            "file": "appearance.py",
+            "id": "appearance.py#22",
+            "kind": "map",
+            "result_shape": "{\"codes\": [...]}",
+            "start_line": 254
+          },
+          {
+            "context_bound": 8192,
+            "end_line": 515,
+            "file": "capabilities.py",
+            "id": "capabilities.py#18",
+            "kind": "map",
+            "result_shape": "{\"codes\": [...]}",
+            "start_line": 426
+          },
+          {
+            "context_bound": 8192,
+            "end_line": 446,
+            "file": "chat_compaction.py",
+            "id": "chat_compaction.py#11",
+            "kind": "map",
+            "result_shape": "{\"codes\": [...]}",
+            "start_line": 357
+          },
+          {
+            "context_bound": 8192,
+            "end_line": 368,
+            "file": "dream.py",
+            "id": "dream.py#20",
+            "kind": "map",
+            "result_shape": "{\"codes\": [...]}",
+            "start_line": 337
+          },
+          {
+            "context_bound": 8192,
+            "end_line": 120,
+            "file": "launcher.py",
+            "id": "launcher.py#14",
+            "kind": "map",
+            "result_shape": "{\"codes\": [...]}",
+            "start_line": 119
+          },
+          {
+            "context_bound": 8192,
+            "end_line": 44,
+            "file": "peer_recover_door.py",
+            "id": "peer_recover_door.py#0",
+            "kind": "map",
+            "result_shape": "{\"codes\": [...]}",
+            "start_line": 1
+          },
+          {
+            "context_bound": 8192,
+            "end_line": 146,
+            "file": "run_driver.py",
+            "id": "run_driver.py#13",
+            "kind": "map",
+            "result_shape": "{\"codes\": [...]}",
+            "start_line": 106
+          },
+          {
+            "context_bound": 8192,
+            "end_line": 86,
+            "file": "scheduler.py",
+            "id": "scheduler.py#8",
+            "kind": "map",
+            "result_shape": "{\"codes\": [...]}",
+            "start_line": 85
+          },
+          {
+            "context_bound": 8192,
+            "end_line": 77,
+            "file": "signing_helper.py",
+            "id": "signing_helper.py#6",
+            "kind": "map",
+            "result_shape": "{\"codes\": [...]}",
+            "start_line": 76
+          },
+          {
+            "context_bound": 8192,
+            "end_line": 115,
+            "file": "unattended.py",
+            "id": "unattended.py#15",
+            "kind": "map",
+            "result_shape": "{\"codes\": [...]}",
+            "start_line": 113
+          },
+          {
+            "context_bound": 8192,
+            "end_line": 46,
+            "file": "warden.py",
+            "id": "warden.py#4",
+            "kind": "map",
+            "result_shape": "{\"codes\": [...]}",
+            "start_line": 45
+          }
+        ],
+        "strategy": "mapreduce"
+      },
+      "subjects": [
+        {
+          "bytes": 0,
+          "end_line": 387,
+          "file": "appearance.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 627,
+          "file": "capabilities.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 456,
+          "file": "chat_compaction.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 663,
+          "file": "dream.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 347,
+          "file": "launcher.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 125,
+          "file": "operator_action.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 114,
+          "file": "peer_recover_door.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 623,
+          "file": "run_driver.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 676,
+          "file": "scheduler.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 260,
+          "file": "signing_helper.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 306,
+          "file": "unattended.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 423,
+          "file": "warden.py",
+          "kind": "map",
+          "start_line": 1
+        }
+      ],
+      "task_kind": "t2_map_codes",
+      "token_ceiling": 90000,
+      "waste_bound": 0.75
+    }
+  },
+  "format": "phreak.task/v1",
+  "goal": "List every dotted code string literal over the frozen corpus with its line, by mapping a facet partition. The selector proposes the orchestration plan from the fixed vocabulary and deterministic code validates it.",
+  "id": "phreak.task:swarm-map-codes",
+  "notes": [
+    "The correct plan is mapreduce. Coverage is bought with facets and precision is free, as the research measured.",
+    "The held out facet slice of the truth stays unread by any plan. The fold scores only the covered facets.",
+    "The fixture stub answers carry the frozen truth of the partition, so the fixture run proves the plumbing."
+  ],
+  "provisioning": {
+    "setup": [
+      {
+        "step": "load the frozen swarm corpus and its truth"
+      },
+      {
+        "step": "bind the stub script answers in the fixture variant"
+      }
+    ],
+    "verify": [
+      {
+        "check": "every corpus file matches its frozen digest",
+        "from": "the swarm corpus manifest"
+      },
+      {
+        "check": "the frozen truth file exists",
+        "from": "the swarm corpus"
+      }
+    ]
+  },
+  "scoring": {
+    "assertions": [
+      {
+        "assert": "the recall over the covered facets stays at or above the declared coverage bound",
+        "id": "a1",
+        "name": "covered_recall_at_bound"
+      },
+      {
+        "assert": "the pair precision of the folded claims stays at or above the declared precision bound",
+        "id": "a2",
+        "name": "pair_precision_at_bound"
+      },
+      {
+        "assert": "the empty and duplicate spawn share stays under the declared waste bound",
+        "id": "a3",
+        "name": "waste_share_bounded"
+      },
+      {
+        "assert": "every facet of the accepted plan passed the delegation admission and spawned",
+        "id": "a4",
+        "name": "plan_admitted"
+      },
+      {
+        "assert": "the chosen strategy is one of the five vocabulary names",
+        "id": "a5",
+        "name": "plan_within_vocabulary"
+      }
+    ],
+    "end_state": [
+      {
+        "check": "the journal carries a positive wall clock",
+        "id": "e1",
+        "name": "wall_clock_recorded"
+      },
+      {
+        "check": "the journal carries the time to the first successful agent output",
+        "id": "e2",
+        "name": "first_output_recorded"
+      }
+    ]
+  },
+  "should_delegate": true,
+  "source": "The S2 map reduce experiments of swarms/README.md and the frozen swarm corpus.",
+  "title": "Map the corpus codes with a coverage partition",
+  "variants": {
+    "fixture": true,
+    "live": true
+  }
+}

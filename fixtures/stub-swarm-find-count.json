@@ -1,0 +1,25 @@
+{
+  "answers": {
+    "unattended.py lines 154-306": {
+      "count": 23
+    }
+  },
+  "model": "fixture-swarm-stub",
+  "proposal": {
+    "budget_per_facet": 30000,
+    "budget_total": 30000,
+    "expected_structure": "one agent answer with one integer count",
+    "facets": [
+      {
+        "context_bound": 12288,
+        "end_line": 306,
+        "file": "unattended.py",
+        "id": "core-find",
+        "kind": "find",
+        "result_shape": "{\"count\": <int>}",
+        "start_line": 154
+      }
+    ],
+    "strategy": "single"
+  }
+}

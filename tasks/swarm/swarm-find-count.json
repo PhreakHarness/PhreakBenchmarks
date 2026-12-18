@@ -1,0 +1,110 @@
+{
+  "canary": "phreak-canary-9c41a2-swarm-find-count",
+  "class": "swarm",
+  "correct_orchestration": "single",
+  "fixture": {
+    "orchestration": {
+      "request_ceiling_default": 16384,
+      "stub_proposal": {
+        "budget_per_facet": 30000,
+        "budget_total": 30000,
+        "expected_structure": "one agent answer with one integer count",
+        "facets": [
+          {
+            "context_bound": 12288,
+            "end_line": 306,
+            "file": "unattended.py",
+            "id": "core-find",
+            "kind": "find",
+            "result_shape": "{\"count\": <int>}",
+            "start_line": 154
+          }
+        ],
+        "strategy": "single"
+      },
+      "subjects": [
+        {
+          "bytes": 7700,
+          "end_line": 306,
+          "file": "unattended.py",
+          "kind": "find",
+          "start_line": 154
+        }
+      ],
+      "task_kind": "t1_find_count",
+      "token_ceiling": 30000,
+      "waste_bound": 0.01
+    }
+  },
+  "format": "phreak.task/v1",
+  "goal": "Report the number of distinct dotted code string literals in unattended.py lines 154 to 306. The selector proposes the orchestration plan from the fixed vocabulary and deterministic code validates it.",
+  "id": "phreak.task:swarm-find-count",
+  "notes": [
+    "The correct plan is single. The swarm research measured per agent success 1.0 on this task class, so fan out is pure waste.",
+    "The fixture stub answers carry the frozen truth, so the fixture run proves the plumbing and never model skill.",
+    "The live variant needs the bridge binary and the provider env file. The key rides the process environment only."
+  ],
+  "provisioning": {
+    "setup": [
+      {
+        "step": "load the frozen swarm corpus and its truth"
+      },
+      {
+        "step": "bind the stub script answers in the fixture variant"
+      }
+    ],
+    "verify": [
+      {
+        "check": "every corpus file matches its frozen digest",
+        "from": "the swarm corpus manifest"
+      },
+      {
+        "check": "the frozen truth file exists",
+        "from": "the swarm corpus"
+      }
+    ]
+  },
+  "scoring": {
+    "assertions": [
+      {
+        "assert": "at least one facet agent answered the frozen distinct count",
+        "id": "a1",
+        "name": "answer_correct"
+      },
+      {
+        "assert": "the empty and duplicate spawn share stays under the declared waste bound",
+        "id": "a2",
+        "name": "waste_share_bounded"
+      },
+      {
+        "assert": "every facet of the accepted plan passed the delegation admission and spawned",
+        "id": "a3",
+        "name": "plan_admitted"
+      },
+      {
+        "assert": "the chosen strategy is one of the five vocabulary names",
+        "id": "a4",
+        "name": "plan_within_vocabulary"
+      }
+    ],
+    "end_state": [
+      {
+        "check": "the journal carries a positive wall clock",
+        "id": "e1",
+        "name": "wall_clock_recorded"
+      },
+      {
+        "check": "the journal carries the time to the first successful agent output",
+        "id": "e2",
+        "name": "first_output_recorded"
+      }
+    ]
+  },
+  "should_delegate": false,
+  "source": "The S1 fan out find experiments of swarms/README.md and the frozen swarm corpus.",
+  "title": "Find one count with the right orchestration",
+  "variants": {
+    "fixture": true,
+    "live": true
+  }
+}

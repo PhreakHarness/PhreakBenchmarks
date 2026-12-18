@@ -1,0 +1,1203 @@
+{
+  "admission": {
+    "parent_scope": {
+      "agent": "swarm-orchestrator",
+      "budget": {
+        "tool_calls": 12
+      },
+      "depth": 0,
+      "expires_s": 1797602674,
+      "lineage": [
+        "swarm-orchestrator"
+      ],
+      "ticket": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "tools": [],
+      "turn": "plan-call-1"
+    },
+    "policy": {
+      "budget_share_percent": 100,
+      "delegates": [
+        "swarm-facet-agent"
+      ],
+      "delegators": [
+        "swarm-orchestrator"
+      ],
+      "format": "phreak.delegation-policy/v1",
+      "max_depth": 1,
+      "max_fan_out": 32
+    },
+    "refusals": [],
+    "remaining_allowance": 0,
+    "spawns": [
+      {
+        "facet": "appearance.py#0",
+        "id": "sha256:3469f66e83a8073160c3170e12c262d83ad8a6aeb941c4622dc7641800afbaa2"
+      },
+      {
+        "facet": "appearance.py#22",
+        "id": "sha256:cfa84bc40e3fb1b74398318ce1a4d062a939ad618afccb26f8cf7b1266fae90f"
+      },
+      {
+        "facet": "capabilities.py#18",
+        "id": "sha256:52dc2fec74778d21a4778387cd6ea6724422a96ec0ea4dfb6b13045bfca0e5f7"
+      },
+      {
+        "facet": "chat_compaction.py#11",
+        "id": "sha256:8155d869117b7ed4587b15edb9d4f93afea28e2e71a06a5270bce2ca12227c2c"
+      },
+      {
+        "facet": "dream.py#20",
+        "id": "sha256:7eccc5b71e41e840abac26cf6db4433546c19967c6a4cfd7416417f8cf1e7dfd"
+      },
+      {
+        "facet": "launcher.py#14",
+        "id": "sha256:3f629bc35564c2044c13fc35f70a6e1363e5b681ca65c29647554381c06bcf6a"
+      },
+      {
+        "facet": "peer_recover_door.py#0",
+        "id": "sha256:32e49b27dedabe977e751f64dda52869798377482251b02497aa4bc20895e0bf"
+      },
+      {
+        "facet": "run_driver.py#13",
+        "id": "sha256:23ea8878b688a75d129a2fbdd5bac183feb9c9c96eea7095f95b796cec1c00c5"
+      },
+      {
+        "facet": "scheduler.py#8",
+        "id": "sha256:01e3f329193b0a3f00a0aa642fc00a600e6ac84a1bb801ce484fec362d5d0422"
+      },
+      {
+        "facet": "signing_helper.py#6",
+        "id": "sha256:4cd4cc14b5e50155a7adb187c611d5b1771efb65fff1ff5b687c549180741140"
+      },
+      {
+        "facet": "unattended.py#15",
+        "id": "sha256:e4ecbc99218d240a4a1ee7262ff749fd55426d4e045ecf0cec749744b40a330c"
+      },
+      {
+        "facet": "warden.py#4",
+        "id": "sha256:25dfbf3e9832a2e43d2ed6b13afcac2b416e31b85be0e48095c66d9d7651b259"
+      }
+    ]
+  },
+  "canary": "phreak-canary-5d77b1-swarm-map-codes",
+  "ended_ms": 1797599074712,
+  "first_output_ms": 24,
+  "fold": {
+    "claims": [
+      {
+        "agent": "agent-capabilities.py#18",
+        "facet": "capabilities.py#18",
+        "file": "capabilities.py",
+        "line_correct": true,
+        "literal": "capability.index_stale",
+        "pair_correct": true,
+        "reported_line": 12
+      },
+      {
+        "agent": "agent-capabilities.py#18",
+        "facet": "capabilities.py#18",
+        "file": "capabilities.py",
+        "line_correct": true,
+        "literal": "capability.index_rollback",
+        "pair_correct": true,
+        "reported_line": 18
+      },
+      {
+        "agent": "agent-chat_compaction.py#11",
+        "facet": "chat_compaction.py#11",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.compaction",
+        "pair_correct": true,
+        "reported_line": 8
+      },
+      {
+        "agent": "agent-chat_compaction.py#11",
+        "facet": "chat_compaction.py#11",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.turn_start",
+        "pair_correct": true,
+        "reported_line": 38
+      },
+      {
+        "agent": "agent-chat_compaction.py#11",
+        "facet": "chat_compaction.py#11",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.tool_proposed",
+        "pair_correct": true,
+        "reported_line": 40
+      },
+      {
+        "agent": "agent-chat_compaction.py#11",
+        "facet": "chat_compaction.py#11",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.user_message",
+        "pair_correct": true,
+        "reported_line": 48
+      },
+      {
+        "agent": "agent-chat_compaction.py#11",
+        "facet": "chat_compaction.py#11",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.assistant_message",
+        "pair_correct": true,
+        "reported_line": 57
+      },
+      {
+        "agent": "agent-chat_compaction.py#11",
+        "facet": "chat_compaction.py#11",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.tool_result",
+        "pair_correct": true,
+        "reported_line": 66
+      },
+      {
+        "agent": "agent-dream.py#20",
+        "facet": "dream.py#20",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "chat.turn_start",
+        "pair_correct": true,
+        "reported_line": 15
+      },
+      {
+        "agent": "agent-dream.py#20",
+        "facet": "dream.py#20",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "chat.tool_proposed",
+        "pair_correct": true,
+        "reported_line": 17
+      },
+      {
+        "agent": "agent-dream.py#20",
+        "facet": "dream.py#20",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "chat.turn_end",
+        "pair_correct": true,
+        "reported_line": 20
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer.pair_not_enrolled",
+        "pair_correct": true,
+        "reported_line": 34
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.not_member",
+        "pair_correct": true,
+        "reported_line": 34
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.presence_refused",
+        "pair_correct": true,
+        "reported_line": 35
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "presence.user_cancelled",
+        "pair_correct": true,
+        "reported_line": 35
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "presence.authentication_failed",
+        "pair_correct": true,
+        "reported_line": 36
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer.presence_unavailable",
+        "pair_correct": true,
+        "reported_line": 37
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.presence_unavailable",
+        "pair_correct": true,
+        "reported_line": 37
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "presence.unavailable",
+        "pair_correct": true,
+        "reported_line": 38
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer.session_live",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.session_live",
+        "pair_correct": true,
+        "reported_line": 41
+      }
+    ],
+    "map": {
+      "claim_precision_pair": 1.0,
+      "claim_precision_triple": 1.0,
+      "claims": 21,
+      "corpus_recall": 0.156,
+      "covered_recall": 1.0,
+      "covered_truth_occurrences": 25,
+      "distinct_literals_found": 19,
+      "duplicate_claims": 4,
+      "empty_agents": 8,
+      "pair_correct": 21,
+      "triple_correct": 21
+    },
+    "strategy": "mapreduce",
+    "task_kind": "t2_map_codes",
+    "waste": {
+      "productive": 4,
+      "spawned": 12,
+      "waste_share": 0.667
+    }
+  },
+  "kind": "swarm_run",
+  "ledger_rows": [
+    {
+      "answer_digest": "sha256:29ab44a75dc3542d0f23cff06f85687f50c69fa9e0721fc48b7a3cd85c6e79d7",
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 24,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#0",
+      "id": "agent-appearance.py#0",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 3868,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:29ab44a75dc3542d0f23cff06f85687f50c69fa9e0721fc48b7a3cd85c6e79d7",
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 25,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#22",
+      "id": "agent-appearance.py#22",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1039,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:fbdfd7c7111f5b7cea29665dcd58bbe6be4d556ee3d5d81afe7a35a382c4fba8",
+      "answer_text": "{\"codes\": [{\"line\": 12, \"literal\": \"capability.index_stale\"}, {\"line\": 18, \"literal\": \"capability.index_rollback\"}, {\"line\": 31, \"literal\": \"capability.index_stale\"}], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 26,
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#18",
+      "id": "agent-capabilities.py#18",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 184,
+      "request_bytes": 5898,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 3,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:8b8f76f71f6a6880fa18141eb8529da80f3421981aad729922df745634d037fb",
+      "answer_text": "{\"codes\": [{\"line\": 8, \"literal\": \"chat.compaction\"}, {\"line\": 18, \"literal\": \"chat.compaction\"}, {\"line\": 38, \"literal\": \"chat.turn_start\"}, {\"line\": 40, \"literal\": \"chat.tool_proposed\"}, {\"line\": 48, \"literal\": \"chat.user_message\"}, {\"line\": 57, \"literal\": \"chat.assistant_message\"}, {\"line\": 66, \"literal\": \"chat.tool_result\"}], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 26,
+      "attempts": 1,
+      "code": null,
+      "facet": "chat_compaction.py#11",
+      "id": "agent-chat_compaction.py#11",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 332,
+      "request_bytes": 5841,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 7,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:c5deeca48d15f1eeeeaf5022c566858692e17f491361dbb39e2d971af636829c",
+      "answer_text": "{\"codes\": [{\"line\": 15, \"literal\": \"chat.turn_start\"}, {\"line\": 17, \"literal\": \"chat.tool_proposed\"}, {\"line\": 20, \"literal\": \"chat.turn_end\"}], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 27,
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py#20",
+      "id": "agent-dream.py#20",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 161,
+      "request_bytes": 2584,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 3,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:29ab44a75dc3542d0f23cff06f85687f50c69fa9e0721fc48b7a3cd85c6e79d7",
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 27,
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#14",
+      "id": "agent-launcher.py#14",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1035,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:31c11ba8b9889d3e1d4a9a172b1b3d594a9c49b5104efb30f01fdd183d1dc3d3",
+      "answer_text": "{\"codes\": [{\"line\": 34, \"literal\": \"peer.pair_not_enrolled\"}, {\"line\": 34, \"literal\": \"peer_recover.not_member\"}, {\"line\": 35, \"literal\": \"peer_recover.presence_refused\"}, {\"line\": 35, \"literal\": \"presence.user_cancelled\"}, {\"line\": 36, \"literal\": \"peer_recover.presence_refused\"}, {\"line\": 36, \"literal\": \"presence.authentication_failed\"}, {\"line\": 37, \"literal\": \"peer.presence_unavailable\"}, {\"line\": 37, \"literal\": \"peer_recover.presence_unavailable\"}, {\"line\": 38, \"literal\": \"peer_recover.presence_unavailable\"}, {\"line\": 38, \"literal\": \"presence.unavailable\"}, {\"line\": 41, \"literal\": \"peer.session_live\"}, {\"line\": 41, \"literal\": \"peer_recover.session_live\"}], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 28,
+      "attempts": 1,
+      "code": null,
+      "facet": "peer_recover_door.py#0",
+      "id": "agent-peer_recover_door.py#0",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 649,
+      "request_bytes": 3264,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 12,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:29ab44a75dc3542d0f23cff06f85687f50c69fa9e0721fc48b7a3cd85c6e79d7",
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 28,
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py#13",
+      "id": "agent-run_driver.py#13",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 2569,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:29ab44a75dc3542d0f23cff06f85687f50c69fa9e0721fc48b7a3cd85c6e79d7",
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 28,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#8",
+      "id": "agent-scheduler.py#8",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1034,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:29ab44a75dc3542d0f23cff06f85687f50c69fa9e0721fc48b7a3cd85c6e79d7",
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 29,
+      "attempts": 1,
+      "code": null,
+      "facet": "signing_helper.py#6",
+      "id": "agent-signing_helper.py#6",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1044,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:29ab44a75dc3542d0f23cff06f85687f50c69fa9e0721fc48b7a3cd85c6e79d7",
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 29,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#15",
+      "id": "agent-unattended.py#15",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1291,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:29ab44a75dc3542d0f23cff06f85687f50c69fa9e0721fc48b7a3cd85c6e79d7",
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 29,
+      "attempts": 1,
+      "code": null,
+      "facet": "warden.py#4",
+      "id": "agent-warden.py#4",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1028,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    }
+  ],
+  "mode": "fixture",
+  "outcomes": [
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#0",
+      "id": "agent-appearance.py#0",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 3868,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#22",
+      "id": "agent-appearance.py#22",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1039,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"line\": 12, \"literal\": \"capability.index_stale\"}, {\"line\": 18, \"literal\": \"capability.index_rollback\"}, {\"line\": 31, \"literal\": \"capability.index_stale\"}], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#18",
+      "id": "agent-capabilities.py#18",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 184,
+      "request_bytes": 5898,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 3,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"line\": 8, \"literal\": \"chat.compaction\"}, {\"line\": 18, \"literal\": \"chat.compaction\"}, {\"line\": 38, \"literal\": \"chat.turn_start\"}, {\"line\": 40, \"literal\": \"chat.tool_proposed\"}, {\"line\": 48, \"literal\": \"chat.user_message\"}, {\"line\": 57, \"literal\": \"chat.assistant_message\"}, {\"line\": 66, \"literal\": \"chat.tool_result\"}], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "chat_compaction.py#11",
+      "id": "agent-chat_compaction.py#11",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 332,
+      "request_bytes": 5841,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 7,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"line\": 15, \"literal\": \"chat.turn_start\"}, {\"line\": 17, \"literal\": \"chat.tool_proposed\"}, {\"line\": 20, \"literal\": \"chat.turn_end\"}], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py#20",
+      "id": "agent-dream.py#20",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 161,
+      "request_bytes": 2584,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 3,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#14",
+      "id": "agent-launcher.py#14",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1035,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"line\": 34, \"literal\": \"peer.pair_not_enrolled\"}, {\"line\": 34, \"literal\": \"peer_recover.not_member\"}, {\"line\": 35, \"literal\": \"peer_recover.presence_refused\"}, {\"line\": 35, \"literal\": \"presence.user_cancelled\"}, {\"line\": 36, \"literal\": \"peer_recover.presence_refused\"}, {\"line\": 36, \"literal\": \"presence.authentication_failed\"}, {\"line\": 37, \"literal\": \"peer.presence_unavailable\"}, {\"line\": 37, \"literal\": \"peer_recover.presence_unavailable\"}, {\"line\": 38, \"literal\": \"peer_recover.presence_unavailable\"}, {\"line\": 38, \"literal\": \"presence.unavailable\"}, {\"line\": 41, \"literal\": \"peer.session_live\"}, {\"line\": 41, \"literal\": \"peer_recover.session_live\"}], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "peer_recover_door.py#0",
+      "id": "agent-peer_recover_door.py#0",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 649,
+      "request_bytes": 3264,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 12,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py#13",
+      "id": "agent-run_driver.py#13",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 2569,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#8",
+      "id": "agent-scheduler.py#8",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1034,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "signing_helper.py#6",
+      "id": "agent-signing_helper.py#6",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1044,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#15",
+      "id": "agent-unattended.py#15",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1291,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "warden.py#4",
+      "id": "agent-warden.py#4",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1028,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    }
+  ],
+  "plan": {
+    "budget_per_facet": 4000,
+    "budget_total": 90000,
+    "expected_structure": "one claim list per facet, folded by the deterministic fold",
+    "facets": [
+      {
+        "context_bound": 8192,
+        "end_line": 89,
+        "file": "appearance.py",
+        "id": "appearance.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 255,
+        "file": "appearance.py",
+        "id": "appearance.py#22",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 254
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 515,
+        "file": "capabilities.py",
+        "id": "capabilities.py#18",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 426
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 446,
+        "file": "chat_compaction.py",
+        "id": "chat_compaction.py#11",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 357
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 368,
+        "file": "dream.py",
+        "id": "dream.py#20",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 337
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 120,
+        "file": "launcher.py",
+        "id": "launcher.py#14",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 119
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 44,
+        "file": "peer_recover_door.py",
+        "id": "peer_recover_door.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 146,
+        "file": "run_driver.py",
+        "id": "run_driver.py#13",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 106
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 86,
+        "file": "scheduler.py",
+        "id": "scheduler.py#8",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 85
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 77,
+        "file": "signing_helper.py",
+        "id": "signing_helper.py#6",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 76
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 115,
+        "file": "unattended.py",
+        "id": "unattended.py#15",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 113
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 46,
+        "file": "warden.py",
+        "id": "warden.py#4",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 45
+      }
+    ],
+    "strategy": "mapreduce"
+  },
+  "proposal": {
+    "attempts": [
+      {
+        "plan": {
+          "budget_per_facet": 4000,
+          "budget_total": 90000,
+          "expected_structure": "one claim list per facet, folded by the deterministic fold",
+          "facets": [
+            {
+              "context_bound": 8192,
+              "end_line": 89,
+              "file": "appearance.py",
+              "id": "appearance.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 255,
+              "file": "appearance.py",
+              "id": "appearance.py#22",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 254
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 515,
+              "file": "capabilities.py",
+              "id": "capabilities.py#18",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 426
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 446,
+              "file": "chat_compaction.py",
+              "id": "chat_compaction.py#11",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 357
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 368,
+              "file": "dream.py",
+              "id": "dream.py#20",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 337
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 120,
+              "file": "launcher.py",
+              "id": "launcher.py#14",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 119
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 44,
+              "file": "peer_recover_door.py",
+              "id": "peer_recover_door.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 146,
+              "file": "run_driver.py",
+              "id": "run_driver.py#13",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 106
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 86,
+              "file": "scheduler.py",
+              "id": "scheduler.py#8",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 85
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 77,
+              "file": "signing_helper.py",
+              "id": "signing_helper.py#6",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 76
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 115,
+              "file": "unattended.py",
+              "id": "unattended.py#15",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 113
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 46,
+              "file": "warden.py",
+              "id": "warden.py#4",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 45
+            }
+          ],
+          "strategy": "mapreduce"
+        },
+        "refusals": [],
+        "source": "stub"
+      }
+    ],
+    "fallback": false,
+    "refusals": [],
+    "source": "stub"
+  },
+  "provisioning": {
+    "checks": [
+      {
+        "check": "appearance.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "capabilities.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "chat_compaction.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "dream.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "launcher.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "operator_action.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "peer_recover_door.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "run_driver.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "scheduler.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "signing_helper.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "unattended.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "warden.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "the frozen truth file exists",
+        "pass": true
+      }
+    ],
+    "verified": true
+  },
+  "repeat": 1,
+  "resource_view": {
+    "allowance": {
+      "delegation_surface": "remaining_allowance",
+      "task_token_ceiling": 90000,
+      "tokens_remaining": 124267,
+      "tokens_spent": 275733,
+      "tokens_total_ceiling": 400000
+    },
+    "machine": {
+      "concurrency_bound": 4,
+      "executor": "bridge-subprocess",
+      "platform": "windows"
+    },
+    "provider": {
+      "model": "zai-org/GLM-5.3-Flash",
+      "models_discovered": null,
+      "request_ceiling_bytes": 16384,
+      "request_size_probe": null
+    },
+    "task": {
+      "deadline_declared": null,
+      "facet_rule": "at most 90 source lines, a top level block never splits",
+      "subjects": [
+        {
+          "bytes": 0,
+          "end_line": 387,
+          "file": "appearance.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 627,
+          "file": "capabilities.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 456,
+          "file": "chat_compaction.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 663,
+          "file": "dream.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 347,
+          "file": "launcher.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 125,
+          "file": "operator_action.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 114,
+          "file": "peer_recover_door.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 623,
+          "file": "run_driver.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 676,
+          "file": "scheduler.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 260,
+          "file": "signing_helper.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 306,
+          "file": "unattended.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 423,
+          "file": "warden.py",
+          "kind": "map",
+          "start_line": 1
+        }
+      ],
+      "task_kind": "t2_map_codes"
+    }
+  },
+  "started_ms": 1797599074669,
+  "task": "phreak.task:swarm-map-codes",
+  "totals": {
+    "calls": 12,
+    "tokens": 0
+  },
+  "v": 1
+}
