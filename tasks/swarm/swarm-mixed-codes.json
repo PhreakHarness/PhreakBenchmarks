@@ -119,10 +119,11 @@
     }
   },
   "format": "phreak.task/v1",
-  "goal": "Report the distinct dotted code literal count of unattended.py lines 154 to 306 and map the code literals of the scheduler.py partition. The periphery file sits at the request size ceiling, so the map shape is what fits.",
+  "goal": "Report the distinct dotted code literal count of unattended.py lines 154 to 306 and map the code literals of the scheduler.py partition. The selector proposes the orchestration plan from the fixed vocabulary and deterministic code validates it.",
   "id": "phreak.task:swarm-mixed-codes",
   "notes": [
     "The declared correct orchestration is mapreduce, because the fixed vocabulary carries no composed name. The plan that wins it is a mapreduce plan whose core facet is a find facet and whose periphery facets are map slices.",
+    "The periphery file sits at the request size ceiling, so the map shape is what fits. The note documents the shape and is not part of the proposer prompt, because the clause in the goal drove the flash model of the relay into an unbounded response in the recorded runs of 2026-12-18.",
     "The core span sits inside the request ceiling. The periphery file needs a partition, as the hard variant of the research showed."
   ],
   "provisioning": {

@@ -1,0 +1,349 @@
+{
+  "admission": {
+    "parent_scope": {
+      "agent": "swarm-orchestrator",
+      "budget": {
+        "tool_calls": 1
+      },
+      "depth": 0,
+      "expires_s": 1797603851,
+      "lineage": [
+        "swarm-orchestrator"
+      ],
+      "ticket": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "tools": [],
+      "turn": "plan-call-1"
+    },
+    "policy": {
+      "budget_share_percent": 100,
+      "delegates": [
+        "swarm-facet-agent"
+      ],
+      "delegators": [
+        "swarm-orchestrator"
+      ],
+      "format": "phreak.delegation-policy/v1",
+      "max_depth": 1,
+      "max_fan_out": 32
+    },
+    "refusals": [],
+    "remaining_allowance": 0,
+    "spawns": [
+      {
+        "facet": "fallback-whole-task",
+        "id": "sha256:3a6cbe5fc0dc5b7e5647f75bc71b06c08f576e66a06de0ebc972200638bee4a5"
+      }
+    ]
+  },
+  "canary": "phreak-canary-2ea8c4-swarm-mixed-codes",
+  "ended_ms": 1797600362288,
+  "first_output_ms": null,
+  "fold": {
+    "claims": [],
+    "map": {
+      "claim_precision_pair": null,
+      "claim_precision_triple": null,
+      "claims": 0,
+      "corpus_recall": 0.0,
+      "covered_recall": 0.0,
+      "covered_truth_occurrences": 28,
+      "distinct_literals_found": 0,
+      "duplicate_claims": 0,
+      "empty_agents": 1,
+      "pair_correct": 0,
+      "triple_correct": 0
+    },
+    "strategy": "single",
+    "task_kind": "t_mixed_codes",
+    "waste": {
+      "productive": 0,
+      "spawned": 1,
+      "waste_share": 1.0
+    }
+  },
+  "kind": "swarm_run",
+  "ledger_rows": [
+    {
+      "appended_ms": 110345,
+      "attempts": 3,
+      "code": "model.no_response",
+      "id": "proposer-r1",
+      "latency_ms": null,
+      "ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 2471,
+      "role": "proposer",
+      "tokens": null
+    },
+    {
+      "appended_ms": 220838,
+      "attempts": 3,
+      "code": "model.no_response",
+      "id": "proposer-r2",
+      "latency_ms": null,
+      "ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 2558,
+      "role": "proposer",
+      "tokens": null
+    },
+    {
+      "answer_digest": null,
+      "answer_text": null,
+      "appended_ms": 331270,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "fallback-whole-task",
+      "id": "agent-fallback-whole-task",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 8914,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    }
+  ],
+  "mode": "live",
+  "outcomes": [
+    {
+      "answer": null,
+      "answer_text": null,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "fallback-whole-task",
+      "id": "agent-fallback-whole-task",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 8914,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    }
+  ],
+  "plan": {
+    "budget_per_facet": 60000,
+    "budget_total": 60000,
+    "expected_structure": "one agent answer",
+    "facets": [
+      {
+        "context_bound": 9748,
+        "end_line": 306,
+        "file": "unattended.py",
+        "id": "fallback-whole-task",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 154
+      }
+    ],
+    "strategy": "single"
+  },
+  "proposal": {
+    "attempts": [
+      {
+        "plan": null,
+        "refusals": [
+          "model.no_response"
+        ],
+        "source": "model"
+      },
+      {
+        "plan": null,
+        "refusals": [
+          "model.no_response"
+        ],
+        "source": "model"
+      },
+      {
+        "plan": {
+          "budget_per_facet": 60000,
+          "budget_total": 60000,
+          "expected_structure": "one agent answer",
+          "facets": [
+            {
+              "context_bound": 9748,
+              "end_line": 306,
+              "file": "unattended.py",
+              "id": "fallback-whole-task",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 154
+            }
+          ],
+          "strategy": "single"
+        },
+        "refusals": [
+          "model.no_response"
+        ],
+        "source": "fallback"
+      }
+    ],
+    "fallback": true,
+    "refusals": [
+      "model.no_response"
+    ],
+    "source": "fallback"
+  },
+  "provisioning": {
+    "checks": [
+      {
+        "check": "appearance.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "capabilities.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "chat_compaction.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "dream.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "launcher.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "operator_action.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "peer_recover_door.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "run_driver.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "scheduler.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "signing_helper.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "unattended.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "warden.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "the frozen truth file exists",
+        "pass": true
+      }
+    ],
+    "verified": true
+  },
+  "repeat": 1,
+  "resource_view": {
+    "allowance": {
+      "delegation_surface": "remaining_allowance",
+      "task_token_ceiling": 60000,
+      "tokens_remaining": 53518,
+      "tokens_spent": 346482,
+      "tokens_total_ceiling": 400000
+    },
+    "machine": {
+      "concurrency_bound": 4,
+      "executor": "bridge-subprocess",
+      "platform": "windows"
+    },
+    "provider": {
+      "model": "zai-org/GLM-5.3-Flash",
+      "models_discovered": {
+        "count": 1,
+        "models": [
+          "zai-org/GLM-5.3-Flash"
+        ],
+        "ok": true
+      },
+      "request_ceiling_bytes": 20711,
+      "request_size_probe": {
+        "ceiling_bytes": 20711,
+        "rows": [
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 5365,
+            "ok": true,
+            "request_bytes": 8423,
+            "tokens": 2056
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 5326,
+            "ok": true,
+            "request_bytes": 12519,
+            "tokens": 1755
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1662,
+            "ok": true,
+            "request_bytes": 16615,
+            "tokens": 2307
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1044,
+            "ok": true,
+            "request_bytes": 20711,
+            "tokens": 2735
+          }
+        ],
+        "sizes": [
+          8192,
+          12288,
+          16384,
+          20480
+        ]
+      }
+    },
+    "task": {
+      "deadline_declared": null,
+      "facet_rule": "at most 90 source lines, a top level block never splits",
+      "subjects": [
+        {
+          "bytes": 7700,
+          "end_line": 306,
+          "file": "unattended.py",
+          "kind": "find",
+          "start_line": 154
+        },
+        {
+          "bytes": 29398,
+          "end_line": 676,
+          "file": "scheduler.py",
+          "kind": "map",
+          "start_line": 1
+        }
+      ],
+      "task_kind": "t_mixed_codes"
+    }
+  },
+  "started_ms": 1797600030993,
+  "task": "phreak.task:swarm-mixed-codes",
+  "totals": {
+    "calls": 3,
+    "tokens": 0
+  },
+  "v": 1
+}

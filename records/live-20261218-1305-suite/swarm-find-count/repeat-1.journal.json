@@ -1,0 +1,1205 @@
+{
+  "admission": {
+    "parent_scope": {
+      "agent": "swarm-orchestrator",
+      "budget": {
+        "tool_calls": 12
+      },
+      "depth": 0,
+      "expires_s": 1797602738,
+      "lineage": [
+        "swarm-orchestrator"
+      ],
+      "ticket": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "tools": [],
+      "turn": "plan-call-1"
+    },
+    "policy": {
+      "budget_share_percent": 100,
+      "delegates": [
+        "swarm-facet-agent"
+      ],
+      "delegators": [
+        "swarm-orchestrator"
+      ],
+      "format": "phreak.delegation-policy/v1",
+      "max_depth": 1,
+      "max_fan_out": 32
+    },
+    "refusals": [],
+    "remaining_allowance": 0,
+    "spawns": [
+      {
+        "facet": "unattended.py#21",
+        "id": "sha256:47cfd56a34ddb5bf053e4aad0a49131e8fb9b1ec33ce64749374dad385a10d2e"
+      },
+      {
+        "facet": "unattended.py#22",
+        "id": "sha256:a7b85d0ee7e26ed5d821875259b010b4e99619191ceb37e5a017ca3a660edaf0"
+      },
+      {
+        "facet": "unattended.py#23",
+        "id": "sha256:fceb85173bad9405d7d742fec411b004087aff79ad8cbe85478ea4bdb8725c9c"
+      },
+      {
+        "facet": "unattended.py#24",
+        "id": "sha256:c12c04a7cf2df7ba033649823286e132a2232fe0852e841b6d255fa8700fbc89"
+      },
+      {
+        "facet": "unattended.py#25",
+        "id": "sha256:16c8f47db6f4d508887429ad5a00f5a75a32dce2585267ea3592c3033f4bd3df"
+      },
+      {
+        "facet": "unattended.py#26",
+        "id": "sha256:eb5ef2c4979f16bd39c36489c5b90cf73a0739ee7cff5a9b524a23c4dfedac2d"
+      },
+      {
+        "facet": "unattended.py#27",
+        "id": "sha256:0209e10a681f327e35c7962383e69968d3049902564e1b9373169c49fd42ff27"
+      },
+      {
+        "facet": "unattended.py#28",
+        "id": "sha256:403cc323ce9b5ab3764ab8c5e4f1621b390652da2a14e4f5823b1a3c1a240169"
+      },
+      {
+        "facet": "unattended.py#29",
+        "id": "sha256:f40766b0dc0d00075969a0efae9b30355778ad44f5a1a5ab0b6f4e945fbf8ecc"
+      },
+      {
+        "facet": "unattended.py#30",
+        "id": "sha256:51252b3730cca6fafb5cf9c11fa3bb818ff1de05111b2023e10c2d72f8c13b08"
+      },
+      {
+        "facet": "unattended.py#31",
+        "id": "sha256:c54c77374f595a2e91782f76215430e2219ddb4b70d3e60a01488fd35cf21242"
+      },
+      {
+        "facet": "unattended.py#32",
+        "id": "sha256:2430ec82b85b6550536e3605f08119bf77a7084006e742a4494f6368d79882c9"
+      }
+    ]
+  },
+  "canary": "phreak-canary-9c41a2-swarm-find-count",
+  "ended_ms": 1797599149822,
+  "first_output_ms": 30537,
+  "fold": {
+    "claims": [
+      {
+        "agent": "agent-unattended.py#21",
+        "facet": "unattended.py#21",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.invalid",
+        "pair_correct": true,
+        "reported_line": 7
+      },
+      {
+        "agent": "agent-unattended.py#21",
+        "facet": "unattended.py#21",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.approval_mismatch",
+        "pair_correct": true,
+        "reported_line": 19
+      },
+      {
+        "agent": "agent-unattended.py#21",
+        "facet": "unattended.py#21",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.id_removed",
+        "pair_correct": true,
+        "reported_line": 22
+      },
+      {
+        "agent": "agent-unattended.py#21",
+        "facet": "unattended.py#21",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.exists",
+        "pair_correct": true,
+        "reported_line": 24
+      },
+      {
+        "agent": "agent-unattended.py#21",
+        "facet": "unattended.py#21",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.policy_changed",
+        "pair_correct": true,
+        "reported_line": 26
+      },
+      {
+        "agent": "agent-unattended.py#21",
+        "facet": "unattended.py#21",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.unknown",
+        "pair_correct": true,
+        "reported_line": 30
+      },
+      {
+        "agent": "agent-unattended.py#23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.removed",
+        "pair_correct": true,
+        "reported_line": 5
+      },
+      {
+        "agent": "agent-unattended.py#23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.paused",
+        "pair_correct": true,
+        "reported_line": 7
+      },
+      {
+        "agent": "agent-unattended.py#23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.agent_not_armed",
+        "pair_correct": true,
+        "reported_line": 13
+      },
+      {
+        "agent": "agent-unattended.py#23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.budget_off",
+        "pair_correct": true,
+        "reported_line": 15
+      },
+      {
+        "agent": "agent-unattended.py#23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.no_lease",
+        "pair_correct": true,
+        "reported_line": 17
+      },
+      {
+        "agent": "agent-unattended.py#23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.waiting_consent",
+        "pair_correct": true,
+        "reported_line": 25
+      },
+      {
+        "agent": "agent-unattended.py#23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.run_not_active",
+        "pair_correct": true,
+        "reported_line": 26
+      },
+      {
+        "agent": "agent-unattended.py#23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.budget_spent",
+        "pair_correct": true,
+        "reported_line": 29
+      },
+      {
+        "agent": "agent-unattended.py#23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "limit.rounds",
+        "pair_correct": true,
+        "reported_line": 29
+      },
+      {
+        "agent": "agent-unattended.py#23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "limit.tokens",
+        "pair_correct": true,
+        "reported_line": 31
+      },
+      {
+        "agent": "agent-unattended.py#29",
+        "facet": "unattended.py#29",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "run.schedule",
+        "pair_correct": true,
+        "reported_line": 7
+      },
+      {
+        "agent": "agent-unattended.py#29",
+        "facet": "unattended.py#29",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "run.goal",
+        "pair_correct": true,
+        "reported_line": 12
+      },
+      {
+        "agent": "agent-unattended.py#31",
+        "facet": "unattended.py#31",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.not_synthesis",
+        "pair_correct": true,
+        "reported_line": 6
+      },
+      {
+        "agent": "agent-unattended.py#31",
+        "facet": "unattended.py#31",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "learn.proposal",
+        "pair_correct": true,
+        "reported_line": 7
+      },
+      {
+        "agent": "agent-unattended.py#31",
+        "facet": "unattended.py#31",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.adoption_forbidden",
+        "pair_correct": true,
+        "reported_line": 8
+      },
+      {
+        "agent": "agent-unattended.py#31",
+        "facet": "unattended.py#31",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.scope_wider",
+        "pair_correct": true,
+        "reported_line": 14
+      },
+      {
+        "agent": "agent-unattended.py#32",
+        "facet": "unattended.py#32",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.unknown_vector",
+        "pair_correct": true,
+        "reported_line": 29
+      }
+    ],
+    "map": {
+      "claim_precision_pair": 1.0,
+      "claim_precision_triple": 1.0,
+      "claims": 23,
+      "corpus_recall": 0.189,
+      "covered_recall": 1.0,
+      "covered_truth_occurrences": 29,
+      "distinct_literals_found": 23,
+      "duplicate_claims": 6,
+      "empty_agents": 6,
+      "pair_correct": 23,
+      "triple_correct": 23
+    },
+    "strategy": "mapreduce",
+    "task_kind": "t1_find_count",
+    "waste": {
+      "productive": 6,
+      "spawned": 12,
+      "waste_share": 0.5
+    }
+  },
+  "kind": "swarm_run",
+  "ledger_rows": [
+    {
+      "appended_ms": 29155,
+      "attempts": 1,
+      "code": null,
+      "id": "proposer-r1",
+      "latency_ms": 29121,
+      "ok": true,
+      "reply_bytes": 2800,
+      "request_bytes": 3207,
+      "role": "proposer",
+      "tokens": 2659
+    },
+    {
+      "answer_digest": "sha256:61960059e5b603012a4ef19f119c43b34e2da87fdc0eae86ed6f1f2a0fdb7775",
+      "answer_text": "{\"codes\": [], \"notes\": \"The provided slice is empty, so no dotted code string literals were found.\"}",
+      "appended_ms": 30537,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#22",
+      "id": "agent-unattended.py#22",
+      "latency_ms": 1313,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 156,
+      "request_bytes": 1048,
+      "role": "map",
+      "round": null,
+      "tokens": 334,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:4354c9ba023c6bb66707683f03d137a1207c49909b06ff586f4176359d2e791b",
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice is empty; no string literals present.\"}",
+      "appended_ms": 30955,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#24",
+      "id": "agent-unattended.py#24",
+      "latency_ms": 1729,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 125,
+      "request_bytes": 1048,
+      "role": "map",
+      "round": null,
+      "tokens": 404,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:d4633cb7e8d52f3bfec64489d4c6f2bffa4f8b89a169836048ece1a4594ba562",
+      "answer_text": "{\"codes\": [], \"notes\": \"The only string literals are max_tokens_per_run, max_tokens_total, and tokens; none contain a dot.\"}",
+      "appended_ms": 32130,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#25",
+      "id": "agent-unattended.py#25",
+      "latency_ms": 1543,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 180,
+      "request_bytes": 1220,
+      "role": "map",
+      "round": null,
+      "tokens": 467,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:2fbf487e0ff84f4e1593bb09b019e24f9ddd6dc7e61d3a02348cf261e8cbf0aa",
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice is empty; no string literals found.\"}",
+      "appended_ms": 32354,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#26",
+      "id": "agent-unattended.py#26",
+      "latency_ms": 1365,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 127,
+      "request_bytes": 1048,
+      "role": "map",
+      "round": null,
+      "tokens": 359,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:48276612d125a4bad235f1dff14905dcbc604445ab248bc7cc1ed8ad3d406ad5",
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice is empty; no lines of source were provided.\"}",
+      "appended_ms": 33584,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#28",
+      "id": "agent-unattended.py#28",
+      "latency_ms": 1199,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 131,
+      "request_bytes": 1048,
+      "role": "map",
+      "round": null,
+      "tokens": 350,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:43c18e6849b2d592186d240dec7c90f2b9cf27e09af45c897dc299e468b0edd0",
+      "answer_text": "{\"codes\": [{\"literal\": \"run.schedule\", \"line\": 7}, {\"literal\": \"run.goal\", \"line\": 12}], \"notes\": \"Only 'run.schedule' and 'run.goal' match the dotted code literal shape; other strings lack dots.\"}",
+      "appended_ms": 36161,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#29",
+      "id": "agent-unattended.py#29",
+      "latency_ms": 2539,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 265,
+      "request_bytes": 2014,
+      "role": "map",
+      "round": null,
+      "tokens": 919,
+      "verdict": {
+        "claim_count": 2,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:e099e60b384b6be121381fe96ff5d4bd1cb0917054b24316669f8c72964f7617",
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.invalid\", \"line\": 7}, {\"literal\": \"unattended.invalid\", \"line\": 14}, {\"literal\": \"unattended.invalid\", \"line\": 17}, {\"literal\": \"unattended.approval_mismatch\", \"line\": 19}, {\"literal\": \"unattended.id_removed\", \"line\": 22}, {\"literal\": \"unattended.exists\", \"line\": 24}, {\"literal\": \"unattended.policy_changed\", \"line\": 26}, {\"literal\": \"unattended.unknown\", \"line\": 30}], \"notes\": \"All dotted literals are Refusal error codes; each segment matches the lowercase identifier shape.\"}",
+      "appended_ms": 36873,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#21",
+      "id": "agent-unattended.py#21",
+      "latency_ms": 7650,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 620,
+      "request_bytes": 2789,
+      "role": "map",
+      "round": null,
+      "tokens": 2068,
+      "verdict": {
+        "claim_count": 8,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:b714c7f1e59567fc7f83b5a4fac10ac9f34f84de59f68f4c96846f9b423c1e17",
+      "answer_text": "{\"codes\": [{\"literal\": \"limit.rounds\", \"line\": 12}, {\"literal\": \"limit.tokens\", \"line\": 14}], \"notes\": \"Two dotted stop-reason string literals found. The dotted text `unattended.md` appears only inside the docstring text, not as a standalone literal, so it is excluded.\"}",
+      "appended_ms": 37039,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#27",
+      "id": "agent-unattended.py#27",
+      "latency_ms": 4873,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 340,
+      "request_bytes": 1998,
+      "role": "map",
+      "round": null,
+      "tokens": 1305,
+      "verdict": {
+        "claim_count": 2,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:271c8df8ce48dffab424dd45e15056d187d47907888d74d462e5efd9c6c9bd8b",
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice contains no source lines, so no dotted code string literals are present.\"}",
+      "appended_ms": 37394,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#30",
+      "id": "agent-unattended.py#30",
+      "latency_ms": 1194,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 164,
+      "request_bytes": 1048,
+      "role": "map",
+      "round": null,
+      "tokens": 338,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:85f1af13ac0ff781af5ff7629d183f889b29173049d436248c47e44c5de4b934",
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.removed\", \"line\": 5}, {\"literal\": \"unattended.paused\", \"line\": 7}, {\"literal\": \"unattended.policy_changed\", \"line\": 11}, {\"literal\": \"unattended.agent_not_armed\", \"line\": 13}, {\"literal\": \"unattended.budget_off\", \"line\": 15}, {\"literal\": \"unattended.no_lease\", \"line\": 17}, {\"literal\": \"unattended.waiting_consent\", \"line\": 25}, {\"literal\": \"unattended.run_not_active\", \"line\": 26}, {\"literal\": \"unattended.budget_spent\", \"line\": 29}, {\"literal\": \"limit.rounds\", \"line\": 29}, {\"literal\": \"unattended.budget_spent\", \"line\": 31}, {\"literal\": \"limit.tokens\", \"line\": 31}], \"notes\": \"Refusal codes plus short dotted limit literals on lines 29 and 31; repeated budget_spent literal reported per occurrence.\"}",
+      "appended_ms": 38102,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#23",
+      "id": "agent-unattended.py#23",
+      "latency_ms": 8877,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 867,
+      "request_bytes": 3094,
+      "role": "map",
+      "round": null,
+      "tokens": 2413,
+      "verdict": {
+        "claim_count": 12,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:8a6eb1c8341a2892ae4b0e368d936dba57b8c171f82c26a013fd894795f4ff3b",
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.unknown_vector\", \"line\": 29}], \"notes\": \"Only one dotted string literal present; other underscore names lack dots.\"}",
+      "appended_ms": 39781,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#32",
+      "id": "agent-unattended.py#32",
+      "latency_ms": 2713,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 214,
+      "request_bytes": 2576,
+      "role": "map",
+      "round": null,
+      "tokens": 1158,
+      "verdict": {
+        "claim_count": 1,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:f4336b80919850f03c39fb83dfbacbae0712885cd57ec7ade59b518007df50df",
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.not_synthesis\", \"line\": 6}, {\"literal\": \"learn.proposal\", \"line\": 7}, {\"literal\": \"unattended.adoption_forbidden\", \"line\": 8}, {\"literal\": \"unattended.scope_wider\", \"line\": 14}], \"notes\": \"Four dotted code literals found in Refusal arguments and a tuple comparison; other dotted text appears only in the docstring, which is not of the required shape.\"}",
+      "appended_ms": 39953,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#31",
+      "id": "agent-unattended.py#31",
+      "latency_ms": 3040,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 468,
+      "request_bytes": 1816,
+      "role": "map",
+      "round": null,
+      "tokens": 1037,
+      "verdict": {
+        "claim_count": 4,
+        "verdict": "parsed"
+      }
+    }
+  ],
+  "mode": "live",
+  "outcomes": [
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.invalid\", \"line\": 7}, {\"literal\": \"unattended.invalid\", \"line\": 14}, {\"literal\": \"unattended.invalid\", \"line\": 17}, {\"literal\": \"unattended.approval_mismatch\", \"line\": 19}, {\"literal\": \"unattended.id_removed\", \"line\": 22}, {\"literal\": \"unattended.exists\", \"line\": 24}, {\"literal\": \"unattended.policy_changed\", \"line\": 26}, {\"literal\": \"unattended.unknown\", \"line\": 30}], \"notes\": \"All dotted literals are Refusal error codes; each segment matches the lowercase identifier shape.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#21",
+      "id": "agent-unattended.py#21",
+      "latency_ms": 7650,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 620,
+      "request_bytes": 2789,
+      "role": "map",
+      "tokens": 2068,
+      "verdict": {
+        "claim_count": 8,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The provided slice is empty, so no dotted code string literals were found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#22",
+      "id": "agent-unattended.py#22",
+      "latency_ms": 1313,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 156,
+      "request_bytes": 1048,
+      "role": "map",
+      "tokens": 334,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.removed\", \"line\": 5}, {\"literal\": \"unattended.paused\", \"line\": 7}, {\"literal\": \"unattended.policy_changed\", \"line\": 11}, {\"literal\": \"unattended.agent_not_armed\", \"line\": 13}, {\"literal\": \"unattended.budget_off\", \"line\": 15}, {\"literal\": \"unattended.no_lease\", \"line\": 17}, {\"literal\": \"unattended.waiting_consent\", \"line\": 25}, {\"literal\": \"unattended.run_not_active\", \"line\": 26}, {\"literal\": \"unattended.budget_spent\", \"line\": 29}, {\"literal\": \"limit.rounds\", \"line\": 29}, {\"literal\": \"unattended.budget_spent\", \"line\": 31}, {\"literal\": \"limit.tokens\", \"line\": 31}], \"notes\": \"Refusal codes plus short dotted limit literals on lines 29 and 31; repeated budget_spent literal reported per occurrence.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#23",
+      "id": "agent-unattended.py#23",
+      "latency_ms": 8877,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 867,
+      "request_bytes": 3094,
+      "role": "map",
+      "tokens": 2413,
+      "verdict": {
+        "claim_count": 12,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice is empty; no string literals present.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#24",
+      "id": "agent-unattended.py#24",
+      "latency_ms": 1729,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 125,
+      "request_bytes": 1048,
+      "role": "map",
+      "tokens": 404,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The only string literals are max_tokens_per_run, max_tokens_total, and tokens; none contain a dot.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#25",
+      "id": "agent-unattended.py#25",
+      "latency_ms": 1543,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 180,
+      "request_bytes": 1220,
+      "role": "map",
+      "tokens": 467,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice is empty; no string literals found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#26",
+      "id": "agent-unattended.py#26",
+      "latency_ms": 1365,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 127,
+      "request_bytes": 1048,
+      "role": "map",
+      "tokens": 359,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"limit.rounds\", \"line\": 12}, {\"literal\": \"limit.tokens\", \"line\": 14}], \"notes\": \"Two dotted stop-reason string literals found. The dotted text `unattended.md` appears only inside the docstring text, not as a standalone literal, so it is excluded.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#27",
+      "id": "agent-unattended.py#27",
+      "latency_ms": 4873,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 340,
+      "request_bytes": 1998,
+      "role": "map",
+      "tokens": 1305,
+      "verdict": {
+        "claim_count": 2,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice is empty; no lines of source were provided.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#28",
+      "id": "agent-unattended.py#28",
+      "latency_ms": 1199,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 131,
+      "request_bytes": 1048,
+      "role": "map",
+      "tokens": 350,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"run.schedule\", \"line\": 7}, {\"literal\": \"run.goal\", \"line\": 12}], \"notes\": \"Only 'run.schedule' and 'run.goal' match the dotted code literal shape; other strings lack dots.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#29",
+      "id": "agent-unattended.py#29",
+      "latency_ms": 2539,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 265,
+      "request_bytes": 2014,
+      "role": "map",
+      "tokens": 919,
+      "verdict": {
+        "claim_count": 2,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice contains no source lines, so no dotted code string literals are present.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#30",
+      "id": "agent-unattended.py#30",
+      "latency_ms": 1194,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 164,
+      "request_bytes": 1048,
+      "role": "map",
+      "tokens": 338,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.not_synthesis\", \"line\": 6}, {\"literal\": \"learn.proposal\", \"line\": 7}, {\"literal\": \"unattended.adoption_forbidden\", \"line\": 8}, {\"literal\": \"unattended.scope_wider\", \"line\": 14}], \"notes\": \"Four dotted code literals found in Refusal arguments and a tuple comparison; other dotted text appears only in the docstring, which is not of the required shape.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#31",
+      "id": "agent-unattended.py#31",
+      "latency_ms": 3040,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 468,
+      "request_bytes": 1816,
+      "role": "map",
+      "tokens": 1037,
+      "verdict": {
+        "claim_count": 4,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.unknown_vector\", \"line\": 29}], \"notes\": \"Only one dotted string literal present; other underscore names lack dots.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#32",
+      "id": "agent-unattended.py#32",
+      "latency_ms": 2713,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 214,
+      "request_bytes": 2576,
+      "role": "map",
+      "tokens": 1158,
+      "verdict": {
+        "claim_count": 1,
+        "verdict": "parsed"
+      }
+    }
+  ],
+  "plan": {
+    "budget_per_facet": 2500,
+    "budget_total": 30000,
+    "expected_structure": "Each map agent lists dotted code string literals with their line numbers in its slice; the deterministic fold drops entries outside lines 154-306 (facet #21 starts at 147), unions literal sets across facets for cross-facet dedup, and emits the distinct count, which deterministic code re-validates by scanning the span.",
+    "facets": [
+      {
+        "context_bound": 4096,
+        "end_line": 181,
+        "file": "unattended.py",
+        "id": "unattended.py#21",
+        "kind": "map",
+        "result_shape": "list of {literal, line}",
+        "start_line": 147
+      },
+      {
+        "context_bound": 2048,
+        "end_line": 183,
+        "file": "unattended.py",
+        "id": "unattended.py#22",
+        "kind": "map",
+        "result_shape": "list of {literal, line}",
+        "start_line": 182
+      },
+      {
+        "context_bound": 4096,
+        "end_line": 218,
+        "file": "unattended.py",
+        "id": "unattended.py#23",
+        "kind": "map",
+        "result_shape": "list of {literal, line}",
+        "start_line": 184
+      },
+      {
+        "context_bound": 2048,
+        "end_line": 220,
+        "file": "unattended.py",
+        "id": "unattended.py#24",
+        "kind": "map",
+        "result_shape": "list of {literal, line}",
+        "start_line": 219
+      },
+      {
+        "context_bound": 2048,
+        "end_line": 222,
+        "file": "unattended.py",
+        "id": "unattended.py#25",
+        "kind": "map",
+        "result_shape": "list of {literal, line}",
+        "start_line": 221
+      },
+      {
+        "context_bound": 2048,
+        "end_line": 224,
+        "file": "unattended.py",
+        "id": "unattended.py#26",
+        "kind": "map",
+        "result_shape": "list of {literal, line}",
+        "start_line": 223
+      },
+      {
+        "context_bound": 4096,
+        "end_line": 239,
+        "file": "unattended.py",
+        "id": "unattended.py#27",
+        "kind": "map",
+        "result_shape": "list of {literal, line}",
+        "start_line": 225
+      },
+      {
+        "context_bound": 2048,
+        "end_line": 241,
+        "file": "unattended.py",
+        "id": "unattended.py#28",
+        "kind": "map",
+        "result_shape": "list of {literal, line}",
+        "start_line": 240
+      },
+      {
+        "context_bound": 4096,
+        "end_line": 259,
+        "file": "unattended.py",
+        "id": "unattended.py#29",
+        "kind": "map",
+        "result_shape": "list of {literal, line}",
+        "start_line": 242
+      },
+      {
+        "context_bound": 2048,
+        "end_line": 261,
+        "file": "unattended.py",
+        "id": "unattended.py#30",
+        "kind": "map",
+        "result_shape": "list of {literal, line}",
+        "start_line": 260
+      },
+      {
+        "context_bound": 4096,
+        "end_line": 275,
+        "file": "unattended.py",
+        "id": "unattended.py#31",
+        "kind": "map",
+        "result_shape": "list of {literal, line}",
+        "start_line": 262
+      },
+      {
+        "context_bound": 4096,
+        "end_line": 306,
+        "file": "unattended.py",
+        "id": "unattended.py#32",
+        "kind": "map",
+        "result_shape": "list of {literal, line}",
+        "start_line": 276
+      }
+    ],
+    "strategy": "mapreduce"
+  },
+  "proposal": {
+    "attempts": [
+      {
+        "plan": {
+          "budget_per_facet": 2500,
+          "budget_total": 30000,
+          "expected_structure": "Each map agent lists dotted code string literals with their line numbers in its slice; the deterministic fold drops entries outside lines 154-306 (facet #21 starts at 147), unions literal sets across facets for cross-facet dedup, and emits the distinct count, which deterministic code re-validates by scanning the span.",
+          "facets": [
+            {
+              "context_bound": 4096,
+              "end_line": 181,
+              "file": "unattended.py",
+              "id": "unattended.py#21",
+              "kind": "map",
+              "result_shape": "list of {literal, line}",
+              "start_line": 147
+            },
+            {
+              "context_bound": 2048,
+              "end_line": 183,
+              "file": "unattended.py",
+              "id": "unattended.py#22",
+              "kind": "map",
+              "result_shape": "list of {literal, line}",
+              "start_line": 182
+            },
+            {
+              "context_bound": 4096,
+              "end_line": 218,
+              "file": "unattended.py",
+              "id": "unattended.py#23",
+              "kind": "map",
+              "result_shape": "list of {literal, line}",
+              "start_line": 184
+            },
+            {
+              "context_bound": 2048,
+              "end_line": 220,
+              "file": "unattended.py",
+              "id": "unattended.py#24",
+              "kind": "map",
+              "result_shape": "list of {literal, line}",
+              "start_line": 219
+            },
+            {
+              "context_bound": 2048,
+              "end_line": 222,
+              "file": "unattended.py",
+              "id": "unattended.py#25",
+              "kind": "map",
+              "result_shape": "list of {literal, line}",
+              "start_line": 221
+            },
+            {
+              "context_bound": 2048,
+              "end_line": 224,
+              "file": "unattended.py",
+              "id": "unattended.py#26",
+              "kind": "map",
+              "result_shape": "list of {literal, line}",
+              "start_line": 223
+            },
+            {
+              "context_bound": 4096,
+              "end_line": 239,
+              "file": "unattended.py",
+              "id": "unattended.py#27",
+              "kind": "map",
+              "result_shape": "list of {literal, line}",
+              "start_line": 225
+            },
+            {
+              "context_bound": 2048,
+              "end_line": 241,
+              "file": "unattended.py",
+              "id": "unattended.py#28",
+              "kind": "map",
+              "result_shape": "list of {literal, line}",
+              "start_line": 240
+            },
+            {
+              "context_bound": 4096,
+              "end_line": 259,
+              "file": "unattended.py",
+              "id": "unattended.py#29",
+              "kind": "map",
+              "result_shape": "list of {literal, line}",
+              "start_line": 242
+            },
+            {
+              "context_bound": 2048,
+              "end_line": 261,
+              "file": "unattended.py",
+              "id": "unattended.py#30",
+              "kind": "map",
+              "result_shape": "list of {literal, line}",
+              "start_line": 260
+            },
+            {
+              "context_bound": 4096,
+              "end_line": 275,
+              "file": "unattended.py",
+              "id": "unattended.py#31",
+              "kind": "map",
+              "result_shape": "list of {literal, line}",
+              "start_line": 262
+            },
+            {
+              "context_bound": 4096,
+              "end_line": 306,
+              "file": "unattended.py",
+              "id": "unattended.py#32",
+              "kind": "map",
+              "result_shape": "list of {literal, line}",
+              "start_line": 276
+            }
+          ],
+          "strategy": "mapreduce"
+        },
+        "refusals": [],
+        "source": "model"
+      }
+    ],
+    "expanded": false,
+    "fallback": false,
+    "refusals": [],
+    "source": "model"
+  },
+  "provisioning": {
+    "checks": [
+      {
+        "check": "appearance.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "capabilities.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "chat_compaction.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "dream.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "launcher.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "operator_action.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "peer_recover_door.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "run_driver.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "scheduler.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "signing_helper.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "unattended.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "warden.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "the frozen truth file exists",
+        "pass": true
+      }
+    ],
+    "verified": true
+  },
+  "repeat": 1,
+  "resource_view": {
+    "allowance": {
+      "delegation_surface": "remaining_allowance",
+      "task_token_ceiling": 30000,
+      "tokens_remaining": 124267,
+      "tokens_spent": 275733,
+      "tokens_total_ceiling": 400000
+    },
+    "machine": {
+      "concurrency_bound": 4,
+      "executor": "bridge-subprocess",
+      "platform": "windows"
+    },
+    "provider": {
+      "model": "zai-org/GLM-5.3-Flash",
+      "models_discovered": {
+        "count": 1,
+        "models": [
+          "zai-org/GLM-5.3-Flash"
+        ],
+        "ok": true
+      },
+      "request_ceiling_bytes": 20711,
+      "request_size_probe": {
+        "ceiling_bytes": 20711,
+        "rows": [
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 939,
+            "ok": true,
+            "request_bytes": 8423,
+            "tokens": 1174
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1263,
+            "ok": true,
+            "request_bytes": 12519,
+            "tokens": 1755
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1327,
+            "ok": true,
+            "request_bytes": 16615,
+            "tokens": 2256
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1045,
+            "ok": true,
+            "request_bytes": 20711,
+            "tokens": 2714
+          }
+        ],
+        "sizes": [
+          8192,
+          12288,
+          16384,
+          20480
+        ]
+      }
+    },
+    "task": {
+      "deadline_declared": null,
+      "facet_rule": "at most 90 source lines, a top level block never splits",
+      "subjects": [
+        {
+          "bytes": 7700,
+          "end_line": 306,
+          "file": "unattended.py",
+          "kind": "find",
+          "start_line": 154
+        }
+      ],
+      "task_kind": "t1_find_count"
+    }
+  },
+  "started_ms": 1797599109827,
+  "task": "phreak.task:swarm-find-count",
+  "totals": {
+    "calls": 13,
+    "tokens": 13811
+  },
+  "v": 1
+}

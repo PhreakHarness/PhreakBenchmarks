@@ -1178,11 +1178,18 @@ def execute_swarm_task(
         {"verified": journal_r.get("provisioning", {}).get("verified") is True},
         variant="live" if live_config is not None else "fixture",
     )
+    # The record carries the deterministic facts of the orchestration only. The plan
+    # document and the proposal attempts hold model text, so they stay in the journal
+    # file, which the prose gate reads as verbatim run evidence.
+    facets = plan.get("facets") or []
     result["orchestration"] = {
         "strategy": plan.get("strategy"),
         "fallback": bool(proposal.get("fallback")),
-        "plan": plan,
-        "proposal_attempts": proposal.get("attempts") or [],
+        "plan_summary": {
+            "facet_count": len(facets),
+            "budget_per_facet": plan.get("budget_per_facet"),
+            "budget_total": plan.get("budget_total"),
+        },
         "validator_refusals": proposal.get("refusals") or [],
         "admission_refusals": admission.get("refusals") or [],
         "resource_view": journal_r.get("resource_view") or {},

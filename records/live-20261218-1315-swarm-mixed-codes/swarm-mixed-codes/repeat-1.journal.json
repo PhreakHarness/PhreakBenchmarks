@@ -1,0 +1,813 @@
+{
+  "admission": {
+    "parent_scope": {
+      "agent": "swarm-orchestrator",
+      "budget": {
+        "tool_calls": 1
+      },
+      "depth": 0,
+      "expires_s": 1797603362,
+      "lineage": [
+        "swarm-orchestrator"
+      ],
+      "ticket": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "tools": [],
+      "turn": "plan-call-1"
+    },
+    "policy": {
+      "budget_share_percent": 100,
+      "delegates": [
+        "swarm-facet-agent"
+      ],
+      "delegators": [
+        "swarm-orchestrator"
+      ],
+      "format": "phreak.delegation-policy/v1",
+      "max_depth": 1,
+      "max_fan_out": 32
+    },
+    "refusals": [],
+    "remaining_allowance": 0,
+    "spawns": [
+      {
+        "facet": "fallback-whole-task",
+        "id": "sha256:e62efbb7aa5b9a1185e33b53817a956ca720a7cb187a4355076357834e90bdf8"
+      }
+    ]
+  },
+  "canary": "phreak-canary-2ea8c4-swarm-mixed-codes",
+  "ended_ms": 1797599873827,
+  "first_output_ms": null,
+  "fold": {
+    "claims": [],
+    "map": {
+      "claim_precision_pair": null,
+      "claim_precision_triple": null,
+      "claims": 0,
+      "corpus_recall": 0.0,
+      "covered_recall": 0.0,
+      "covered_truth_occurrences": 28,
+      "distinct_literals_found": 0,
+      "duplicate_claims": 0,
+      "empty_agents": 1,
+      "pair_correct": 0,
+      "triple_correct": 0
+    },
+    "strategy": "single",
+    "task_kind": "t_mixed_codes",
+    "waste": {
+      "productive": 0,
+      "spawned": 1,
+      "waste_share": 1.0
+    }
+  },
+  "kind": "swarm_run",
+  "ledger_rows": [
+    {
+      "appended_ms": 9405,
+      "attempts": 1,
+      "code": null,
+      "id": "proposer-r1",
+      "latency_ms": 9288,
+      "ok": true,
+      "reply_bytes": 853,
+      "request_bytes": 2278,
+      "role": "proposer",
+      "tokens": 2638
+    },
+    {
+      "appended_ms": 17772,
+      "attempts": 1,
+      "code": null,
+      "id": "proposer-r2",
+      "latency_ms": 8353,
+      "ok": true,
+      "reply_bytes": 695,
+      "request_bytes": 2434,
+      "role": "proposer",
+      "tokens": 2417
+    },
+    {
+      "answer_digest": null,
+      "answer_text": null,
+      "appended_ms": 128989,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "fallback-whole-task",
+      "id": "agent-fallback-whole-task",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 8914,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    }
+  ],
+  "mode": "live",
+  "outcomes": [
+    {
+      "answer": null,
+      "answer_text": null,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "fallback-whole-task",
+      "id": "agent-fallback-whole-task",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 8914,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    }
+  ],
+  "plan": {
+    "budget_per_facet": 60000,
+    "budget_total": 60000,
+    "expected_structure": "one agent answer",
+    "facets": [
+      {
+        "context_bound": 9748,
+        "end_line": 306,
+        "file": "unattended.py",
+        "id": "fallback-whole-task",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 154
+      }
+    ],
+    "strategy": "single"
+  },
+  "proposal": {
+    "attempts": [
+      {
+        "plan": {
+          "budget_per_facet": 2400,
+          "budget_total": 60000,
+          "expected_structure": "One find facet counts distinct dotted code literals in unattended.py L154-306 (7700 bytes fits the 20711 ceiling); coverage expands to 24 frozen scheduler.py map facets (~1225 bytes each), each listing dotted literals with line numbers; deterministic fold combines the count and concatenates/dedupes the scheduler literal-line map. 25 total facets <= 32, budget_per_facet*25 = 60000.",
+          "facets": [
+            {
+              "context_bound": 7700,
+              "end_line": 306,
+              "file": "unattended.py",
+              "id": "find-unattended-154-306",
+              "kind": "find",
+              "result_shape": "distinct dotted literal count (int)",
+              "start_line": 154
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 55,
+              "file": "scheduler.py",
+              "id": "scheduler.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 57,
+              "file": "scheduler.py",
+              "id": "scheduler.py#1",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 56
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 59,
+              "file": "scheduler.py",
+              "id": "scheduler.py#2",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 58
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 62,
+              "file": "scheduler.py",
+              "id": "scheduler.py#3",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 60
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 64,
+              "file": "scheduler.py",
+              "id": "scheduler.py#4",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 63
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 68,
+              "file": "scheduler.py",
+              "id": "scheduler.py#5",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 65
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 70,
+              "file": "scheduler.py",
+              "id": "scheduler.py#6",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 69
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 84,
+              "file": "scheduler.py",
+              "id": "scheduler.py#7",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 71
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 86,
+              "file": "scheduler.py",
+              "id": "scheduler.py#8",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 85
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 88,
+              "file": "scheduler.py",
+              "id": "scheduler.py#9",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 87
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 90,
+              "file": "scheduler.py",
+              "id": "scheduler.py#10",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 89
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 97,
+              "file": "scheduler.py",
+              "id": "scheduler.py#11",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 91
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 99,
+              "file": "scheduler.py",
+              "id": "scheduler.py#12",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 98
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 189,
+              "file": "scheduler.py",
+              "id": "scheduler.py#13",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 100
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 279,
+              "file": "scheduler.py",
+              "id": "scheduler.py#14",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 190
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 369,
+              "file": "scheduler.py",
+              "id": "scheduler.py#15",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 280
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 459,
+              "file": "scheduler.py",
+              "id": "scheduler.py#16",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 370
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 549,
+              "file": "scheduler.py",
+              "id": "scheduler.py#17",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 460
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 633,
+              "file": "scheduler.py",
+              "id": "scheduler.py#18",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 550
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 638,
+              "file": "scheduler.py",
+              "id": "scheduler.py#19",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 634
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 644,
+              "file": "scheduler.py",
+              "id": "scheduler.py#20",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 639
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 646,
+              "file": "scheduler.py",
+              "id": "scheduler.py#21",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 645
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 668,
+              "file": "scheduler.py",
+              "id": "scheduler.py#22",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 647
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 676,
+              "file": "scheduler.py",
+              "id": "scheduler.py#23",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 669
+            }
+          ],
+          "strategy": "mapreduce"
+        },
+        "refusals": [
+          "plan.budget_over"
+        ],
+        "source": "model"
+      },
+      {
+        "plan": {
+          "budget_per_facet": 2400,
+          "budget_total": 60000,
+          "expected_structure": "1 find facet counts distinct dotted code literals in unattended.py lines 154-306; coverage expands to 24 frozen scheduler.py map facets listing literals with lines; deterministic fold unions literal maps and reports the count.",
+          "facets": [
+            {
+              "context_bound": 7700,
+              "end_line": 306,
+              "file": "unattended.py",
+              "id": "unattended-find-154-306",
+              "kind": "find",
+              "result_shape": "distinct dotted code literal count",
+              "start_line": 154
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 55,
+              "file": "scheduler.py",
+              "id": "scheduler.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 57,
+              "file": "scheduler.py",
+              "id": "scheduler.py#1",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 56
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 59,
+              "file": "scheduler.py",
+              "id": "scheduler.py#2",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 58
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 62,
+              "file": "scheduler.py",
+              "id": "scheduler.py#3",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 60
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 64,
+              "file": "scheduler.py",
+              "id": "scheduler.py#4",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 63
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 68,
+              "file": "scheduler.py",
+              "id": "scheduler.py#5",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 65
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 70,
+              "file": "scheduler.py",
+              "id": "scheduler.py#6",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 69
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 84,
+              "file": "scheduler.py",
+              "id": "scheduler.py#7",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 71
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 86,
+              "file": "scheduler.py",
+              "id": "scheduler.py#8",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 85
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 88,
+              "file": "scheduler.py",
+              "id": "scheduler.py#9",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 87
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 90,
+              "file": "scheduler.py",
+              "id": "scheduler.py#10",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 89
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 97,
+              "file": "scheduler.py",
+              "id": "scheduler.py#11",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 91
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 99,
+              "file": "scheduler.py",
+              "id": "scheduler.py#12",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 98
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 189,
+              "file": "scheduler.py",
+              "id": "scheduler.py#13",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 100
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 279,
+              "file": "scheduler.py",
+              "id": "scheduler.py#14",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 190
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 369,
+              "file": "scheduler.py",
+              "id": "scheduler.py#15",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 280
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 459,
+              "file": "scheduler.py",
+              "id": "scheduler.py#16",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 370
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 549,
+              "file": "scheduler.py",
+              "id": "scheduler.py#17",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 460
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 633,
+              "file": "scheduler.py",
+              "id": "scheduler.py#18",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 550
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 638,
+              "file": "scheduler.py",
+              "id": "scheduler.py#19",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 634
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 644,
+              "file": "scheduler.py",
+              "id": "scheduler.py#20",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 639
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 646,
+              "file": "scheduler.py",
+              "id": "scheduler.py#21",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 645
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 668,
+              "file": "scheduler.py",
+              "id": "scheduler.py#22",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 647
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 676,
+              "file": "scheduler.py",
+              "id": "scheduler.py#23",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 669
+            }
+          ],
+          "strategy": "mapreduce"
+        },
+        "refusals": [
+          "plan.budget_over"
+        ],
+        "source": "model"
+      },
+      {
+        "plan": {
+          "budget_per_facet": 60000,
+          "budget_total": 60000,
+          "expected_structure": "one agent answer",
+          "facets": [
+            {
+              "context_bound": 9748,
+              "end_line": 306,
+              "file": "unattended.py",
+              "id": "fallback-whole-task",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 154
+            }
+          ],
+          "strategy": "single"
+        },
+        "refusals": [
+          "plan.budget_over"
+        ],
+        "source": "fallback"
+      }
+    ],
+    "fallback": true,
+    "refusals": [
+      "plan.budget_over"
+    ],
+    "source": "fallback"
+  },
+  "provisioning": {
+    "checks": [
+      {
+        "check": "appearance.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "capabilities.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "chat_compaction.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "dream.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "launcher.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "operator_action.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "peer_recover_door.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "run_driver.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "scheduler.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "signing_helper.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "unattended.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "warden.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "the frozen truth file exists",
+        "pass": true
+      }
+    ],
+    "verified": true
+  },
+  "repeat": 1,
+  "resource_view": {
+    "allowance": {
+      "delegation_surface": "remaining_allowance",
+      "task_token_ceiling": 60000,
+      "tokens_remaining": 58573,
+      "tokens_spent": 341427,
+      "tokens_total_ceiling": 400000
+    },
+    "machine": {
+      "concurrency_bound": 4,
+      "executor": "bridge-subprocess",
+      "platform": "windows"
+    },
+    "provider": {
+      "model": "zai-org/GLM-5.3-Flash",
+      "models_discovered": {
+        "count": 1,
+        "models": [
+          "zai-org/GLM-5.3-Flash"
+        ],
+        "ok": true
+      },
+      "request_ceiling_bytes": 20711,
+      "request_size_probe": {
+        "ceiling_bytes": 20711,
+        "rows": [
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1342,
+            "ok": true,
+            "request_bytes": 8423,
+            "tokens": 1272
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1403,
+            "ok": true,
+            "request_bytes": 12519,
+            "tokens": 1818
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1086,
+            "ok": true,
+            "request_bytes": 16615,
+            "tokens": 2249
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1295,
+            "ok": true,
+            "request_bytes": 20711,
+            "tokens": 2778
+          }
+        ],
+        "sizes": [
+          8192,
+          12288,
+          16384,
+          20480
+        ]
+      }
+    },
+    "task": {
+      "deadline_declared": null,
+      "facet_rule": "at most 90 source lines, a top level block never splits",
+      "subjects": [
+        {
+          "bytes": 7700,
+          "end_line": 306,
+          "file": "unattended.py",
+          "kind": "find",
+          "start_line": 154
+        },
+        {
+          "bytes": 29398,
+          "end_line": 676,
+          "file": "scheduler.py",
+          "kind": "map",
+          "start_line": 1
+        }
+      ],
+      "task_kind": "t_mixed_codes"
+    }
+  },
+  "started_ms": 1797599744535,
+  "task": "phreak.task:swarm-mixed-codes",
+  "totals": {
+    "calls": 3,
+    "tokens": 5055
+  },
+  "v": 1
+}

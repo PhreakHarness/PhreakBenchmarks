@@ -306,6 +306,23 @@ def facet_rows(facets: list[dict[str, Any]]) -> str:
     )
 
 
+COMPACT_ROW_LIMIT = 40
+
+
+def file_summary_rows(facets: list[dict[str, Any]]) -> list[str]:
+    """One row per file: how many frozen facets the file holds and the span they cover."""
+    by_file: dict[str, list[dict[str, Any]]] = {}
+    for facet in facets:
+        by_file.setdefault(facet["file"], []).append(facet)
+    rows = []
+    for file in sorted(by_file):
+        held = by_file[file]
+        rows.append(
+            f"{file}: {len(held)} frozen facets, spans {held[0]['start_line']}-{held[-1]['end_line']}"
+        )
+    return rows
+
+
 def proposer_user_text(task: dict[str, Any], view: dict[str, Any], manifest: dict[str, Any]) -> str:
     config = task["fixture"]["orchestration"]
     ceiling = view["provider"].get("request_ceiling_bytes")
@@ -315,6 +332,37 @@ def proposer_user_text(task: dict[str, Any], view: dict[str, Any], manifest: dic
         f"({subject['bytes']} bytes, kind {subject['kind']})"
         for subject in config["subjects"]
     )
+    candidates = manifest_facets(config)
+    if len(candidates) > COMPACT_ROW_LIMIT:
+        coverage = (
+            "\nFrozen facet supply of the corpus, per file:\n"
+            + "\n".join(file_summary_rows(candidates))
+            + "\n\nName the map coverage per file with a coverage member instead of naming "
+            "every facet. Deterministic code expands each coverage entry to that many frozen "
+            "facets of the file by a fixed stride."
+        )
+        ask = (
+            "\n\nEvery explicit facet object carries exactly these members: "
+            '{"id": "<facet id>", "kind": "find|map", "file": "<file>", "start_line": <int>, '
+            '"end_line": <int>, "context_bound": <int bytes>, "result_shape": "<short>"}. '
+            "A find facet names its span with the integer members start_line and end_line. "
+            "Never write a span as a string.\n"
+            "\nAnswer with one object:\n"
+            '{"strategy": "<name>", "facets": [<explicit facet objects, may be empty>], '
+            '"coverage": [{"file": "<file>", "facets": <int>, "kind": "map"}], '
+            '"budget_per_facet": <int>, "budget_total": <int>, "expected_structure": "<short>"}'
+        )
+    else:
+        coverage = (
+            "\nFrozen facets of the corpus, id file span (pick ids from this list for map facets):\n"
+            + facet_rows(candidates)
+        )
+        ask = (
+            '\n\nAnswer with one object:\n'
+            '{"strategy": "<name>", "facets": [{"id": "<facet id>", "kind": "find|map", "file": "<file>", '
+            '"start_line": <int>, "end_line": <int>, "context_bound": <int bytes>, "result_shape": "<short>"}], '
+            '"budget_per_facet": <int>, "budget_total": <int>, "expected_structure": "<short>"}'
+        )
     return (
         "Strategies, the fixed vocabulary:\n"
         "- single: one agent answers the whole task.\n"
@@ -324,16 +372,14 @@ def proposer_user_text(task: dict[str, Any], view: dict[str, Any], manifest: dic
         "- frontier: yield scored rounds over proposed facets with a stop rule on marginal yield.\n"
         "\nTask goal: " + task["goal"] + "\n"
         "\nSubjects:\n" + subjects + "\n"
-        "\nFrozen facets of the corpus, id file span (pick ids from this list for map facets):\n"
-        + facet_rows(manifest_facets(config))
+        + coverage
         + f"\n\nResources: request size ceiling {ceiling} bytes per facet context. "
         f"Token budget {allowance['task_token_ceiling']} for the task. At most {MAX_FACETS} facets. "
+        "One map facet agent costs about 2000 to 4000 tokens and one find facet agent about 4000 to 6000. "
+        "The validator refuses a plan whose budget_per_facet times the facet count exceeds budget_total. "
         "One find facet asks for the count of distinct dotted code literals in its span. "
-        "One map facet lists such literals with their line in the slice.\n"
-        "\nAnswer with one object:\n"
-        '{"strategy": "<name>", "facets": [{"id": "<facet id>", "kind": "find|map", "file": "<file>", '
-        '"start_line": <int>, "end_line": <int>, "context_bound": <int bytes>, "result_shape": "<short>"}], '
-        '"budget_per_facet": <int>, "budget_total": <int>, "expected_structure": "<short>"}'
+        "One map facet lists such literals with their line in the slice."
+        + ask
     )
 
 
@@ -342,6 +388,47 @@ def manifest_facets(config: dict[str, Any]) -> list[dict[str, Any]]:
     _, truth = load_corpus()
     wanted = {subject["file"] for subject in config["subjects"]}
     return [facet for facet in truth["facets"] if facet["file"] in wanted]
+
+
+def expand_plan(plan: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]:
+    """Expand a coverage proposal to explicit facets. The model proposes the shape,
+    deterministic code picks the exact frozen facets by a fixed stride per file."""
+    coverage = plan.get("coverage")
+    if not isinstance(coverage, list):
+        return plan
+    candidates = manifest_facets(config)
+    by_file: dict[str, list[dict[str, Any]]] = {}
+    for facet in candidates:
+        by_file.setdefault(facet["file"], []).append(facet)
+    facets = [facet for facet in plan.get("facets") or [] if isinstance(facet, dict)]
+    for entry in coverage:
+        if not isinstance(entry, dict):
+            continue
+        file = entry.get("file")
+        wanted = entry.get("facets")
+        kind = entry.get("kind") or "map"
+        if not isinstance(file, str) or file not in by_file:
+            continue
+        if not isinstance(wanted, int) or isinstance(wanted, bool) or wanted <= 0:
+            continue
+        held = by_file[file]
+        step = max(1, len(held) // wanted)
+        picked = [held[i] for i in range(0, len(held), step)][:wanted]
+        for facet in picked:
+            facets.append(
+                {
+                    "id": facet["id"],
+                    "kind": kind,
+                    "file": facet["file"],
+                    "start_line": facet["start_line"],
+                    "end_line": facet["end_line"],
+                    "context_bound": 8192,
+                    "result_shape": '{"codes": [...]}',
+                }
+            )
+    expanded = {key: value for key, value in plan.items() if key != "coverage"}
+    expanded["facets"] = facets
+    return expanded
 
 
 def parse_plan(text: str | None) -> dict[str, Any] | None:
@@ -379,12 +466,13 @@ def propose_plan(
             }})
             if isinstance(row.get("tokens"), int) and spend is not None:
                 spend.add(row["tokens"])
-        plan = parse_plan(row.get("text"))
+        parsed = parse_plan(row.get("text"))
+        plan = expand_plan(parsed, config) if parsed is not None else None
         if row["ok"] and plan is not None:
             found = validate_plan(plan, view)
             attempts.append({"source": "model", "plan": plan, "refusals": found})
             if not found:
-                return plan, {"attempts": attempts, "refusals": [], "fallback": False, "source": "model"}
+                return plan, {"attempts": attempts, "refusals": [], "fallback": False, "source": "model", "expanded": parsed is not plan}
             refusals = found
             messages = lib.agent_messages(
                 PROPOSER_SYSTEM,
@@ -472,7 +560,25 @@ def execute_plan(
             }
         )
     outcomes = run_jobs(jobs, strategy, client, ledger, spend, truth_counts, truth, runnable, view, task, manifest)
-    fold = fold_outcomes(outcomes, runnable, truth_counts, truth, task_kind, strategy)
+    # A facet the frozen truth does not name, the fallback whole task facet for one,
+    # derives its truth slice from the frozen triples, so the fold scores every
+    # runnable facet against the same frozen bytes.
+    work_truth = dict(truth)
+    facet_truth = dict(truth["facet_truth"])
+    triples = truth["tasks"]["t2_map_codes"]["triples"]
+    for facet in runnable:
+        if facet["id"] not in facet_truth:
+            facet_truth[facet["id"]] = sorted(
+                (
+                    {"literal": entry["literal"], "line": entry["line"]}
+                    for entry in triples
+                    if entry["file"] == facet["file"]
+                    and facet["start_line"] <= entry["line"] <= facet["end_line"]
+                ),
+                key=lambda item: (item["line"], item["literal"]),
+            )
+    work_truth["facet_truth"] = facet_truth
+    fold = fold_outcomes(outcomes, runnable, truth_counts, work_truth, task_kind, strategy)
     return {
         "gate": gate,
         "outcomes": outcomes,
@@ -792,6 +898,8 @@ def run_swarm_once(
         # The fixture variant answers through the frozen stub script. No provider call.
         client = StubClient(stub_answers or {})
     else:
+        if live_config.get("bridge") is not None:
+            lib.BRIDGE_PATH = Path(live_config["bridge"])
         base, key = lib.read_provider_env()
         client = lib.BridgeClient(base, key, model=live_config["model"])
         if discovery is None:

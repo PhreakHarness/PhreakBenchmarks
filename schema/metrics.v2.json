@@ -830,13 +830,32 @@
               "type": "boolean",
               "description": "True when the deterministic validator refused every model proposal and the safest plan executed instead."
             },
+            "plan_summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "The deterministic summary of the plan that executed. The full plan document stays in the journal of the run, where the model text of the proposal lives as run evidence.",
+              "properties": {
+                "facet_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "budget_per_facet": {
+                  "type": ["integer", "null"],
+                  "minimum": 0
+                },
+                "budget_total": {
+                  "type": ["integer", "null"],
+                  "minimum": 0
+                }
+              }
+            },
             "plan": {
               "type": "object",
-              "description": "The plan document that executed, with its facets and budgets."
+              "description": "The full plan document that executed, with its facets and budgets. The member of the first extension shape. The fixture records of 2026-12-18 carry it. Later records carry plan_summary and keep the full plan in the journal."
             },
             "proposal_attempts": {
               "type": "array",
-              "description": "One entry per proposal attempt, with its source, its plan and the refusal codes the validator named."
+              "description": "One entry per proposal attempt, with its source, its plan and the refusal codes the validator named. The member of the first extension shape, carried by the fixture records of 2026-12-18."
             },
             "validator_refusals": {
               "type": "array",
