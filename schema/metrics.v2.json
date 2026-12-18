@@ -404,6 +404,18 @@
           "enum": ["match", "mismatch"],
           "description": "match when the run delegated when the suite says it should and refrained when it should not. mismatch carries a finding_code."
         },
+        "correct_orchestration": {
+          "type": ["string", "null"],
+          "description": "The declared correct orchestration of a swarm task, one of the fixed vocabulary names. Present for a swarm task. The decision member of a swarm task reads this declaration instead of a human authored should_delegate."
+        },
+        "chosen_strategy": {
+          "type": ["string", "null"],
+          "description": "The strategy the selector chose for a swarm task, one of the fixed vocabulary names. Null when no plan reached the record."
+        },
+        "strategy_decision": {
+          "enum": ["match", "mismatch"],
+          "description": "match when the chosen strategy equals the declared correct orchestration of a swarm task. A mismatch carries a finding code of orchestration.missed or orchestration.unwarranted."
+        },
         "finding_code": {
           "$ref": "#/$defs/code",
           "description": "The code of a mismatch. delegation.missed names an expected delegation that never happened. delegation.unwarranted names a spawn the suite expects none of."
@@ -536,7 +548,7 @@
           "$ref": "#/$defs/task_id"
         },
         "class": {
-          "enum": ["simple", "medium", "complex"]
+          "enum": ["simple", "medium", "complex", "swarm"]
         },
         "variant": {
           "enum": ["fixture", "live"]
@@ -803,6 +815,42 @@
         },
         "delegation_quality": {
           "$ref": "#/$defs/delegation_quality"
+        },
+        "orchestration": {
+          "type": "object",
+          "required": ["strategy", "fallback"],
+          "additionalProperties": false,
+          "description": "The orchestration of a swarm task run. The plan the selector proposed, the validator outcome and the resource view the plan read. Present for a swarm task.",
+          "properties": {
+            "strategy": {
+              "type": "string",
+              "description": "The strategy of the plan that executed."
+            },
+            "fallback": {
+              "type": "boolean",
+              "description": "True when the deterministic validator refused every model proposal and the safest plan executed instead."
+            },
+            "plan": {
+              "type": "object",
+              "description": "The plan document that executed, with its facets and budgets."
+            },
+            "proposal_attempts": {
+              "type": "array",
+              "description": "One entry per proposal attempt, with its source, its plan and the refusal codes the validator named."
+            },
+            "validator_refusals": {
+              "type": "array",
+              "description": "The refusal codes of the last refused proposal."
+            },
+            "admission_refusals": {
+              "type": "array",
+              "description": "The refusal codes the delegation admission raised at spawn time, one per refused facet."
+            },
+            "resource_view": {
+              "type": "object",
+              "description": "The resource view the plan read: the allowance, the provider facts, the machine facts and the task surface."
+            }
+          }
         },
         "efficiency": {
           "$ref": "#/$defs/efficiency"

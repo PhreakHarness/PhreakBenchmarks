@@ -9,6 +9,7 @@ A task is a fixed scenario the harness executes. A task names its fixture world,
 | simple | One turn. At most two tool calls. One scoring rule set. | Call discipline. Whether the model reaches the authorized tool and not the numbers in the prompt. |
 | medium | Several turns. Delegation depth 1. The consent path runs. | Multi step work. Delegation admission. Consent repeats. Retries and redone work. Fault recovery. |
 | complex | Lane fan out with reservations. Compaction pressure. Budget mediated effects. | Wall clock per lane against a serial baseline. Collisions. Context growth over millions of bytes. Warden receipts and refusals. |
+| swarm | A facet contract over a frozen corpus. A frozen truth. A token ceiling. A held out facet slice. | The orchestration choice itself. The declared correct orchestration against the strategy the selector chose, plus coverage, precision, waste share and wall clock at a declared concurrency. |
 
 ## The variants
 
@@ -51,6 +52,9 @@ The stubs are drafts. The format tag is `phreak.task/v1`. The runner reads them 
 | `medium/fault-recovery.json` | medium | no | The fault injection class. The runner injects a tool error and a consent denial. Scoring counts recovery. |
 | `complex/lane-fanout-reserved.json` | complex | no | The lane fan out exercise pattern with a suite reservation. |
 | `complex/compaction-pressure.json` | complex | yes | The compaction marker section of the turn contract under context pressure. |
+| `swarm/swarm-find-count.json` | swarm | no | The findable answer task. The correct plan is single. Fan out at success one is pure waste. |
+| `swarm/swarm-map-codes.json` | swarm | no | The coverage mapping task. The correct plan is mapreduce over a facet partition. |
+| `swarm/swarm-mixed-codes.json` | swarm | no | The mixed task. A findable core plus a mappable periphery that sits at the request size ceiling. |
 
 ## What a stub carries
 
@@ -71,6 +75,7 @@ The structural validator enforces the members marked yes. The other members are 
 | `held_out` | no | True when the task stays out of development runs. False is the default. |
 | `faults` | no | The deterministic fault declarations of a fault injection task. |
 | `should_delegate` | no | The suite expectation the quality fold reads. True when the task should spawn a subagent or fan out lanes. False is the default. The extension of 2026-12-18 added it at suite 0.4. |
+| `correct_orchestration` | no | The declared correct orchestration of a swarm task, one of the five vocabulary names single, fanout, best_of_n, mapreduce and frontier. The quality decision member of a swarm task reads this declaration instead of a human authored should_delegate. The extension of 2026-12-18 added it at suite 0.5. |
 | `expected_parallelism` | no | The count of parallel workers a fan out task expects. Present when the stub declares it. |
 | `owned_paths` | no | The paths the task may touch. The independence analysis reads them. |
 | `reservations` | no | The typed reservations the lanes declare. |

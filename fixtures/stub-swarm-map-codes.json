@@ -1,0 +1,273 @@
+{
+  "answers": {
+    "appearance.py#0": {
+      "codes": [],
+      "notes": "frozen stub answer"
+    },
+    "appearance.py#22": {
+      "codes": [],
+      "notes": "frozen stub answer"
+    },
+    "capabilities.py#18": {
+      "codes": [
+        {
+          "line": 12,
+          "literal": "capability.index_stale"
+        },
+        {
+          "line": 18,
+          "literal": "capability.index_rollback"
+        },
+        {
+          "line": 31,
+          "literal": "capability.index_stale"
+        }
+      ],
+      "notes": "frozen stub answer"
+    },
+    "chat_compaction.py#11": {
+      "codes": [
+        {
+          "line": 8,
+          "literal": "chat.compaction"
+        },
+        {
+          "line": 18,
+          "literal": "chat.compaction"
+        },
+        {
+          "line": 38,
+          "literal": "chat.turn_start"
+        },
+        {
+          "line": 40,
+          "literal": "chat.tool_proposed"
+        },
+        {
+          "line": 48,
+          "literal": "chat.user_message"
+        },
+        {
+          "line": 57,
+          "literal": "chat.assistant_message"
+        },
+        {
+          "line": 66,
+          "literal": "chat.tool_result"
+        }
+      ],
+      "notes": "frozen stub answer"
+    },
+    "dream.py#20": {
+      "codes": [
+        {
+          "line": 15,
+          "literal": "chat.turn_start"
+        },
+        {
+          "line": 17,
+          "literal": "chat.tool_proposed"
+        },
+        {
+          "line": 20,
+          "literal": "chat.turn_end"
+        }
+      ],
+      "notes": "frozen stub answer"
+    },
+    "launcher.py#14": {
+      "codes": [],
+      "notes": "frozen stub answer"
+    },
+    "peer_recover_door.py#0": {
+      "codes": [
+        {
+          "line": 34,
+          "literal": "peer.pair_not_enrolled"
+        },
+        {
+          "line": 34,
+          "literal": "peer_recover.not_member"
+        },
+        {
+          "line": 35,
+          "literal": "peer_recover.presence_refused"
+        },
+        {
+          "line": 35,
+          "literal": "presence.user_cancelled"
+        },
+        {
+          "line": 36,
+          "literal": "peer_recover.presence_refused"
+        },
+        {
+          "line": 36,
+          "literal": "presence.authentication_failed"
+        },
+        {
+          "line": 37,
+          "literal": "peer.presence_unavailable"
+        },
+        {
+          "line": 37,
+          "literal": "peer_recover.presence_unavailable"
+        },
+        {
+          "line": 38,
+          "literal": "peer_recover.presence_unavailable"
+        },
+        {
+          "line": 38,
+          "literal": "presence.unavailable"
+        },
+        {
+          "line": 41,
+          "literal": "peer.session_live"
+        },
+        {
+          "line": 41,
+          "literal": "peer_recover.session_live"
+        }
+      ],
+      "notes": "frozen stub answer"
+    },
+    "run_driver.py#13": {
+      "codes": [],
+      "notes": "frozen stub answer"
+    },
+    "scheduler.py#8": {
+      "codes": [],
+      "notes": "frozen stub answer"
+    },
+    "signing_helper.py#6": {
+      "codes": [],
+      "notes": "frozen stub answer"
+    },
+    "unattended.py#15": {
+      "codes": [],
+      "notes": "frozen stub answer"
+    },
+    "warden.py#4": {
+      "codes": [],
+      "notes": "frozen stub answer"
+    }
+  },
+  "model": "fixture-swarm-stub",
+  "proposal": {
+    "budget_per_facet": 4000,
+    "budget_total": 90000,
+    "expected_structure": "one claim list per facet, folded by the deterministic fold",
+    "facets": [
+      {
+        "context_bound": 8192,
+        "end_line": 89,
+        "file": "appearance.py",
+        "id": "appearance.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 255,
+        "file": "appearance.py",
+        "id": "appearance.py#22",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 254
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 515,
+        "file": "capabilities.py",
+        "id": "capabilities.py#18",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 426
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 446,
+        "file": "chat_compaction.py",
+        "id": "chat_compaction.py#11",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 357
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 368,
+        "file": "dream.py",
+        "id": "dream.py#20",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 337
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 120,
+        "file": "launcher.py",
+        "id": "launcher.py#14",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 119
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 44,
+        "file": "peer_recover_door.py",
+        "id": "peer_recover_door.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 146,
+        "file": "run_driver.py",
+        "id": "run_driver.py#13",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 106
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 86,
+        "file": "scheduler.py",
+        "id": "scheduler.py#8",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 85
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 77,
+        "file": "signing_helper.py",
+        "id": "signing_helper.py#6",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 76
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 115,
+        "file": "unattended.py",
+        "id": "unattended.py#15",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 113
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 46,
+        "file": "warden.py",
+        "id": "warden.py#4",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 45
+      }
+    ],
+    "strategy": "mapreduce"
+  }
+}

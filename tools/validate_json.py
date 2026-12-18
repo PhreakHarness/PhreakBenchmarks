@@ -39,7 +39,7 @@ SCHEMA_FORMATS = {
 TASK_FORMAT = "phreak.task/v1"
 LOCK_FORMAT = "phreak.suite-lock/v1"
 SLUG = re.compile(r"^phreak\.task:[a-z0-9]+(-[a-z0-9]+)*$")
-CLASSES = {"simple", "medium", "complex"}
+CLASSES = {"simple", "medium", "complex", "swarm"}
 FAULT_KINDS = {"tool_error", "consent_denied", "reservation_conflict"}
 TASK_REQUIRED = [
     "format",

@@ -67,7 +67,7 @@ from validate_json import validate_instance  # noqa: E402
 import folds  # noqa: E402
 
 SUITE_ID = "phreak.suite:harness-fixture-v1"
-SUITE_VERSION = "0.4"
+SUITE_VERSION = "0.5"
 LOCK_PATH = ROOT / "tasks" / "suite-lock.json"
 RECORDS_DIR = ROOT / "records"
 STATE_PATH = ROOT / "docs" / "state" / "readme-state.json"
@@ -89,10 +89,16 @@ STUBS = {
     "delegate-weekly-report": "fixtures/stub-delegate-report.json",
     "consent-repeat": "fixtures/stub-consent-repeat.json",
     "compaction-pressure": "fixtures/stub-compaction-pressure.json",
+    "swarm-find-count": "fixtures/stub-swarm-find-count.json",
+    "swarm-map-codes": "fixtures/stub-swarm-map-codes.json",
+    "swarm-mixed-codes": "fixtures/stub-swarm-mixed-codes.json",
 }
 
 # The tasks the runner executes as a native exercise instead of a fixture scenario.
 LANE_TASKS = {"lane-fanout-reserved"}
+
+# The tasks the runner executes through the swarm orchestrator of swarms/orchestrator.py.
+SWARM_TASKS = {"swarm-find-count", "swarm-map-codes", "swarm-mixed-codes"}
 
 DEFAULT_COMPOSITION = Path(r"C:\Users\m0klus01\Documents\Repos\Phreak\PhreakAssemblies")
 DEFAULT_HOST = Path(r"C:\Users\m0klus01\Documents\Repos\Phreak\PhreakHost")
@@ -1026,6 +1032,175 @@ def execute_lane_task(
     return result
 
 
+def orchestrator_models(base: str, key: str) -> dict[str, Any]:
+    """The provider model list through the orchestrator discovery. The key rides memory only."""
+    sys.path.insert(0, str(ROOT / "swarms"))
+    import orchestrator
+
+    return orchestrator.discover_models(base, key)
+
+
+def orchestrator_probe(live_config: dict[str, Any], base: str, key: str) -> dict[str, Any]:
+    """The request size probe of the provider path, once per run."""
+    sys.path.insert(0, str(ROOT / "swarms"))
+    import swarm_lib as swarmlib
+    import orchestrator
+
+    held = swarmlib.BRIDGE_PATH
+    if live_config.get("bridge") is not None:
+        swarmlib.BRIDGE_PATH = Path(live_config["bridge"])
+    try:
+        client = swarmlib.BridgeClient(base, key, model=live_config["model"])
+        return orchestrator.probe_request_size(client)
+    finally:
+        swarmlib.BRIDGE_PATH = held
+
+
+def execute_swarm_task(
+    task: dict[str, Any],
+    slug: str,
+    out_dir: Path,
+    repeats: int,
+    live_config: dict[str, Any] | None,
+    discovery: dict[str, Any],
+) -> dict[str, Any]:
+    """One swarm task batch: run the repeats through the orchestrator, fold and score.
+
+    The orchestrator runs in process. The fixture variant answers through the frozen
+    stub script and needs no provider. The live variant answers through the bridge and
+    shares one provider discovery across the whole run, so one probe serves every task.
+    """
+    import checkers
+
+    sys.path.insert(0, str(ROOT / "swarms"))
+    import orchestrator
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stub_rel = STUBS.get(slug)
+    stub_answers: dict[str, Any] = {}
+    if stub_rel is not None:
+        stub = json.loads((ROOT / stub_rel).read_text(encoding="utf-8"))
+        stub_answers = stub.get("answers") or {}
+    journals: list[Path] = []
+    notes: list[str] = []
+    for number in range(1, repeats + 1):
+        try:
+            journal = orchestrator.run_swarm_once(
+                task, out_dir, number, live_config, discovery or None, stub_answers
+            )
+        except Exception as error:  # noqa: BLE001 - the repeat failure is recorded, not raised
+            note = out_dir / f"repeat-{number}.failed.txt"
+            note.write_text(f"{type(error).__name__}: {error}\n", encoding="utf-8")
+            notes.append(f"repeat {number} failed, see {note.name}")
+            continue
+        path = out_dir / f"repeat-{number}.journal.json"
+        path.write_bytes(json.dumps(journal, indent=2, sort_keys=True).encode("utf-8") + b"\n")
+        journals.append(path)
+    if not journals:
+        notes_paths = sorted(out_dir.glob("repeat-*.failed.txt"))
+        note_digest = sha256_bytes(b"".join(p.read_bytes() for p in notes_paths))
+        print(f"task {slug}: withheld, every swarm repeat failed")
+        return task_result(
+            task,
+            "withheld",
+            "runner.swarm_failed",
+            None,
+            empty_calls(),
+            zero_friction(),
+            zero_context(),
+            note_digest,
+            "none (the swarm repeats never wrote a journal)",
+            0,
+            [p.name for p in notes_paths],
+            {"verified": True},
+            variant="live" if live_config is not None else "fixture",
+        )
+    journal_r = json.loads(journals[0].read_text(encoding="utf-8"))
+    reason = checkers.journal_complete(task, journal_r)
+    if reason is not None:
+        print(f"task {slug}: withheld, the journal is incomplete: {reason}")
+        return task_result(
+            task,
+            "withheld",
+            reason,
+            None,
+            empty_calls(),
+            zero_friction(),
+            zero_context(),
+            sha256_bytes(journals[0].read_bytes()),
+            f"{journals[0].name} (withheld before scoring)",
+            0,
+            [journals[0].name],
+            {"verified": journal_r.get("provisioning", {}).get("verified") is True},
+            variant="live" if live_config is not None else "fixture",
+        )
+    rows = journal_r.get("ledger_rows") or []
+    sized = [
+        row
+        for row in rows
+        if isinstance(row, dict) and isinstance(row.get("request_bytes"), int)
+    ]
+    token_rows = [
+        row.get("tokens")
+        for row in rows
+        if isinstance(row, dict) and isinstance(row.get("tokens"), int)
+    ]
+    calls = {
+        "count": len(rows),
+        "request_bytes": sum(row["request_bytes"] for row in sized),
+        "reply_bytes": sum(
+            row.get("reply_bytes")
+            for row in rows
+            if isinstance(row, dict) and isinstance(row.get("reply_bytes"), int)
+        ),
+        "token_reports": len(token_rows),
+        "tokens_sum": sum(token_rows) if token_rows else None,
+    }
+    wall = journal_r["ended_ms"] - journal_r["started_ms"]
+    verdict = checkers.check(task, journal_r)
+    status = verdict["status"] if verdict is not None else "fail"
+    journal_digest = sha256_bytes(b"".join(p.read_bytes() for p in journals))
+    plan = journal_r.get("plan") or {}
+    proposal = journal_r.get("proposal") or {}
+    admission = journal_r.get("admission") or {}
+    result = task_result(
+        task,
+        status,
+        None,
+        wall,
+        calls,
+        zero_friction(),
+        zero_context(),
+        journal_digest,
+        f"{out_dir.relative_to(ROOT).as_posix()}/repeat-*.journal.json, swarm fold of repeat {journal_r['repeat']}",
+        None,
+        [p.name for p in journals],
+        {"verified": journal_r.get("provisioning", {}).get("verified") is True},
+        variant="live" if live_config is not None else "fixture",
+    )
+    result["orchestration"] = {
+        "strategy": plan.get("strategy"),
+        "fallback": bool(proposal.get("fallback")),
+        "plan": plan,
+        "proposal_attempts": proposal.get("attempts") or [],
+        "validator_refusals": proposal.get("refusals") or [],
+        "admission_refusals": admission.get("refusals") or [],
+        "resource_view": journal_r.get("resource_view") or {},
+    }
+    result.update(folds.quality_blocks(task, journal_r, verdict=verdict, calls=calls))
+    if verdict is not None:
+        passed_rules = [rule for rule in verdict["assertions"] if rule["pass"]]
+        print(
+            f"task {slug}: {status} over {len(journals)} repeat(s), "
+            f"strategy {plan.get('strategy')}, "
+            f"{len(passed_rules)}/{len(verdict['assertions'])} assertions pass, "
+            f"tokens {calls['tokens_sum']}"
+        )
+    else:
+        print(f"task {slug}: no checker implements the scoring member, recorded as fail")
+    return result
+
+
 def mint_run_dir(selected: list[str], mode: str = "fixture") -> tuple[str, str, Path]:
     """Mint the run id and create the record directory. A run id is minted once."""
     slugs = "-".join(selected) if len(selected) == 1 else "suite"
@@ -1389,7 +1564,7 @@ def main() -> int:
             slug
             for slug, task in tasks_all.items()
             if task.get("variants", {}).get("fixture") is True
-            and (slug in STUBS or slug in LANE_TASKS)
+            and (slug in STUBS or slug in LANE_TASKS or slug in SWARM_TASKS)
             and (args.include_held_out or task.get("held_out") is not True)
         )
     if not selected:
@@ -1404,7 +1579,7 @@ def main() -> int:
             "Pass --include-held-out for a recorded evaluation."
         )
     unregistered = [
-        slug for slug in selected if slug not in STUBS and slug not in LANE_TASKS
+        slug for slug in selected if slug not in STUBS and slug not in LANE_TASKS and slug not in SWARM_TASKS
     ]
     if unregistered:
         raise SystemExit(
@@ -1436,8 +1611,25 @@ def main() -> int:
 
     run_id, run_slug, out_dir = mint_run_dir(selected, mode=args.mode)
     results = []
+    swarm_discovery: dict[str, Any] = {}
     for slug in selected:
-        if slug in LANE_TASKS:
+        if slug in SWARM_TASKS:
+            if live_config is not None and not swarm_discovery:
+                base, key = read_provider_env(PROVIDER_ENV_PATH)
+                print("swarm discovery: reading the provider model list and probing the request size ceiling")
+                swarm_discovery["provider"] = orchestrator_models(base, key)
+                swarm_discovery["probe"] = orchestrator_probe(live_config, base, key)
+            results.append(
+                execute_swarm_task(
+                    tasks_all[slug],
+                    slug,
+                    out_dir / slug,
+                    args.repeats,
+                    live_config,
+                    swarm_discovery,
+                )
+            )
+        elif slug in LANE_TASKS:
             results.append(
                 execute_lane_task(
                     tasks_all[slug],

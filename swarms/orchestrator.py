@@ -1,0 +1,847 @@
+"""The orchestration selector MVP.
+
+The loop the owner directed. A model proposes an orchestration plan from a fixed
+vocabulary of five strategies. Deterministic code validates the plan against the
+resource view and refuses what breaks a rule. The accepted plan executes through
+the swarm runner primitives, with every facet spawn admitted through the
+delegation check of `phreak.delegation/v1` through the Spec reference code. The
+quality layer scores the run.
+
+The module is the Phase C selector of docs/design-orchestration-selector.md. The
+resource view, the validator, the proposer and the executor live here. The
+record assembly lives in tools/run_eval.py and the folds live in tools/folds.py.
+
+The provider key rules are absolute. The key rides the process environment of
+the bridge subprocess only. It never lands in a record, a log or this file.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import time
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+SWARMS = ROOT / "swarms"
+# The pairing rule of the box: consumer code imports the sibling Spec checkout
+# directly. The admission gate refuses to run without the reference code.
+SPEC_PYTHON = ROOT.parent / "PhreakSpec" / "python"
+if str(SPEC_PYTHON) not in sys.path and SPEC_PYTHON.exists():
+    sys.path.insert(0, str(SPEC_PYTHON))
+
+from phreak_spec import delegation  # noqa: E402
+
+sys.path.insert(0, str(SWARMS))
+import swarm_lib as lib  # noqa: E402
+from s1_fanout_find import SYSTEM as FIND_SYSTEM, USER_TEMPLATE as FIND_USER_TEMPLATE, fill_prompt, score_count  # noqa: E402
+from s2_mapreduce import SYSTEM as MAP_SYSTEM, USER_TEMPLATE as MAP_USER_TEMPLATE, fill_template, normalize_claims, fold_claims  # noqa: E402
+
+STRATEGIES = ("single", "fanout", "best_of_n", "mapreduce", "frontier")
+MAX_FACETS = 32
+PROBE_SIZES = (8192, 12288, 16384, 20480)
+FRONTIER_ROUNDS = 3
+FRONTIER_YIELD_FLOOR = 2
+
+
+def sha256_of_truth() -> str:
+    return lib.sha256_bytes((SWARMS / "corpus" / "truth.json").read_bytes())
+
+
+def load_corpus() -> tuple[dict[str, Any], dict[str, Any]]:
+    return lib.load_corpus()
+
+
+# ----- the resource view -----
+
+
+def discover_models(base: str, key: str, timeout_s: int = 30) -> dict[str, Any]:
+    """The model list of the provider. The key rides one request header in memory."""
+    url = base.rstrip("/") + "/models"
+    request = urllib.request.Request(url, headers={"Authorization": "Bearer " + key})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout_s) as response:
+            document = json.loads(response.read().decode("utf-8"))
+    except Exception as error:  # noqa: BLE001 - the discovery records the failure kind
+        return {"ok": False, "code": "provider.models_unavailable", "detail": type(error).__name__}
+    models = document.get("data") if isinstance(document, dict) else None
+    ids = sorted(
+        entry.get("id") for entry in models if isinstance(entry, dict) and isinstance(entry.get("id"), str)
+    ) if isinstance(models, list) else []
+    return {"ok": True, "models": ids, "count": len(ids)}
+
+
+def probe_request_size(client: Any, sizes: tuple[int, ...] = PROBE_SIZES) -> dict[str, Any]:
+    """The bounded ladder that finds where failures start on this provider path.
+
+    One attempt per size. The ladder stops at the first failure. The ceiling is
+    the largest size every attempt of which succeeded. The measurement is a path
+    fact at one time, never a contract constant.
+    """
+    filler_base = (
+        "You audit source text for a code inventory. Reply with the single word ok "
+        "and nothing else.\n\nThe text:\n"
+    )
+    rows: list[dict[str, Any]] = []
+    ceiling: int | None = None
+    for size in sizes:
+        filler = "x" * max(0, size - len(filler_base) - 2)
+        messages = lib.agent_messages(
+            "You audit source text. Answer with one JSON object and no other text.",
+            filler_base + filler + "\n\nAnswer with one object: {\"seen\": true}",
+        )
+        row = client.call(messages)
+        rows.append(
+            {
+                "request_bytes": row["request_bytes"],
+                "ok": row["ok"],
+                "code": row["code"],
+                "attempts": row["attempts"],
+                "latency_ms": row["latency_ms"],
+                "tokens": row["tokens"],
+            }
+        )
+        if row["ok"]:
+            ceiling = row["request_bytes"]
+        else:
+            break
+    return {"rows": rows, "ceiling_bytes": ceiling, "sizes": list(sizes)}
+
+
+def build_resource_view(
+    spend: lib.Spend,
+    task: dict[str, Any],
+    provider: dict[str, Any] | None,
+    probe: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """What the harness knows at plan time. Deterministic and queryable."""
+    config = task["fixture"]["orchestration"]
+    ceiling = None
+    if probe is not None and probe.get("ceiling_bytes") is not None:
+        ceiling = probe["ceiling_bytes"]
+    else:
+        ceiling = config.get("request_ceiling_default")
+    return {
+        "allowance": {
+            "tokens_total_ceiling": lib.HARD_CEILING_TOKENS,
+            "tokens_spent": spend.total_tokens(),
+            "tokens_remaining": max(0, lib.HARD_CEILING_TOKENS - spend.total_tokens()),
+            "task_token_ceiling": config["token_ceiling"],
+            "delegation_surface": delegation.remaining_allowance.__name__,
+        },
+        "provider": {
+            "models_discovered": provider,
+            "request_size_probe": probe,
+            "request_ceiling_bytes": ceiling,
+            "model": lib.MODEL_NAME,
+        },
+        "machine": {
+            "concurrency_bound": lib.MAX_WORKERS,
+            "platform": "windows",
+            "executor": "bridge-subprocess",
+        },
+        "task": {
+            "task_kind": config["task_kind"],
+            "subjects": config["subjects"],
+            "facet_rule": "at most 90 source lines, a top level block never splits",
+            "deadline_declared": config.get("deadline_s"),
+        },
+    }
+
+
+# ----- the deterministic validator -----
+
+
+def validate_plan(plan: dict[str, Any], view: dict[str, Any]) -> list[str]:
+    """The refusal codes of every rule the plan breaks, in the order of the design note."""
+    refusals: list[str] = []
+    if plan.get("strategy") not in STRATEGIES:
+        refusals.append("plan.strategy_unknown")
+    facets = plan.get("facets")
+    if not isinstance(facets, list) or not facets:
+        refusals.append("plan.facet_scope_missing")
+        facets = []
+    ceiling = (view["provider"].get("request_ceiling_bytes")) or 0
+    for facet in facets:
+        if not isinstance(facet, dict):
+            refusals.append("plan.facet_scope_missing")
+            continue
+        if not isinstance(facet.get("id"), str) or not facet.get("id"):
+            refusals.append("plan.facet_scope_missing")
+        bound = facet.get("context_bound")
+        if not isinstance(bound, int) or isinstance(bound, bool) or bound <= 0:
+            refusals.append("plan.facet_scope_missing")
+        elif ceiling and bound > ceiling:
+            refusals.append("plan.facet_too_large")
+    if len(facets) > MAX_FACETS:
+        refusals.append("plan.fan_out")
+    budget_total = plan.get("budget_total")
+    allowance = view["allowance"]["tokens_remaining"]
+    task_ceiling = view["allowance"]["task_token_ceiling"]
+    if not isinstance(budget_total, int) or isinstance(budget_total, bool) or budget_total <= 0:
+        refusals.append("plan.budget_inconsistent")
+    else:
+        if allowance is not None and budget_total > allowance:
+            refusals.append("plan.budget_over")
+        if task_ceiling is not None and budget_total > task_ceiling:
+            refusals.append("plan.budget_over")
+        per_facet = plan.get("budget_per_facet")
+        if not isinstance(per_facet, int) or isinstance(per_facet, bool) or per_facet <= 0:
+            refusals.append("plan.budget_inconsistent")
+        elif isinstance(facets, list) and per_facet * max(1, len(facets)) > budget_total:
+            refusals.append("plan.budget_inconsistent")
+    if plan.get("strategy") in ("single",) and isinstance(facets, list) and len(facets) != 1:
+        refusals.append("plan.facet_scope_missing")
+    return sorted(set(refusals))
+
+
+def fallback_plan(view: dict[str, Any], task: dict[str, Any]) -> dict[str, Any]:
+    """The safest plan: one facet, the whole task, inside the discovered ceiling."""
+    config = task["fixture"]["orchestration"]
+    kind = "find" if config["task_kind"] == "t1_find_count" else "map"
+    subject = config["subjects"][0]
+    bound = min(
+        subject["bytes"] + 2048,
+        view["provider"].get("request_ceiling_bytes") or subject["bytes"] + 2048,
+    )
+    return {
+        "strategy": "single",
+        "facets": [
+            {
+                "id": "fallback-whole-task",
+                "kind": kind,
+                "file": subject["file"],
+                "start_line": subject["start_line"],
+                "end_line": subject["end_line"],
+                "context_bound": bound,
+                "result_shape": '{"count": <int>}' if kind == "find" else '{"codes": [...]}',
+            }
+        ],
+        "budget_per_facet": config["token_ceiling"],
+        "budget_total": config["token_ceiling"],
+        "expected_structure": "one agent answer",
+    }
+
+
+# ----- the admission gate -----
+
+
+class AdmissionGate:
+    """Every facet spawn passes the delegation check of phreak.delegation/v1.
+
+    The gate holds the parent scope, the policy and the spawn tree. One facet
+    spawn is one delegate request with a budget of one call. A refusal ends that
+    facet and the fold reports the coverage gap. The gate never spawns past the
+    check.
+    """
+
+    def __init__(self, facet_count: int, now_s: int | None = None) -> None:
+        self.now_s = now_s if now_s is not None else int(time.time())
+        self.policy = {
+            "format": delegation.POLICY_FORMAT,
+            "delegators": ["swarm-orchestrator"],
+            "delegates": ["swarm-facet-agent"],
+            "max_depth": 1,
+            "max_fan_out": MAX_FACETS,
+            "budget_share_percent": 100,
+        }
+        # One plan is one parent turn. Every facet spawn is one delegate call of
+        # that turn, so the fan out cap and the budget share hold across the plan.
+        self.parent = {
+            "agent": "swarm-orchestrator",
+            "turn": "plan-call-1",
+            "ticket": "sha256:" + "11" * 32,
+            "depth": 0,
+            "lineage": ["swarm-orchestrator"],
+            "tools": [],
+            "expires_s": self.now_s + 3600,
+            "budget": {"tool_calls": max(1, facet_count)},
+        }
+        self.tree: list[dict[str, Any]] = []
+        self.spawns: list[dict[str, Any]] = []
+        self.refusals: list[dict[str, Any]] = []
+
+    def admit(self, facet: dict[str, Any], index: int) -> str | None:
+        arguments = {
+            "agent": "swarm-facet-agent",
+            "task": f"facet {facet.get('id')} of the swarm task",
+            "tools": [],
+            "budget": 1,
+            "expires_s": self.now_s + 1800,
+            "deadline_s": self.now_s + 900,
+        }
+        request = delegation.request_of(arguments, self.parent, self.parent["turn"], f"c1.{index + 1}")
+        try:
+            node_id = delegation.check(request, self.parent, self.policy, self.tree, self.now_s, False)
+        except delegation.SpecError as error:
+            self.refusals.append({"facet": facet.get("id"), "code": error.code})
+            return None
+        self.tree.append(delegation.fold([{"type": "delegation.spawn", "body": {"id": node_id, "delegation": request}}])[0])
+        self.tree[-1]["status"] = "completed"
+        self.spawns.append({"facet": facet.get("id"), "id": node_id, "request": request})
+        return node_id
+
+    def remaining(self) -> int:
+        """The allowance the delegation surface still holds, per the Spec reference query."""
+        reported = self.parent["budget"]["tool_calls"] - len(self.tree)
+        return delegation.remaining_allowance(self.parent, reported)
+
+
+# ----- the proposer -----
+
+
+PROPOSER_SYSTEM = (
+    "You are the orchestration selector of a swarm harness. Propose one orchestration "
+    "plan. Answer with one JSON object and no other text. No markdown fences."
+)
+
+
+def facet_rows(facets: list[dict[str, Any]]) -> str:
+    return "\n".join(
+        f"{facet['id']} {facet['file']} {facet['start_line']}-{facet['end_line']} lines={facet['lines']}"
+        for facet in facets
+    )
+
+
+def proposer_user_text(task: dict[str, Any], view: dict[str, Any], manifest: dict[str, Any]) -> str:
+    config = task["fixture"]["orchestration"]
+    ceiling = view["provider"].get("request_ceiling_bytes")
+    allowance = view["allowance"]
+    subjects = "\n".join(
+        f"- {subject['file']} lines {subject['start_line']}-{subject['end_line']} "
+        f"({subject['bytes']} bytes, kind {subject['kind']})"
+        for subject in config["subjects"]
+    )
+    return (
+        "Strategies, the fixed vocabulary:\n"
+        "- single: one agent answers the whole task.\n"
+        "- fanout: independent agents answer the same prompt, early stop at the first verified answer.\n"
+        "- best_of_n: N agents answer, a deterministic scorer picks.\n"
+        "- mapreduce: a partition into facets, one agent per facet, a deterministic fold.\n"
+        "- frontier: yield scored rounds over proposed facets with a stop rule on marginal yield.\n"
+        "\nTask goal: " + task["goal"] + "\n"
+        "\nSubjects:\n" + subjects + "\n"
+        "\nFrozen facets of the corpus, id file span (pick ids from this list for map facets):\n"
+        + facet_rows(manifest_facets(config))
+        + f"\n\nResources: request size ceiling {ceiling} bytes per facet context. "
+        f"Token budget {allowance['task_token_ceiling']} for the task. At most {MAX_FACETS} facets. "
+        "One find facet asks for the count of distinct dotted code literals in its span. "
+        "One map facet lists such literals with their line in the slice.\n"
+        "\nAnswer with one object:\n"
+        '{"strategy": "<name>", "facets": [{"id": "<facet id>", "kind": "find|map", "file": "<file>", '
+        '"start_line": <int>, "end_line": <int>, "context_bound": <int bytes>, "result_shape": "<short>"}], '
+        '"budget_per_facet": <int>, "budget_total": <int>, "expected_structure": "<short>"}'
+    )
+
+
+def manifest_facets(config: dict[str, Any]) -> list[dict[str, Any]]:
+    """The frozen facet rows the proposer may pick from, restricted to the declared subjects."""
+    _, truth = load_corpus()
+    wanted = {subject["file"] for subject in config["subjects"]}
+    return [facet for facet in truth["facets"] if facet["file"] in wanted]
+
+
+def parse_plan(text: str | None) -> dict[str, Any] | None:
+    """The lenient reader of a plan document. The same shape rules as the agent answers."""
+    answer = lib.parse_answer(text)
+    return answer if isinstance(answer, dict) else None
+
+
+def propose_plan(
+    task: dict[str, Any],
+    view: dict[str, Any],
+    client: Any,
+    manifest: dict[str, Any],
+    ledger: lib.Ledger | None,
+    spend: lib.Spend | None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """One model proposal, one bounded re-propose with the refusal named, then the fallback.
+
+    Returns the plan and the proposal meta: the attempts, the refusals and whether
+    the fallback fired. The proposer of the fixture variant is the frozen stub.
+    """
+    config = task["fixture"]["orchestration"]
+    attempts: list[dict[str, Any]] = []
+    if client is None:
+        plan = json.loads(json.dumps(config["stub_proposal"]))
+        attempts.append({"source": "stub", "plan": plan, "refusals": []})
+        return plan, {"attempts": attempts, "refusals": [], "fallback": False, "source": "stub"}
+    messages = lib.agent_messages(PROPOSER_SYSTEM, proposer_user_text(task, view, manifest))
+    refusals: list[str] = []
+    for round_index in range(2):
+        row = client.call(messages)
+        if ledger is not None:
+            ledger.append({"id": f"proposer-r{round_index + 1}", "role": "proposer", **{
+                key: row[key] for key in ("ok", "code", "tokens", "request_bytes", "reply_bytes", "latency_ms", "attempts")
+            }})
+            if isinstance(row.get("tokens"), int) and spend is not None:
+                spend.add(row["tokens"])
+        plan = parse_plan(row.get("text"))
+        if row["ok"] and plan is not None:
+            found = validate_plan(plan, view)
+            attempts.append({"source": "model", "plan": plan, "refusals": found})
+            if not found:
+                return plan, {"attempts": attempts, "refusals": [], "fallback": False, "source": "model"}
+            refusals = found
+            messages = lib.agent_messages(
+                PROPOSER_SYSTEM,
+                proposer_user_text(task, view, manifest)
+                + "\n\nYour previous plan was refused by the deterministic validator. The refused rules: "
+                + ", ".join(refusals)
+                + ". Propose one corrected plan that breaks none of them.",
+            )
+        else:
+            attempts.append({"source": "model", "plan": None, "refusals": [row.get("code") or "model.no_response"]})
+            refusals = [row.get("code") or "model.no_response"]
+            messages = lib.agent_messages(
+                PROPOSER_SYSTEM,
+                proposer_user_text(task, view, manifest)
+                + "\n\nYour previous answer did not parse as one plan object. Answer with one JSON object.",
+            )
+    safe = fallback_plan(view, task)
+    attempts.append({"source": "fallback", "plan": safe, "refusals": refusals})
+    return safe, {"attempts": attempts, "refusals": refusals, "fallback": True, "source": "fallback"}
+
+
+# ----- the executor -----
+
+
+def facet_messages(kind: str, facet: dict[str, Any], manifest: dict[str, Any]) -> list[dict[str, str]]:
+    """The prompt of one facet agent, built from the frozen corpus bytes."""
+    if kind == "find":
+        source = (SWARMS / "corpus" / "files" / facet["file"]).read_text(encoding="utf-8")
+        lines = source.splitlines()[facet["start_line"] - 1 : facet["end_line"]]
+        name = f"{facet['file']} lines {facet['start_line']}-{facet['end_line']}"
+        return lib.agent_messages(FIND_SYSTEM, fill_prompt(name, "\n".join(lines) + "\n"))
+    slice_facet = {
+        "id": facet["id"],
+        "file": facet["file"],
+        "start_line": facet["start_line"],
+        "end_line": facet["end_line"],
+    }
+    return lib.agent_messages(MAP_SYSTEM, fill_template(MAP_USER_TEMPLATE, lib.corpus_block(manifest, slice_facet)))
+
+
+def execute_plan(
+    plan: dict[str, Any],
+    task: dict[str, Any],
+    view: dict[str, Any],
+    client: Any,
+    manifest: dict[str, Any],
+    truth: dict[str, Any],
+    ledger: lib.Ledger,
+    spend: lib.Spend,
+) -> dict[str, Any]:
+    """The accepted plan through the swarm runner primitives, one delegation per facet."""
+    config = task["fixture"]["orchestration"]
+    task_kind = config["task_kind"]
+    facets = [dict(facet) for facet in plan["facets"]]
+    strategy = plan["strategy"]
+    gate = AdmissionGate(facet_count=len(facets))
+    for index, facet in enumerate(facets):
+        node_id = gate.admit(facet, index)
+        facet["node_id"] = node_id
+    runnable = [facet for facet in facets if facet.get("node_id") is not None]
+    jobs: list[dict[str, Any]] = []
+    truth_counts: dict[str, int] = {}
+    for facet in runnable:
+        kind = facet.get("kind") or ("find" if task_kind == "t1_find_count" else "map")
+        if kind == "find":
+            triples = truth["tasks"]["t2_map_codes"]["triples"]
+            distinct = {
+                entry["literal"]
+                for entry in triples
+                if entry["file"] == facet["file"]
+                and facet["start_line"] <= entry["line"] <= facet["end_line"]
+            }
+            truth_counts[facet["id"]] = len(distinct)
+        jobs.append(
+            {
+                "id": f"agent-{facet['id']}",
+                "role": kind,
+                "facet": facet["id"],
+                "messages": facet_messages(kind, facet, manifest),
+                "score": (
+                    (lambda answer, _t=truth_counts[facet["id"]]: score_count(answer, _t))
+                    if kind == "find"
+                    else (lambda answer: _map_score(answer))
+                ),
+            }
+        )
+    outcomes = run_jobs(jobs, strategy, client, ledger, spend, truth_counts, truth, runnable, view, task, manifest)
+    fold = fold_outcomes(outcomes, runnable, truth_counts, truth, task_kind, strategy)
+    return {
+        "gate": gate,
+        "outcomes": outcomes,
+        "fold": fold,
+        "facets": facets,
+    }
+
+
+def run_jobs(
+    jobs: list[dict[str, Any]],
+    strategy: str,
+    client: Any,
+    ledger: lib.Ledger,
+    spend: lib.Spend,
+    truth_counts: dict[str, int],
+    truth: dict[str, Any],
+    runnable: list[dict[str, Any]],
+    view: dict[str, Any],
+    task: dict[str, Any],
+    manifest: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """The runner of each strategy over the admitted facet jobs.
+
+    single runs one job. fanout runs identical copies of the first job with an
+    early stop at the first verified answer. best_of_n runs N copies and the
+    deterministic scorer picks. mapreduce runs every facet once. frontier runs
+    rounds over the partition with a stop on marginal yield.
+    """
+    if strategy in ("single", "mapreduce"):
+        return lib.run_pool(jobs, client, ledger, spend, workers=lib.MAX_WORKERS)
+    if strategy in ("fanout", "best_of_n"):
+        first = dict(jobs[0])
+        copies = []
+        for index in range(min(MAX_FACETS, max(2, len(jobs)))):
+            copy = dict(first)
+            copy["id"] = f"{first['id']}-copy{index + 1}"
+            copies.append(copy)
+        outcomes: list[dict[str, Any]] = []
+        chunk = lib.MAX_WORKERS
+        for start in range(0, len(copies), chunk):
+            if spend.over_hard():
+                break
+            batch = copies[start : start + chunk]
+            outcomes.extend(lib.run_pool(batch, client, ledger, spend, workers=chunk))
+            if strategy == "fanout" and any(
+                outcome.get("verdict", {}).get("verdict") == "correct" for outcome in outcomes
+            ):
+                break
+        return outcomes
+    if strategy == "frontier":
+        return run_frontier(jobs, truth, client, ledger, spend, task, manifest, view)
+    return []
+
+
+def run_frontier(
+    jobs: list[dict[str, Any]],
+    truth: dict[str, Any],
+    client: Any,
+    ledger: lib.Ledger,
+    spend: lib.Spend,
+    task: dict[str, Any],
+    manifest: dict[str, Any],
+    view: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Rounds over the frozen partition. Round one takes the plan seeds. A proposer
+    call picks the next facets from the unseen candidates. The stop rule refuses the
+    next round when the marginal yield of the last round sits under the floor."""
+    config = task["fixture"]["orchestration"]
+    _, truth_all = load_corpus()
+    all_facets = [facet for facet in truth_all["facets"] if facet["file"] in {s["file"] for s in config["subjects"]}]
+    covered_ids = {job["facet"] for job in jobs}
+    facet_by_id = {facet["id"]: facet for facet in all_facets}
+    outcomes: list[dict[str, Any]] = []
+    seed_map = {job["facet"]: job for job in jobs}
+    round_facets: list[str] = [job["facet"] for job in jobs]
+    previous_yield: int | None = None
+    for round_index in range(FRONTIER_ROUNDS):
+        if round_index > 0:
+            candidates = [facet for facet in all_facets if facet["id"] not in covered_ids]
+            if not candidates or spend.over_hard():
+                break
+            pick_ids = frontier_pick(round_index, candidates, view, client, ledger, spend, config)
+            round_facets = [facet_id for facet_id in pick_ids if facet_id in facet_by_id][: lib.MAX_WORKERS]
+            if not round_facets:
+                break
+        batch = []
+        for facet_id in round_facets:
+            covered_ids.add(facet_id)
+            job = seed_map.get(facet_id)
+            if job is None:
+                facet = facet_by_id[facet_id]
+                job = {
+                    "id": f"agent-{facet_id}",
+                    "role": "map",
+                    "facet": facet_id,
+                    "messages": facet_messages("map", facet, manifest),
+                    "score": lambda answer: _map_score(answer),
+                }
+            batch.append(job)
+        round_outcomes = lib.run_pool(batch, client, ledger, spend, workers=lib.MAX_WORKERS)
+        outcomes.extend(round_outcomes)
+        yield_now = sum(
+            1
+            for outcome in round_outcomes
+            if (outcome.get("answer") or {}).get("codes")
+        )
+        if previous_yield is not None and yield_now < FRONTIER_YIELD_FLOOR:
+            break
+        previous_yield = yield_now
+    return outcomes
+
+
+def frontier_pick(
+    round_index: int,
+    candidates: list[dict[str, Any]],
+    view: dict[str, Any],
+    client: Any,
+    ledger: lib.Ledger,
+    spend: lib.Spend,
+    config: dict[str, Any],
+) -> list[str]:
+    """The facet pick of one frontier round: the model proposes from candidate ids,
+    the deterministic code filters to valid ids. The stub variant takes the frozen pick."""
+    pick = config.get("stub_frontier_picks", {}).get(str(round_index))
+    if client is None and isinstance(pick, list):
+        return [str(item) for item in pick]
+    rows = "\n".join(
+        f"{facet['id']} {facet['file']} {facet['start_line']}-{facet['end_line']}"
+        for facet in candidates[:64]
+    )
+    messages = lib.agent_messages(
+        PROPOSER_SYSTEM,
+        "Pick the next facets to map for coverage of the corpus. Candidate facets:\n"
+        + rows
+        + '\n\nAnswer with one object: {"facets": ["<id>", "<id>"]}',
+    )
+    row = client.call(messages)
+    ledger.append({"id": f"frontier-r{round_index}", "role": "proposer", **{
+        key: row[key] for key in ("ok", "code", "tokens", "request_bytes", "reply_bytes", "latency_ms", "attempts")
+    }})
+    if isinstance(row.get("tokens"), int):
+        spend.add(row["tokens"])
+    answer = lib.parse_answer(row.get("text"))
+    ids = (answer or {}).get("facets")
+    valid = {facet["id"] for facet in candidates}
+    if isinstance(ids, list):
+        return [str(item) for item in ids if isinstance(item, str) and item in valid]
+    return []
+
+
+# ----- the fold -----
+
+
+def fold_outcomes(
+    outcomes: list[dict[str, Any]],
+    runnable: list[dict[str, Any]],
+    truth_counts: dict[str, int],
+    truth: dict[str, Any],
+    task_kind: str,
+    strategy: str,
+) -> dict[str, Any]:
+    """The deterministic fold of the run: the find counts or the map claims, with the
+    waste share of empty and duplicate spawns."""
+    fold: dict[str, Any] = {"strategy": strategy, "task_kind": task_kind}
+    find_outcomes = [outcome for outcome in outcomes if outcome["role"] == "find"]
+    map_outcomes = [outcome for outcome in outcomes if outcome["role"] == "map"]
+    if find_outcomes:
+        counts = []
+        correct = 0
+        first_correct_index = None
+        seen: dict[int, int] = {}
+        duplicates = 0
+        for index, outcome in enumerate(find_outcomes):
+            verdict = outcome.get("verdict") or {}
+            count = verdict.get("count")
+            if isinstance(count, int) and not isinstance(count, bool):
+                counts.append(count)
+                seen[count] = seen.get(count, 0) + 1
+                if seen[count] > 1:
+                    duplicates += 1
+            if verdict.get("verdict") == "correct":
+                correct += 1
+                if first_correct_index is None:
+                    first_correct_index = index
+        expected = sum(truth_counts.values()) if truth_counts else truth["tasks"]["t1_find_count"]["count"]
+        fold["find"] = {
+            "answers": counts,
+            "correct": correct,
+            "first_correct_index": first_correct_index,
+            "distinct_answers": len(set(counts)),
+            "duplicate_answers": duplicates,
+            "expected_count": expected,
+        }
+    if map_outcomes:
+        agents = []
+        for outcome in map_outcomes:
+            agents.append({"id": outcome["id"], "facet": outcome["facet"], "claims": normalize_claims(outcome.get("answer"))})
+        covered = [facet for facet in runnable if any(agent["facet"] == facet["id"] for agent in agents)]
+        map_fold = fold_claims(agents, truth, covered)
+        fold["map"] = map_fold["totals"]
+        fold["claims"] = map_fold["claims"]
+    spawned = len(outcomes)
+    productive = 0
+    for outcome in outcomes:
+        verdict = outcome.get("verdict") or {}
+        answer = outcome.get("answer") or {}
+        if verdict.get("verdict") == "correct" or (
+            verdict.get("verdict") == "parsed" and verdict.get("claim_count", 0) > 0
+        ):
+            productive += 1
+    fold["waste"] = {
+        "spawned": spawned,
+        "productive": productive,
+        "waste_share": round((spawned - productive) / spawned, 3) if spawned else None,
+    }
+    return fold
+
+
+# ----- the fixture model client and the per repeat runner -----
+
+
+def _map_score(answer: dict[str, Any] | None) -> dict[str, Any]:
+    """The deterministic score of a map agent: parsed, with the claim count."""
+    claims = normalize_claims(answer)
+    if claims is None:
+        return {"verdict": "unparsed"}
+    return {"verdict": "parsed", "claim_count": len(claims)}
+
+
+class StubClient:
+    """The fixture model client of a swarm task. Answers from the frozen stub
+    script of the task. The routing key is the facet id of a map prompt or the
+    file span of a find prompt, so the answer follows the content and never the
+    call order. The stub reports no token usage, as every fixture stub does."""
+
+    def __init__(self, answers: dict[str, Any]) -> None:
+        self.answers = answers
+        self.calls = 0
+
+    def call(self, messages: list[dict[str, str]]) -> dict[str, Any]:
+        self.calls += 1
+        text = messages[-1]["content"] if messages else ""
+        key = None
+        slice_match = SLICE_ANCHOR.search(text)
+        if slice_match is not None:
+            key = slice_match.group(1)
+        else:
+            file_match = FILE_ANCHOR.search(text)
+            if file_match is not None:
+                key = file_match.group(1).strip()
+        answer = self.answers.get(key, self.answers.get("*"))
+        request = {"messages": messages, "model": "fixture-stub", "tools": []}
+        return {
+            "ok": True,
+            "code": None,
+            "text": json.dumps(answer) if answer is not None else None,
+            "tool_calls": [],
+            "tokens": None,
+            "request_bytes": len(lib.canonical_json(request)),
+            "reply_bytes": len(lib.canonical_json(answer or {})),
+            "latency_ms": 1,
+            "attempts": 1,
+        }
+
+
+SLICE_ANCHOR = re.compile(r"Source slice (\S+)")
+FILE_ANCHOR = re.compile(r"The whole file (.+?):")
+
+
+class StampLedger(lib.Ledger):
+    """The ledger that stamps every row with the run clock, so the fold can read
+    the time to the first successful agent output."""
+
+    def __init__(self, path: Path, started_ms: int) -> None:
+        super().__init__(path)
+        self.started_ms = started_ms
+
+    def append(self, row: dict[str, Any]) -> None:
+        row["appended_ms"] = max(0, int(time.time() * 1000) - self.started_ms)
+        super().append(row)
+
+
+def verify_corpus(manifest: dict[str, Any]) -> list[dict[str, Any]]:
+    """The provisioning check of a swarm task: every frozen file matches its digest."""
+    checks = []
+    for name, entry in manifest["files"].items():
+        data = (SWARMS / "corpus" / "files" / name).read_bytes()
+        checks.append({"check": f"{name} matches its frozen digest", "pass": lib.sha256_bytes(data) == entry["sha256"]})
+    truth_path = SWARMS / "corpus" / "truth.json"
+    checks.append({"check": "the frozen truth file exists", "pass": truth_path.exists()})
+    return checks
+
+
+def run_swarm_once(
+    task: dict[str, Any],
+    out_dir: Path,
+    repeat: int,
+    live_config: dict[str, Any] | None,
+    discovery: dict[str, Any] | None,
+    stub_answers: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """One repeat of a swarm task: discover, view, propose, validate, execute, fold.
+
+    The fixture variant needs no provider. The live variant shares the provider
+    discovery of its batch through the `discovery` argument, so one probe serves
+    every repeat of the task. The key rides the bridge subprocess environment only.
+    """
+    started_ms = int(time.time() * 1000)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    manifest, truth = load_corpus()
+    spend = lib.Spend()
+    ledger = StampLedger(out_dir / f"repeat-{repeat}.calls.journal.json", started_ms)
+    client: Any = None
+    provider = None
+    probe = None
+    if live_config is None:
+        # The fixture variant answers through the frozen stub script. No provider call.
+        client = StubClient(stub_answers or {})
+    else:
+        base, key = lib.read_provider_env()
+        client = lib.BridgeClient(base, key, model=live_config["model"])
+        if discovery is None:
+            provider = discover_models(base, key)
+            probe = probe_request_size(client)
+        else:
+            provider = discovery["provider"]
+            probe = discovery["probe"]
+    view = build_resource_view(spend, task, provider, probe)
+    plan, meta = propose_plan(
+        task, view, client if live_config is not None else None, manifest,
+        ledger if live_config is not None else None, spend if live_config is not None else None,
+    )
+    executed = execute_plan(plan, task, view, client, manifest, truth, ledger, spend)
+    outcomes = []
+    for outcome in executed["outcomes"]:
+        outcomes.append({key: outcome.get(key) for key in (
+            "id", "role", "facet", "ok", "code", "tokens", "request_bytes",
+            "reply_bytes", "latency_ms", "attempts", "parse_ok", "verdict", "answer_text",
+        )})
+        outcomes[-1]["answer"] = None
+    first_output_ms = None
+    for row in ledger.rows:
+        if row.get("ok") is True and row.get("role") != "proposer" and isinstance(row.get("appended_ms"), int):
+            first_output_ms = row["appended_ms"]
+            break
+    gate = executed["gate"]
+    return {
+        "v": 1,
+        "task": task["id"],
+        "canary": task["canary"],
+        "mode": "live" if live_config is not None else "fixture",
+        "kind": "swarm_run",
+        "repeat": repeat,
+        "provisioning": {"verified": all(check["pass"] for check in verify_corpus(manifest)), "checks": verify_corpus(manifest)},
+        "started_ms": started_ms,
+        "ended_ms": int(time.time() * 1000),
+        "resource_view": view,
+        "plan": plan,
+        "proposal": meta,
+        "admission": {
+            "policy": gate.policy,
+            "parent_scope": gate.parent,
+            "spawns": [{"facet": spawn["facet"], "id": spawn["id"]} for spawn in gate.spawns],
+            "refusals": gate.refusals,
+            "remaining_allowance": gate.remaining(),
+        },
+        "outcomes": outcomes,
+        "ledger_rows": ledger.rows,
+        "fold": executed["fold"],
+        "first_output_ms": first_output_ms,
+        "totals": {"calls": ledger.calls(), "tokens": ledger.tokens()},
+    }

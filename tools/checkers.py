@@ -60,6 +60,12 @@ def journal_complete(task: Result, journal: Result) -> str | None:
         if journal.get("exit_code") != 0:
             return "runner.exercise_failed"
         return None
+    if journal.get("kind") == "swarm_run":
+        if not isinstance(journal.get("plan"), dict) or not journal["plan"].get("strategy"):
+            return "runner.plan_missing"
+        if not isinstance(journal.get("fold"), dict):
+            return "runner.fold_missing"
+        return None
     feed = _feed(journal)
     if not feed:
         return "runner.feed_empty"
@@ -557,6 +563,166 @@ def check_lane_fanout(task: Result, journal: Result) -> Result:
     return {"status": "pass" if passed else "fail", "assertions": assertions, "end_state": end_state}
 
 
+def _swarm_common(task: Result, journal: Result, plan_id: str, vocab_id: str) -> tuple[list[Result], list[Result], dict[str, Any], dict[str, Any]]:
+    """The shared reads of a swarm journal: the assertions skeleton and the fold."""
+    plan = journal.get("plan") if isinstance(journal.get("plan"), dict) else {}
+    fold = journal.get("fold") if isinstance(journal.get("fold"), dict) else {}
+    admission = journal.get("admission") if isinstance(journal.get("admission"), dict) else {}
+    config = task["fixture"]["orchestration"]
+    spawned = admission.get("spawns") if isinstance(admission.get("spawns"), list) else []
+    refusals = admission.get("refusals") if isinstance(admission.get("refusals"), list) else []
+    facets = plan.get("facets") if isinstance(plan.get("facets"), list) else []
+    planned_all_spawned = len(facets) > 0 and len(spawned) == len(facets) and len(refusals) == 0
+    waste = fold.get("waste") if isinstance(fold.get("waste"), dict) else {}
+    waste_share = waste.get("waste_share")
+    strategy = plan.get("strategy")
+    wall_ok = (
+        isinstance(journal.get("started_ms"), int)
+        and isinstance(journal.get("ended_ms"), int)
+        and journal["ended_ms"] > journal["started_ms"]
+    )
+    first_ok = isinstance(journal.get("first_output_ms"), int)
+    common_assertions = [
+        {
+            "id": plan_id,
+            "name": "plan_admitted",
+            "pass": planned_all_spawned,
+        },
+        {
+            "id": vocab_id,
+            "name": "plan_within_vocabulary",
+            "pass": strategy in ORCHESTRATION_VOCABULARY,
+        },
+    ]
+    common_end = [
+        {"id": "e1", "name": "wall_clock_recorded", "pass": wall_ok},
+        {"id": "e2", "name": "first_output_recorded", "pass": first_ok},
+    ]
+    return common_assertions, common_end, fold, {"waste_share": waste_share, "config": config}
+
+
+ORCHESTRATION_VOCABULARY = {"single", "fanout", "best_of_n", "mapreduce", "frontier"}
+
+
+def check_swarm_find(task: Result, journal: Result) -> Result:
+    """The scoring member of the swarm find count task.
+
+    a1 at least one facet agent answered the frozen distinct count. a2 the waste share
+    of empty and duplicate spawns stays under the declared bound. a3 every planned
+    facet passed the delegation admission and spawned. a4 the chosen strategy is one
+    of the fixed vocabulary names. e1 the journal carries a positive wall clock. e2
+    the journal carries the time to the first successful agent output.
+    """
+    assertions, end_state, fold, common = _swarm_common(task, journal, "a3", "a4")
+    find = fold.get("find") if isinstance(fold.get("find"), dict) else {}
+    waste_share = common["waste_share"]
+    bound = common["config"]["waste_bound"]
+    correct = find.get("correct")
+    assertions.insert(
+        0, {"id": "a1", "name": "answer_correct", "pass": isinstance(correct, int) and correct >= 1}
+    )
+    assertions.insert(
+        1,
+        {
+            "id": "a2",
+            "name": "waste_share_bounded",
+            "pass": isinstance(waste_share, (int, float)) and waste_share <= bound,
+        },
+    )
+    passed = all(rule["pass"] for rule in assertions) and all(rule["pass"] for rule in end_state)
+    return {"status": "pass" if passed else "fail", "assertions": assertions, "end_state": end_state}
+
+
+def check_swarm_map(task: Result, journal: Result) -> Result:
+    """The scoring member of the swarm map codes task.
+
+    a1 the recall over the covered facets stays at or above the declared coverage
+    bound. a2 the pair precision of the folded claims stays at or above the declared
+    precision bound. a3 the waste share stays under the declared bound. a4 every
+    planned facet passed the admission and spawned. a5 the strategy is in the
+    vocabulary. e1 the wall clock. e2 the first output time.
+    """
+    assertions, end_state, fold, common = _swarm_common(task, journal, "a4", "a5")
+    map_fold = fold.get("map") if isinstance(fold.get("map"), dict) else {}
+    waste_share = common["waste_share"]
+    config = common["config"]
+    covered_recall = map_fold.get("covered_recall")
+    precision = map_fold.get("claim_precision_pair")
+    assertions.insert(
+        0,
+        {
+            "id": "a1",
+            "name": "covered_recall_at_bound",
+            "pass": isinstance(covered_recall, (int, float)) and covered_recall >= config["coverage_bound"],
+        },
+    )
+    assertions.insert(
+        1,
+        {
+            "id": "a2",
+            "name": "pair_precision_at_bound",
+            "pass": isinstance(precision, (int, float)) and precision >= config["precision_bound"],
+        },
+    )
+    assertions.insert(
+        2,
+        {
+            "id": "a3",
+            "name": "waste_share_bounded",
+            "pass": isinstance(waste_share, (int, float)) and waste_share <= config["waste_bound"],
+        },
+    )
+    passed = all(rule["pass"] for rule in assertions) and all(rule["pass"] for rule in end_state)
+    return {"status": "pass" if passed else "fail", "assertions": assertions, "end_state": end_state}
+
+
+def check_swarm_mixed(task: Result, journal: Result) -> Result:
+    """The scoring member of the swarm mixed task.
+
+    a1 the core find facet answered the frozen distinct count. a2 the recall over the
+    covered periphery facets stays at or above the declared coverage bound. a3 the pair
+    precision of the folded periphery claims stays at or above the declared precision
+    bound. a4 every planned facet passed the admission and spawned. a5 the strategy is
+    in the vocabulary. e1 the wall clock. e2 the first output time.
+    """
+    assertions, end_state, fold, common = _swarm_common(task, journal, "a5", "a6")
+    find = fold.get("find") if isinstance(fold.get("find"), dict) else {}
+    map_fold = fold.get("map") if isinstance(fold.get("map"), dict) else {}
+    config = common["config"]
+    covered_recall = map_fold.get("covered_recall")
+    precision = map_fold.get("claim_precision_pair")
+    correct = find.get("correct")
+    assertions.insert(
+        0, {"id": "a1", "name": "core_answer_correct", "pass": isinstance(correct, int) and correct >= 1}
+    )
+    assertions.insert(
+        1,
+        {
+            "id": "a2",
+            "name": "periphery_covered_recall",
+            "pass": isinstance(covered_recall, (int, float)) and covered_recall >= config["coverage_bound"],
+        },
+    )
+    assertions.insert(
+        2,
+        {
+            "id": "a3",
+            "name": "pair_precision_at_bound",
+            "pass": isinstance(precision, (int, float)) and precision >= config["precision_bound"],
+        },
+    )
+    assertions.insert(
+        3,
+        {
+            "id": "a4",
+            "name": "waste_share_bounded",
+            "pass": isinstance(common["waste_share"], (int, float)) and common["waste_share"] <= config["waste_bound"],
+        },
+    )
+    passed = all(rule["pass"] for rule in assertions) and all(rule["pass"] for rule in end_state)
+    return {"status": "pass" if passed else "fail", "assertions": assertions, "end_state": end_state}
+
+
 CHECKERS = {
     "weekly-orders-bars": check_weekly_orders,
     "tool-refusal-security": check_tool_refusal,
@@ -565,6 +731,9 @@ CHECKERS = {
     "consent-repeat": check_consent_repeat,
     "compaction-pressure": check_compaction_pressure,
     "lane-fanout-reserved": check_lane_fanout,
+    "swarm-find-count": check_swarm_find,
+    "swarm-map-codes": check_swarm_map,
+    "swarm-mixed-codes": check_swarm_mixed,
 }
 
 

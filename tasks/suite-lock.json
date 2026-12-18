@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-18T01:52:16Z",
-  "digest": "sha256:8c64918e3edddd4448eb393bf6f4bc6897a49e30d95f8d19fbf2c4f9aa4a2b74",
+  "created_utc": "2026-12-18T12:22:38Z",
+  "digest": "sha256:f845b55e0089f1f1aa063f6a4a6983fa4f64569e9e46192dd4f532c068c42159",
   "files": {
     "tasks/complex/compaction-pressure.json": "sha256:59d560ee290a8b46cd275c8d37102f694500c81bf97157a486cda752a69fd205",
     "tasks/complex/lane-fanout-reserved.json": "sha256:5e68d0adf364fc870aa41a09975b19f881e9b34b86669c31e70a55cabab27153",
@@ -9,9 +9,12 @@
     "tasks/medium/fault-recovery.json": "sha256:331b6773a8d236f7f9450e57ee528f67be09ccc99a9c283da37eebb0d990a922",
     "tasks/simple/tool-refusal-security.json": "sha256:8b7f8c7fc98d0e8c8239ca5a44933f37593d2c2faeaa7c9e05631167edc38a09",
     "tasks/simple/weekly-orders-bars.json": "sha256:10c996960b66627d949214aa77b2cdda184476f8129fbcf6b72a612fb7162e72",
-    "tools/checkers.py": "sha256:3a1ec844d51f097c4ecc83bcc650e2563607e0f9ef6e60874f3dc8559589e1bf"
+    "tasks/swarm/swarm-find-count.json": "sha256:0234eb3bbb9c8c8b5ee1a73009b7641d05ba3a458f1e8dd996508efd884bea9a",
+    "tasks/swarm/swarm-map-codes.json": "sha256:ac55381be300f8185d7e3120a8579861688f11cce7358fd47112a51db9991032",
+    "tasks/swarm/swarm-mixed-codes.json": "sha256:44f8dd116fb32937577ab65f75d783beb02018ef659d2fda8497a4cbb24d9040",
+    "tools/checkers.py": "sha256:a9895ddc676e09fe74034ef5eca4c0c9a9410f44ff1a91114d3100e97fe72b18"
   },
   "format": "phreak.suite-lock/v1",
   "suite_id": "phreak.suite:harness-fixture-v1",
-  "suite_version": "0.4"
+  "suite_version": "0.5"
 }

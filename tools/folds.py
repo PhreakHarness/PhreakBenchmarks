@@ -621,6 +621,170 @@ def _passed_count(verdict: dict[str, Any] | None) -> int | None:
     return passed
 
 
+def swarm_quality_blocks(
+    task: dict[str, Any],
+    journal: dict[str, Any],
+    verdict: dict[str, Any] | None,
+    calls: dict[str, Any] | None,
+) -> dict[str, dict[str, Any]]:
+    """The quality blocks of a swarm run, from the journal the orchestrator wrote.
+
+    The decision member reads the declared correct orchestration of the task class
+    against the strategy the selector chose, not a human authored should_delegate.
+    A mismatch is a finding with its code. The overhead ratio folds the proposer
+    spend that proposed nothing usable over the whole proposer spend. A facet agent
+    counts as redundant when it produced nothing usable or duplicated an earlier
+    answer of a sibling.
+    """
+    plan = journal.get("plan") if isinstance(journal.get("plan"), dict) else {}
+    chosen = plan.get("strategy") if isinstance(plan.get("strategy"), str) else None
+    correct = task.get("correct_orchestration")
+    reasons: dict[str, str] = {}
+    delegated = chosen is not None and chosen != "single"
+    should_delegate = correct is not None and correct != "single"
+    if chosen is None or correct is None:
+        decision = "mismatch"
+        finding = "orchestration.missed"
+        reasons["decision"] = "the journal or the task carries no strategy to compare"
+    elif chosen == correct:
+        decision = "match"
+        finding = None
+    elif should_delegate and not delegated:
+        decision = "mismatch"
+        finding = "orchestration.missed"
+    elif delegated and not should_delegate:
+        decision = "mismatch"
+        finding = "orchestration.unwarranted"
+    else:
+        decision = "mismatch"
+        finding = "orchestration.missed"
+        reasons["decision"] = f"the task declares {correct} and the selector chose {chosen}"
+    block: dict[str, Any] = {
+        "should_delegate": should_delegate,
+        "delegated": delegated,
+        "decision": decision,
+        "correct_orchestration": correct,
+        "chosen_strategy": chosen,
+        "strategy_decision": decision,
+    }
+    if finding is not None:
+        block["finding_code"] = finding
+    proposal = journal.get("proposal") if isinstance(journal.get("proposal"), dict) else {}
+    attempts = proposal.get("attempts") if isinstance(proposal.get("attempts"), list) else []
+    overhead_rows = []
+    total_rows = []
+    for row in journal.get("ledger_rows") or []:
+        if not isinstance(row, dict) or row.get("role") != "proposer":
+            continue
+        spend_value = row.get("tokens")
+        unit_value = None
+        if not isinstance(spend_value, int) or isinstance(spend_value, bool):
+            spend_value = (row.get("request_bytes") or 0) + (row.get("reply_bytes") or 0)
+            unit_value = "bytes"
+        else:
+            unit_value = "tokens"
+        total_rows.append((spend_value, unit_value))
+        index = len(overhead_rows)
+        attempt = attempts[index] if index < len(attempts) else {}
+        usable = isinstance(attempt, dict) and attempt.get("refusals") == [] and attempt.get("source") == "model"
+        if not usable:
+            overhead_rows.append((spend_value, unit_value))
+    unit = "tokens"
+    if total_rows and any(unit_value == "bytes" for _, unit_value in total_rows):
+        unit = "bytes"
+    total_spend = sum(value for value, _ in total_rows)
+    overhead_spend = sum(value for value, _ in overhead_rows)
+    ratio: float | None = None
+    if total_spend > 0:
+        ratio = round(overhead_spend / total_spend, 3)
+    else:
+        reasons["coordination_overhead_ratio"] = "the journal holds no proposer spend row"
+    block["coordination_overhead_ratio"] = ratio
+    if ratio is not None:
+        block["spend_unit"] = unit
+    outcomes = [row for row in journal.get("outcomes") or [] if isinstance(row, dict)]
+    children: list[dict[str, Any]] = []
+    redundant = 0
+    seen_answers: set[str] = set()
+    fold = journal.get("fold") if isinstance(journal.get("fold"), dict) else {}
+    find_fold = fold.get("find") if isinstance(fold.get("find"), dict) else {}
+    duplicate_answers = find_fold.get("duplicate_answers")
+    duplicate_seen = 0
+    for outcome in outcomes:
+        verdict_row = outcome.get("verdict") if isinstance(outcome.get("verdict"), dict) else {}
+        answer = outcome.get("answer")
+        useful = verdict_row.get("verdict") == "correct" or (
+            verdict_row.get("verdict") == "parsed" and verdict_row.get("claim_count", 0) > 0
+        )
+        digest = None
+        if useful:
+            digest = digest_of(verdict_row.get("count") if verdict_row.get("verdict") == "correct" else answer)
+        redundant_here = not useful
+        if digest is not None and digest in seen_answers:
+            redundant_here = True
+        if digest is not None:
+            seen_answers.add(digest)
+        if redundant_here:
+            redundant += 1
+        children.append(
+            {
+                "id": str(outcome.get("id") or "unknown"),
+                "completed": outcome.get("ok") is True,
+                "tokens": outcome.get("tokens") if isinstance(outcome.get("tokens"), int) else None,
+                "useful": bool(useful),
+                "redundant": redundant_here,
+            }
+        )
+    if duplicate_answers:
+        # The duplicate answers of a fan out stay visible in the fold. The per child
+        # list marks the empty and the repeated answers as redundant above.
+        reasons["redundant_spawn_count"] = (
+            f"the fold holds {duplicate_answers} duplicate answers beyond the first of their value"
+        )
+    block["child_productivity"] = children
+    block["redundant_spawn_count"] = redundant
+    block["reasons"] = reasons
+    passed = _passed_count(verdict)
+    tokens = (calls or {}).get("tokens_sum")
+    tokens_per_outcome = None
+    if isinstance(tokens, int) and not isinstance(tokens, bool) and passed is not None and passed > 0:
+        tokens_per_outcome = round(tokens / passed, 1)
+    rows = [row for row in journal.get("ledger_rows") or [] if isinstance(row, dict)]
+    peaks = [
+        row.get("request_bytes")
+        for row in rows
+        if isinstance(row.get("request_bytes"), int) and not isinstance(row.get("request_bytes"), bool)
+    ]
+    efficiency: dict[str, Any] = {
+        "tokens_per_outcome": tokens_per_outcome,
+        "passed_assertions": passed,
+        "duplicate_request_ratio": None,
+        "peak_request_bytes": max(peaks) if peaks else None,
+        "post_compaction_peak_bytes": None,
+    }
+    efficiency_reasons: dict[str, str] = {}
+    if tokens_per_outcome is None:
+        efficiency_reasons["tokens_per_outcome"] = (
+            "no response of the run reported tokens or no scoring rule passed, so the member is null"
+        )
+    efficiency_reasons["duplicate_request_ratio"] = (
+        "the swarm ledger rows carry no canonical request document, so the share is not readable"
+    )
+    efficiency_reasons["post_compaction_peak_bytes"] = "a swarm run journals no compaction marker"
+    efficiency["reasons"] = efficiency_reasons
+    first = journal.get("first_output_ms")
+    responsiveness: dict[str, Any] = {"time_to_first_output_ms": first}
+    if first is None:
+        responsiveness["reasons"] = {
+            "time_to_first_output_ms": "no agent row of the journal succeeded, so no first output exists"
+        }
+    return {
+        "delegation_quality": block,
+        "efficiency": efficiency,
+        "responsiveness": responsiveness,
+    }
+
+
 def _lane_delegated(journal: dict[str, Any], expected_parallelism: int | None) -> bool:
     report = journal.get("report") if isinstance(journal.get("report"), dict) else {}
     fanout = report.get("fanout") if isinstance(report.get("fanout"), dict) else {}
@@ -651,6 +815,8 @@ def quality_blocks(
     if journal is None:
         return {}
     should_delegate = task.get("should_delegate")
+    if journal.get("kind") == "swarm_run":
+        return swarm_quality_blocks(task, journal, verdict=verdict, calls=calls)
     if not isinstance(should_delegate, bool):
         return {}
     expected_parallelism = _int(task.get("expected_parallelism"))
