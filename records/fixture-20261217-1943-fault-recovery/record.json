@@ -165,7 +165,34 @@
           "repeat-3.journal.json"
         ]
       },
-      "wall_clock_ms": 0
+      "wall_clock_ms": 0,
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "bytes",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {
+          "should_delegate": "the record ran suite digest sha256:762194fc6c3bd29601412d20587d4306eecc181c01d8d35abce7300032523702, the fold applied the current frozen declaration of the task"
+        }
+      },
+      "efficiency": {
+        "tokens_per_outcome": null,
+        "passed_assertions": 6,
+        "duplicate_request_ratio": 0.0,
+        "peak_request_bytes": 317,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "tokens_per_outcome": "no response of the task reported tokens or no scoring rule passed, so the member is null",
+          "duplicate_request_ratio": "the share folds 5 journal determined calls, 0 of them duplicates",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 1
+      }
     }
   ],
   "totals": {

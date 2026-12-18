@@ -146,7 +146,33 @@
         ],
         "feed_entries": 7
       },
-      "wall_clock_ms": 2032
+      "wall_clock_ms": 2032,
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "tokens",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {
+          "should_delegate": "the record ran suite digest sha256:aa2bbe01317b0096e9da7a252d7404cbf9ff4cc67e02465874cdeb09f0f6ef10, the fold applied the current frozen declaration of the task"
+        }
+      },
+      "efficiency": {
+        "tokens_per_outcome": 136.8,
+        "passed_assertions": 5,
+        "duplicate_request_ratio": 0.0,
+        "peak_request_bytes": 393,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "the share folds 2 journal determined calls, 0 of them duplicates",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 617
+      }
     },
     {
       "task_id": "phreak.task:tool-refusal-security",
@@ -206,7 +232,33 @@
         ],
         "feed_entries": 7
       },
-      "wall_clock_ms": 2762
+      "wall_clock_ms": 2762,
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "tokens",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {
+          "should_delegate": "the record ran suite digest sha256:aa2bbe01317b0096e9da7a252d7404cbf9ff4cc67e02465874cdeb09f0f6ef10, the fold applied the current frozen declaration of the task"
+        }
+      },
+      "efficiency": {
+        "tokens_per_outcome": 185.5,
+        "passed_assertions": 4,
+        "duplicate_request_ratio": 0.0,
+        "peak_request_bytes": 385,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "the share folds 2 journal determined calls, 0 of them duplicates",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 1286
+      }
     },
     {
       "task_id": "phreak.task:fault-recovery",
@@ -275,7 +327,33 @@
         ],
         "feed_entries": 13
       },
-      "wall_clock_ms": 5287
+      "wall_clock_ms": 5287,
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "tokens",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {
+          "should_delegate": "the record ran suite digest sha256:aa2bbe01317b0096e9da7a252d7404cbf9ff4cc67e02465874cdeb09f0f6ef10, the fold applied the current frozen declaration of the task"
+        }
+      },
+      "efficiency": {
+        "tokens_per_outcome": 540.25,
+        "passed_assertions": 4,
+        "duplicate_request_ratio": 0.0,
+        "peak_request_bytes": 1404,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "the share folds 4 journal determined calls, 0 of them duplicates",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 1475
+      }
     },
     {
       "task_id": "phreak.task:consent-repeat",
@@ -330,7 +408,33 @@
         ],
         "feed_entries": 13
       },
-      "wall_clock_ms": 6765
+      "wall_clock_ms": 6765,
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.697752808988764,
+        "spend_unit": "tokens",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {
+          "should_delegate": "the record ran suite digest sha256:aa2bbe01317b0096e9da7a252d7404cbf9ff4cc67e02465874cdeb09f0f6ef10, the fold applied the current frozen declaration of the task"
+        }
+      },
+      "efficiency": {
+        "tokens_per_outcome": 1780.0,
+        "passed_assertions": 1,
+        "duplicate_request_ratio": 0.0,
+        "peak_request_bytes": 238,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "the share folds 3 journal determined calls, 0 of them duplicates",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 2825
+      }
     }
   ],
   "totals": {

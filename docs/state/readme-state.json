@@ -1,6 +1,6 @@
 {
   "format": "phreak.bench-state/v1",
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "description": "The single data source of the README benchmark charts. The chart tool reads this file and renders the SVGs in docs/assets. The charts update only through this file.",
   "suite": {
     "record_schema": "phreak.eval-run/v2",
@@ -189,7 +189,15 @@
             "wall_clock_ms": 0,
             "request_bytes": 193
           }
-        ]
+        ],
+        "efficiency": {
+          "weekly-orders-bars": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          }
+        }
       },
       {
         "run_id": "phreak.eval:fixture-20261217-1944-suite",
@@ -227,7 +235,33 @@
             "wall_clock_ms": 0,
             "request_bytes": 193
           }
-        ]
+        ],
+        "efficiency": {
+          "delegate-weekly-report": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "fault-recovery": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "tool-refusal-security": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "weekly-orders-bars": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          }
+        }
       },
       {
         "run_id": "phreak.eval:fixture-20261217-2043-suite",
@@ -265,7 +299,33 @@
             "wall_clock_ms": 0,
             "request_bytes": 193
           }
-        ]
+        ],
+        "efficiency": {
+          "delegate-weekly-report": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "fault-recovery": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "tool-refusal-security": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "weekly-orders-bars": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          }
+        }
       },
       {
         "run_id": "phreak.eval:fixture-20261217-2245-suite",
@@ -321,7 +381,51 @@
             "wall_clock_ms": 10544,
             "request_bytes": 0
           }
-        ]
+        ],
+        "efficiency": {
+          "weekly-orders-bars": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "tool-refusal-security": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "fault-recovery": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "delegate-weekly-report": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "consent-repeat": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "compaction-pressure": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "lane-fanout-reserved": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": null,
+            "decision": "match"
+          }
+        }
       },
       {
         "run_id": "phreak.eval:live-20261218-0145-suite",
@@ -362,7 +466,33 @@
             "wall_clock_ms": 6765,
             "request_bytes": 692
           }
-        ]
+        ],
+        "efficiency": {
+          "weekly-orders-bars": {
+            "tokens_per_outcome": 136.8,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "tool-refusal-security": {
+            "tokens_per_outcome": 185.5,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "fault-recovery": {
+            "tokens_per_outcome": 540.25,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "consent-repeat": {
+            "tokens_per_outcome": 1780.0,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.697752808988764,
+            "decision": "match"
+          }
+        }
       }
     ],
     "tasks_run": [

@@ -40,5 +40,5 @@
 <text x="662.00" y="319" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">partial</text>
 <line x1="24" y1="348" x2="696" y2="348" stroke="#f3f4f6" stroke-width="1"/>
 <text x="24.00" y="368" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Spec is PhreakSpec. Core is PhreakCore. Host is PhreakHost. Levels run full, partial, not consumed.</text>
-<text x="696.00" y="386" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="end" font-family="system-ui, Segoe UI, sans-serif">State of 2026-12-17. Source: docs/state/readme-state.json</text>
+<text x="696.00" y="386" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="end" font-family="system-ui, Segoe UI, sans-serif">State of 2026-12-18. Source: docs/state/readme-state.json</text>
 </svg>
