@@ -493,13 +493,140 @@
             "decision": "match"
           }
         }
+      },
+      {
+        "run_id": "phreak.eval:fixture-20261218-1304-suite",
+        "path": "records/fixture-20261218-1304-suite/record.json",
+        "date": "2026-12-18",
+        "mode": "fixture",
+        "model": "fixture-suite",
+        "provider": null,
+        "suite_digest": "sha256:6916cee8f7e95694c1b28000a675fc398daaf73c0c44f0ec315df632c86befde",
+        "tasks": 3,
+        "passed": 3,
+        "withheld": 0,
+        "held_out": 0,
+        "wall_clock_ms": 155,
+        "request_bytes": 68104,
+        "results": [
+          {
+            "task": "swarm-find-count",
+            "status": "pass",
+            "wall_clock_ms": 77,
+            "request_bytes": 8713,
+            "orchestration": "single"
+          },
+          {
+            "task": "swarm-map-codes",
+            "status": "pass",
+            "wall_clock_ms": 43,
+            "request_bytes": 30495,
+            "orchestration": "mapreduce"
+          },
+          {
+            "task": "swarm-mixed-codes",
+            "status": "pass",
+            "wall_clock_ms": 35,
+            "request_bytes": 28896,
+            "orchestration": "mapreduce"
+          }
+        ]
+      },
+      {
+        "run_id": "phreak.eval:live-20261218-1305-suite",
+        "path": "records/live-20261218-1305-suite/record.json",
+        "date": "2026-12-18",
+        "mode": "live",
+        "model": "zai-org/GLM-5.3-Flash",
+        "provider": "api-llm-factory.ai.uky.edu",
+        "suite_digest": "sha256:6916cee8f7e95694c1b28000a675fc398daaf73c0c44f0ec315df632c86befde",
+        "tasks": 3,
+        "passed": 1,
+        "withheld": 0,
+        "held_out": 0,
+        "wall_clock_ms": 388874,
+        "request_bytes": 130910,
+        "results": [
+          {
+            "task": "swarm-find-count",
+            "status": "fail",
+            "wall_clock_ms": 39995,
+            "request_bytes": 23954,
+            "orchestration": "mapreduce"
+          },
+          {
+            "task": "swarm-map-codes",
+            "status": "pass",
+            "wall_clock_ms": 210068,
+            "request_bytes": 94024,
+            "orchestration": "mapreduce"
+          },
+          {
+            "task": "swarm-mixed-codes",
+            "status": "fail",
+            "wall_clock_ms": 138811,
+            "request_bytes": 12932,
+            "orchestration": "single"
+          }
+        ]
+      },
+      {
+        "run_id": "phreak.eval:live-20261218-1315-swarm-mixed-codes",
+        "path": "records/live-20261218-1315-swarm-mixed-codes/record.json",
+        "date": "2026-12-18",
+        "mode": "live",
+        "model": "zai-org/GLM-5.3-Flash",
+        "provider": "api-llm-factory.ai.uky.edu",
+        "suite_digest": "sha256:6916cee8f7e95694c1b28000a675fc398daaf73c0c44f0ec315df632c86befde",
+        "tasks": 1,
+        "passed": 0,
+        "withheld": 0,
+        "held_out": 0,
+        "wall_clock_ms": 129292,
+        "request_bytes": 13626,
+        "results": [
+          {
+            "task": "swarm-mixed-codes",
+            "status": "fail",
+            "wall_clock_ms": 129292,
+            "request_bytes": 13626,
+            "orchestration": "single"
+          }
+        ]
+      },
+      {
+        "run_id": "phreak.eval:live-20261218-1320-swarm-mixed-codes",
+        "path": "records/live-20261218-1320-swarm-mixed-codes/record.json",
+        "date": "2026-12-18",
+        "mode": "live",
+        "model": "zai-org/GLM-5.3-Flash",
+        "provider": "api-llm-factory.ai.uky.edu",
+        "suite_digest": "sha256:6916cee8f7e95694c1b28000a675fc398daaf73c0c44f0ec315df632c86befde",
+        "tasks": 1,
+        "passed": 0,
+        "withheld": 0,
+        "held_out": 0,
+        "wall_clock_ms": 331295,
+        "request_bytes": 13943,
+        "results": [
+          {
+            "task": "swarm-mixed-codes",
+            "status": "fail",
+            "wall_clock_ms": 331295,
+            "request_bytes": 13943,
+            "orchestration": "single"
+          }
+        ]
       }
     ],
     "tasks_run": [
-      "phreak.task:weekly-orders-bars",
-      "phreak.task:tool-refusal-security",
+      "phreak.task:consent-repeat",
       "phreak.task:fault-recovery",
-      "phreak.task:consent-repeat"
+      "phreak.task:swarm-find-count",
+      "phreak.task:swarm-map-codes",
+      "phreak.task:swarm-mixed-codes",
+      "phreak.task:tool-refusal-security",
+      "phreak.task:weekly-orders-bars"
     ],
     "tasks_pending": [
       {
@@ -515,6 +642,6 @@
         "reason": "no fixture scenario registered yet, the harness lanes are in flight"
       }
     ],
-    "note": "The latest record ran in the live mode against the provider named in its model block. The fixture records and the live records stay separate and never compare."
+    "note": "The swarm task class and the orchestration selector landed with the records of 2026-12-18. The live records carry the honest negative results of the first reflection. The reflection doc names them."
   }
 }
