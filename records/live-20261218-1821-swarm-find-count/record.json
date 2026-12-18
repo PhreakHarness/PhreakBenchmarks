@@ -1,0 +1,330 @@
+{
+  "format": "phreak.eval-run/v2",
+  "run_id": "phreak.eval:live-20261218-1821-swarm-find-count",
+  "created_utc": "2026-12-18T18:22:21Z",
+  "harness": {
+    "composition": {
+      "repository": "PhreakHarness/PhreakAssemblies",
+      "commit": "67259aef6dd172d29517d1f9a18be19e408e638d"
+    },
+    "composition_digest": "sha256:b08602cd3f02f7079ff073ee89a076e6784dd42469b20d19ebfcaaad1375b22b",
+    "pins": [
+      {
+        "repository": "PhreakHarness/PhreakAppCli",
+        "commit": "75c81efde081dc054ec0ad48aa7691cf7c6f7474"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppDesktop",
+        "commit": "43370eec11e7ae0fcee05077f3258ff898a8d711"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppMobile",
+        "commit": "09d61f766a46dc87ba8c8d23cf4f5997eade6284"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppVscode",
+        "commit": "0d653288c77a9fdb0f86ffe12bdaa551b5e8ad9c"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppWeb",
+        "commit": "ccfc585ccb4815274d04304f3bde3b2f4b91c7e3"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCapabilities",
+        "commit": "93d41c9f52ee7ba0947cf278d1cd10bbabb40099"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCore",
+        "commit": "5d0033969ae0720a376563ea2846e66ad08d10c2"
+      },
+      {
+        "repository": "PhreakHarness/PhreakHost",
+        "commit": "47a80f6ac992fadcc9dc7e4f0e6171f49411bed6"
+      },
+      {
+        "repository": "PhreakHarness/PhreakKits",
+        "commit": "73917db76e044801dd418d4f8832c5ea369a19ed"
+      },
+      {
+        "repository": "PhreakHarness/PhreakLETS",
+        "commit": "4b53790a811013bb59c458b28ff510fd63088893"
+      },
+      {
+        "repository": "PhreakHarness/PhreakModules",
+        "commit": "7263a3290905f5db7acbc09ede9987fbee632e46"
+      },
+      {
+        "repository": "PhreakHarness/PhreakPresentation",
+        "commit": "bc500b1c070cda766b9a12805c5d7f41f953166c"
+      },
+      {
+        "repository": "PhreakHarness/PhreakRegistry",
+        "commit": "877f03e1ebb088462b870bf74bbaae37e6481f31"
+      },
+      {
+        "repository": "PhreakHarness/PhreakServices",
+        "commit": "4302145c30125fff10b9574d5528107f4ed24fe9"
+      },
+      {
+        "repository": "PhreakHarness/PhreakSpec",
+        "commit": "a415b73b7161041fc2bc81018ee567dae388eb82"
+      }
+    ]
+  },
+  "suite": {
+    "id": "phreak.suite:harness-fixture-v1",
+    "version": "0.8",
+    "digest": "sha256:67e306fc09c8c0731b6cec0c13cd2a0abaa4f69ae9385f396069a192cdb45ab6",
+    "task_count": 10,
+    "held_out_count": 2
+  },
+  "model": {
+    "mode": "live",
+    "provider": "api-llm-factory.ai.uky.edu",
+    "id": "zai-org/GLM-5.3-Flash",
+    "version": null,
+    "temperature": null,
+    "max_tokens": null
+  },
+  "node": {
+    "platform": "windows",
+    "executor": "fixture",
+    "limits": [
+      "executor.local_unavailable"
+    ]
+  },
+  "results": [
+    {
+      "task_id": "phreak.task:swarm-find-count",
+      "class": "swarm",
+      "variant": "live",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 3,
+        "request_bytes": 18390,
+        "reply_bytes": 1494,
+        "token_reports": 3,
+        "tokens_sum": 10571
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 0,
+        "compactions": 0
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:a59bcb1c761a6748df1ff916405ffdb0e294a48c41fa0e436c1a0abc4dfc5840",
+        "feed_reference": "records/live-20261218-1821-swarm-find-count/swarm-find-count/repeat-*.journal.json, swarm fold of repeat 1",
+        "artifacts": [
+          "repeat-1.journal.json"
+        ]
+      },
+      "wall_clock_ms": 35165,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "orchestration": {
+        "strategy": "single",
+        "fallback": true,
+        "plan_summary": {
+          "facet_count": 1,
+          "budget_per_facet": 30000,
+          "budget_total": 30000
+        },
+        "validator_refusals": [
+          "plan.facet_scope_missing"
+        ],
+        "validator_details": [
+          {
+            "code": "plan.facet_scope_missing",
+            "detail": "facet unattended.py#154-306: the member context_bound must be a positive integer"
+          }
+        ],
+        "admission_refusals": [],
+        "resource_view": {
+          "allowance": {
+            "box_guard": {
+              "tokens_ceiling": 400000,
+              "tokens_spent": 795911
+            },
+            "chain": "swarm-live-20261218-1821-swarm-find-count-swarm-find-count-r1",
+            "delegation_surface": "remaining_allowance",
+            "instrumentation_tokens": 0,
+            "task_token_ceiling": 30000,
+            "tokens_remaining": 30000,
+            "tokens_spent": 0,
+            "tokens_total_ceiling": 400000
+          },
+          "machine": {
+            "concurrency_bound": 4,
+            "executor": "bridge-subprocess",
+            "platform": "windows"
+          },
+          "provider": {
+            "model": "zai-org/GLM-5.3-Flash",
+            "models_discovered": {
+              "count": 1,
+              "models": [
+                "zai-org/GLM-5.3-Flash"
+              ],
+              "ok": true
+            },
+            "request_ceiling_bytes": 20711,
+            "request_size_probe": {
+              "ceiling_bytes": 20711,
+              "generation_shape_ok": true,
+              "rows": [
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 826,
+                  "ok": true,
+                  "request_bytes": 8423,
+                  "tokens": 1164
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 898,
+                  "ok": true,
+                  "request_bytes": 12519,
+                  "tokens": 1681
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 926,
+                  "ok": true,
+                  "request_bytes": 16615,
+                  "tokens": 2184
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 786,
+                  "ok": true,
+                  "request_bytes": 20711,
+                  "tokens": 2675
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "id": "generation-shape",
+                  "latency_ms": 4557,
+                  "ok": true,
+                  "request_bytes": 21016,
+                  "tokens": 3790
+                }
+              ],
+              "sizes": [
+                8192,
+                12288,
+                16384,
+                20480
+              ]
+            }
+          },
+          "task": {
+            "deadline_declared": null,
+            "facet_rule": "at most 90 source lines, a top level block never splits",
+            "subjects": [
+              {
+                "bytes": 7700,
+                "end_line": 306,
+                "file": "unattended.py",
+                "kind": "find",
+                "start_line": 154
+              }
+            ],
+            "task_kind": "t1_find_count"
+          }
+        }
+      },
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "correct_orchestration": "single",
+        "chosen_strategy": "single",
+        "strategy_decision": "match",
+        "coordination_overhead_ratio": 1.0,
+        "spend_unit": "tokens",
+        "child_productivity": [
+          {
+            "id": "agent-fallback-whole-task",
+            "completed": true,
+            "tokens": 4825,
+            "useful": true,
+            "redundant": false
+          }
+        ],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": 1761.8,
+        "passed_assertions": 6,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 8722,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "the swarm ledger rows carry no canonical request document, so the share is not readable",
+          "post_compaction_peak_bytes": "a swarm run journals no compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 35074
+      }
+    }
+  ],
+  "totals": {
+    "tasks": 1,
+    "passed": 1,
+    "failed": 0,
+    "refused": 0,
+    "withheld": 0,
+    "held_out": 0,
+    "calls": {
+      "count": 3,
+      "request_bytes": 18390,
+      "reply_bytes": 1494,
+      "tokens_sum": 10571
+    },
+    "wall_clock_ms": 35165,
+    "refusals": 0,
+    "errors": 0
+  },
+  "limits": [
+    "The harness model client sends no sampling parameters, so the run set no temperature and no max tokens and the provider defaults applied.",
+    "The meter of a live run counts the canonical bytes of the port request and of the port response, so the byte counts of a live run and of a fixture run differ in kind and never compare.",
+    "A provider response without a usable token report leaves the token count of its call empty.",
+    "The live repeats ran three per task and the calls block of a task carries the medians over its repeats. The verdict of a task is the majority verdict over its repeats and the representative repeat decides a tie. The per repeat verdicts ride the result block.",
+    "The fixture tools ran in process. The executor.local_unavailable refusal covers confined local execution of arbitrary tools and does not apply to the in-process fixture tools.",
+    "The runner drove the pinned Host package in subprocesses."
+  ]
+}

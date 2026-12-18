@@ -115,7 +115,9 @@
       ],
       "task_kind": "t_mixed_codes",
       "token_ceiling": 60000,
-      "waste_bound": 0.65
+      "waste_bound": 0.65,
+      "default_agent_kind": "map",
+      "truth_task_key": "t2_map_codes"
     }
   },
   "format": "phreak.task/v1",
@@ -124,7 +126,8 @@
   "notes": [
     "The declared correct orchestration is mapreduce, because the fixed vocabulary carries no composed name. The plan that wins it is a mapreduce plan whose core facet is a find facet and whose periphery facets are map slices.",
     "The periphery file sits at the request size ceiling, so the map shape is what fits. The note documents the shape and is not part of the proposer prompt, because the clause in the goal drove the flash model of the relay into an unbounded response in the recorded runs of 2026-12-18.",
-    "The core span sits inside the request ceiling. The periphery file needs a partition, as the hard variant of the research showed."
+    "The core span sits inside the request ceiling. The periphery file needs a partition, as the hard variant of the research showed.",
+    "Suite 0.8, 2026-12-18, moves the facts the executor read by task name into this declaration: the default agent kind and the truth table key. The executor reads the declared values and holds no task name of its own."
   ],
   "provisioning": {
     "setup": [

@@ -33,7 +33,9 @@
       ],
       "task_kind": "t1_find_count",
       "token_ceiling": 30000,
-      "waste_bound": 0.01
+      "waste_bound": 0.01,
+      "default_agent_kind": "find",
+      "truth_task_key": "t2_map_codes"
     }
   },
   "format": "phreak.task/v1",
@@ -42,7 +44,8 @@
   "notes": [
     "The correct plan is single. The swarm research measured per agent success 1.0 on this task class, so fan out is pure waste.",
     "The fixture stub answers carry the frozen truth, so the fixture run proves the plumbing and never model skill.",
-    "The live variant needs the bridge binary and the provider env file. The key rides the process environment only."
+    "The live variant needs the bridge binary and the provider env file. The key rides the process environment only.",
+    "Suite 0.8, 2026-12-18, moves the facts the executor read by task name into this declaration: the default agent kind and the truth table key. The executor reads the declared values and holds no task name of its own."
   ],
   "provisioning": {
     "setup": [

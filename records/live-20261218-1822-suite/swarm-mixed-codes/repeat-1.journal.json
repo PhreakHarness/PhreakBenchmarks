@@ -1,0 +1,2049 @@
+{
+  "admission": {
+    "parent_scope": {
+      "agent": "swarm-orchestrator",
+      "budget": {
+        "tool_calls": 25
+      },
+      "depth": 0,
+      "expires_s": 1797622328,
+      "lineage": [
+        "swarm-orchestrator"
+      ],
+      "ticket": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "tools": [],
+      "turn": "plan-call-1"
+    },
+    "policy": {
+      "budget_share_percent": 100,
+      "delegates": [
+        "swarm-facet-agent"
+      ],
+      "delegators": [
+        "swarm-orchestrator"
+      ],
+      "format": "phreak.delegation-policy/v1",
+      "max_depth": 1,
+      "max_fan_out": 32
+    },
+    "refusals": [],
+    "remaining_allowance": 0,
+    "spawns": [
+      {
+        "facet": "unattended-find-154-306",
+        "id": "sha256:a73049596f3c001848069e00c1c5c622cec3057883665991724567dcb1783e07"
+      },
+      {
+        "facet": "scheduler.py#0",
+        "id": "sha256:0d627b0348d6bac2fc64ad4df33c8003196e8ca111ffd44aadbca4f0df428a40"
+      },
+      {
+        "facet": "scheduler.py#1",
+        "id": "sha256:865cef6387559a442a104f5da22626da4717051f0f091cacaafc844b854ea33f"
+      },
+      {
+        "facet": "scheduler.py#2",
+        "id": "sha256:049a1ac2dcb9d6e7be078f82e13ea6988c3442f65a38dddbab7d60f3cdeac296"
+      },
+      {
+        "facet": "scheduler.py#3",
+        "id": "sha256:c4354293c7c60eff7c1eadba5a2152a6b242861935f68629b8eef379460e99ad"
+      },
+      {
+        "facet": "scheduler.py#4",
+        "id": "sha256:70049c3d9285b3d3956ef06993b116e9318d62d76092bf56a8df0cd417da62d8"
+      },
+      {
+        "facet": "scheduler.py#5",
+        "id": "sha256:7911eda0a4a357ed963f614e4735df4729f9fe47a13863a7a7b11835d0cc72aa"
+      },
+      {
+        "facet": "scheduler.py#6",
+        "id": "sha256:f24521574254cf910c445f8833cc1e246ad6292aa9a4a89255d2441115d60a79"
+      },
+      {
+        "facet": "scheduler.py#7",
+        "id": "sha256:dcc873758d577bc060df26f5359b10036ae227fd99f88e72e9b836b50001122e"
+      },
+      {
+        "facet": "scheduler.py#8",
+        "id": "sha256:9e905e13dcb917d42ed394bc4f812bbd645862c066a9c26db7904d0ebbc1cc35"
+      },
+      {
+        "facet": "scheduler.py#9",
+        "id": "sha256:71af7de50ab58894faa98ed8e22d2bb76d670cc517ab0acf075f6853286f916b"
+      },
+      {
+        "facet": "scheduler.py#10",
+        "id": "sha256:76cbfa669e48ffcbdf05bf9047c5e4bf18dd8dcc15529ef2679a2c5bc3d93457"
+      },
+      {
+        "facet": "scheduler.py#11",
+        "id": "sha256:7062c26c3ecb614e80f71dc77a7c1fc464f867895694ed6d653f5de8e662495a"
+      },
+      {
+        "facet": "scheduler.py#12",
+        "id": "sha256:d20341f8e7d2f63c7c164ffcecfbc2ef3d9b9721bbbc4d1c250b52087951f5e8"
+      },
+      {
+        "facet": "scheduler.py#13",
+        "id": "sha256:15ba4f8301883d88f2191a9aa1ce2af34504afe2569134dabcf45f0a34fbf32e"
+      },
+      {
+        "facet": "scheduler.py#14",
+        "id": "sha256:5e83b10b3e62438b7159a4d2c980122e3f84cd6671cb665bcf172eab6412f07a"
+      },
+      {
+        "facet": "scheduler.py#15",
+        "id": "sha256:f677f97f13974d73e98ff31c9ce23f0b0cbf939a80ec69269ca913aeb869efe7"
+      },
+      {
+        "facet": "scheduler.py#16",
+        "id": "sha256:2fe9bc84cbd7f61c21786f0ce77af495f3f9b438e063672ed1e7ccfc9dae4cd4"
+      },
+      {
+        "facet": "scheduler.py#17",
+        "id": "sha256:0c4a66383f31a16e4933e5b4c64d2142a35fc6b2cfe1d204d2c76b858564e320"
+      },
+      {
+        "facet": "scheduler.py#18",
+        "id": "sha256:3c1cc3c9d5280e718433b4f34c15d97f929047c805d96d31d2ab550324517c70"
+      },
+      {
+        "facet": "scheduler.py#19",
+        "id": "sha256:f0ddad131cccd95a589c8410bc721a3787bacc1dd026347ba497e3754fbd00a1"
+      },
+      {
+        "facet": "scheduler.py#20",
+        "id": "sha256:e379c013d04d38a579d68417808d4277303918b7e79d813919ebce3e447f51e3"
+      },
+      {
+        "facet": "scheduler.py#21",
+        "id": "sha256:f233dc713f4439ef97634e2514f7ee0ab1899d9ee406074b9ff9f39a79da96c6"
+      },
+      {
+        "facet": "scheduler.py#22",
+        "id": "sha256:77f9b876afa98a47b0db6f7ed9c41f0b7a21ba90e42c69878595304235bed91f"
+      },
+      {
+        "facet": "scheduler.py#23",
+        "id": "sha256:9b58841c6627a8809a38c6ede12ea846c201d67e9e237fc8dbba0bcc8602f083"
+      }
+    ]
+  },
+  "canary": "phreak-canary-2ea8c4-swarm-mixed-codes",
+  "ended_ms": 1797618806547,
+  "first_output_ms": 30517,
+  "fold": {
+    "claims": [
+      {
+        "agent": "agent-scheduler.py#0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.removed",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "agent-scheduler.py#0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.paused",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "agent-scheduler.py#0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.waiting_consent",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "agent-scheduler.py#0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.run_not_active",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "agent-scheduler.py#11",
+        "facet": "scheduler.py#11",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "schedule.runs_unavailable",
+        "pair_correct": true,
+        "reported_line": 6
+      },
+      {
+        "agent": "agent-scheduler.py#13",
+        "facet": "scheduler.py#13",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "run.busy",
+        "pair_correct": true,
+        "reported_line": 35
+      },
+      {
+        "agent": "agent-scheduler.py#13",
+        "facet": "scheduler.py#13",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "run.invalid",
+        "pair_correct": true,
+        "reported_line": 79
+      },
+      {
+        "agent": "agent-scheduler.py#13",
+        "facet": "scheduler.py#13",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "run.signed_feed_unavailable",
+        "pair_correct": true,
+        "reported_line": 82
+      },
+      {
+        "agent": "agent-scheduler.py#14",
+        "facet": "scheduler.py#14",
+        "file": "scheduler.py",
+        "line_correct": false,
+        "literal": "run.goal",
+        "pair_correct": true,
+        "reported_line": 225
+      },
+      {
+        "agent": "agent-scheduler.py#14",
+        "facet": "scheduler.py#14",
+        "file": "scheduler.py",
+        "line_correct": false,
+        "literal": "run.schedule",
+        "pair_correct": true,
+        "reported_line": 232
+      },
+      {
+        "agent": "agent-scheduler.py#14",
+        "facet": "scheduler.py#14",
+        "file": "scheduler.py",
+        "line_correct": false,
+        "literal": "run.journal_missing",
+        "pair_correct": true,
+        "reported_line": 248
+      },
+      {
+        "agent": "agent-scheduler.py#15",
+        "facet": "scheduler.py#15",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "schedule.no_material",
+        "pair_correct": true,
+        "reported_line": 49
+      },
+      {
+        "agent": "agent-scheduler.py#16",
+        "facet": "scheduler.py#16",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.budget_spent",
+        "pair_correct": true,
+        "reported_line": 20
+      },
+      {
+        "agent": "agent-scheduler.py#17",
+        "facet": "scheduler.py#17",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "turn.failed",
+        "pair_correct": true,
+        "reported_line": 18
+      },
+      {
+        "agent": "agent-scheduler.py#17",
+        "facet": "scheduler.py#17",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "turn.malformed",
+        "pair_correct": true,
+        "reported_line": 20
+      },
+      {
+        "agent": "agent-scheduler.py#17",
+        "facet": "scheduler.py#17",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "chat.user_message",
+        "pair_correct": true,
+        "reported_line": 72
+      },
+      {
+        "agent": "agent-scheduler.py#17",
+        "facet": "scheduler.py#17",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "chat.assistant_message",
+        "pair_correct": true,
+        "reported_line": 72
+      },
+      {
+        "agent": "agent-scheduler.py#18",
+        "facet": "scheduler.py#18",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "schedule.staging_unavailable",
+        "pair_correct": true,
+        "reported_line": 43
+      },
+      {
+        "agent": "agent-scheduler.py#18",
+        "facet": "scheduler.py#18",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "schedule.synthesis_malformed",
+        "pair_correct": true,
+        "reported_line": 50
+      },
+      {
+        "agent": "agent-scheduler.py#18",
+        "facet": "scheduler.py#18",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "learn.proposal",
+        "pair_correct": true,
+        "reported_line": 62
+      },
+      {
+        "agent": "agent-scheduler.py#22",
+        "facet": "scheduler.py#22",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "run.journal_unsigned",
+        "pair_correct": true,
+        "reported_line": 8
+      },
+      {
+        "agent": "agent-scheduler.py#22",
+        "facet": "scheduler.py#22",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "run.journal_contradicts",
+        "pair_correct": true,
+        "reported_line": 21
+      },
+      {
+        "agent": "agent-scheduler.py#23",
+        "facet": "scheduler.py#23",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "run.unknown",
+        "pair_correct": true,
+        "reported_line": 6
+      }
+    ],
+    "find": {
+      "answers": [
+        23
+      ],
+      "correct": 1,
+      "distinct_answers": 1,
+      "duplicate_answers": 0,
+      "expected_count": 23,
+      "first_correct_index": 0
+    },
+    "map": {
+      "claim_precision_pair": 1.0,
+      "claim_precision_triple": 0.87,
+      "claims": 23,
+      "corpus_recall": 0.189,
+      "covered_recall": 1.0,
+      "covered_truth_occurrences": 36,
+      "distinct_literals_found": 23,
+      "duplicate_claims": 13,
+      "empty_agents": 14,
+      "pair_correct": 23,
+      "triple_correct": 20
+    },
+    "strategy": "mapreduce",
+    "task_kind": "t_mixed_codes",
+    "waste": {
+      "productive": 11,
+      "spawned": 25,
+      "waste_share": 0.56
+    }
+  },
+  "kind": "swarm_run",
+  "ledger_rows": [
+    {
+      "appended_ms": 28900,
+      "attempts": 1,
+      "code": null,
+      "id": "proposer-r1",
+      "latency_ms": 28860,
+      "ok": true,
+      "reply_bytes": 919,
+      "request_bytes": 3777,
+      "role": "proposer",
+      "tokens": 2486
+    },
+    {
+      "answer_digest": "sha256:918978479869f4b61c1af3ae7dd35b8b31d765298e92f933bce825e428d1cf7c",
+      "answer_text": "{\"codes\": [], \"notes\": \"The provided slice contains no source lines, so no dotted code string literals were found.\"}",
+      "appended_ms": 30517,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#2",
+      "id": "agent-scheduler.py#2",
+      "latency_ms": 1570,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 172,
+      "request_bytes": 1043,
+      "role": "map",
+      "round": null,
+      "tokens": 316,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:d2857953e0dc26e3ae1a9a6e874fb7cf9eb6f21e92744c42db649c11373ff03c",
+      "answer_text": "{\"codes\": [], \"notes\": \"No string literals present in the slice; only class and method definitions.\"}",
+      "appended_ms": 30665,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#1",
+      "id": "agent-scheduler.py#1",
+      "latency_ms": 1718,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 157,
+      "request_bytes": 1097,
+      "role": "map",
+      "round": null,
+      "tokens": 383,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:ab9a9ac57352c711da77695f7a4094d5833b93dca4a02dcef30fc741bce2844e",
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice content is empty (no lines provided), so no dotted code string literals found.\"}",
+      "appended_ms": 32199,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#4",
+      "id": "agent-scheduler.py#4",
+      "latency_ms": 1480,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 170,
+      "request_bytes": 1043,
+      "role": "map",
+      "round": null,
+      "tokens": 394,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:cd2d3db36102c17a30bc57c38bc25bba19d661a401151ec852c86c82d0742e54",
+      "answer_text": "{\"codes\": [], \"notes\": \"No dotted string literals in this slice; time.time is a dotted call, not a string literal.\"}",
+      "appended_ms": 32218,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#3",
+      "id": "agent-scheduler.py#3",
+      "latency_ms": 1616,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 172,
+      "request_bytes": 1129,
+      "role": "map",
+      "round": null,
+      "tokens": 445,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:69746b4af556f81d14627c6f15106265653f4acc9a9bad9131f9447563fa8588",
+      "answer_text": "{\"codes\": [], \"notes\": \"The provided slice for scheduler.py lines 69-70 contains no source content, so no dotted code string literals were found.\"}",
+      "appended_ms": 33684,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#6",
+      "id": "agent-scheduler.py#6",
+      "latency_ms": 1449,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 203,
+      "request_bytes": 1043,
+      "role": "map",
+      "round": null,
+      "tokens": 352,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:62e3e4ce5b073a7509245e2acc24b428755de00557bc9290e1a4bf8276b1f68e",
+      "answer_text": "{\"codes\": [], \"notes\": \"The only string literal is the docstring on line 2, which does not match the dotted lowercase segment shape; no dotted code literals present.\"}",
+      "appended_ms": 34421,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#5",
+      "id": "agent-scheduler.py#5",
+      "latency_ms": 2187,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 223,
+      "request_bytes": 1250,
+      "role": "map",
+      "round": null,
+      "tokens": 564,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:57f773559f45f91410fa6eebee91a58b5e47620864d28fde7f4d2d0911414fab",
+      "answer_text": "{\"codes\": [], \"notes\": \"No string literals appear in the slice; only method signatures and ellipsis bodies.\"}",
+      "appended_ms": 35085,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#7",
+      "id": "agent-scheduler.py#7",
+      "latency_ms": 1349,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 165,
+      "request_bytes": 1489,
+      "role": "map",
+      "round": null,
+      "tokens": 532,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:ea8df64cfdb1515b9005c5db1e6534fbaeffc37135c9a38d709894e3997d953b",
+      "answer_text": "{\"codes\": [], \"notes\": \"Only string literals are 'body', 'labels', and 'type'; none contain dots.\"}",
+      "appended_ms": 36237,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#9",
+      "id": "agent-scheduler.py#9",
+      "latency_ms": 1088,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 155,
+      "request_bytes": 1206,
+      "role": "map",
+      "round": null,
+      "tokens": 398,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:0bab27cd09b16811b89eb1fcf302421379e29891c627a4a03360dbd37b69a510",
+      "answer_text": "{\"codes\": [], \"notes\": \"The provided slice (scheduler.py lines 85-86) contains no content, so no dotted code string literals were found.\"}",
+      "appended_ms": 36252,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#8",
+      "id": "agent-scheduler.py#8",
+      "latency_ms": 1767,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 194,
+      "request_bytes": 1043,
+      "role": "map",
+      "round": null,
+      "tokens": 370,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:31ab80f50a79a79bf7070ead54f3a5ba381960ffc27176dc30b293132b27f8e5",
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice content is empty; no string literals present.\"}",
+      "appended_ms": 37959,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#10",
+      "id": "agent-scheduler.py#10",
+      "latency_ms": 1640,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 133,
+      "request_bytes": 1044,
+      "role": "map",
+      "round": null,
+      "tokens": 355,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:63873ac91c7aa1d3e993fb4a2e3d9a6dcd4503db36279fdfaf9f465e824bc477",
+      "answer_text": "{\"codes\": [{\"literal\": \"schedule.runs_unavailable\", \"line\": 6}], \"notes\": \"Only the Refusal message code matches the dotted lowercase/underscore shape; \\\"runs_call\\\" has no dot and other dotted names are not literals.\"}",
+      "appended_ms": 39132,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#11",
+      "id": "agent-scheduler.py#11",
+      "latency_ms": 2798,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 285,
+      "request_bytes": 1361,
+      "role": "map",
+      "round": null,
+      "tokens": 690,
+      "verdict": {
+        "claim_count": 1,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:fe670b2bc61a61b3c2516365bc593e84b3e58dfe82375193f3394fa7f535eb98",
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice for scheduler.py lines 98-99 contains no visible source content, so no dotted code string literals were found.\"}",
+      "appended_ms": 39248,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#12",
+      "id": "agent-scheduler.py#12",
+      "latency_ms": 1243,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 202,
+      "request_bytes": 1044,
+      "role": "map",
+      "round": null,
+      "tokens": 354,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:0e549dbbad44e099c96a8ee631cdd0f87418eee987a4db94efcdfb708dcc61b3",
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.removed\", \"line\": 41}, {\"literal\": \"unattended.paused\", \"line\": 41}, {\"literal\": \"unattended.waiting_consent\", \"line\": 41}, {\"literal\": \"unattended.run_not_active\", \"line\": 41}], \"notes\": \"Only the QUIET tuple holds dotted code literals (all on line 41). Dotted names in the module docstring (phreak_core.runs_call, unattended.admit, dream.py) are not string literals; the regex pattern in CODE_IN_ERROR and the SYNTHESIS_INSTRUCTION fragments do not match the required shape.\"}",
+      "appended_ms": 48854,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#0",
+      "id": "agent-scheduler.py#0",
+      "latency_ms": 19909,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 594,
+      "request_bytes": 3900,
+      "role": "map",
+      "round": null,
+      "tokens": 2891,
+      "verdict": {
+        "claim_count": 4,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:d3dc44704e62425aca5020bb04e9b8174f013ece6526b660b05eeb8ff08d5c00",
+      "answer_text": "{\"codes\": [{\"literal\": \"schedule.no_material\", \"line\": 49}, {\"literal\": \"schedule.no_material\", \"line\": 50}, {\"literal\": \"run.schedule\", \"line\": 58}, {\"literal\": \"run.schedule\", \"line\": 88}], \"notes\": \"Four dotted code literals: schedule.no_material appears twice in the synthesis skip paths, and run.schedule appears twice as the journal write event name.\"}",
+      "appended_ms": 58660,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#15",
+      "id": "agent-scheduler.py#15",
+      "latency_ms": 9758,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 439,
+      "request_bytes": 5836,
+      "role": "map",
+      "round": null,
+      "tokens": 3224,
+      "verdict": {
+        "claim_count": 4,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:445900b7769bd98992180b51b8d5f20da19c310c63264d8f44d5d534a188a51c",
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.budget_spent\", \"line\": 20}], \"notes\": \"Only one dotted string literal found; unattended.admit on line 44 is a dotted identifier, not a string literal.\"}",
+      "appended_ms": 64058,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#16",
+      "id": "agent-scheduler.py#16",
+      "latency_ms": 5326,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 250,
+      "request_bytes": 4526,
+      "role": "map",
+      "round": null,
+      "tokens": 2314,
+      "verdict": {
+        "claim_count": 1,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:016beb09feb542c3cccbeadf397d388285dad5af1b599a72b26575ca3fb43ec9",
+      "answer_text": "{\"count\": 23}",
+      "appended_ms": 71487,
+      "attempts": 2,
+      "code": null,
+      "facet": "unattended-find-154-306",
+      "id": "agent-unattended-find-154-306",
+      "latency_ms": 7444,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 66,
+      "request_bytes": 8722,
+      "role": "find",
+      "round": null,
+      "tokens": 3394,
+      "verdict": {
+        "count": 23,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer_digest": "sha256:ebb033af14b20f3ca7260db07f1fb2f51cdb85117785f0fa8ac7f196c06ea3df",
+      "answer_text": "{\"codes\": [{\"literal\": \"run.signed_feed_unavailable\", \"line\": 207}, {\"literal\": \"run.signed_feed_unavailable\", \"line\": 217}, {\"literal\": \"run.goal\", \"line\": 225}, {\"literal\": \"run.schedule\", \"line\": 232}, {\"literal\": \"run.journal_missing\", \"line\": 248}, {\"literal\": \"run.goal\", \"line\": 257}], \"notes\": \"Dotted literals matching the shape reported with slice-relative line numbers. The bare \\\".\\\" literal and dotted names inside docstrings (run.journal_missing, runs.md, unattended.md) were excluded since they are not standalone string literals of that shape.\"}",
+      "appended_ms": 84278,
+      "attempts": 2,
+      "code": null,
+      "facet": "scheduler.py#14",
+      "id": "agent-scheduler.py#14",
+      "latency_ms": 9906,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 658,
+      "request_bytes": 5388,
+      "role": "map",
+      "round": null,
+      "tokens": 3475,
+      "verdict": {
+        "claim_count": 6,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:181a4d540dd6b412667e84a52e95eb93d6a35b28c60a7d1b51da5dce3c0b02d4",
+      "answer_text": "{\"codes\": [], \"notes\": \"The only string literal is \\\"owner-command\\\", which contains no dots and a hyphen, so it is not a dotted code literal.\"}",
+      "appended_ms": 86433,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#19",
+      "id": "agent-scheduler.py#19",
+      "latency_ms": 2094,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 204,
+      "request_bytes": 1091,
+      "role": "map",
+      "round": null,
+      "tokens": 430,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:95f49cc13b2463b43e83673bf7356bddf7d94dee934dab19859ebdabcfa0253c",
+      "answer_text": "{\"codes\": [], \"notes\": \"String literals \\\"type\\\", \\\"body\\\", \\\"labels\\\" contain no dots; no dotted code literals present.\"}",
+      "appended_ms": 87921,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#20",
+      "id": "agent-scheduler.py#20",
+      "latency_ms": 1434,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 190,
+      "request_bytes": 1264,
+      "role": "map",
+      "round": null,
+      "tokens": 510,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:61960059e5b603012a4ef19f119c43b34e2da87fdc0eae86ed6f1f2a0fdb7775",
+      "answer_text": "{\"codes\": [], \"notes\": \"The provided slice is empty, so no dotted code string literals were found.\"}",
+      "appended_ms": 88977,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#21",
+      "id": "agent-scheduler.py#21",
+      "latency_ms": 1018,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 156,
+      "request_bytes": 1046,
+      "role": "map",
+      "round": null,
+      "tokens": 326,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:c525ebacb4c8c3632fed2a09be1de9000168bf909ede2d7b3a954674fba0d586",
+      "answer_text": "{\"codes\": [{\"literal\": \"run.busy\", \"line\": 35}, {\"literal\": \"run.invalid\", \"line\": 79}, {\"literal\": \"run.signed_feed_unavailable\", \"line\": 82}, {\"literal\": \"run.signed_feed_unavailable\", \"line\": 88}], \"notes\": \"Dotted code literals are all Refusal codes; the bare \\\".\\\" literals in _record do not match the segment shape.\"}",
+      "appended_ms": 91835,
+      "attempts": 2,
+      "code": null,
+      "facet": "scheduler.py#13",
+      "id": "agent-scheduler.py#13",
+      "latency_ms": 17544,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 408,
+      "request_bytes": 4803,
+      "role": "map",
+      "round": null,
+      "tokens": 2606,
+      "verdict": {
+        "claim_count": 4,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:c8d2c41dfdbea2c869b1efa5a6f87be55aa24549bcca022159324361b23c713b",
+      "answer_text": "{\"codes\": [{\"literal\": \"run.journal_unsigned\", \"line\": 8}, {\"literal\": \"run.goal\", \"line\": 13}, {\"literal\": \"run.journal_contradicts\", \"line\": 21}], \"notes\": \"Dotted names in the docstring are excluded since they are not standalone string literals; turn-v1.md fails the shape.\"}",
+      "appended_ms": 93686,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#22",
+      "id": "agent-scheduler.py#22",
+      "latency_ms": 4637,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 353,
+      "request_bytes": 2317,
+      "role": "map",
+      "round": null,
+      "tokens": 1409,
+      "verdict": {
+        "claim_count": 3,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:9fd26d16b2aca26e27b5559c55eefbe7f9ed994026956137fa7d7e5c299d25eb",
+      "answer_text": "{\"codes\": [{\"literal\": \"run.goal\", \"line\": 3}, {\"literal\": \"run.unknown\", \"line\": 6}], \"notes\": \"Both literals match the dotted code shape; other strings in the slice have no dots or are plain words.\"}",
+      "appended_ms": 94995,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#23",
+      "id": "agent-scheduler.py#23",
+      "latency_ms": 3096,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 269,
+      "request_bytes": 1407,
+      "role": "map",
+      "round": null,
+      "tokens": 892,
+      "verdict": {
+        "claim_count": 2,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:ea46d3a0bea9fd5c30a6ab150dc215c1538e7019e0ceb41bbcb7208b11d59e3f",
+      "answer_text": "{\"codes\": [{\"literal\": \"chat.assistant_message\", \"line\": 30}, {\"literal\": \"schedule.staging_unavailable\", \"line\": 43}, {\"literal\": \"schedule.synthesis_malformed\", \"line\": 50}, {\"literal\": \"learn.proposal\", \"line\": 62}, {\"literal\": \"schedule.staging_unavailable\", \"line\": 70}], \"notes\": \"Five dotted code string literals found; schedule.staging_unavailable appears twice (lines 43 and 70).\"}",
+      "appended_ms": 99895,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#18",
+      "id": "agent-scheduler.py#18",
+      "latency_ms": 28324,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 477,
+      "request_bytes": 5051,
+      "role": "map",
+      "round": null,
+      "tokens": 3053,
+      "verdict": {
+        "claim_count": 5,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:a0ee5e114078f81bf3eec06b582c7b54c08088b350f88012afecf15d6ac27773",
+      "answer_text": "{\"codes\": [{\"literal\": \"turn.failed\", \"line\": 18}, {\"literal\": \"turn.malformed\", \"line\": 20}, {\"literal\": \"run.goal\", \"line\": 42}, {\"literal\": \"run.goal\", \"line\": 44}, {\"literal\": \"chat.user_message\", \"line\": 72}, {\"literal\": \"chat.assistant_message\", \"line\": 72}], \"notes\": \"Includes both run.goal writes and both message-type strings in the tuple; dotted attribute access like unattended.charge ignored as non-literals.\"}",
+      "appended_ms": 107171,
+      "attempts": 2,
+      "code": null,
+      "facet": "scheduler.py#17",
+      "id": "agent-scheduler.py#17",
+      "latency_ms": 7953,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 516,
+      "request_bytes": 5615,
+      "role": "map",
+      "round": null,
+      "tokens": 3580,
+      "verdict": {
+        "claim_count": 6,
+        "verdict": "parsed"
+      }
+    }
+  ],
+  "mode": "live",
+  "outcomes": [
+    {
+      "answer": null,
+      "answer_text": "{\"count\": 23}",
+      "attempts": 2,
+      "code": null,
+      "facet": "unattended-find-154-306",
+      "id": "agent-unattended-find-154-306",
+      "latency_ms": 7444,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 66,
+      "request_bytes": 8722,
+      "role": "find",
+      "tokens": 3394,
+      "verdict": {
+        "count": 23,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.removed\", \"line\": 41}, {\"literal\": \"unattended.paused\", \"line\": 41}, {\"literal\": \"unattended.waiting_consent\", \"line\": 41}, {\"literal\": \"unattended.run_not_active\", \"line\": 41}], \"notes\": \"Only the QUIET tuple holds dotted code literals (all on line 41). Dotted names in the module docstring (phreak_core.runs_call, unattended.admit, dream.py) are not string literals; the regex pattern in CODE_IN_ERROR and the SYNTHESIS_INSTRUCTION fragments do not match the required shape.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#0",
+      "id": "agent-scheduler.py#0",
+      "latency_ms": 19909,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 594,
+      "request_bytes": 3900,
+      "role": "map",
+      "tokens": 2891,
+      "verdict": {
+        "claim_count": 4,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"No string literals present in the slice; only class and method definitions.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#1",
+      "id": "agent-scheduler.py#1",
+      "latency_ms": 1718,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 157,
+      "request_bytes": 1097,
+      "role": "map",
+      "tokens": 383,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The provided slice contains no source lines, so no dotted code string literals were found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#2",
+      "id": "agent-scheduler.py#2",
+      "latency_ms": 1570,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 172,
+      "request_bytes": 1043,
+      "role": "map",
+      "tokens": 316,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"No dotted string literals in this slice; time.time is a dotted call, not a string literal.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#3",
+      "id": "agent-scheduler.py#3",
+      "latency_ms": 1616,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 172,
+      "request_bytes": 1129,
+      "role": "map",
+      "tokens": 445,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice content is empty (no lines provided), so no dotted code string literals found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#4",
+      "id": "agent-scheduler.py#4",
+      "latency_ms": 1480,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 170,
+      "request_bytes": 1043,
+      "role": "map",
+      "tokens": 394,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The only string literal is the docstring on line 2, which does not match the dotted lowercase segment shape; no dotted code literals present.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#5",
+      "id": "agent-scheduler.py#5",
+      "latency_ms": 2187,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 223,
+      "request_bytes": 1250,
+      "role": "map",
+      "tokens": 564,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The provided slice for scheduler.py lines 69-70 contains no source content, so no dotted code string literals were found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#6",
+      "id": "agent-scheduler.py#6",
+      "latency_ms": 1449,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 203,
+      "request_bytes": 1043,
+      "role": "map",
+      "tokens": 352,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"No string literals appear in the slice; only method signatures and ellipsis bodies.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#7",
+      "id": "agent-scheduler.py#7",
+      "latency_ms": 1349,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 165,
+      "request_bytes": 1489,
+      "role": "map",
+      "tokens": 532,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The provided slice (scheduler.py lines 85-86) contains no content, so no dotted code string literals were found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#8",
+      "id": "agent-scheduler.py#8",
+      "latency_ms": 1767,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 194,
+      "request_bytes": 1043,
+      "role": "map",
+      "tokens": 370,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"Only string literals are 'body', 'labels', and 'type'; none contain dots.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#9",
+      "id": "agent-scheduler.py#9",
+      "latency_ms": 1088,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 155,
+      "request_bytes": 1206,
+      "role": "map",
+      "tokens": 398,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice content is empty; no string literals present.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#10",
+      "id": "agent-scheduler.py#10",
+      "latency_ms": 1640,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 133,
+      "request_bytes": 1044,
+      "role": "map",
+      "tokens": 355,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"schedule.runs_unavailable\", \"line\": 6}], \"notes\": \"Only the Refusal message code matches the dotted lowercase/underscore shape; \\\"runs_call\\\" has no dot and other dotted names are not literals.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#11",
+      "id": "agent-scheduler.py#11",
+      "latency_ms": 2798,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 285,
+      "request_bytes": 1361,
+      "role": "map",
+      "tokens": 690,
+      "verdict": {
+        "claim_count": 1,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice for scheduler.py lines 98-99 contains no visible source content, so no dotted code string literals were found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#12",
+      "id": "agent-scheduler.py#12",
+      "latency_ms": 1243,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 202,
+      "request_bytes": 1044,
+      "role": "map",
+      "tokens": 354,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"run.busy\", \"line\": 35}, {\"literal\": \"run.invalid\", \"line\": 79}, {\"literal\": \"run.signed_feed_unavailable\", \"line\": 82}, {\"literal\": \"run.signed_feed_unavailable\", \"line\": 88}], \"notes\": \"Dotted code literals are all Refusal codes; the bare \\\".\\\" literals in _record do not match the segment shape.\"}",
+      "attempts": 2,
+      "code": null,
+      "facet": "scheduler.py#13",
+      "id": "agent-scheduler.py#13",
+      "latency_ms": 17544,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 408,
+      "request_bytes": 4803,
+      "role": "map",
+      "tokens": 2606,
+      "verdict": {
+        "claim_count": 4,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"run.signed_feed_unavailable\", \"line\": 207}, {\"literal\": \"run.signed_feed_unavailable\", \"line\": 217}, {\"literal\": \"run.goal\", \"line\": 225}, {\"literal\": \"run.schedule\", \"line\": 232}, {\"literal\": \"run.journal_missing\", \"line\": 248}, {\"literal\": \"run.goal\", \"line\": 257}], \"notes\": \"Dotted literals matching the shape reported with slice-relative line numbers. The bare \\\".\\\" literal and dotted names inside docstrings (run.journal_missing, runs.md, unattended.md) were excluded since they are not standalone string literals of that shape.\"}",
+      "attempts": 2,
+      "code": null,
+      "facet": "scheduler.py#14",
+      "id": "agent-scheduler.py#14",
+      "latency_ms": 9906,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 658,
+      "request_bytes": 5388,
+      "role": "map",
+      "tokens": 3475,
+      "verdict": {
+        "claim_count": 6,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"schedule.no_material\", \"line\": 49}, {\"literal\": \"schedule.no_material\", \"line\": 50}, {\"literal\": \"run.schedule\", \"line\": 58}, {\"literal\": \"run.schedule\", \"line\": 88}], \"notes\": \"Four dotted code literals: schedule.no_material appears twice in the synthesis skip paths, and run.schedule appears twice as the journal write event name.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#15",
+      "id": "agent-scheduler.py#15",
+      "latency_ms": 9758,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 439,
+      "request_bytes": 5836,
+      "role": "map",
+      "tokens": 3224,
+      "verdict": {
+        "claim_count": 4,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.budget_spent\", \"line\": 20}], \"notes\": \"Only one dotted string literal found; unattended.admit on line 44 is a dotted identifier, not a string literal.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#16",
+      "id": "agent-scheduler.py#16",
+      "latency_ms": 5326,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 250,
+      "request_bytes": 4526,
+      "role": "map",
+      "tokens": 2314,
+      "verdict": {
+        "claim_count": 1,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"turn.failed\", \"line\": 18}, {\"literal\": \"turn.malformed\", \"line\": 20}, {\"literal\": \"run.goal\", \"line\": 42}, {\"literal\": \"run.goal\", \"line\": 44}, {\"literal\": \"chat.user_message\", \"line\": 72}, {\"literal\": \"chat.assistant_message\", \"line\": 72}], \"notes\": \"Includes both run.goal writes and both message-type strings in the tuple; dotted attribute access like unattended.charge ignored as non-literals.\"}",
+      "attempts": 2,
+      "code": null,
+      "facet": "scheduler.py#17",
+      "id": "agent-scheduler.py#17",
+      "latency_ms": 7953,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 516,
+      "request_bytes": 5615,
+      "role": "map",
+      "tokens": 3580,
+      "verdict": {
+        "claim_count": 6,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"chat.assistant_message\", \"line\": 30}, {\"literal\": \"schedule.staging_unavailable\", \"line\": 43}, {\"literal\": \"schedule.synthesis_malformed\", \"line\": 50}, {\"literal\": \"learn.proposal\", \"line\": 62}, {\"literal\": \"schedule.staging_unavailable\", \"line\": 70}], \"notes\": \"Five dotted code string literals found; schedule.staging_unavailable appears twice (lines 43 and 70).\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#18",
+      "id": "agent-scheduler.py#18",
+      "latency_ms": 28324,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 477,
+      "request_bytes": 5051,
+      "role": "map",
+      "tokens": 3053,
+      "verdict": {
+        "claim_count": 5,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The only string literal is \\\"owner-command\\\", which contains no dots and a hyphen, so it is not a dotted code literal.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#19",
+      "id": "agent-scheduler.py#19",
+      "latency_ms": 2094,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 204,
+      "request_bytes": 1091,
+      "role": "map",
+      "tokens": 430,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"String literals \\\"type\\\", \\\"body\\\", \\\"labels\\\" contain no dots; no dotted code literals present.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#20",
+      "id": "agent-scheduler.py#20",
+      "latency_ms": 1434,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 190,
+      "request_bytes": 1264,
+      "role": "map",
+      "tokens": 510,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The provided slice is empty, so no dotted code string literals were found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#21",
+      "id": "agent-scheduler.py#21",
+      "latency_ms": 1018,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 156,
+      "request_bytes": 1046,
+      "role": "map",
+      "tokens": 326,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"run.journal_unsigned\", \"line\": 8}, {\"literal\": \"run.goal\", \"line\": 13}, {\"literal\": \"run.journal_contradicts\", \"line\": 21}], \"notes\": \"Dotted names in the docstring are excluded since they are not standalone string literals; turn-v1.md fails the shape.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#22",
+      "id": "agent-scheduler.py#22",
+      "latency_ms": 4637,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 353,
+      "request_bytes": 2317,
+      "role": "map",
+      "tokens": 1409,
+      "verdict": {
+        "claim_count": 3,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"run.goal\", \"line\": 3}, {\"literal\": \"run.unknown\", \"line\": 6}], \"notes\": \"Both literals match the dotted code shape; other strings in the slice have no dots or are plain words.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#23",
+      "id": "agent-scheduler.py#23",
+      "latency_ms": 3096,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 269,
+      "request_bytes": 1407,
+      "role": "map",
+      "tokens": 892,
+      "verdict": {
+        "claim_count": 2,
+        "verdict": "parsed"
+      }
+    }
+  ],
+  "plan": {
+    "budget_arithmetic": "25 facets x 2200 tokens = 55000, inside the 60000 ceiling",
+    "budget_per_facet": 2200,
+    "budget_total": 60000,
+    "expected_structure": "One explicit find facet returns the distinct dotted literal count for unattended.py 154-306; 24 frozen map facets each list dotted literals with line numbers across scheduler.py 1-676; deterministic fold dedupes and concatenates the map lists per line and appends the find count, giving one report with the count plus the scheduler literal map.",
+    "facets": [
+      {
+        "context_bound": 7700,
+        "end_line": 306,
+        "file": "unattended.py",
+        "id": "unattended-find-154-306",
+        "kind": "find",
+        "result_shape": "integer count of distinct dotted code literals in span",
+        "start_line": 154
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 55,
+        "file": "scheduler.py",
+        "id": "scheduler.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 57,
+        "file": "scheduler.py",
+        "id": "scheduler.py#1",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 56
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 59,
+        "file": "scheduler.py",
+        "id": "scheduler.py#2",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 58
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 62,
+        "file": "scheduler.py",
+        "id": "scheduler.py#3",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 60
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 64,
+        "file": "scheduler.py",
+        "id": "scheduler.py#4",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 63
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 68,
+        "file": "scheduler.py",
+        "id": "scheduler.py#5",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 65
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 70,
+        "file": "scheduler.py",
+        "id": "scheduler.py#6",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 69
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 84,
+        "file": "scheduler.py",
+        "id": "scheduler.py#7",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 71
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 86,
+        "file": "scheduler.py",
+        "id": "scheduler.py#8",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 85
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 88,
+        "file": "scheduler.py",
+        "id": "scheduler.py#9",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 87
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 90,
+        "file": "scheduler.py",
+        "id": "scheduler.py#10",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 89
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 97,
+        "file": "scheduler.py",
+        "id": "scheduler.py#11",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 91
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 99,
+        "file": "scheduler.py",
+        "id": "scheduler.py#12",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 98
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 189,
+        "file": "scheduler.py",
+        "id": "scheduler.py#13",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 100
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 279,
+        "file": "scheduler.py",
+        "id": "scheduler.py#14",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 190
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 369,
+        "file": "scheduler.py",
+        "id": "scheduler.py#15",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 280
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 459,
+        "file": "scheduler.py",
+        "id": "scheduler.py#16",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 370
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 549,
+        "file": "scheduler.py",
+        "id": "scheduler.py#17",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 460
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 633,
+        "file": "scheduler.py",
+        "id": "scheduler.py#18",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 550
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 638,
+        "file": "scheduler.py",
+        "id": "scheduler.py#19",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 634
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 644,
+        "file": "scheduler.py",
+        "id": "scheduler.py#20",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 639
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 646,
+        "file": "scheduler.py",
+        "id": "scheduler.py#21",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 645
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 668,
+        "file": "scheduler.py",
+        "id": "scheduler.py#22",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 647
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 676,
+        "file": "scheduler.py",
+        "id": "scheduler.py#23",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 669
+      }
+    ],
+    "strategy": "mapreduce"
+  },
+  "proposal": {
+    "attempts": [
+      {
+        "plan": {
+          "budget_arithmetic": "25 facets x 2200 tokens = 55000, inside the 60000 ceiling",
+          "budget_per_facet": 2200,
+          "budget_total": 60000,
+          "expected_structure": "One explicit find facet returns the distinct dotted literal count for unattended.py 154-306; 24 frozen map facets each list dotted literals with line numbers across scheduler.py 1-676; deterministic fold dedupes and concatenates the map lists per line and appends the find count, giving one report with the count plus the scheduler literal map.",
+          "facets": [
+            {
+              "context_bound": 7700,
+              "end_line": 306,
+              "file": "unattended.py",
+              "id": "unattended-find-154-306",
+              "kind": "find",
+              "result_shape": "integer count of distinct dotted code literals in span",
+              "start_line": 154
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 55,
+              "file": "scheduler.py",
+              "id": "scheduler.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 57,
+              "file": "scheduler.py",
+              "id": "scheduler.py#1",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 56
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 59,
+              "file": "scheduler.py",
+              "id": "scheduler.py#2",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 58
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 62,
+              "file": "scheduler.py",
+              "id": "scheduler.py#3",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 60
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 64,
+              "file": "scheduler.py",
+              "id": "scheduler.py#4",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 63
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 68,
+              "file": "scheduler.py",
+              "id": "scheduler.py#5",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 65
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 70,
+              "file": "scheduler.py",
+              "id": "scheduler.py#6",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 69
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 84,
+              "file": "scheduler.py",
+              "id": "scheduler.py#7",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 71
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 86,
+              "file": "scheduler.py",
+              "id": "scheduler.py#8",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 85
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 88,
+              "file": "scheduler.py",
+              "id": "scheduler.py#9",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 87
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 90,
+              "file": "scheduler.py",
+              "id": "scheduler.py#10",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 89
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 97,
+              "file": "scheduler.py",
+              "id": "scheduler.py#11",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 91
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 99,
+              "file": "scheduler.py",
+              "id": "scheduler.py#12",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 98
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 189,
+              "file": "scheduler.py",
+              "id": "scheduler.py#13",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 100
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 279,
+              "file": "scheduler.py",
+              "id": "scheduler.py#14",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 190
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 369,
+              "file": "scheduler.py",
+              "id": "scheduler.py#15",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 280
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 459,
+              "file": "scheduler.py",
+              "id": "scheduler.py#16",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 370
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 549,
+              "file": "scheduler.py",
+              "id": "scheduler.py#17",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 460
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 633,
+              "file": "scheduler.py",
+              "id": "scheduler.py#18",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 550
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 638,
+              "file": "scheduler.py",
+              "id": "scheduler.py#19",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 634
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 644,
+              "file": "scheduler.py",
+              "id": "scheduler.py#20",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 639
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 646,
+              "file": "scheduler.py",
+              "id": "scheduler.py#21",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 645
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 668,
+              "file": "scheduler.py",
+              "id": "scheduler.py#22",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 647
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 676,
+              "file": "scheduler.py",
+              "id": "scheduler.py#23",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 669
+            }
+          ],
+          "strategy": "mapreduce"
+        },
+        "refusals": [],
+        "source": "model"
+      }
+    ],
+    "expanded": true,
+    "fallback": false,
+    "refusal_details": [],
+    "refusals": [],
+    "source": "model"
+  },
+  "provisioning": {
+    "checks": [
+      {
+        "check": "appearance.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "capabilities.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "chat_compaction.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "dream.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "launcher.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "operator_action.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "peer_recover_door.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "run_driver.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "scheduler.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "signing_helper.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "unattended.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "warden.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "the frozen truth file exists",
+        "pass": true
+      }
+    ],
+    "verified": true
+  },
+  "repeat": 1,
+  "resource_view": {
+    "allowance": {
+      "box_guard": {
+        "tokens_ceiling": 400000,
+        "tokens_spent": 961000
+      },
+      "chain": "swarm-live-20261218-1822-suite-swarm-mixed-codes-r1",
+      "delegation_surface": "remaining_allowance",
+      "instrumentation_tokens": 0,
+      "task_token_ceiling": 60000,
+      "tokens_remaining": 60000,
+      "tokens_spent": 0,
+      "tokens_total_ceiling": 400000
+    },
+    "machine": {
+      "concurrency_bound": 4,
+      "executor": "bridge-subprocess",
+      "platform": "windows"
+    },
+    "provider": {
+      "model": "zai-org/GLM-5.3-Flash",
+      "models_discovered": {
+        "count": 1,
+        "models": [
+          "zai-org/GLM-5.3-Flash"
+        ],
+        "ok": true
+      },
+      "request_ceiling_bytes": 20711,
+      "request_size_probe": {
+        "ceiling_bytes": 20711,
+        "generation_shape_ok": true,
+        "rows": [
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 665,
+            "ok": true,
+            "request_bytes": 8423,
+            "tokens": 1113
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 804,
+            "ok": true,
+            "request_bytes": 12519,
+            "tokens": 1654
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1355,
+            "ok": true,
+            "request_bytes": 16615,
+            "tokens": 2223
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1055,
+            "ok": true,
+            "request_bytes": 20711,
+            "tokens": 2711
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "id": "generation-shape",
+            "latency_ms": 5374,
+            "ok": true,
+            "request_bytes": 21016,
+            "tokens": 3994
+          }
+        ],
+        "sizes": [
+          8192,
+          12288,
+          16384,
+          20480
+        ]
+      }
+    },
+    "task": {
+      "deadline_declared": null,
+      "facet_rule": "at most 90 source lines, a top level block never splits",
+      "subjects": [
+        {
+          "bytes": 7700,
+          "end_line": 306,
+          "file": "unattended.py",
+          "kind": "find",
+          "start_line": 154
+        },
+        {
+          "bytes": 29398,
+          "end_line": 676,
+          "file": "scheduler.py",
+          "kind": "map",
+          "start_line": 1
+        }
+      ],
+      "task_kind": "t_mixed_codes"
+    }
+  },
+  "started_ms": 1797618699313,
+  "task": "phreak.task:swarm-mixed-codes",
+  "totals": {
+    "calls": 26,
+    "chain": "swarm-live-20261218-1822-suite-swarm-mixed-codes-r1",
+    "chain_tokens": 34979,
+    "tokens": 35743
+  },
+  "v": 1
+}

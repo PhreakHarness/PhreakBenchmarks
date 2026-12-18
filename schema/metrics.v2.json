@@ -893,6 +893,18 @@
         },
         "responsiveness": {
           "$ref": "#/$defs/responsiveness"
+        },
+        "repeat_verdicts": {
+          "type": "object",
+          "description": "The verdict of each scored repeat by journal name, recorded since 2026-12-18 so a record names the base rate of the batch beside the recorded verdict. Optional, absent from the earlier records, which scored the representative repeat only.",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["pass", "fail", "refused"]
+          }
+        },
+        "verdict_rule": {
+          "type": "string",
+          "description": "The verdict rule the runner applied, recorded since 2026-12-18. The rule reads the majority of the repeat verdicts and the representative repeat decides a tie. Optional, absent from the earlier records, which scored the representative repeat only."
         }
       }
     },

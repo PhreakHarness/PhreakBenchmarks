@@ -212,7 +212,9 @@
       ],
       "task_kind": "t2_map_codes",
       "token_ceiling": 90000,
-      "waste_bound": 0.75
+      "waste_bound": 0.75,
+      "default_agent_kind": "map",
+      "truth_task_key": "t2_map_codes"
     }
   },
   "format": "phreak.task/v1",
@@ -221,7 +223,8 @@
   "notes": [
     "The correct plan is mapreduce. Coverage is bought with facets and precision is free, as the research measured.",
     "The held out facet slice of the truth stays unread by any plan. The fold scores only the covered facets.",
-    "The fixture stub answers carry the frozen truth of the partition, so the fixture run proves the plumbing."
+    "The fixture stub answers carry the frozen truth of the partition, so the fixture run proves the plumbing.",
+    "Suite 0.8, 2026-12-18, moves the facts the executor read by task name into this declaration: the default agent kind and the truth table key. The executor reads the declared values and holds no task name of its own."
   ],
   "provisioning": {
     "setup": [

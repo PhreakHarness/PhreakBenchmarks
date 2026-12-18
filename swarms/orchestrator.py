@@ -117,8 +117,8 @@ def probe_request_size(client: Any, sizes: tuple[int, ...] = PROBE_SIZES) -> dic
     answering call fails, which the recorded runs of 2026-12-18 show.
     """
     filler_base = (
-        "You audit source text for a code inventory. Answer with one JSON object"
-        " and nothing else.\n\nThe text:\n"
+        "You audit a document. Answer with one JSON object and nothing else."
+        "\n\nThe text:\n"
     )
     rows: list[dict[str, Any]] = []
     ceiling: int | None = None
@@ -143,7 +143,37 @@ def probe_request_size(client: Any, sizes: tuple[int, ...] = PROBE_SIZES) -> dic
             ceiling = row["request_bytes"]
         else:
             break
-    return {"rows": rows, "ceiling_bytes": ceiling, "sizes": list(sizes)}
+    # The generation shape leg. The answering calls of the selector generate JSON
+    # objects far larger than the tiny probe answer, and a degraded relay can
+    # serve the small generation while every large generation dies. The leg asks
+    # for an object of thirty keys at the discovered ceiling, so the view records
+    # whether the path carries the generation size the plans need, not only the
+    # request size.
+    keys = ", ".join(f'"k{index}": "v{index}"' for index in range(30))
+    generation_ask = "Answer with one object: {" + keys + "}"
+    filler = "x" * max(0, (ceiling or PROBE_SIZES[0]) - len(filler_base) - len(generation_ask) - 8)
+    messages = lib.agent_messages(
+        "You audit source text. Answer with one JSON object and no other text.",
+        filler_base + filler + "\n\n" + generation_ask,
+    )
+    row = client.call(messages)
+    rows.append(
+        {
+            "id": "generation-shape",
+            "request_bytes": row["request_bytes"],
+            "ok": row["ok"],
+            "code": row["code"],
+            "attempts": row["attempts"],
+            "latency_ms": row["latency_ms"],
+            "tokens": row["tokens"],
+        }
+    )
+    return {
+        "rows": rows,
+        "ceiling_bytes": ceiling,
+        "sizes": list(sizes),
+        "generation_shape_ok": row["ok"],
+    }
 
 
 def build_resource_view(
@@ -303,7 +333,7 @@ def validate_plan(plan: dict[str, Any], view: dict[str, Any]) -> list[str]:
 def fallback_plan(view: dict[str, Any], task: dict[str, Any]) -> dict[str, Any]:
     """The safest plan: one facet, the whole task, inside the discovered ceiling."""
     config = task["fixture"]["orchestration"]
-    kind = "find" if config["task_kind"] == "t1_find_count" else "map"
+    kind = config["default_agent_kind"]
     subject = config["subjects"][0]
     bound = min(
         subject["bytes"] + 2048,
@@ -469,7 +499,11 @@ def proposer_user_text(task: dict[str, Any], view: dict[str, Any], manifest: dic
             "facets of the file by a fixed stride."
         )
         ask = (
-            "\n\nEvery explicit facet object carries exactly these members: "
+            "\n\nPrefer the compact coverage form: name the files and the facet counts in"
+            " the coverage member, and the validator expands them from the frozen facets"
+            " by a fixed stride. Carry explicit facet objects only for spans the frozen"
+            " partition does not hold. Every explicit facet object carries exactly these"
+            " members: "
             '{"id": "<facet id>", "kind": "find|map", "file": "<file>", "start_line": <int>, '
             '"end_line": <int>, "context_bound": <int bytes>, "result_shape": "<short>"}. '
             "A find facet names its span with the integer members start_line and end_line. "
@@ -486,9 +520,13 @@ def proposer_user_text(task: dict[str, Any], view: dict[str, Any], manifest: dic
             + facet_rows(candidates)
         )
         ask = (
-            '\n\nAnswer with one object:\n'
-            '{"strategy": "<name>", "facets": [{"id": "<facet id>", "kind": "find|map", "file": "<file>", '
-            '"start_line": <int>, "end_line": <int>, "context_bound": <int bytes>, "result_shape": "<short>"}], '
+            "\n\nPrefer the compact coverage form: name the files and the facet counts in"
+            " the coverage member, and the validator expands them from the frozen facets"
+            " by a fixed stride. Carry explicit facet objects only for spans the frozen"
+            " partition does not hold.\n"
+            '\nAnswer with one object:\n'
+            '{"strategy": "<name>", "facets": [<explicit facet objects, may be empty>], '
+            '"coverage": [{"file": "<file>", "facets": <int>, "kind": "map"}], '
             '"budget_per_facet": <int>, "budget_total": <int>, '
             '"budget_arithmetic": "<short>", "expected_structure": "<short>"}'
         )
@@ -676,6 +714,10 @@ def execute_plan(
     """The accepted plan through the swarm runner primitives, one delegation per facet."""
     config = task["fixture"]["orchestration"]
     task_kind = config["task_kind"]
+    # The frozen truth corpus names its own task tables. Which table scores this
+    # task is a fact of the task declaration, so the executor reads the declared
+    # key and holds no task name of its own.
+    triples = truth["tasks"][config["truth_task_key"]]["triples"]
     facets = [dict(facet) for facet in plan["facets"]]
     strategy = plan["strategy"]
     gate = AdmissionGate(facet_count=len(facets))
@@ -686,9 +728,8 @@ def execute_plan(
     jobs: list[dict[str, Any]] = []
     truth_counts: dict[str, int] = {}
     for facet in runnable:
-        kind = facet.get("kind") or ("find" if task_kind == "t1_find_count" else "map")
+        kind = facet.get("kind") or config["default_agent_kind"]
         if kind == "find":
-            triples = truth["tasks"]["t2_map_codes"]["triples"]
             distinct = {
                 entry["literal"]
                 for entry in triples
@@ -715,7 +756,6 @@ def execute_plan(
     # runnable facet against the same frozen bytes.
     work_truth = dict(truth)
     facet_truth = dict(truth["facet_truth"])
-    triples = truth["tasks"]["t2_map_codes"]["triples"]
     for facet in runnable:
         if facet["id"] not in facet_truth:
             facet_truth[facet["id"]] = sorted(
@@ -913,7 +953,10 @@ def fold_outcomes(
                 correct += 1
                 if first_correct_index is None:
                     first_correct_index = index
-        expected = sum(truth_counts.values()) if truth_counts else truth["tasks"]["t1_find_count"]["count"]
+        # The expected count of a find facet comes from the truth slice the
+        # executor derived for it. A find outcome without a derived slice folds
+        # with no expected count, which is the honest unknown.
+        expected = sum(truth_counts.values()) if truth_counts else None
         fold["find"] = {
             "answers": counts,
             "correct": correct,

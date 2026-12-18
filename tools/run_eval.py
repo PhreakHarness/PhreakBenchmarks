@@ -79,7 +79,14 @@ SUITE_ID = "phreak.suite:harness-fixture-v1"
 # policy for tool refusal, the declared folder and the end state for fault recovery,
 # and the delegation policy facts for delegate weekly report. The selector fixes of
 # the same day are runner code and need no relock.
-SUITE_VERSION = "0.7"
+# Suite 0.8, 2026-12-18, is the deliberate relock that carries the generalizability
+# separation. The swarm executor held three facts of the benchmark by task name: the
+# truth table key, the default agent kind and the literal expected count of the find
+# fold. The executor now reads the declared members of the task, the task files name
+# their own facts, and the executor holds no task name of its own. The provider probe
+# wording lost its benchmark flavor. The reflection section 8 applies the
+# generalizability test to every fix of this lane.
+SUITE_VERSION = "0.8"
 LOCK_PATH = ROOT / "tasks" / "suite-lock.json"
 RECORDS_DIR = ROOT / "records"
 STATE_PATH = ROOT / "docs" / "state" / "readme-state.json"
@@ -388,6 +395,32 @@ def median_int(values: list[int]) -> int | None:
     if not values:
         return None
     return int(statistics.median_low(values))
+
+
+def majority_status(
+    task: dict[str, Any], journals: list[Path], representative: str
+) -> tuple[str, dict[str, str]]:
+    """The verdict the record carries: the majority over the repeats, the
+    representative repeat deciding a tie. One repeat keeps the representative
+    verdict. The per repeat verdicts ride the result block, so a record names
+    the base rate of the batch and not only the representative draw. The rule is
+    provider agnostic and applies to every task the runner scores.
+    """
+    import checkers
+
+    per_repeat: dict[str, str] = {}
+    counts: dict[str, int] = {}
+    for path in journals:
+        journal = json.loads(path.read_text(encoding="utf-8"))
+        verdict = checkers.check(task, journal)
+        status_i = verdict["status"] if verdict is not None else "fail"
+        per_repeat[path.name] = status_i
+        counts[status_i] = counts.get(status_i, 0) + 1
+    majority = None
+    for status_i, count in counts.items():
+        if count * 2 > len(journals) and (majority is None or count > counts[majority]):
+            majority = status_i
+    return (majority or representative), per_repeat
 
 
 def run_repeats(
@@ -718,6 +751,7 @@ def execute_task(
     }
     verdict = checkers.check(task, journal_r)
     status = verdict["status"] if verdict is not None else "fail"
+    status, per_repeat = majority_status(task, journals, status)
     journal_digest = sha256_bytes(b"".join(p.read_bytes() for p in journals))
     chat = (journal_r.get("journal") or {}).get("chats", ["?"])[0]
     result = task_result(
@@ -735,15 +769,18 @@ def execute_task(
         {"verified": True},
         variant=variant,
     )
+    result["repeat_verdicts"] = per_repeat
+    result["verdict_rule"] = "majority of repeats, the representative repeat decides a tie"
     result.update(
         folds.quality_blocks(task, journal_r, verdict=verdict, calls=calls)
     )
     if verdict is not None:
         passed_rules = [rule for rule in verdict["assertions"] if rule["pass"]]
+        spread = ", ".join(f"{name[: -len('.journal.json')]} {s}" for name, s in per_repeat.items())
         print(
-            f"task {slug}: {status} over {len(journals)} repeat(s) in {variant} mode, "
-            f"{len(passed_rules)}/{len(verdict['assertions'])} assertions pass, "
-            f"wall {wall} ms, request bytes {calls['request_bytes']}"
+            f"task {slug}: {status} (majority of repeats) in {variant} mode over {len(journals)} repeat(s)"
+            f" [{spread}], representative {len(passed_rules)}/{len(verdict['assertions'])} assertions,"
+            f" wall {wall} ms, request bytes {calls['request_bytes']}"
         )
     else:
         print(f"task {slug}: no checker implements the scoring member, recorded as fail")
@@ -1171,6 +1208,7 @@ def execute_swarm_task(
     wall = journal_r["ended_ms"] - journal_r["started_ms"]
     verdict = checkers.check(task, journal_r)
     status = verdict["status"] if verdict is not None else "fail"
+    status, per_repeat = majority_status(task, journals, status)
     journal_digest = sha256_bytes(b"".join(p.read_bytes() for p in journals))
     plan = journal_r.get("plan") or {}
     proposal = journal_r.get("proposal") or {}
@@ -1190,6 +1228,8 @@ def execute_swarm_task(
         {"verified": journal_r.get("provisioning", {}).get("verified") is True},
         variant="live" if live_config is not None else "fixture",
     )
+    result["repeat_verdicts"] = per_repeat
+    result["verdict_rule"] = "majority of repeats, the representative repeat decides a tie"
     # The record carries the deterministic facts of the orchestration only. The plan
     # document and the proposal attempts hold model text, so they stay in the journal
     # file, which the prose gate reads as verbatim run evidence.
@@ -1210,11 +1250,12 @@ def execute_swarm_task(
     result.update(folds.quality_blocks(task, journal_r, verdict=verdict, calls=calls))
     if verdict is not None:
         passed_rules = [rule for rule in verdict["assertions"] if rule["pass"]]
+        spread = ", ".join(f"{name[: -len('.journal.json')]} {s}" for name, s in per_repeat.items())
         print(
-            f"task {slug}: {status} over {len(journals)} repeat(s), "
-            f"strategy {plan.get('strategy')}, "
-            f"{len(passed_rules)}/{len(verdict['assertions'])} assertions pass, "
-            f"tokens {calls['tokens_sum']}"
+            f"task {slug}: {status} (majority of repeats) over {len(journals)} repeat(s) [{spread}],"
+            f" strategy {plan.get('strategy')},"
+            f" representative {len(passed_rules)}/{len(verdict['assertions'])} assertions,"
+            f" tokens {calls['tokens_sum']}"
         )
     else:
         print(f"task {slug}: no checker implements the scoring member, recorded as fail")
@@ -1287,7 +1328,7 @@ def build_record(
             "The harness model client sends no sampling parameters, so the run set no temperature and no max tokens and the provider defaults applied.",
             "The meter of a live run counts the canonical bytes of the port request and of the port response, so the byte counts of a live run and of a fixture run differ in kind and never compare.",
             "A provider response without a usable token report leaves the token count of its call empty.",
-            "The live repeats ran three per task and the calls block of a task carries the medians over its repeats. The verdict comes from the representative repeat, the repeat with the shortest wall clock.",
+            "The live repeats ran three per task and the calls block of a task carries the medians over its repeats. The verdict of a task is the majority verdict over its repeats and the representative repeat decides a tie. The per repeat verdicts ride the result block.",
             "The fixture tools ran in process. The executor.local_unavailable refusal covers confined local execution of arbitrary tools and does not apply to the in-process fixture tools.",
             "The runner drove the pinned Host package in subprocesses.",
         ]

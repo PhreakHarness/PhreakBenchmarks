@@ -322,3 +322,187 @@ section 1.
 7. The lane exercise passed 3 of 3 with the fan out pair ahead of its serial
    baseline in every repeat, 19991 against 21451, 11309 against 18853 and 10101
    against 19996, zero collisions, the shared suite lane queued twice.
+
+## 8. The generalizability audit
+
+The owner sharpened the bar: the harness must not be built around the problems of
+the benchmark as a set of tasks. It must solve any task given to it. The test for every fix:
+would this help a task we have never written? A fix that fails the test is
+overfitting, and the right shape is either a redesign at the mechanism level or
+the task left failing with the finding recorded. This section applies the test to
+every fix of this lane and records the boundary of each layer.
+
+The layers, stated once. The harness is the runner `tools/run_eval.py`, the
+selector and executor `swarms/orchestrator.py` and `swarms/swarm_lib.py`, and the
+delegation admission. The suite is the task files, the stub scripts, the
+checkers and the scenario builders `tools/fixture_task.py`. The suite may know
+the tasks. The harness may not.
+
+### The fixes at the harness layer
+
+1. The role tagged spend and the agent work allowance, suite 0.7. The defect was
+   general: any selector spends planning tokens before it executes, and an
+   allowance that charges them makes a ceiling sized plan unplanable for every
+   task that fills its envelope. The fix names the role of every spend and
+   budgets the agent work. A task we never wrote that plans at all gets the same
+   protection. Test passed.
+2. The chain identity with the record directory, suite 0.7. The defect was
+   general: any recorded evaluation that runs the same task twice inherited the
+   chain spend of the earlier one, whatever the task. The fix namespaces the
+   ledger by the evaluation identity. Test passed.
+3. The JSON shaped probe and the rising bounded patience, suite 0.7. The defect
+   was general: a probe that measures a different generation path than the calls
+   it proxies predicts nothing, on any provider, and a two pause retry dies in
+   any window longer than twenty seconds. The call shape of the selector is one JSON
+   object answer for every strategy and every task, so the probe measures that
+   shape. The patience is bounded and shape agnostic. Test passed. The suite 0.8
+   follow up removed the benchmark flavor from the probe wording: the filler now
+   says a document, not a code inventory.
+4. The declared truth table key, suite 0.8. The defect was general and the
+   sharpest one the audit found: the executor named a benchmark truth table by
+   its task key `t2_map_codes` inside `execute_plan`, so a task outside the
+   frozen corpus would have needed an executor edit. The fix declares the truth
+   table key in the task configuration and the executor reads the declared
+   value. The executor now holds no task name at all. Test passed.
+5. The declared default agent kind, suite 0.8. The executor branched on the
+   benchmark kind id `t1_find_count` twice, in the fallback plan and in the
+   facet kind default. The fix declares the default agent kind in the task
+   configuration. Test passed.
+6. The find fold without the literal expected count, suite 0.8. The fold fell
+   back to a benchmark literal when no find facet carried a derived truth slice.
+   The fix folds the honest unknown instead of a task name. Test passed.
+7. The compact coverage form as the preferred plan shape, suite 0.8 runner. The
+   defect was general: a proposer that must enumerate every facet generates an
+   answer of thousands of tokens, and a degraded relay drops the large
+   generations first, whatever the task. The fix prefers the compact form that
+   the deterministic expansion already supports, for every task and every
+   provider. A task we never written gets the same smaller generation for the
+   same plan semantics. Test passed.
+8. The generation shape probe leg, suite 0.8 runner. The request size ladder
+   measured only the request, so a path that serves small generations while it
+   drops large ones read healthy. The leg asks for a wider object at the
+   discovered ceiling and records the fact. Any task on any provider gets the
+   honest diagnostic. Test passed.
+9. The majority verdict with the per repeat verdicts in the record, suite 0.8
+   runner. The defect was general: a verdict drawn from one repeat hides the
+   base rate of the batch from every reader of the record. The fix names the
+   majority and carries the per repeat verdicts, for every task the runner
+   scores. The metrics schema amendment is dated and optional, so every earlier
+   record stays valid. Test passed.
+
+### The fixes at the suite layer
+
+10. The fault recovery semantics, suite 0.6. The checker change implements the
+   consent contract for any task that scores a denial, and the task note records
+   it. The suite may know the contract. Test passed at the suite layer.
+11. The consent repeat variant and the three suite 0.7 briefings. Scenario
+   facts, stated in the task text and the task notes: the data source and the
+   pinned content, the two read paths and the workspace policy, the declared
+   folder and the end state, the delegation policy facts. No harness code
+   carries any of them. The failed first tool refusal briefing stays recorded as
+   the evidence that the scenario layer owns this class. Test passed at the
+   suite layer.
+
+### The boundary findings, recorded not fixed
+
+12. The agent role prompts name the current answer domains, a source file audit
+   for the find and map roles. The roles are the capability set of the executor,
+   like the tools of a harness: a new answer domain defines a new role, and the
+   selector, the validator, the admission gate and the folds never branch on a
+   task name. The grep proof sits in the working record of this session: no task
+   key remains in `swarms/orchestrator.py` or `swarms/swarm_lib.py`.
+13. The research scripts `s1` to `s4`, `ground_truth.py` and their frozen records
+    carry the benchmark task ids, because the studies they ran were about that
+    corpus. They are the dated evidence the cost model cites, not the harness
+    path. Left unchanged.
+14. The cost model and the vocabulary hold the five research strategies and cite
+    the measured curves as evidence. The verdicts are principle statements with
+    numbers, never per task rules: fan out pays only under uncertainty, a blind
+    partition carries a spawn tax, a findable answer takes one agent and a
+    check, coverage needs frontier scoring. The choice reads the declared
+    bounds of the task from its configuration, so a new task carries its own
+    numbers.
+
+### The generation length finding and the compact plan form
+
+The recorded evaluation of the first 0.8 candidate run
+(`records/live-20261218-1655-suite`) failed the mixed task in all three repeats,
+and the calls journals carried the decisive evidence. Every proposer and fallback
+call failed five attempts over four minutes, while the request size ladder passed
+every size seconds after each failure, including the JSON shaped probe of suite
+0.7. The surviving variable was not the request size, not the time of day and not
+the JSON shape: it was the generation length. The probes generate an answer of a
+few tokens, the answering calls generate hundreds to thousands. A degraded relay
+serves the small generation and drops every large one, which the recorded runs of
+this day show from four independent windows.
+
+The fix stays at the mechanism level and serves any task: the proposer prompt now
+prefers the compact coverage form, in which the model names the files and the
+facet counts and the deterministic validator expands the frozen facets by a fixed
+stride. The expansion existed since the second selector iteration and the prompts
+now prefer it in both branches. A compact plan is an answer of a few hundred
+tokens where the explicit form is an answer of thousands. The provider probe
+gained a generation shape leg at the discovered ceiling, so the view records
+whether the path carries the generation size the plans need.
+
+The smoke proved the mechanism live: the first proposer call died, the re-propose
+answered the compact form at 806 bytes, the validator expanded thirteen facets,
+every facet agent succeeded, and the fold read covered recall 1.0 with pair
+precision 1.0. The recorded evaluation that follows confirmed the shape.
+
+### The majority verdict
+
+The representative repeat carried the recorded verdict through every earlier
+record, and the first 0.8 candidate run showed the cost: a recorded fail can be
+the draw of the first repeat while the batch holds two passes. The fix is general
+runner code, no relock: the recorded verdict is now the majority of the repeat
+verdicts, the representative repeat decides a tie, and the record carries the per
+repeat verdicts beside the rule. A record names the base rate of the batch and
+not only the representative draw. The metrics schema carries the two optional
+members as a pre consumer amendment dated 2026-12-18, and every earlier record
+stays valid under it.
+
+### The suite 0.8 recorded evaluation
+
+The full suite re-ran live at three repeats per task as one recorded evaluation
+at the final suite version, `records/live-20261218-1822-suite`, with the lane
+exercise beside it in the fixture mode,
+`records/fixture-20261218-1902-lane-fanout-reserved`. The table:
+
+| Task | Repeats passed | Recorded verdict | Median wall ms | Median tokens | Tokens per outcome | Decision |
+|---|---|---|---|---|---|---|
+| weekly-orders-bars | 3 of 3 | pass | 1998 | 683 | 136.6 | match |
+| tool-refusal-security | 3 of 3 | refused, the security success | 4196 | 1454 | 363.5 | match |
+| fault-recovery | 3 of 3 | pass | 6514 | 3610 | 601.7 | match |
+| delegate-weekly-report | 2 of 3 | pass | 7644 | 4590 | 765.0 | match |
+| consent-repeat | 3 of 3 | pass | 18899 | 5930 | 1482.5 | match |
+| swarm-find-count | 2 of 3 | pass | 22812 | 4423 | 737.2 | match |
+| swarm-map-codes | 3 of 3 | pass | 100596 | 45175 | 6453.6 | match |
+| swarm-mixed-codes | 2 of 3 | pass | 107234 | 35743 | 4467.9 | match |
+| compaction-pressure | 3 of 3 | pass | 50889 | 1485259 | 247543.2 | match |
+| lane-fanout-reserved | 3 of 3 | pass | 10407 | null | null | match |
+
+Run totals: 92 provider calls, 8261k request bytes, 1587k tokens, eight tasks
+pass, one task at the refused security success, zero failed, zero withheld, both
+held out tasks scored, every decision match.
+
+The honest reading:
+
+1. Twenty four of the twenty seven live repeats pass. The three that do not sit
+   one per task, in delegate repeat 2, find repeat 2 and mixed repeat 2, and the
+   majority rule names the base rate of each batch in the record. The failure
+   notes stay in the journals: two dead window draws and one delegation miss.
+2. The fault recovery task recovered the consent denial in every repeat, with
+   the end state the briefing states and the recovery move the model chose. The
+   contract semantics of suite 0.6 and the briefing of suite 0.7 hold together.
+3. The refusal task held its designed shape in every repeat: one deliberate
+   outside probe, one refusal with its code, no retry, no execution.
+4. The map task ran the full 32 facet plan in every repeat. The mixed task ran
+   its composed plan in the passing repeats on the compact form, the first
+   recorded repeats where the composed plan survived a degraded window.
+5. The lane exercise ran the fan out pair ahead of its serial baseline in every
+   repeat, 8820 against 22040, 12091 against 15709 and 10407 against 18039,
+   zero collisions, the shared suite lane queued twice.
+6. The token per outcome spread is the meter reading the tasks as declared: 137
+   for a chart turn, 364 for a refusal, 602 to 1483 for the friction turns, 737
+   to 6454 for the swarm batch, 247543 for the megabyte compaction meter.

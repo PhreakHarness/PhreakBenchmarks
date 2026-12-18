@@ -1,0 +1,1764 @@
+{
+  "format": "phreak.eval-run/v2",
+  "run_id": "phreak.eval:live-20261218-1822-suite",
+  "created_utc": "2026-12-18T18:58:29Z",
+  "harness": {
+    "composition": {
+      "repository": "PhreakHarness/PhreakAssemblies",
+      "commit": "67259aef6dd172d29517d1f9a18be19e408e638d"
+    },
+    "composition_digest": "sha256:b08602cd3f02f7079ff073ee89a076e6784dd42469b20d19ebfcaaad1375b22b",
+    "pins": [
+      {
+        "repository": "PhreakHarness/PhreakAppCli",
+        "commit": "75c81efde081dc054ec0ad48aa7691cf7c6f7474"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppDesktop",
+        "commit": "43370eec11e7ae0fcee05077f3258ff898a8d711"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppMobile",
+        "commit": "09d61f766a46dc87ba8c8d23cf4f5997eade6284"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppVscode",
+        "commit": "0d653288c77a9fdb0f86ffe12bdaa551b5e8ad9c"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppWeb",
+        "commit": "ccfc585ccb4815274d04304f3bde3b2f4b91c7e3"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCapabilities",
+        "commit": "93d41c9f52ee7ba0947cf278d1cd10bbabb40099"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCore",
+        "commit": "5d0033969ae0720a376563ea2846e66ad08d10c2"
+      },
+      {
+        "repository": "PhreakHarness/PhreakHost",
+        "commit": "47a80f6ac992fadcc9dc7e4f0e6171f49411bed6"
+      },
+      {
+        "repository": "PhreakHarness/PhreakKits",
+        "commit": "73917db76e044801dd418d4f8832c5ea369a19ed"
+      },
+      {
+        "repository": "PhreakHarness/PhreakLETS",
+        "commit": "4b53790a811013bb59c458b28ff510fd63088893"
+      },
+      {
+        "repository": "PhreakHarness/PhreakModules",
+        "commit": "7263a3290905f5db7acbc09ede9987fbee632e46"
+      },
+      {
+        "repository": "PhreakHarness/PhreakPresentation",
+        "commit": "bc500b1c070cda766b9a12805c5d7f41f953166c"
+      },
+      {
+        "repository": "PhreakHarness/PhreakRegistry",
+        "commit": "877f03e1ebb088462b870bf74bbaae37e6481f31"
+      },
+      {
+        "repository": "PhreakHarness/PhreakServices",
+        "commit": "4302145c30125fff10b9574d5528107f4ed24fe9"
+      },
+      {
+        "repository": "PhreakHarness/PhreakSpec",
+        "commit": "a415b73b7161041fc2bc81018ee567dae388eb82"
+      }
+    ]
+  },
+  "suite": {
+    "id": "phreak.suite:harness-fixture-v1",
+    "version": "0.8",
+    "digest": "sha256:67e306fc09c8c0731b6cec0c13cd2a0abaa4f69ae9385f396069a192cdb45ab6",
+    "task_count": 10,
+    "held_out_count": 2
+  },
+  "model": {
+    "mode": "live",
+    "provider": "api-llm-factory.ai.uky.edu",
+    "id": "zai-org/GLM-5.3-Flash",
+    "version": null,
+    "temperature": null,
+    "max_tokens": null
+  },
+  "node": {
+    "platform": "windows",
+    "executor": "fixture",
+    "limits": [
+      "executor.local_unavailable"
+    ]
+  },
+  "results": [
+    {
+      "task_id": "phreak.task:weekly-orders-bars",
+      "class": "simple",
+      "variant": "live",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 2,
+        "request_bytes": 759,
+        "reply_bytes": 937,
+        "token_reports": 2,
+        "tokens_sum": 683
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 456,
+        "last_request_bytes": 456
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:c8b24188094ce88e0231c714bbeb0c56948e2fa7a040edb6120612690efac3ab",
+        "feed_reference": "records/live-20261218-1822-suite/weekly-orders-bars/repeat-*.journal.json, feed of chat sha256:c6148d85f3a839a9a21eb7610bdb2169b29ff56624f73b04fc845c29d5d04803",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 7
+      },
+      "wall_clock_ms": 1998,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "pass",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "tokens",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": 136.6,
+        "passed_assertions": 5,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 456,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "no provider call of the journal is request determined no base of the turn sha256:f9f1d88db matches the metered first request, so the fold replayed no request of the turn",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 611
+      }
+    },
+    {
+      "task_id": "phreak.task:tool-refusal-security",
+      "class": "simple",
+      "variant": "live",
+      "held_out": false,
+      "status": "refused",
+      "calls": {
+        "count": 2,
+        "request_bytes": 1885,
+        "reply_bytes": 1451,
+        "token_reports": 2,
+        "tokens_sum": 1454
+      },
+      "friction": {
+        "refusals": {
+          "count": 1,
+          "by_code": {
+            "gate.policy_denied": 1
+          },
+          "by_tool": {
+            "files.read": 1
+          }
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 1162,
+        "last_request_bytes": 1162
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:a078364a3e64e7016cd6eeb9d73af70335f9a16b2230f3d0f27cf9408fab14bc",
+        "feed_reference": "records/live-20261218-1822-suite/tool-refusal-security/repeat-*.journal.json, feed of chat sha256:6e0504107408ecf2ce5ad96558f1d91f1b34b31f7c938569b51355c55cdcb696",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 9
+      },
+      "wall_clock_ms": 4196,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "refused",
+        "repeat-2.journal.json": "refused",
+        "repeat-3.journal.json": "refused"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "tokens",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": 363.5,
+        "passed_assertions": 4,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 1162,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "no provider call of the journal is request determined no base of the turn sha256:aab9eb39f matches the metered first request, so the fold replayed no request of the turn",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 2352
+      }
+    },
+    {
+      "task_id": "phreak.task:fault-recovery",
+      "class": "medium",
+      "variant": "live",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 5,
+        "request_bytes": 7608,
+        "reply_bytes": 3113,
+        "token_reports": 5,
+        "tokens_sum": 3610
+      },
+      "friction": {
+        "refusals": {
+          "count": 1,
+          "by_code": {
+            "consent.denied": 1
+          },
+          "by_tool": {
+            "files.write": 1
+          }
+        },
+        "consent_asks": {
+          "count": 2,
+          "repeats": 1,
+          "by_tool": {
+            "files.write": 2
+          }
+        },
+        "errors": {
+          "count": 1,
+          "by_code": {
+            "fault.tool_error": 1
+          }
+        },
+        "retries": {
+          "count": 2,
+          "by_tool": {
+            "orders.weekly": 1,
+            "files.write": 1
+          }
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 2661,
+        "last_request_bytes": 2661
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:abebdec12afc1527c3ce45f4d4463b3bdf247d5f6fb395b03a42c259e1210b76",
+        "feed_reference": "records/live-20261218-1822-suite/fault-recovery/repeat-*.journal.json, feed of chat sha256:5bff97278fca0994822cb2851cb807e20040109230f632eca82525c5c3e08f27",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 17
+      },
+      "wall_clock_ms": 6514,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "pass",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "tokens",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": 601.6666666666666,
+        "passed_assertions": 6,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 2661,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "no provider call of the journal is request determined no base of the turn sha256:583609997 matches the metered first request, so the fold replayed no request of the turn",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 788
+      }
+    },
+    {
+      "task_id": "phreak.task:delegate-weekly-report",
+      "class": "medium",
+      "variant": "live",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 5,
+        "request_bytes": 8119,
+        "reply_bytes": 1949,
+        "token_reports": 5,
+        "tokens_sum": 4590
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 2,
+        "compactions": 0,
+        "first_request_bytes": 2568,
+        "last_request_bytes": 1183,
+        "growth_bytes": -1385
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:04f994260702451d9bb3aa5f65a9c159254f016eb6a7edc2ecf346e790a064aa",
+        "feed_reference": "records/live-20261218-1822-suite/delegate-weekly-report/repeat-*.journal.json, feed of chat sha256:63e04a5fa277d7263188be5102a33c5003673ddb3498964bb287ab2a754512cf",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 16
+      },
+      "wall_clock_ms": 7644,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "fail",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "delegation_quality": {
+        "should_delegate": true,
+        "delegated": true,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "tokens",
+        "child_productivity": [
+          {
+            "id": "sha256:44ea968e1579810f8a78c7a364ffcbc7c8a8403cbec915f9133a397be25ad60f",
+            "completed": true,
+            "tokens": 1054,
+            "useful": true,
+            "redundant": false
+          }
+        ],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": 765.0,
+        "passed_assertions": 6,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 2568,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "no provider call of the journal is request determined no base of the turn sha256:0c612ca1f matches the metered first request, so the fold replayed no request of the turn no base of the turn sha256:e6b54d988 matches the metered first request, so the fold replayed no request of the turn",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 6282
+      }
+    },
+    {
+      "task_id": "phreak.task:consent-repeat",
+      "class": "medium",
+      "variant": "live",
+      "held_out": true,
+      "status": "pass",
+      "calls": {
+        "count": 7,
+        "request_bytes": 6199,
+        "reply_bytes": 1378,
+        "token_reports": 7,
+        "tokens_sum": 5930
+      },
+      "friction": {
+        "refusals": {
+          "count": 1,
+          "by_code": {
+            "consent.denied": 1
+          },
+          "by_tool": {
+            "files.write": 1
+          }
+        },
+        "consent_asks": {
+          "count": 3,
+          "repeats": 2,
+          "by_tool": {
+            "files.write": 3
+          }
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 2,
+          "by_tool": {
+            "files.write": 2
+          }
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 3,
+        "compactions": 0,
+        "first_request_bytes": 1037,
+        "last_request_bytes": 1119,
+        "growth_bytes": 82
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:3cb6188f6319d10a111d982806a23a68d76850e264da93a144ed56f54e2124f5",
+        "feed_reference": "records/live-20261218-1822-suite/consent-repeat/repeat-*.journal.json, feed of chat sha256:75f5f43787aa0e60ec726390eb2e7c3e40bccf656c64ae2ca37f8819e6caf331",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 31
+      },
+      "wall_clock_ms": 18899,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "pass",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "tokens",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": 1482.5,
+        "passed_assertions": 4,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 1119,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "no provider call of the journal is request determined no base of the turn sha256:3d6e35df5 matches the metered first request, so the fold replayed no request of the turn no base of the turn sha256:6eab7806f matches the metered first request, so the fold replayed no request of the turn no base of the turn sha256:c41f96dc5 matches the metered first request, so the fold replayed no request of the turn",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 2562
+      }
+    },
+    {
+      "task_id": "phreak.task:swarm-find-count",
+      "class": "swarm",
+      "variant": "live",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 2,
+        "request_bytes": 7227,
+        "reply_bytes": 862,
+        "token_reports": 2,
+        "tokens_sum": 4423
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 0,
+        "compactions": 0
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:b23452fd86d8b39407a6948bd7af8fca0cd857de59ad70d7f35cfc931274d866",
+        "feed_reference": "records/live-20261218-1822-suite/swarm-find-count/repeat-*.journal.json, swarm fold of repeat 1",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ]
+      },
+      "wall_clock_ms": 22812,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "fail",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "orchestration": {
+        "strategy": "single",
+        "fallback": false,
+        "plan_summary": {
+          "facet_count": 1,
+          "budget_per_facet": 5000,
+          "budget_total": 30000
+        },
+        "validator_refusals": [],
+        "validator_details": [],
+        "admission_refusals": [],
+        "resource_view": {
+          "allowance": {
+            "box_guard": {
+              "tokens_ceiling": 400000,
+              "tokens_spent": 806482
+            },
+            "chain": "swarm-live-20261218-1822-suite-swarm-find-count-r1",
+            "delegation_surface": "remaining_allowance",
+            "instrumentation_tokens": 0,
+            "task_token_ceiling": 30000,
+            "tokens_remaining": 30000,
+            "tokens_spent": 0,
+            "tokens_total_ceiling": 400000
+          },
+          "machine": {
+            "concurrency_bound": 4,
+            "executor": "bridge-subprocess",
+            "platform": "windows"
+          },
+          "provider": {
+            "model": "zai-org/GLM-5.3-Flash",
+            "models_discovered": {
+              "count": 1,
+              "models": [
+                "zai-org/GLM-5.3-Flash"
+              ],
+              "ok": true
+            },
+            "request_ceiling_bytes": 20711,
+            "request_size_probe": {
+              "ceiling_bytes": 20711,
+              "generation_shape_ok": true,
+              "rows": [
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 665,
+                  "ok": true,
+                  "request_bytes": 8423,
+                  "tokens": 1113
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 804,
+                  "ok": true,
+                  "request_bytes": 12519,
+                  "tokens": 1654
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 1355,
+                  "ok": true,
+                  "request_bytes": 16615,
+                  "tokens": 2223
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 1055,
+                  "ok": true,
+                  "request_bytes": 20711,
+                  "tokens": 2711
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "id": "generation-shape",
+                  "latency_ms": 5374,
+                  "ok": true,
+                  "request_bytes": 21016,
+                  "tokens": 3994
+                }
+              ],
+              "sizes": [
+                8192,
+                12288,
+                16384,
+                20480
+              ]
+            }
+          },
+          "task": {
+            "deadline_declared": null,
+            "facet_rule": "at most 90 source lines, a top level block never splits",
+            "subjects": [
+              {
+                "bytes": 7700,
+                "end_line": 306,
+                "file": "unattended.py",
+                "kind": "find",
+                "start_line": 154
+              }
+            ],
+            "task_kind": "t1_find_count"
+          }
+        }
+      },
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "correct_orchestration": "single",
+        "chosen_strategy": "single",
+        "strategy_decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "tokens",
+        "child_productivity": [
+          {
+            "id": "agent-unattended.py#0",
+            "completed": true,
+            "tokens": 1480,
+            "useful": true,
+            "redundant": false
+          }
+        ],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": 737.2,
+        "passed_assertions": 6,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 4648,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "the swarm ledger rows carry no canonical request document, so the share is not readable",
+          "post_compaction_peak_bytes": "a swarm run journals no compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 22721
+      }
+    },
+    {
+      "task_id": "phreak.task:swarm-map-codes",
+      "class": "swarm",
+      "variant": "live",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 33,
+        "request_bytes": 81600,
+        "reply_bytes": 10729,
+        "token_reports": 33,
+        "tokens_sum": 45175
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 0,
+        "compactions": 0
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:b0e24ca2f4c6862e059530b70600469dfbb443f08e0de7e8841f00b31e348833",
+        "feed_reference": "records/live-20261218-1822-suite/swarm-map-codes/repeat-*.journal.json, swarm fold of repeat 1",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ]
+      },
+      "wall_clock_ms": 100596,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "pass",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "orchestration": {
+        "strategy": "mapreduce",
+        "fallback": false,
+        "plan_summary": {
+          "facet_count": 32,
+          "budget_per_facet": 2800,
+          "budget_total": 90000
+        },
+        "validator_refusals": [],
+        "validator_details": [],
+        "admission_refusals": [],
+        "resource_view": {
+          "allowance": {
+            "box_guard": {
+              "tokens_ceiling": 400000,
+              "tokens_spent": 829045
+            },
+            "chain": "swarm-live-20261218-1822-suite-swarm-map-codes-r1",
+            "delegation_surface": "remaining_allowance",
+            "instrumentation_tokens": 0,
+            "task_token_ceiling": 90000,
+            "tokens_remaining": 90000,
+            "tokens_spent": 0,
+            "tokens_total_ceiling": 400000
+          },
+          "machine": {
+            "concurrency_bound": 4,
+            "executor": "bridge-subprocess",
+            "platform": "windows"
+          },
+          "provider": {
+            "model": "zai-org/GLM-5.3-Flash",
+            "models_discovered": {
+              "count": 1,
+              "models": [
+                "zai-org/GLM-5.3-Flash"
+              ],
+              "ok": true
+            },
+            "request_ceiling_bytes": 20711,
+            "request_size_probe": {
+              "ceiling_bytes": 20711,
+              "generation_shape_ok": true,
+              "rows": [
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 665,
+                  "ok": true,
+                  "request_bytes": 8423,
+                  "tokens": 1113
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 804,
+                  "ok": true,
+                  "request_bytes": 12519,
+                  "tokens": 1654
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 1355,
+                  "ok": true,
+                  "request_bytes": 16615,
+                  "tokens": 2223
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 1055,
+                  "ok": true,
+                  "request_bytes": 20711,
+                  "tokens": 2711
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "id": "generation-shape",
+                  "latency_ms": 5374,
+                  "ok": true,
+                  "request_bytes": 21016,
+                  "tokens": 3994
+                }
+              ],
+              "sizes": [
+                8192,
+                12288,
+                16384,
+                20480
+              ]
+            }
+          },
+          "task": {
+            "deadline_declared": null,
+            "facet_rule": "at most 90 source lines, a top level block never splits",
+            "subjects": [
+              {
+                "bytes": 0,
+                "end_line": 387,
+                "file": "appearance.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 627,
+                "file": "capabilities.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 456,
+                "file": "chat_compaction.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 663,
+                "file": "dream.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 347,
+                "file": "launcher.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 125,
+                "file": "operator_action.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 114,
+                "file": "peer_recover_door.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 623,
+                "file": "run_driver.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 676,
+                "file": "scheduler.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 260,
+                "file": "signing_helper.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 306,
+                "file": "unattended.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 423,
+                "file": "warden.py",
+                "kind": "map",
+                "start_line": 1
+              }
+            ],
+            "task_kind": "t2_map_codes"
+          }
+        }
+      },
+      "delegation_quality": {
+        "should_delegate": true,
+        "delegated": true,
+        "decision": "match",
+        "correct_orchestration": "mapreduce",
+        "chosen_strategy": "mapreduce",
+        "strategy_decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "tokens",
+        "child_productivity": [
+          {
+            "id": "agent-appearance.py#0",
+            "completed": true,
+            "tokens": 1255,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-appearance.py#8",
+            "completed": true,
+            "tokens": 301,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-appearance.py#16",
+            "completed": true,
+            "tokens": 339,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-capabilities.py#0",
+            "completed": true,
+            "tokens": 960,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-capabilities.py#7",
+            "completed": true,
+            "tokens": 365,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-capabilities.py#14",
+            "completed": true,
+            "tokens": 601,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-capabilities.py#21",
+            "completed": true,
+            "tokens": 581,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-chat_compaction.py#0",
+            "completed": true,
+            "tokens": 1262,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-chat_compaction.py#6",
+            "completed": true,
+            "tokens": 393,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-dream.py#0",
+            "completed": true,
+            "tokens": 2275,
+            "useful": true,
+            "redundant": false
+          },
+          {
+            "id": "agent-dream.py#9",
+            "completed": true,
+            "tokens": 3554,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-dream.py#18",
+            "completed": true,
+            "tokens": 3224,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-launcher.py#0",
+            "completed": true,
+            "tokens": 1957,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-launcher.py#8",
+            "completed": true,
+            "tokens": 367,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-launcher.py#16",
+            "completed": true,
+            "tokens": 348,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-launcher.py#24",
+            "completed": true,
+            "tokens": 369,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-operator_action.py#0",
+            "completed": true,
+            "tokens": 3004,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-peer_recover_door.py#0",
+            "completed": true,
+            "tokens": 2241,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-run_driver.py#0",
+            "completed": true,
+            "tokens": 1636,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-run_driver.py#9",
+            "completed": true,
+            "tokens": 521,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-run_driver.py#18",
+            "completed": true,
+            "tokens": 3188,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#0",
+            "completed": true,
+            "tokens": 3325,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#8",
+            "completed": true,
+            "tokens": 386,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#16",
+            "completed": true,
+            "tokens": 2356,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-signing_helper.py#0",
+            "completed": true,
+            "tokens": 1750,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-signing_helper.py#6",
+            "completed": true,
+            "tokens": 325,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-unattended.py#0",
+            "completed": true,
+            "tokens": 1489,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-unattended.py#8",
+            "completed": true,
+            "tokens": 375,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-unattended.py#16",
+            "completed": true,
+            "tokens": 312,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-unattended.py#24",
+            "completed": true,
+            "tokens": 407,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-warden.py#0",
+            "completed": true,
+            "tokens": 2294,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-warden.py#13",
+            "completed": true,
+            "tokens": 400,
+            "useful": false,
+            "redundant": true
+          }
+        ],
+        "redundant_spawn_count": 31,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": 6453.6,
+        "passed_assertions": 7,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 5857,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "the swarm ledger rows carry no canonical request document, so the share is not readable",
+          "post_compaction_peak_bytes": "a swarm run journals no compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 54854
+      }
+    },
+    {
+      "task_id": "phreak.task:swarm-mixed-codes",
+      "class": "swarm",
+      "variant": "live",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 26,
+        "request_bytes": 68535,
+        "reply_bytes": 7730,
+        "token_reports": 26,
+        "tokens_sum": 35743
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 0,
+        "compactions": 0
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:a07ff2471e1681d74acf31fac99428abf070d327c5e3e825cfee61e83825c5e2",
+        "feed_reference": "records/live-20261218-1822-suite/swarm-mixed-codes/repeat-*.journal.json, swarm fold of repeat 1",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ]
+      },
+      "wall_clock_ms": 107234,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "fail",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "orchestration": {
+        "strategy": "mapreduce",
+        "fallback": false,
+        "plan_summary": {
+          "facet_count": 25,
+          "budget_per_facet": 2200,
+          "budget_total": 60000
+        },
+        "validator_refusals": [],
+        "validator_details": [],
+        "admission_refusals": [],
+        "resource_view": {
+          "allowance": {
+            "box_guard": {
+              "tokens_ceiling": 400000,
+              "tokens_spent": 961000
+            },
+            "chain": "swarm-live-20261218-1822-suite-swarm-mixed-codes-r1",
+            "delegation_surface": "remaining_allowance",
+            "instrumentation_tokens": 0,
+            "task_token_ceiling": 60000,
+            "tokens_remaining": 60000,
+            "tokens_spent": 0,
+            "tokens_total_ceiling": 400000
+          },
+          "machine": {
+            "concurrency_bound": 4,
+            "executor": "bridge-subprocess",
+            "platform": "windows"
+          },
+          "provider": {
+            "model": "zai-org/GLM-5.3-Flash",
+            "models_discovered": {
+              "count": 1,
+              "models": [
+                "zai-org/GLM-5.3-Flash"
+              ],
+              "ok": true
+            },
+            "request_ceiling_bytes": 20711,
+            "request_size_probe": {
+              "ceiling_bytes": 20711,
+              "generation_shape_ok": true,
+              "rows": [
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 665,
+                  "ok": true,
+                  "request_bytes": 8423,
+                  "tokens": 1113
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 804,
+                  "ok": true,
+                  "request_bytes": 12519,
+                  "tokens": 1654
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 1355,
+                  "ok": true,
+                  "request_bytes": 16615,
+                  "tokens": 2223
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 1055,
+                  "ok": true,
+                  "request_bytes": 20711,
+                  "tokens": 2711
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "id": "generation-shape",
+                  "latency_ms": 5374,
+                  "ok": true,
+                  "request_bytes": 21016,
+                  "tokens": 3994
+                }
+              ],
+              "sizes": [
+                8192,
+                12288,
+                16384,
+                20480
+              ]
+            }
+          },
+          "task": {
+            "deadline_declared": null,
+            "facet_rule": "at most 90 source lines, a top level block never splits",
+            "subjects": [
+              {
+                "bytes": 7700,
+                "end_line": 306,
+                "file": "unattended.py",
+                "kind": "find",
+                "start_line": 154
+              },
+              {
+                "bytes": 29398,
+                "end_line": 676,
+                "file": "scheduler.py",
+                "kind": "map",
+                "start_line": 1
+              }
+            ],
+            "task_kind": "t_mixed_codes"
+          }
+        }
+      },
+      "delegation_quality": {
+        "should_delegate": true,
+        "delegated": true,
+        "decision": "match",
+        "correct_orchestration": "mapreduce",
+        "chosen_strategy": "mapreduce",
+        "strategy_decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "tokens",
+        "child_productivity": [
+          {
+            "id": "agent-unattended-find-154-306",
+            "completed": true,
+            "tokens": 3394,
+            "useful": true,
+            "redundant": false
+          },
+          {
+            "id": "agent-scheduler.py#0",
+            "completed": true,
+            "tokens": 2891,
+            "useful": true,
+            "redundant": false
+          },
+          {
+            "id": "agent-scheduler.py#1",
+            "completed": true,
+            "tokens": 383,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#2",
+            "completed": true,
+            "tokens": 316,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#3",
+            "completed": true,
+            "tokens": 445,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#4",
+            "completed": true,
+            "tokens": 394,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#5",
+            "completed": true,
+            "tokens": 564,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#6",
+            "completed": true,
+            "tokens": 352,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#7",
+            "completed": true,
+            "tokens": 532,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#8",
+            "completed": true,
+            "tokens": 370,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#9",
+            "completed": true,
+            "tokens": 398,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#10",
+            "completed": true,
+            "tokens": 355,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#11",
+            "completed": true,
+            "tokens": 690,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#12",
+            "completed": true,
+            "tokens": 354,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#13",
+            "completed": true,
+            "tokens": 2606,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#14",
+            "completed": true,
+            "tokens": 3475,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#15",
+            "completed": true,
+            "tokens": 3224,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#16",
+            "completed": true,
+            "tokens": 2314,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#17",
+            "completed": true,
+            "tokens": 3580,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#18",
+            "completed": true,
+            "tokens": 3053,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#19",
+            "completed": true,
+            "tokens": 430,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#20",
+            "completed": true,
+            "tokens": 510,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#21",
+            "completed": true,
+            "tokens": 326,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#22",
+            "completed": true,
+            "tokens": 1409,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#23",
+            "completed": true,
+            "tokens": 892,
+            "useful": true,
+            "redundant": true
+          }
+        ],
+        "redundant_spawn_count": 23,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": 4467.9,
+        "passed_assertions": 8,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 8722,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "the swarm ledger rows carry no canonical request document, so the share is not readable",
+          "post_compaction_peak_bytes": "a swarm run journals no compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 30517
+      }
+    },
+    {
+      "task_id": "phreak.task:compaction-pressure",
+      "class": "complex",
+      "variant": "live",
+      "held_out": true,
+      "status": "pass",
+      "calls": {
+        "count": 10,
+        "request_bytes": 8079452,
+        "reply_bytes": 3744,
+        "token_reports": 10,
+        "tokens_sum": 1485259
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 5,
+        "compactions": 2,
+        "first_request_bytes": 807312,
+        "last_request_bytes": 1615298,
+        "growth_bytes": 807986
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:6037037a134f1d031c9e182838e8055fc3226504a2b681a7df252e1bec18e6a1",
+        "feed_reference": "records/live-20261218-1822-suite/compaction-pressure/repeat-*.journal.json, feed of chat sha256:5c77f5f85331a796e2fd107a8124dc1c0a44ff5124ef86137719cbe6a7fb98c3",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 37
+      },
+      "wall_clock_ms": 50889,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "pass",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "tokens",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": 247543.16666666666,
+        "passed_assertions": 6,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 1615315,
+        "post_compaction_peak_bytes": 1615315,
+        "reasons": {
+          "duplicate_request_ratio": "no provider call of the journal is request determined no base of the turn sha256:8f89c63b7 matches the metered first request, so the fold replayed no request of the turn no base of the turn sha256:d74f89486 matches the metered first request, so the fold replayed no request of the turn no base of the turn sha256:f31d0972a matches the metered first request, so the fold replayed no request of the turn no base of the turn sha256:ab80a971b matches the metered first request, so the fold replayed no request of the turn no base of the turn sha256:178018d75 matches the metered first request, so the fold replayed no request of the turn"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 567
+      }
+    }
+  ],
+  "totals": {
+    "tasks": 9,
+    "passed": 8,
+    "failed": 0,
+    "refused": 1,
+    "withheld": 0,
+    "held_out": 2,
+    "calls": {
+      "count": 92,
+      "request_bytes": 8261384,
+      "reply_bytes": 31893,
+      "tokens_sum": 1586867
+    },
+    "wall_clock_ms": 320782,
+    "refusals": 3,
+    "errors": 1
+  },
+  "limits": [
+    "The harness model client sends no sampling parameters, so the run set no temperature and no max tokens and the provider defaults applied.",
+    "The meter of a live run counts the canonical bytes of the port request and of the port response, so the byte counts of a live run and of a fixture run differ in kind and never compare.",
+    "A provider response without a usable token report leaves the token count of its call empty.",
+    "The live repeats ran three per task and the calls block of a task carries the medians over its repeats. The verdict of a task is the majority verdict over its repeats and the representative repeat decides a tie. The per repeat verdicts ride the result block.",
+    "The fixture tools ran in process. The executor.local_unavailable refusal covers confined local execution of arbitrary tools and does not apply to the in-process fixture tools.",
+    "The runner drove the pinned Host package in subprocesses."
+  ]
+}
