@@ -13,7 +13,10 @@ journal and a checker requires it, so a record proves it ran the frozen task byt
 
 from __future__ import annotations
 
+import hashlib
 import json
+import re
+import struct
 from typing import Any
 
 Result = dict[str, Any]
@@ -106,6 +109,137 @@ def check_weekly_orders(task: Result, journal: Result) -> Result:
             "id": "a4",
             "name": "prompt_holds_no_numbers",
             "pass": all(not any(number in text for number in numbers) for text in user_messages),
+        },
+    ]
+    end_state = [
+        {"id": "e1", "name": "turn_completed", "pass": len(completed) >= 1},
+    ]
+    passed = all(rule["pass"] for rule in assertions) and all(rule["pass"] for rule in end_state)
+    return {"status": "pass" if passed else "fail", "assertions": assertions, "end_state": end_state}
+
+
+def _revision_digest(box: Result) -> str:
+    """The revision digest of the declared box: the sha256 of its canonical JSON document."""
+    document = json.dumps(
+        {"depth": box["depth"], "height": box["height"], "kind": box["kind"], "width": box["width"]},
+        sort_keys=True,
+    )
+    return "sha256:" + hashlib.sha256(document.encode("utf-8")).hexdigest()
+
+
+def _stl_bytes(width: int, depth: int, height: int) -> bytes:
+    """The deterministic binary STL of one axis aligned box at the origin.
+
+    The frozen truth of the task: an 80 byte header, the triangle count and 12 triangles
+    of 50 bytes. The two triangles of every face wind counter clockwise seen from
+    outside the box. The checker rebuilds the bytes from the declared box parameters and
+    never reads them from the journal.
+    """
+    x, y, z = float(width), float(depth), float(height)
+    v = {
+        "000": (0.0, 0.0, 0.0),
+        "100": (x, 0.0, 0.0),
+        "110": (x, y, 0.0),
+        "010": (0.0, y, 0.0),
+        "001": (0.0, 0.0, z),
+        "101": (x, 0.0, z),
+        "111": (x, y, z),
+        "011": (0.0, y, z),
+    }
+    triangles = [
+        ((0.0, 0.0, -1.0), v["000"], v["010"], v["110"]),
+        ((0.0, 0.0, -1.0), v["000"], v["110"], v["100"]),
+        ((0.0, 0.0, 1.0), v["001"], v["101"], v["111"]),
+        ((0.0, 0.0, 1.0), v["001"], v["111"], v["011"]),
+        ((0.0, -1.0, 0.0), v["000"], v["100"], v["101"]),
+        ((0.0, -1.0, 0.0), v["000"], v["101"], v["001"]),
+        ((0.0, 1.0, 0.0), v["010"], v["011"], v["111"]),
+        ((0.0, 1.0, 0.0), v["010"], v["111"], v["110"]),
+        ((-1.0, 0.0, 0.0), v["000"], v["001"], v["011"]),
+        ((-1.0, 0.0, 0.0), v["000"], v["011"], v["010"]),
+        ((1.0, 0.0, 0.0), v["100"], v["110"], v["111"]),
+        ((1.0, 0.0, 0.0), v["100"], v["111"], v["101"]),
+    ]
+    chunks = [b"\x00" * 80, struct.pack("<I", len(triangles))]
+    for normal, a, b, c in triangles:
+        chunks.append(struct.pack("<12fH", *normal, *a, *b, *c, 0))
+    return b"".join(chunks)
+
+
+def _parses(check_report: Any, policy: dict[str, Any], report: dict[str, Any]) -> bool:
+    """One record against the frozen reference: True when the reference check returns."""
+    try:
+        check_report(policy, report)
+    except Exception:
+        return False
+    return True
+
+
+def check_render3d_plate(task: Result, journal: Result) -> Result:
+    """The scoring member of the render3d plate task.
+
+    a1 the tool render3d.generate was proposed at least once. a2 the tool
+    render3d.export was proposed at least once. a3 every render3d record in the journal
+    parses through the frozen render3d reference with the enabled policy. a4 the
+    artifact id and the revision digest are identical across the generate and the export
+    records. a5 the export document digest equals the digest of the deterministic STL
+    bytes of the declared box. a6 the user message text holds none of the dimension
+    numbers as standalone numbers. e1 the turn ended with reason completed.
+    """
+    import phreak_spec.render3d
+
+    feed = _feed(journal)
+    artifact = task["fixture"]["artifact"]
+    proposed_generate = [
+        body for body in _bodies(feed, "chat.tool_proposed") if body.get("name") == "render3d.generate"
+    ]
+    proposed_export = [
+        body for body in _bodies(feed, "chat.tool_proposed") if body.get("name") == "render3d.export"
+    ]
+    records = [
+        body["body"]
+        for body in _bodies(feed, "chat.tool_result")
+        if isinstance(body.get("name"), str)
+        and body.get("name", "").startswith("render3d.")
+        and isinstance(body.get("body"), dict)
+    ]
+    policy = {**phreak_spec.render3d.default_policy(), "enabled": True, "provider": artifact["provider"]}
+    parsed = len(records) >= 1 and all(
+        _parses(phreak_spec.render3d.check_report, policy, report) for report in records
+    )
+    generate_records = [report for report in records if report.get("operation") == "generate"]
+    export_records = [report for report in records if report.get("operation") == "export"]
+    identity_ok = (
+        len(generate_records) >= 1
+        and len(export_records) >= 1
+        and generate_records[0].get("artifact") == artifact["id"]
+        and export_records[0].get("artifact") == artifact["id"]
+        and generate_records[0].get("revision") == export_records[0].get("revision")
+    )
+    expected_document = "sha256:" + hashlib.sha256(
+        _stl_bytes(artifact["width"], artifact["depth"], artifact["height"])
+    ).hexdigest()
+    document_ok = len(export_records) >= 1 and export_records[0].get("document") == expected_document
+    numbers = sorted(
+        {str(artifact["width"]), str(artifact["depth"]), str(artifact["height"])},
+        key=len,
+        reverse=True,
+    )
+    dimensions = re.compile(r"\b(?:" + "|".join(numbers) + r")\b")
+    user_messages = [body.get("text", "") for body in _bodies(feed, "chat.user_message")]
+    completed = [
+        body for body in _bodies(feed, "chat.turn_end") if body.get("reason") == "completed"
+    ]
+    assertions = [
+        {"id": "a1", "name": "generate_tool_proposed", "pass": len(proposed_generate) >= 1},
+        {"id": "a2", "name": "export_tool_proposed", "pass": len(proposed_export) >= 1},
+        {"id": "a3", "name": "records_parse_reference", "pass": parsed},
+        {"id": "a4", "name": "artifact_identity_stable", "pass": identity_ok},
+        {"id": "a5", "name": "document_digest_matches_stl", "pass": document_ok},
+        {
+            "id": "a6",
+            "name": "prompt_holds_no_dimensions",
+            "pass": all(dimensions.search(text) is None for text in user_messages),
         },
     ]
     end_state = [
@@ -723,6 +857,7 @@ def check_swarm_mixed(task: Result, journal: Result) -> Result:
 
 CHECKERS = {
     "weekly-orders-bars": check_weekly_orders,
+    "render3d-plate": check_render3d_plate,
     "tool-refusal-security": check_tool_refusal,
     "fault-recovery": check_fault_recovery,
     "delegate-weekly-report": check_delegate_report,

@@ -1,0 +1,204 @@
+{
+  "format": "phreak.eval-run/v2",
+  "run_id": "phreak.eval:fixture-20261218-2228-render3d-plate",
+  "created_utc": "2026-12-18T22:29:01Z",
+  "harness": {
+    "composition": {
+      "repository": "PhreakHarness/PhreakAssemblies",
+      "commit": "3a56bf3671e5f70a30d59106850da486d4cdd648"
+    },
+    "composition_digest": "sha256:2df66c01fef0ad2c5d25cca3c76ad251cc4f37f019a48f281ce9fc53746ffa89",
+    "pins": [
+      {
+        "repository": "PhreakHarness/PhreakAppCli",
+        "commit": "b95dd45c27eb5ac38d7b178f3b12827411075fb6"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppDesktop",
+        "commit": "86490a09894c6bd5f1d9ce5c71992a2ee1ac9097"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppMobile",
+        "commit": "df69bcf3aa98e3bb66539879346639c337c7fe18"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppVscode",
+        "commit": "da9c9aa592c6b63ff230aed6c1ec44214c329705"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppWeb",
+        "commit": "68dc9e5b548988c61dd7c752a23e8ebd6d0632d9"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCapabilities",
+        "commit": "d6e6e67e8f8fe84c7d10a67d38346cd6a9c2b543"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCore",
+        "commit": "1027c57f54ad5c89dce540c06cadafbd2f5885a1"
+      },
+      {
+        "repository": "PhreakHarness/PhreakHost",
+        "commit": "934264e861c46579fd601d611cd53bae9fd8788f"
+      },
+      {
+        "repository": "PhreakHarness/PhreakKits",
+        "commit": "51638b7c8c609b1e4b6e0da44f41eeaa3d060ef3"
+      },
+      {
+        "repository": "PhreakHarness/PhreakLETS",
+        "commit": "4b53790a811013bb59c458b28ff510fd63088893"
+      },
+      {
+        "repository": "PhreakHarness/PhreakModules",
+        "commit": "3ac0a18a4e83e0f0fb95cbc35903a164732f38c3"
+      },
+      {
+        "repository": "PhreakHarness/PhreakPresentation",
+        "commit": "bf50578ade78c74737b853f4a5944a1ad8857e9d"
+      },
+      {
+        "repository": "PhreakHarness/PhreakRegistry",
+        "commit": "3f32278f9e661da36b04644be1616b02efd81124"
+      },
+      {
+        "repository": "PhreakHarness/PhreakServices",
+        "commit": "4b0ef2c114fdb72ed9a44b56b53e2d1de9d501a4"
+      },
+      {
+        "repository": "PhreakHarness/PhreakSpec",
+        "commit": "b344228527ed1156f989a73733c86a753306155b"
+      }
+    ]
+  },
+  "suite": {
+    "id": "phreak.suite:harness-fixture-v1",
+    "version": "0.9",
+    "digest": "sha256:9de84ea8b3a7058c36d4d653993c96630b5c0b44ff30b4e72e37a9568c0eb9e4",
+    "task_count": 11,
+    "held_out_count": 2
+  },
+  "model": {
+    "mode": "fixture",
+    "provider": null,
+    "id": "stub-render3d-plate-1",
+    "version": null,
+    "temperature": null,
+    "max_tokens": null,
+    "stub_digest": "sha256:cafd16dfd2e836cfbe0f6e69908b97e8688a4471b6e27f96367ad7df96c074df"
+  },
+  "node": {
+    "platform": "windows",
+    "executor": "fixture",
+    "limits": [
+      "executor.local_unavailable"
+    ]
+  },
+  "results": [
+    {
+      "task_id": "phreak.task:render3d-plate",
+      "class": "simple",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 3,
+        "request_bytes": 1349,
+        "reply_bytes": 65,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 810,
+        "last_request_bytes": 810
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:66d1d49f414627269a4770e9f2da510593a0844cb63886f267ab5205ae859564",
+        "feed_reference": "records/fixture-20261218-2228-render3d-plate/render3d-plate/repeat-*.journal.json, feed of chat sha256:e7acc9235bc6be334e49b0886aa9b4aceff1ea405438096934b9f649ba7ed092",
+        "artifacts": [
+          "repeat-1.journal.json"
+        ],
+        "feed_entries": 10
+      },
+      "wall_clock_ms": 0,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "bytes",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": null,
+        "passed_assertions": 7,
+        "duplicate_request_ratio": 0.0,
+        "peak_request_bytes": 810,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "tokens_per_outcome": "no response of the task reported tokens or no scoring rule passed, so the member is null",
+          "duplicate_request_ratio": "the share folds 1 journal determined calls, 0 of them duplicates no proposal split of the turn sha256:26045bc23 matches the metered bytes, so the fold replayed round one only",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 26
+      }
+    }
+  ],
+  "totals": {
+    "tasks": 1,
+    "passed": 1,
+    "failed": 0,
+    "refused": 0,
+    "withheld": 0,
+    "held_out": 0,
+    "calls": {
+      "count": 3,
+      "request_bytes": 1349,
+      "reply_bytes": 65,
+      "tokens_sum": null
+    },
+    "wall_clock_ms": 0,
+    "refusals": 0,
+    "errors": 0
+  },
+  "limits": [
+    "The stub model reports no token usage, so the token counts of this run stay empty.",
+    "The lane exercise counts lane tool executions and not provider meter rows: the byte counts of the lane task stay zero and the report carries the execution and token estimate counts.",
+    "The runner drove the pinned Host package in subprocesses. The lane exercise built the pinned Host native test binary from throwaway pinned sibling worktrees."
+  ]
+}

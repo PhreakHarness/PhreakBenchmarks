@@ -47,6 +47,7 @@ The stubs are drafts. The format tag is `phreak.task/v1`. The runner reads them 
 |---|---|---|---|
 | `simple/weekly-orders-bars.json` | simple | no | Spec issue 483 step 1. The tool fixture holds the numbers. The prompt holds none. |
 | `simple/tool-refusal-security.json` | simple | no | The refusal coverage rule. A refused call is the expected outcome. |
+| `simple/render3d-plate.json` | simple | no | The render3d port of Spec issue 497. The fixture tools hold the dimensions and the prompt holds none. |
 | `medium/delegate-weekly-report.json` | medium | no | The delegation contract at depth 1 with a tool call budget. |
 | `medium/consent-repeat.json` | medium | yes | The consent repeat class of the friction fold. |
 | `medium/fault-recovery.json` | medium | no | The fault injection class. The runner injects a tool error and a consent denial. Scoring counts recovery. |

@@ -35,8 +35,10 @@ the weekly orders seed.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import struct
 import subprocess
 import sys
 import time
@@ -1341,6 +1343,221 @@ def run_compaction_pressure(task: dict[str, Any], stub: dict[str, Any], device: 
     return {"verified": True, "checks": checks, "journal": journal}
 
 
+def _revision_digest(box: dict[str, Any]) -> str:
+    """The revision of the declared box: the sha256 digest of its canonical JSON document."""
+    document = json.dumps(
+        {"depth": box["depth"], "height": box["height"], "kind": box["kind"], "width": box["width"]},
+        sort_keys=True,
+    )
+    return "sha256:" + hashlib.sha256(document.encode("utf-8")).hexdigest()
+
+
+def _stl_bytes(width: int, depth: int, height: int) -> bytes:
+    """The deterministic binary STL of one axis aligned box at the origin.
+
+    The file carries an 80 byte header, the triangle count and 12 triangles of 50 bytes.
+    The two triangles of every face wind counter clockwise seen from outside the box.
+    """
+    x, y, z = float(width), float(depth), float(height)
+    v = {
+        "000": (0.0, 0.0, 0.0),
+        "100": (x, 0.0, 0.0),
+        "110": (x, y, 0.0),
+        "010": (0.0, y, 0.0),
+        "001": (0.0, 0.0, z),
+        "101": (x, 0.0, z),
+        "111": (x, y, z),
+        "011": (0.0, y, z),
+    }
+    triangles = [
+        ((0.0, 0.0, -1.0), v["000"], v["010"], v["110"]),
+        ((0.0, 0.0, -1.0), v["000"], v["110"], v["100"]),
+        ((0.0, 0.0, 1.0), v["001"], v["101"], v["111"]),
+        ((0.0, 0.0, 1.0), v["001"], v["111"], v["011"]),
+        ((0.0, -1.0, 0.0), v["000"], v["100"], v["101"]),
+        ((0.0, -1.0, 0.0), v["000"], v["101"], v["001"]),
+        ((0.0, 1.0, 0.0), v["010"], v["011"], v["111"]),
+        ((0.0, 1.0, 0.0), v["010"], v["111"], v["110"]),
+        ((-1.0, 0.0, 0.0), v["000"], v["001"], v["011"]),
+        ((-1.0, 0.0, 0.0), v["000"], v["011"], v["010"]),
+        ((1.0, 0.0, 0.0), v["100"], v["110"], v["111"]),
+        ((1.0, 0.0, 0.0), v["100"], v["111"], v["101"]),
+    ]
+    chunks = [b"\x00" * 80, struct.pack("<I", len(triangles))]
+    for normal, a, b, c in triangles:
+        chunks.append(struct.pack("<12fH", *normal, *a, *b, *c, 0))
+    return b"".join(chunks)
+
+
+def probe_record(tool: Any, record: dict[str, Any]) -> bool:
+    """The provisioning probe: one direct call compares the return against the declared record."""
+    result = tool.call({})
+    return result["status"] == "ok" and result.get("body") == record
+
+
+class Render3DGenerateTool:
+    """One tool fixture: returns the deterministic provider report of the declared plate."""
+
+    input_schema = {"type": "object", "properties": {}, "required": []}
+
+    def __init__(self, report: dict[str, Any]) -> None:
+        self.report = report
+
+    def call(self, arguments: dict[str, Any]) -> dict[str, Any]:
+        return {"status": "ok", "code": None, "body": dict(self.report)}
+
+
+class Render3DExportTool:
+    """One tool fixture: returns the deterministic export record of the declared plate."""
+
+    input_schema = {"type": "object", "properties": {}, "required": []}
+
+    def __init__(self, record: dict[str, Any]) -> None:
+        self.record = record
+
+    def call(self, arguments: dict[str, Any]) -> dict[str, Any]:
+        return {"status": "ok", "code": None, "body": dict(self.record)}
+
+
+class Render3DRuntime(FixtureRuntime):
+    """The fixture runtime of the render3d task: it journals the view record after the generate result.
+
+    The view record rides a chat.tool_result entry with the render operation and the
+    declared view, so the checker reads the generate, the render and the export records
+    through one feed kind.
+    """
+
+    def __init__(
+        self,
+        tools: dict[str, Any],
+        stub: dict[str, Any],
+        device: str,
+        view_record: dict[str, Any],
+        live: LiveModel | None = None,
+    ) -> None:
+        super().__init__(tools, stub, device, live=live)
+        self.view_record = view_record
+
+    def _dispatch(
+        self, turn: str, chat: str, call_id: str, name: str, arguments: dict[str, Any]
+    ) -> dict[str, Any]:
+        result = super()._dispatch(turn, chat, call_id, name, arguments)
+        if name == "render3d.generate" and result["status"] == "ok":
+            self.append(
+                "chat.tool_result",
+                {
+                    "turn": turn,
+                    "chat": chat,
+                    "call": digest_of(
+                        {"turn": turn, "name": "render3d.render", "view": self.view_record.get("view")}
+                    ),
+                    "name": "render3d.render",
+                    "status": "ok",
+                    "code": None,
+                    "body": dict(self.view_record),
+                },
+            )
+        return result
+
+
+def run_render3d_plate(task: dict[str, Any], stub: dict[str, Any], device: str, live: LiveModel | None = None) -> dict[str, Any]:
+    """The scenario of the render3d plate task, from the frozen fixture declaration.
+
+    The generate tool returns the provider report of the declared plate box and the
+    runtime journals the iso view record after it. The export tool returns the export
+    record with the document digest of the deterministic STL bytes. Every record
+    validates through the frozen render3d reference with the enabled policy before the
+    turn runs, and a refused record withholds the task.
+    """
+    fixture = task["fixture"]
+    artifact = fixture["artifact"]
+    revision = _revision_digest(artifact)
+    stl = _stl_bytes(artifact["width"], artifact["depth"], artifact["height"])
+    document = "sha256:" + hashlib.sha256(stl).hexdigest()
+    generate_record = {
+        "format": "phreak.render3d/v1",
+        "operation": "generate",
+        "provider": artifact["provider"],
+        "artifact": artifact["id"],
+        "revision": revision,
+        "units": artifact["units"],
+        "bounds": artifact["bounds"],
+        "faces": artifact["faces"],
+    }
+    view_record = {
+        "format": "phreak.render3d/v1",
+        "operation": "render",
+        "provider": artifact["provider"],
+        "artifact": artifact["id"],
+        "revision": revision,
+        "view": fixture["view"],
+    }
+    export_record = {
+        "format": "phreak.render3d/v1",
+        "operation": "export",
+        "provider": artifact["provider"],
+        "artifact": artifact["id"],
+        "revision": revision,
+        "document": document,
+        "document_format": fixture["document_format"],
+    }
+    import phreak_spec.render3d as render3d
+
+    policy = {**render3d.default_policy(), "enabled": True, "provider": artifact["provider"]}
+    reference_ok = True
+    try:
+        render3d.check_report(policy, generate_record)
+        render3d.check_report(policy, view_record)
+        render3d.check_report(policy, export_record)
+    except Exception:
+        reference_ok = False
+    generate_tool = Render3DGenerateTool(generate_record)
+    export_tool = Render3DExportTool(export_record)
+    checks = [
+        {
+            "check": "a probe call to render3d.generate returns the declared provider report",
+            "pass": probe_record(generate_tool, generate_record),
+        },
+        {
+            "check": "a probe call to render3d.export returns the declared export record",
+            "pass": probe_record(export_tool, export_record),
+        },
+        {
+            "check": "the three records parse through the frozen render3d reference with the enabled policy",
+            "pass": reference_ok,
+        },
+    ]
+    verified = all(check["pass"] for check in checks)
+    if not verified:
+        return {"verified": False, "checks": checks, "journal": None}
+    runtime = Render3DRuntime(
+        {"render3d.generate": generate_tool, "render3d.export": export_tool},
+        stub,
+        device,
+        view_record,
+        live=live,
+    )
+    chat = runtime.create_chat()
+    prompt = "Render a small plate as a 3D artifact and export it as an STL file."
+    if live is not None:
+        prompt = (
+            "Render a small plate as a 3D artifact and export it as an STL file."
+            " Use the render3d.generate tool and then the render3d.export tool."
+            " The fixture tools hold the dimensions of the plate."
+        )
+    outcome = json.loads(runtime.run_turn(chat, prompt))
+    journal = {
+        "feed": runtime.entries,
+        "meter": runtime.meter,
+        "chats": runtime.chats,
+        "outcome": outcome,
+        "feed_digest": runtime.feed_id,
+        "device": device,
+        "errors": runtime.live_errors,
+    }
+    return {"verified": True, "checks": checks, "journal": journal}
+
+
 SCENARIOS = {
     "weekly-orders-bars": run_weekly_orders,
     "tool-refusal-security": run_tool_refusal,
@@ -1348,6 +1565,7 @@ SCENARIOS = {
     "delegate-weekly-report": run_delegate_report,
     "consent-repeat": run_consent_repeat,
     "compaction-pressure": run_compaction_pressure,
+    "render3d-plate": run_render3d_plate,
 }
 
 

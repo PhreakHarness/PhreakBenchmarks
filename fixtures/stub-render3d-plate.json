@@ -1,0 +1,21 @@
+{
+  "format": "phreak.stub-script/v1",
+  "model": "stub-render3d-plate-1",
+  "rules": [
+    {
+      "when": {"last_role": "user", "last_user_contains": "plate"},
+      "respond": {"text": null, "tool_calls": [{"name": "render3d.generate", "arguments": {}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "render3d.generate", "last_tool_status": "ok"},
+      "respond": {"text": null, "tool_calls": [{"name": "render3d.export", "arguments": {}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "render3d.export", "last_tool_status": "ok"},
+      "respond": {
+        "text": "The plate is rendered as an iso view and the STL export is ready.",
+        "tool_calls": []
+      }
+    }
+  ]
+}
