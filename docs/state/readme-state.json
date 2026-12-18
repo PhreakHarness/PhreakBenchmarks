@@ -21,7 +21,7 @@
       "fixture": "designed",
       "live": "designed"
     },
-    "suite_digest": "sha256:aa2bbe01317b0096e9da7a252d7404cbf9ff4cc67e02465874cdeb09f0f6ef10",
+    "suite_digest": "sha256:6916cee8f7e95694c1b28000a675fc398daaf73c0c44f0ec315df632c86befde",
     "digest_note": "The runner froze the suite and computed the digest."
   },
   "gaps": {
@@ -56,7 +56,7 @@
       "landed": [
         {
           "repository": "PhreakCore",
-          "commit": "36cdd4a"
+          "commit": "5d00339"
         }
       ],
       "level": "full",
@@ -67,7 +67,7 @@
       "landed": [
         {
           "repository": "PhreakHost",
-          "commit": "e5d01a8"
+          "commit": "47a80f6"
         }
       ],
       "level": "full",
@@ -78,15 +78,15 @@
       "landed": [
         {
           "repository": "PhreakSpec",
-          "commit": "78e096c"
+          "commit": "a415b73"
         },
         {
           "repository": "PhreakCore",
-          "commit": "36cdd4a"
+          "commit": "5d00339"
         },
         {
           "repository": "PhreakHost",
-          "commit": "e5d01a8"
+          "commit": "47a80f6"
         }
       ],
       "level": "full",
@@ -97,7 +97,7 @@
       "landed": [
         {
           "repository": "PhreakHost",
-          "commit": "e5d01a8"
+          "commit": "47a80f6"
         }
       ],
       "level": "full",
@@ -108,7 +108,7 @@
       "landed": [
         {
           "repository": "PhreakHost",
-          "commit": "e5d01a8"
+          "commit": "47a80f6"
         }
       ],
       "level": "full",
@@ -119,7 +119,7 @@
       "landed": [
         {
           "repository": "PhreakCore",
-          "commit": "36cdd4a"
+          "commit": "5d00339"
         }
       ],
       "level": "partial",
@@ -155,7 +155,7 @@
       "stage": "First eval-run",
       "progress": 100,
       "status": "complete",
-      "note": "The full seven task suite ran as one recorded evaluation at composition 60546f1. The two held out tasks scored there."
+      "note": "The full seven task suite ran as one recorded evaluation at composition 67259ae. The two held out tasks scored there."
     },
     {
       "stage": "PanAtlas mapping",
@@ -617,20 +617,88 @@
             "orchestration": "single"
           }
         ]
+      },
+      {
+        "run_id": "phreak.eval:live-20261218-1407-suite",
+        "path": "records/live-20261218-1407-suite/record.json",
+        "date": "2026-12-18",
+        "mode": "live",
+        "model": "zai-org/GLM-5.3-Flash",
+        "provider": "api-llm-factory.ai.uky.edu",
+        "suite_digest": "sha256:6916cee8f7e95694c1b28000a675fc398daaf73c0c44f0ec315df632c86befde",
+        "tasks": 2,
+        "passed": 0,
+        "withheld": 0,
+        "held_out": 1,
+        "wall_clock_ms": 19864,
+        "request_bytes": 15537,
+        "results": [
+          {
+            "task": "fault-recovery",
+            "status": "fail",
+            "wall_clock_ms": 12274,
+            "request_bytes": 14452
+          },
+          {
+            "task": "consent-repeat",
+            "status": "fail",
+            "wall_clock_ms": 7590,
+            "request_bytes": 1085
+          }
+        ],
+        "efficiency": {
+          "fault-recovery": {
+            "tokens_per_outcome": 1459.6,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "consent-repeat": {
+            "tokens_per_outcome": 1974.0,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 0.6904761904761905,
+            "decision": "match"
+          }
+        }
+      },
+      {
+        "run_id": "phreak.eval:live-20261218-1407-compaction-pressure",
+        "path": "records/live-20261218-1407-compaction-pressure/record.json",
+        "date": "2026-12-18",
+        "mode": "live",
+        "model": "zai-org/GLM-5.3-Flash",
+        "provider": "api-llm-factory.ai.uky.edu",
+        "suite_digest": "sha256:6916cee8f7e95694c1b28000a675fc398daaf73c0c44f0ec315df632c86befde",
+        "tasks": 1,
+        "passed": 1,
+        "withheld": 0,
+        "held_out": 1,
+        "wall_clock_ms": 56080,
+        "request_bytes": 7272085,
+        "results": [
+          {
+            "task": "compaction-pressure",
+            "status": "pass",
+            "wall_clock_ms": 56080,
+            "request_bytes": 7272085
+          }
+        ],
+        "efficiency": {
+          "compaction-pressure": {
+            "tokens_per_outcome": 222820.0,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 0.11124525027675553,
+            "decision": "match"
+          }
+        }
       }
     ],
     "tasks_run": [
-      "phreak.task:consent-repeat",
-      "phreak.task:fault-recovery",
-      "phreak.task:swarm-find-count",
-      "phreak.task:swarm-map-codes",
-      "phreak.task:swarm-mixed-codes",
-      "phreak.task:tool-refusal-security",
-      "phreak.task:weekly-orders-bars"
+      "phreak.task:compaction-pressure"
     ],
     "tasks_pending": [
       {
-        "task": "phreak.task:compaction-pressure",
+        "task": "phreak.task:consent-repeat",
         "reason": "held out, scored only in a recorded evaluation"
       },
       {
@@ -638,10 +706,34 @@
         "reason": "no fixture scenario registered yet, the harness lanes are in flight"
       },
       {
+        "task": "phreak.task:fault-recovery",
+        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
+      },
+      {
         "task": "phreak.task:lane-fanout-reserved",
+        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
+      },
+      {
+        "task": "phreak.task:swarm-find-count",
+        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
+      },
+      {
+        "task": "phreak.task:swarm-map-codes",
+        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
+      },
+      {
+        "task": "phreak.task:swarm-mixed-codes",
+        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
+      },
+      {
+        "task": "phreak.task:tool-refusal-security",
+        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
+      },
+      {
+        "task": "phreak.task:weekly-orders-bars",
         "reason": "no fixture scenario registered yet, the harness lanes are in flight"
       }
     ],
-    "note": "The swarm task class and the orchestration selector landed with the records of 2026-12-18. The live records carry the honest negative results of the first reflection. The reflection doc names them."
+    "note": "The latest record ran in the live mode against the provider named in its model block. The fixture records and the live records stay separate and never compare."
   }
 }

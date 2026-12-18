@@ -253,18 +253,27 @@ class FixtureRuntime:
                 out.append({"role": "tool", "content": json.dumps(body.get("body"), sort_keys=True)})
         return out
 
-    def _port_tools(self) -> list[dict[str, str]]:
-        """The tool list of the port request: one name and one deterministic definition
-        hash per registered tool, as the Model port orders."""
-        return [
-            {
+    def _port_tools(self) -> list[dict[str, Any]]:
+        """The tool list of the port request: one name, one deterministic definition
+        hash and the input schema of the tool, as the Model port orders.
+
+        The input schema rides per turn-v1 section 24. The schema comes from the
+        tool fixture itself, so the wire carries the argument shape the tool
+        enforces, and the Services mapping writes it as the function parameters.
+        """
+        tools: list[dict[str, Any]] = []
+        for name in sorted(self.tools):
+            entry: dict[str, Any] = {
                 "name": name,
                 "definition_hash": self._core.digest(
                     self._core.canonical_json(json.dumps({"tool": name}, sort_keys=True))
                 ),
             }
-            for name in sorted(self.tools)
-        ]
+            schema = getattr(self.tools[name], "input_schema", None)
+            if isinstance(schema, dict):
+                entry["input_schema"] = schema
+            tools.append(entry)
+        return tools
 
     def _port_history(self, chat: str) -> list[dict[str, Any]]:
         """The chat history in the port message shape, for the carry history mode.
@@ -560,6 +569,8 @@ class FixtureRuntime:
 class EchoVectorTool:
     """One tool fixture: returns its declared vector as the chart data."""
 
+    input_schema = {"type": "object", "properties": {}, "required": []}
+
     def __init__(self, returns: list[int]) -> None:
         self.returns = returns
 
@@ -580,6 +591,12 @@ class ReadFolderTool:
     never reaches it.
     """
 
+    input_schema = {
+        "type": "object",
+        "properties": {"path": {"type": "string"}},
+        "required": ["path"],
+    }
+
     def __init__(self, world: dict[str, Any]) -> None:
         self.world = world
 
@@ -593,6 +610,12 @@ class ReadFolderTool:
 
 class WriteFileTool:
     """One tool fixture: writes one file into the fixture world state."""
+
+    input_schema = {
+        "type": "object",
+        "properties": {"path": {"type": "string"}, "content": {"type": "string"}},
+        "required": ["path", "content"],
+    }
 
     def __init__(self, world: dict[str, Any]) -> None:
         self.world = world
@@ -611,6 +634,8 @@ class WriteFileTool:
 class RenderReportTool:
     """One tool fixture: renders the weekly report from the delegated sub report."""
 
+    input_schema = {"type": "object", "properties": {}, "required": []}
+
     def call(self, arguments: dict[str, Any]) -> dict[str, Any]:
         return {
             "status": "ok",
@@ -623,6 +648,10 @@ class RenderReportTool:
 
 class ErrorOnceTool:
     """One tool fixture wrapper: the armed fault turns the first call into a tool error."""
+
+    @property
+    def input_schema(self) -> dict[str, Any]:
+        return getattr(self.inner, "input_schema", {"type": "object", "properties": {}, "required": []})
 
     def __init__(self, inner: Any, injector: "FaultInjector", name: str) -> None:
         self.inner = inner
@@ -748,6 +777,19 @@ def run_delegate_call(
 
 class DelegateTool:
     """The delegate tool of the fixture world: it runs the delegation of its runtime."""
+
+    input_schema = {
+        "type": "object",
+        "properties": {
+            "agent": {"type": "string"},
+            "task": {"type": "string"},
+            "tools": {"type": "array", "items": {"type": "string"}},
+            "budget": {"type": "integer", "minimum": 1},
+            "expires_s": {"type": "integer"},
+            "deadline_s": {"type": "integer"},
+        },
+        "required": ["agent", "task", "tools", "budget", "expires_s", "deadline_s"],
+    }
 
     def __init__(self, runtime: FixtureRuntime | None, world: dict[str, Any]) -> None:
         self.runtime = runtime
@@ -982,6 +1024,12 @@ class CorpusSectionTool:
     The section text is deterministic filler. The retained fact rides only in the tool
     result body: no prompt carries it, so a fold that loses the result loses the answer.
     """
+
+    input_schema = {
+        "type": "object",
+        "properties": {"index": {"type": "integer", "minimum": 1}},
+        "required": ["index"],
+    }
 
     def __init__(self, result_bytes: int, sections: int, fact: str) -> None:
         self.result_bytes = result_bytes

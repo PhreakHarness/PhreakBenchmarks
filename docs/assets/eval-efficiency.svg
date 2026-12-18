@@ -1,42 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="422" viewBox="0 0 720 422" role="img" aria-label="Eval-run efficiency (live)">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236" role="img" aria-label="Eval-run efficiency (live)">
 <text x="24.00" y="36" font-size="16" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Eval-run efficiency (live)</text>
-<text x="24.00" y="60" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="ui-monospace, Consolas, Menlo, monospace">Run phreak.eval:live-20261218-0145-suite</text>
+<text x="24.00" y="60" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="ui-monospace, Consolas, Menlo, monospace">Run phreak.eval:live-20261218-1407-compaction-pressure</text>
 <text x="24.00" y="78" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Record of 2026-12-18. Live mode. Model zai-org/GLM-5.3-Flash. Tokens per passed scoring rule.</text>
 <text x="330.00" y="78" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">duplicate requests</text>
 <text x="490.00" y="78" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">coordination overhead</text>
-<rect x="24" y="106" width="21.52" height="14" rx="3" fill="#d97706"/>
-<text x="24.00" y="140" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">weekly-orders-bars</text>
-<text x="312.00" y="117" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">137</text>
-<text x="330.00" y="117" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">0%</text>
-<text x="490.00" y="117" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">0%</text>
+<rect x="24" y="106" width="280.00" height="14" rx="3" fill="#d97706"/>
+<text x="24.00" y="140" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">compaction-pressure</text>
+<text x="312.00" y="117" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">222820</text>
+<text x="330.00" y="117" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">n a</text>
+<text x="490.00" y="117" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">11%</text>
 <rect x="620" y="104" width="76.00" height="16" rx="8" fill="#16a34a"/>
 <text x="658.00" y="115" font-size="10" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">match</text>
 <line x1="24" y1="150" x2="696" y2="150" stroke="#f3f4f6" stroke-width="1"/>
-<rect x="24" y="168" width="29.18" height="14" rx="3" fill="#d97706"/>
-<text x="24.00" y="202" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">tool-refusal-security</text>
-<text x="312.00" y="179" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">186</text>
-<text x="330.00" y="179" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">0%</text>
-<text x="490.00" y="179" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">0%</text>
-<rect x="620" y="166" width="76.00" height="16" rx="8" fill="#16a34a"/>
-<text x="658.00" y="177" font-size="10" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">match</text>
-<line x1="24" y1="212" x2="696" y2="212" stroke="#f3f4f6" stroke-width="1"/>
-<rect x="24" y="230" width="84.98" height="14" rx="3" fill="#d97706"/>
-<text x="24.00" y="264" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">fault-recovery</text>
-<text x="312.00" y="241" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">540</text>
-<text x="330.00" y="241" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">0%</text>
-<text x="490.00" y="241" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">0%</text>
-<rect x="620" y="228" width="76.00" height="16" rx="8" fill="#16a34a"/>
-<text x="658.00" y="239" font-size="10" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">match</text>
-<line x1="24" y1="274" x2="696" y2="274" stroke="#f3f4f6" stroke-width="1"/>
-<rect x="24" y="292" width="280.00" height="14" rx="3" fill="#d97706"/>
-<text x="24.00" y="326" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">consent-repeat</text>
-<text x="312.00" y="303" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">1780</text>
-<text x="330.00" y="303" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">0%</text>
-<text x="490.00" y="303" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">70%</text>
-<rect x="620" y="290" width="76.00" height="16" rx="8" fill="#16a34a"/>
-<text x="658.00" y="301" font-size="10" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">match</text>
-<line x1="24" y1="336" x2="696" y2="336" stroke="#f3f4f6" stroke-width="1"/>
-<text x="24.00" y="368" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Tokens per outcome is the token sum over the passed scoring rules. Overhead is the parent spend on turns with no tool call and no answer.</text>
-<text x="24.00" y="386" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Every number folds the journals. A null member shows as n a with its reason in the record.</text>
-<text x="696.00" y="410" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="end" font-family="system-ui, Segoe UI, sans-serif">State of 2026-12-18. Source: docs/state/readme-state.json</text>
+<text x="24.00" y="182" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Tokens per outcome is the token sum over the passed scoring rules. Overhead is the parent spend on turns with no tool call and no answer.</text>
+<text x="24.00" y="200" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Every number folds the journals. A null member shows as n a with its reason in the record.</text>
+<text x="696.00" y="224" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="end" font-family="system-ui, Segoe UI, sans-serif">State of 2026-12-18. Source: docs/state/readme-state.json</text>
 </svg>
