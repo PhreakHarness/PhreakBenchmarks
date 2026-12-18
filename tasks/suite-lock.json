@@ -1,20 +1,21 @@
 {
-  "created_utc": "2026-12-18T16:55:13Z",
-  "digest": "sha256:67e306fc09c8c0731b6cec0c13cd2a0abaa4f69ae9385f396069a192cdb45ab6",
+  "created_utc": "2026-12-18T22:28:59Z",
+  "digest": "sha256:9de84ea8b3a7058c36d4d653993c96630b5c0b44ff30b4e72e37a9568c0eb9e4",
   "files": {
     "tasks/complex/compaction-pressure.json": "sha256:59d560ee290a8b46cd275c8d37102f694500c81bf97157a486cda752a69fd205",
     "tasks/complex/lane-fanout-reserved.json": "sha256:5e68d0adf364fc870aa41a09975b19f881e9b34b86669c31e70a55cabab27153",
     "tasks/medium/consent-repeat.json": "sha256:1396452608d447142d78896a19fbd910a18d97e020b82f47e74754500072fcea",
     "tasks/medium/delegate-weekly-report.json": "sha256:cf90e0d8676487059e5473846f1ecd850f85338509126845ac8660b485a74892",
     "tasks/medium/fault-recovery.json": "sha256:8820be6bccc0a68a1cfbb924e9d3dd7d47a3dd8ab8e07a8519f4b937c1ab6b67",
+    "tasks/simple/render3d-plate.json": "sha256:bfa3e493e4ea6dae1fda4d357a150c71fda6324d4e3b3e5774ce91587e5a4434",
     "tasks/simple/tool-refusal-security.json": "sha256:0699bf8ab35961cc03b281bfe0fbc153ea2715ca22db338f85f4679aaae41a2b",
     "tasks/simple/weekly-orders-bars.json": "sha256:10c996960b66627d949214aa77b2cdda184476f8129fbcf6b72a612fb7162e72",
     "tasks/swarm/swarm-find-count.json": "sha256:de8ef21e1d7fd57178ae0cfcb416d7b1c8a7273e846768ef3327ef46bc9a1f35",
     "tasks/swarm/swarm-map-codes.json": "sha256:1e0a8299565f2091155e1a76cfb36e6404a0246c514fdc07070fd7e0488cedf4",
     "tasks/swarm/swarm-mixed-codes.json": "sha256:269dbc1fa2787ba7c0d1a173ecf35d7db913624a2f2fef40ae80cf8907eff3c2",
-    "tools/checkers.py": "sha256:4d98826de3543cf2c1e27fdf2916093211339a9f5f30db595de69b8a2bb73b94"
+    "tools/checkers.py": "sha256:a7e0608a7ad3151cfad0546a2dde1b3e0535664c886be627f8b0dcc8e660e0f4"
   },
   "format": "phreak.suite-lock/v1",
   "suite_id": "phreak.suite:harness-fixture-v1",
-  "suite_version": "0.8"
+  "suite_version": "0.9"
 }

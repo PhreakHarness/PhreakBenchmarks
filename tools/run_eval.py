@@ -86,7 +86,14 @@ SUITE_ID = "phreak.suite:harness-fixture-v1"
 # their own facts, and the executor holds no task name of its own. The provider probe
 # wording lost its benchmark flavor. The reflection section 8 applies the
 # generalizability test to every fix of this lane.
-SUITE_VERSION = "0.8"
+# Suite 0.9, 2026-12-18, is the deliberate relock that carries the render3d plate
+# fixture task. The task probes the render3d port of Spec issue 497 through two
+# fixture tools and no confined tool. The generate tool returns the provider report
+# of a declared plate box, the export tool returns the export record with the digest
+# of a deterministic STL file, and the journal holds an iso view record beside them.
+# Every record validates through the frozen reference of phreak_spec.render3d, in
+# provisioning and in scoring.
+SUITE_VERSION = "0.9"
 LOCK_PATH = ROOT / "tasks" / "suite-lock.json"
 RECORDS_DIR = ROOT / "records"
 STATE_PATH = ROOT / "docs" / "state" / "readme-state.json"
@@ -108,6 +115,7 @@ STUBS = {
     "delegate-weekly-report": "fixtures/stub-delegate-report.json",
     "consent-repeat": "fixtures/stub-consent-repeat.json",
     "compaction-pressure": "fixtures/stub-compaction-pressure.json",
+    "render3d-plate": "fixtures/stub-render3d-plate.json",
     "swarm-find-count": "fixtures/stub-swarm-find-count.json",
     "swarm-map-codes": "fixtures/stub-swarm-map-codes.json",
     "swarm-mixed-codes": "fixtures/stub-swarm-mixed-codes.json",

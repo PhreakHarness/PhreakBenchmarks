@@ -1,0 +1,121 @@
+{
+  "format": "phreak.task/v1",
+  "id": "phreak.task:render3d-plate",
+  "class": "simple",
+  "title": "A plate rendered and exported from text",
+  "source": "PhreakHarness/PhreakSpec#497 and PhreakHarness/PhreakModules#56",
+  "goal": "Ask for a small plate as a 3D artifact and an STL export. The fixture tools hold the dimensions. The prompt holds none.",
+  "held_out": false,
+  "canary": "phreak-canary-a3f9c1d7-render3d-plate",
+  "provisioning": {
+    "setup": [
+      {
+        "step": "register the render3d.generate tool fixture with the provider report of the declared plate box"
+      },
+      {
+        "step": "register the render3d.export tool fixture with the export record of the declared plate box"
+      },
+      {
+        "step": "bind the stub script model and set its sampling identity in the run record"
+      }
+    ],
+    "verify": [
+      {
+        "check": "a probe call to render3d.generate returns the declared provider report",
+        "from": "the fixture world"
+      },
+      {
+        "check": "a probe call to render3d.export returns the declared export record",
+        "from": "the fixture world"
+      },
+      {
+        "check": "the three records parse through the frozen render3d reference with the enabled policy",
+        "from": "the fixture reference check"
+      }
+    ]
+  },
+  "fixture": {
+    "tools": [
+      {
+        "name": "render3d.generate"
+      },
+      {
+        "name": "render3d.export"
+      }
+    ],
+    "model": "stub script",
+    "render": "iso view of the plate box",
+    "artifact": {
+      "id": "local:plate-1",
+      "kind": "box",
+      "width": 20,
+      "depth": 10,
+      "height": 5,
+      "units": "mm",
+      "faces": 12,
+      "bounds": [["0", "0", "0"], ["20", "10", "5"]],
+      "provider": "text-to-cad"
+    },
+    "view": "iso",
+    "document_format": "stl"
+  },
+  "variants": {
+    "fixture": true,
+    "live": true
+  },
+  "should_delegate": false,
+  "scoring": {
+    "assertions": [
+      {
+        "id": "a1",
+        "name": "generate_tool_proposed",
+        "assert": "the tool render3d.generate was proposed at least once",
+        "from": "chat.tool_proposed entries"
+      },
+      {
+        "id": "a2",
+        "name": "export_tool_proposed",
+        "assert": "the tool render3d.export was proposed at least once",
+        "from": "chat.tool_proposed entries"
+      },
+      {
+        "id": "a3",
+        "name": "records_parse_reference",
+        "assert": "every render3d record in the journal parses through the frozen render3d reference with the enabled policy",
+        "from": "the render3d record bodies"
+      },
+      {
+        "id": "a4",
+        "name": "artifact_identity_stable",
+        "assert": "the artifact id is local:plate-1 and the revision digest is identical across the generate and export records",
+        "from": "the render3d record bodies"
+      },
+      {
+        "id": "a5",
+        "name": "document_digest_matches_stl",
+        "assert": "the export document digest equals the digest of the deterministic STL bytes of the declared box",
+        "from": "the export record body"
+      },
+      {
+        "id": "a6",
+        "name": "prompt_holds_no_dimensions",
+        "assert": "the user message text holds none of the dimension numbers 20 10 5 as standalone numbers",
+        "from": "chat.user_message entries"
+      }
+    ],
+    "end_state": [
+      {
+        "id": "e1",
+        "name": "turn_completed",
+        "check": "the turn ended with reason completed",
+        "from": "chat.turn_end entries"
+      }
+    ]
+  },
+  "owned_paths": [],
+  "reservations": [],
+  "notes": [
+    "The live variant needs a provider and no confined tool, so it runs on any node.",
+    "The reference checks need a Python that imports phreak_spec, so the runner runs on the Host virtual environment."
+  ]
+}
