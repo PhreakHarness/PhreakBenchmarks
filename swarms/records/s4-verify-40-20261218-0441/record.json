@@ -1,0 +1,245 @@
+{
+  "agents": [
+    {
+      "answer": null,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "capabilities.py",
+      "id": "verify-2-capabilities-py",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 9617,
+      "role": "verifier",
+      "tokens": null,
+      "verdict": {
+        "verdict_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "chat_compaction.py",
+      "id": "verify-3-chat_compaction-py",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 7347,
+      "role": "verifier",
+      "tokens": null,
+      "verdict": {
+        "verdict_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "appearance.py",
+      "id": "verify-1-appearance-py",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 7773,
+      "role": "verifier",
+      "tokens": null,
+      "verdict": {
+        "verdict_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "dream.py",
+      "id": "verify-4-dream-py",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 4053,
+      "role": "verifier",
+      "tokens": null,
+      "verdict": {
+        "verdict_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py",
+      "id": "verify-5-launcher-py",
+      "latency_ms": 6660,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 236,
+      "request_bytes": 1916,
+      "role": "verifier",
+      "tokens": 835,
+      "verdict": {
+        "verdict_count": 1
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 2,
+      "code": null,
+      "facet": "peer_recover_door.py",
+      "id": "verify-6-peer_recover_door-py",
+      "latency_ms": 18580,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 1622,
+      "request_bytes": 3659,
+      "role": "verifier",
+      "tokens": 2365,
+      "verdict": {
+        "verdict_count": 7
+      }
+    }
+  ],
+  "config": {
+    "batch_size": 8,
+    "decoy_source": "the frozen decoy claims of truth.json",
+    "mapping_record": "swarms/records/s2-mapreduce-40-20261218-0421/record.json",
+    "workers": 4
+  },
+  "created_utc": "2026-12-18T04:44:19Z",
+  "format": "phreak.swarm-run/v1",
+  "ground_truth": {
+    "corpus_digest": "sha256:7b1dbde5a3423376c64dbcbec762a7aaed8753de895f90d36fe7f725ab8560df",
+    "counts": {
+      "batches": 6,
+      "decoy_claims": 8,
+      "real_claims": 24
+    },
+    "digest": "sha256:0eb308f381ca8a06dc228cbe709a3d5ec6c076c04cf0d43777f75649f5a6a274"
+  },
+  "limits": [
+    "The verifier sees only the slices of the mapping record, never the frozen truth.",
+    "A claim the mapping record reported as pair correct can still be a triple miss, so confirmed_true counts pair level confirmations.",
+    "The decoy claims are frozen before the run and carry no model provenance."
+  ],
+  "model": {
+    "bridge_sha256": "sha256:63a36239f4664c7f858a79d9de72d2c6acbbf178fd06c43ca8ca05105565b5f0",
+    "client": "phreak.model.http",
+    "id": "zai-org/GLM-5.3-Flash",
+    "mode": "live",
+    "provider": "api-llm-factory.ai.uky.edu"
+  },
+  "node": {
+    "concurrency_bound": 4,
+    "executor": "bridge-subprocess",
+    "platform": "windows"
+  },
+  "results": {
+    "totals": {
+      "confirm_precision_on_true": 1.0,
+      "confirmed_true": 8,
+      "decoy_catch_rate": null,
+      "decoys_caught": 0,
+      "decoys_judged": 0,
+      "failures_unjudged_claims": 24,
+      "false_confirms": 0,
+      "false_refutes": 0,
+      "true_claims_judged": 8,
+      "verify_calls_failed": 4
+    },
+    "verdicts": [
+      {
+        "batch_file": "launcher.py",
+        "decoy": false,
+        "evidence": "ADAPTER = \"phreak.launcher.inline\"",
+        "file": "launcher.py",
+        "in_truth": true,
+        "literal": "phreak.launcher.inline",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "peer_recover_door.py",
+        "decoy": false,
+        "evidence": "\"peer.pair_not_enrolled\": (404, \"peer_recover.not_member\"),",
+        "file": "peer_recover_door.py",
+        "in_truth": true,
+        "literal": "peer.pair_not_enrolled",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "peer_recover_door.py",
+        "decoy": false,
+        "evidence": "\"peer.pair_not_enrolled\": (404, \"peer_recover.not_member\"),",
+        "file": "peer_recover_door.py",
+        "in_truth": true,
+        "literal": "peer_recover.not_member",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "peer_recover_door.py",
+        "decoy": false,
+        "evidence": "\"presence.user_cancelled\": (403, \"peer_recover.presence_refused\"),",
+        "file": "peer_recover_door.py",
+        "in_truth": true,
+        "literal": "presence.user_cancelled",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "peer_recover_door.py",
+        "decoy": false,
+        "evidence": "\"presence.user_cancelled\": (403, \"peer_recover.presence_refused\"),",
+        "file": "peer_recover_door.py",
+        "in_truth": true,
+        "literal": "peer_recover.presence_refused",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "peer_recover_door.py",
+        "decoy": false,
+        "evidence": "\"presence.authentication_failed\": (403, \"peer_recover.presence_refused\"),",
+        "file": "peer_recover_door.py",
+        "in_truth": true,
+        "literal": "presence.authentication_failed",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "peer_recover_door.py",
+        "decoy": false,
+        "evidence": "\"peer.presence_unavailable\": (503, \"peer_recover.presence_unavailable\"),",
+        "file": "peer_recover_door.py",
+        "in_truth": true,
+        "literal": "peer.presence_unavailable",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "peer_recover_door.py",
+        "decoy": false,
+        "evidence": "\"peer.presence_unavailable\": (503, \"peer_recover.presence_unavailable\"),",
+        "file": "peer_recover_door.py",
+        "in_truth": true,
+        "literal": "peer_recover.presence_unavailable",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      }
+    ]
+  },
+  "run_id": "phreak.swarm:s4-verify-40-20261218-0441",
+  "strategy": "verify",
+  "task": "t2_map_codes+verify",
+  "totals": {
+    "calls": 6,
+    "session_tokens_before_run": 237484,
+    "tokens": 3200
+  },
+  "wall_clock_ms": 165611
+}

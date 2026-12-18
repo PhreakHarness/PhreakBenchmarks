@@ -1,0 +1,409 @@
+{
+  "agents": [
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py",
+      "id": "verify-2-capabilities-py",
+      "latency_ms": 3675,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 342,
+      "request_bytes": 2549,
+      "role": "verifier",
+      "tokens": 1082,
+      "verdict": {
+        "verdict_count": 2
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py",
+      "id": "verify-4-dream-py",
+      "latency_ms": 3846,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 327,
+      "request_bytes": 1010,
+      "role": "verifier",
+      "tokens": 715,
+      "verdict": {
+        "verdict_count": 2
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "verify-1-appearance-py",
+      "latency_ms": 4613,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 722,
+      "request_bytes": 4295,
+      "role": "verifier",
+      "tokens": 1832,
+      "verdict": {
+        "verdict_count": 3
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "operator_action.py",
+      "id": "verify-5-operator_action-py",
+      "latency_ms": 3042,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 264,
+      "request_bytes": 4208,
+      "role": "verifier",
+      "tokens": 1592,
+      "verdict": {
+        "verdict_count": 1
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py",
+      "id": "verify-8-unattended-py",
+      "latency_ms": 3080,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 469,
+      "request_bytes": 1962,
+      "role": "verifier",
+      "tokens": 1144,
+      "verdict": {
+        "verdict_count": 2
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py",
+      "id": "verify-7-scheduler-py",
+      "latency_ms": 5436,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 917,
+      "request_bytes": 5470,
+      "role": "verifier",
+      "tokens": 2634,
+      "verdict": {
+        "verdict_count": 4
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py",
+      "id": "verify-6-run_driver-py",
+      "latency_ms": 6664,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 535,
+      "request_bytes": 4774,
+      "role": "verifier",
+      "tokens": 3026,
+      "verdict": {
+        "verdict_count": 2
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "chat_compaction.py",
+      "id": "verify-3-chat_compaction-py",
+      "latency_ms": 30222,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 884,
+      "request_bytes": 5782,
+      "role": "verifier",
+      "tokens": 4183,
+      "verdict": {
+        "verdict_count": 5
+      }
+    }
+  ],
+  "config": {
+    "batch_size": 8,
+    "decoy_source": "the frozen decoy claims of truth.json",
+    "mapping_record": "swarms/records/s2-mapreduce-20261218-0408/record.json",
+    "workers": 4
+  },
+  "created_utc": "2026-12-18T04:20:51Z",
+  "format": "phreak.swarm-run/v1",
+  "ground_truth": {
+    "corpus_digest": "sha256:7b1dbde5a3423376c64dbcbec762a7aaed8753de895f90d36fe7f725ab8560df",
+    "counts": {
+      "batches": 8,
+      "decoy_claims": 8,
+      "real_claims": 13
+    },
+    "digest": "sha256:0eb308f381ca8a06dc228cbe709a3d5ec6c076c04cf0d43777f75649f5a6a274"
+  },
+  "limits": [
+    "The verifier sees only the slices of the mapping record, never the frozen truth.",
+    "A claim the mapping record reported as pair correct can still be a triple miss, so confirmed_true counts pair level confirmations.",
+    "The decoy claims are frozen before the run and carry no model provenance."
+  ],
+  "model": {
+    "bridge_sha256": "sha256:63a36239f4664c7f858a79d9de72d2c6acbbf178fd06c43ca8ca05105565b5f0",
+    "client": "phreak.model.http",
+    "id": "zai-org/GLM-5.3-Flash",
+    "mode": "live",
+    "provider": "api-llm-factory.ai.uky.edu"
+  },
+  "node": {
+    "concurrency_bound": 4,
+    "executor": "bridge-subprocess",
+    "platform": "windows"
+  },
+  "results": {
+    "totals": {
+      "confirm_precision_on_true": 0.769,
+      "confirmed_true": 10,
+      "decoy_catch_rate": 1.0,
+      "decoys_caught": 8,
+      "decoys_judged": 8,
+      "failures_unjudged_claims": 0,
+      "false_confirms": 0,
+      "false_refutes": 3,
+      "true_claims_judged": 13,
+      "verify_calls_failed": 0
+    },
+    "verdicts": [
+      {
+        "batch_file": "appearance.py",
+        "decoy": false,
+        "evidence": "    raise AppearanceActionError(\"appearance.contrast_refused\")",
+        "file": "appearance.py",
+        "in_truth": true,
+        "literal": "appearance.contrast_refused",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "appearance.py",
+        "decoy": true,
+        "evidence": "The door authenticates the local appearance page before it creates a short-lived session. Each",
+        "file": "appearance.py",
+        "in_truth": false,
+        "literal": "auth.consent_requested",
+        "outcome": "caught_decoy",
+        "verdict": "absent"
+      },
+      {
+        "batch_file": "appearance.py",
+        "decoy": true,
+        "evidence": "\"\"\"Host-local lifecycle and ephemeral preference state for appearance actions.",
+        "file": "appearance.py",
+        "in_truth": false,
+        "literal": "peer_recover.no_failed_session",
+        "outcome": "caught_decoy",
+        "verdict": "absent"
+      },
+      {
+        "batch_file": "capabilities.py",
+        "decoy": true,
+        "evidence": "",
+        "file": "capabilities.py",
+        "in_truth": false,
+        "literal": "appearance.action_invalid",
+        "outcome": "caught_decoy",
+        "verdict": "absent"
+      },
+      {
+        "batch_file": "capabilities.py",
+        "decoy": true,
+        "evidence": "",
+        "file": "capabilities.py",
+        "in_truth": false,
+        "literal": "peer_recover.no_failed_session",
+        "outcome": "caught_decoy",
+        "verdict": "absent"
+      },
+      {
+        "batch_file": "chat_compaction.py",
+        "decoy": false,
+        "evidence": "                raise MarkerWriteFailure(\"chat.compaction_marker_failed\")",
+        "file": "chat_compaction.py",
+        "in_truth": true,
+        "literal": "chat.compaction_marker_failed",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "chat_compaction.py",
+        "decoy": false,
+        "evidence": "        try:",
+        "file": "chat_compaction.py",
+        "in_truth": true,
+        "literal": "chat.compaction_marker_unavailable",
+        "outcome": "false_refute",
+        "verdict": "absent"
+      },
+      {
+        "batch_file": "chat_compaction.py",
+        "decoy": true,
+        "evidence": "",
+        "file": "chat_compaction.py",
+        "in_truth": false,
+        "literal": "appearance.action_invalid",
+        "outcome": "caught_decoy",
+        "verdict": "absent"
+      },
+      {
+        "batch_file": "chat_compaction.py",
+        "decoy": true,
+        "evidence": "",
+        "file": "chat_compaction.py",
+        "in_truth": false,
+        "literal": "peer_recover.no_failed_session",
+        "outcome": "caught_decoy",
+        "verdict": "absent"
+      },
+      {
+        "batch_file": "chat_compaction.py",
+        "decoy": false,
+        "evidence": "        if not folds:",
+        "file": "chat_compaction.py",
+        "in_truth": true,
+        "literal": "chat.compaction",
+        "outcome": "false_refute",
+        "verdict": "absent"
+      },
+      {
+        "batch_file": "dream.py",
+        "decoy": true,
+        "evidence": "",
+        "file": "dream.py",
+        "in_truth": false,
+        "literal": "appearance.action_invalid",
+        "outcome": "caught_decoy",
+        "verdict": "absent"
+      },
+      {
+        "batch_file": "dream.py",
+        "decoy": true,
+        "evidence": "",
+        "file": "dream.py",
+        "in_truth": false,
+        "literal": "peer_recover.presence_refused",
+        "outcome": "caught_decoy",
+        "verdict": "absent"
+      },
+      {
+        "batch_file": "operator_action.py",
+        "decoy": false,
+        "evidence": "raise ValueError(\"host_user_action.unavailable\")",
+        "file": "operator_action.py",
+        "in_truth": true,
+        "literal": "host_user_action.unavailable",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "run_driver.py",
+        "decoy": false,
+        "evidence": "            if e[\"type\"] == \"run.goal\" and e[\"body\"].get(\"op\") == \"round\" and e[\"body\"].get(\"run\") == run",
+        "file": "run_driver.py",
+        "in_truth": true,
+        "literal": "run.goal",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "run_driver.py",
+        "decoy": false,
+        "evidence": "            if entry[\"type\"] == \"chat.assistant_message\":",
+        "file": "run_driver.py",
+        "in_truth": true,
+        "literal": "chat.assistant_message",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "scheduler.py",
+        "decoy": false,
+        "evidence": "raise Refusal(\"run.signed_feed_unavailable\", \"the engine cannot read run events\")",
+        "file": "scheduler.py",
+        "in_truth": true,
+        "literal": "run.signed_feed_unavailable",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "scheduler.py",
+        "decoy": false,
+        "evidence": "(e[\"body\"] for e in events if e[\"type\"] == \"run.goal\" and e[\"body\"].get(\"op\") == \"define\"),",
+        "file": "scheduler.py",
+        "in_truth": true,
+        "literal": "run.goal",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "scheduler.py",
+        "decoy": false,
+        "evidence": "if e[\"type\"] == \"run.schedule\" and e[\"body\"].get(\"op\") == \"define\"",
+        "file": "scheduler.py",
+        "in_truth": true,
+        "literal": "run.schedule",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "scheduler.py",
+        "decoy": false,
+        "evidence": "\"run.journal_missing\",",
+        "file": "scheduler.py",
+        "in_truth": true,
+        "literal": "run.journal_missing",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "unattended.py",
+        "decoy": false,
+        "evidence": "        if event.get(\"type\") == \"run.schedule\" and body.get(\"op\") in (\"fired\", \"skipped\"):",
+        "file": "unattended.py",
+        "in_truth": true,
+        "literal": "run.schedule",
+        "outcome": "confirmed_true",
+        "verdict": "present"
+      },
+      {
+        "batch_file": "unattended.py",
+        "decoy": false,
+        "evidence": "            slot = body.get(\"slot\")",
+        "file": "unattended.py",
+        "in_truth": true,
+        "literal": "run.goal",
+        "outcome": "false_refute",
+        "verdict": "absent"
+      }
+    ]
+  },
+  "run_id": "phreak.swarm:s4-verify-20261218-0420",
+  "strategy": "verify",
+  "task": "t2_map_codes+verify",
+  "totals": {
+    "calls": 8,
+    "session_tokens_before_run": 127020,
+    "tokens": 16208
+  },
+  "wall_clock_ms": 31300
+}

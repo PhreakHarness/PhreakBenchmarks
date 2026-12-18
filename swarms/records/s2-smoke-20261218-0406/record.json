@@ -1,0 +1,205 @@
+{
+  "agents": [
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#0",
+      "id": "map-appearance-py-0",
+      "latency_ms": 2882,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 226,
+      "request_bytes": 3877,
+      "role": "mapper",
+      "tokens": 1429,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "peer_recover_door.py#0",
+      "id": "map-peer_recover_door-py-0",
+      "latency_ms": 29002,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 1105,
+      "request_bytes": 3273,
+      "role": "mapper",
+      "tokens": 3592,
+      "verdict": {
+        "claim_count": 12
+      }
+    }
+  ],
+  "config": {
+    "facet_sample_rule": "every 132th facet of the frozen list",
+    "facets": [
+      "appearance.py#0",
+      "peer_recover_door.py#0"
+    ],
+    "workers": 4
+  },
+  "created_utc": "2026-12-18T04:07:25Z",
+  "format": "phreak.swarm-run/v1",
+  "ground_truth": {
+    "corpus_digest": "sha256:7b1dbde5a3423376c64dbcbec762a7aaed8753de895f90d36fe7f725ab8560df",
+    "counts": {
+      "corpus_distinct_literals": 122,
+      "covered_facets": 2
+    },
+    "digest": "sha256:0eb308f381ca8a06dc228cbe709a3d5ec6c076c04cf0d43777f75649f5a6a274"
+  },
+  "limits": [
+    "The fold dedups claims by the literal and file pair and keeps the first report.",
+    "The line member of a claim scores against the slice start offset with the frozen tolerance.",
+    "The facet sample never reads the ground truth, so empty facets are a measured waste signal."
+  ],
+  "model": {
+    "bridge_sha256": "sha256:63a36239f4664c7f858a79d9de72d2c6acbbf178fd06c43ca8ca05105565b5f0",
+    "client": "phreak.model.http",
+    "id": "zai-org/GLM-5.3-Flash",
+    "mode": "live",
+    "provider": "api-llm-factory.ai.uky.edu"
+  },
+  "node": {
+    "concurrency_bound": 4,
+    "executor": "bridge-subprocess",
+    "platform": "windows"
+  },
+  "results": {
+    "claims": [
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer.pair_not_enrolled",
+        "pair_correct": true,
+        "reported_line": 34
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.not_member",
+        "pair_correct": true,
+        "reported_line": 34
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "presence.user_cancelled",
+        "pair_correct": true,
+        "reported_line": 35
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.presence_refused",
+        "pair_correct": true,
+        "reported_line": 35
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "presence.authentication_failed",
+        "pair_correct": true,
+        "reported_line": 36
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer.presence_unavailable",
+        "pair_correct": true,
+        "reported_line": 37
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.presence_unavailable",
+        "pair_correct": true,
+        "reported_line": 37
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "presence.unavailable",
+        "pair_correct": true,
+        "reported_line": 38
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer.session_live",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.session_live",
+        "pair_correct": true,
+        "reported_line": 41
+      }
+    ],
+    "facet_yield": [
+      {
+        "claims": 0,
+        "facet": "appearance.py#0",
+        "file": "appearance.py",
+        "lines": 89,
+        "truth_codes": 0
+      },
+      {
+        "claims": 10,
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "lines": 44,
+        "truth_codes": 12
+      }
+    ],
+    "fold": {
+      "claim_precision_pair": 1.0,
+      "claim_precision_triple": 1.0,
+      "claims": 10,
+      "corpus_recall": 0.082,
+      "covered_recall": 1.0,
+      "covered_truth_occurrences": 12,
+      "distinct_literals_found": 10,
+      "duplicate_claims": 2,
+      "empty_agents": 1,
+      "pair_correct": 10,
+      "triple_correct": 10
+    }
+  },
+  "run_id": "phreak.swarm:s2-smoke-20261218-0406",
+  "strategy": "mapreduce",
+  "task": "t2_map_codes",
+  "totals": {
+    "calls": 2,
+    "session_tokens_before_run": 0,
+    "tokens": 5021
+  },
+  "wall_clock_ms": 29653
+}

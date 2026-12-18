@@ -1,0 +1,5315 @@
+{
+  "corpus_digest": "sha256:7b1dbde5a3423376c64dbcbec762a7aaed8753de895f90d36fe7f725ab8560df",
+  "decoys": [
+    {
+      "decoy": true,
+      "file": "appearance.py",
+      "line": 3,
+      "literal": "auth.consent_requested"
+    },
+    {
+      "decoy": true,
+      "file": "appearance.py",
+      "line": 1,
+      "literal": "peer_recover.no_failed_session"
+    },
+    {
+      "decoy": true,
+      "file": "capabilities.py",
+      "line": 6,
+      "literal": "appearance.action_invalid"
+    },
+    {
+      "decoy": true,
+      "file": "capabilities.py",
+      "line": 1,
+      "literal": "peer_recover.no_failed_session"
+    },
+    {
+      "decoy": true,
+      "file": "chat_compaction.py",
+      "line": 6,
+      "literal": "appearance.action_invalid"
+    },
+    {
+      "decoy": true,
+      "file": "chat_compaction.py",
+      "line": 1,
+      "literal": "peer_recover.no_failed_session"
+    },
+    {
+      "decoy": true,
+      "file": "dream.py",
+      "line": 6,
+      "literal": "appearance.action_invalid"
+    },
+    {
+      "decoy": true,
+      "file": "dream.py",
+      "line": 10,
+      "literal": "peer_recover.presence_refused"
+    }
+  ],
+  "facet_truth": {
+    "appearance.py#0": [],
+    "appearance.py#1": [],
+    "appearance.py#10": [],
+    "appearance.py#11": [],
+    "appearance.py#12": [],
+    "appearance.py#13": [
+      {
+        "line": 137,
+        "literal": "appearance.contrast_refused"
+      }
+    ],
+    "appearance.py#14": [],
+    "appearance.py#15": [
+      {
+        "line": 143,
+        "literal": "appearance.invalid_color"
+      },
+      {
+        "line": 146,
+        "literal": "appearance.contrast_refused"
+      },
+      {
+        "line": 148,
+        "literal": "appearance.contrast_refused"
+      },
+      {
+        "line": 150,
+        "literal": "appearance.contrast_refused"
+      },
+      {
+        "line": 152,
+        "literal": "appearance.contrast_refused"
+      },
+      {
+        "line": 154,
+        "literal": "appearance.contrast_refused"
+      },
+      {
+        "line": 157,
+        "literal": "appearance.contrast_refused"
+      },
+      {
+        "line": 160,
+        "literal": "appearance.contrast_refused"
+      }
+    ],
+    "appearance.py#16": [],
+    "appearance.py#17": [
+      {
+        "line": 190,
+        "literal": "appearance.action_invalid"
+      },
+      {
+        "line": 201,
+        "literal": "appearance.action_invalid"
+      },
+      {
+        "line": 205,
+        "literal": "appearance.capacity_reached"
+      }
+    ],
+    "appearance.py#18": [],
+    "appearance.py#19": [
+      {
+        "line": 223,
+        "literal": "appearance.action_invalid"
+      },
+      {
+        "line": 226,
+        "literal": "appearance.action_invalid"
+      }
+    ],
+    "appearance.py#2": [],
+    "appearance.py#20": [],
+    "appearance.py#21": [
+      {
+        "line": 233,
+        "literal": "appearance.action_invalid"
+      },
+      {
+        "line": 237,
+        "literal": "appearance.action_invalid"
+      },
+      {
+        "line": 240,
+        "literal": "appearance.action_invalid"
+      },
+      {
+        "line": 244,
+        "literal": "appearance.action_invalid"
+      },
+      {
+        "line": 248,
+        "literal": "appearance.action_invalid"
+      },
+      {
+        "line": 250,
+        "literal": "appearance.action_invalid"
+      },
+      {
+        "line": 253,
+        "literal": "appearance.action_invalid"
+      }
+    ],
+    "appearance.py#22": [],
+    "appearance.py#23": [
+      {
+        "line": 259,
+        "literal": "appearance.action_invalid"
+      },
+      {
+        "line": 262,
+        "literal": "appearance.action_invalid"
+      },
+      {
+        "line": 267,
+        "literal": "appearance.action_invalid"
+      }
+    ],
+    "appearance.py#24": [
+      {
+        "line": 321,
+        "literal": "appearance.capacity_reached"
+      },
+      {
+        "line": 344,
+        "literal": "appearance.session_revoked"
+      },
+      {
+        "line": 347,
+        "literal": "appearance.capacity_reached"
+      }
+    ],
+    "appearance.py#25": [
+      {
+        "line": 370,
+        "literal": "appearance.session_revoked"
+      },
+      {
+        "line": 374,
+        "literal": "appearance.proof_invalid"
+      },
+      {
+        "line": 378,
+        "literal": "appearance.proof_expired"
+      },
+      {
+        "line": 380,
+        "literal": "appearance.proof_mismatch"
+      },
+      {
+        "line": 384,
+        "literal": "appearance.adapter_unavailable"
+      }
+    ],
+    "appearance.py#3": [],
+    "appearance.py#4": [],
+    "appearance.py#5": [],
+    "appearance.py#6": [],
+    "appearance.py#7": [],
+    "appearance.py#8": [],
+    "appearance.py#9": [],
+    "capabilities.py#0": [],
+    "capabilities.py#1": [],
+    "capabilities.py#10": [
+      {
+        "line": 219,
+        "literal": "capability.not_approved"
+      }
+    ],
+    "capabilities.py#11": [],
+    "capabilities.py#12": [],
+    "capabilities.py#13": [],
+    "capabilities.py#14": [],
+    "capabilities.py#15": [],
+    "capabilities.py#16": [
+      {
+        "line": 303,
+        "literal": "capability.index_stale"
+      },
+      {
+        "line": 312,
+        "literal": "capability.missing"
+      },
+      {
+        "line": 315,
+        "literal": "capability.revoked"
+      },
+      {
+        "line": 325,
+        "literal": "capability.asset_mismatch"
+      }
+    ],
+    "capabilities.py#17": [
+      {
+        "line": 346,
+        "literal": "capability.toml"
+      },
+      {
+        "line": 361,
+        "literal": "capability.index_stale"
+      },
+      {
+        "line": 383,
+        "literal": "capability.index_stale"
+      },
+      {
+        "line": 387,
+        "literal": "capability.index_stale"
+      },
+      {
+        "line": 403,
+        "literal": "capability.malformed"
+      }
+    ],
+    "capabilities.py#18": [
+      {
+        "line": 437,
+        "literal": "capability.index_stale"
+      },
+      {
+        "line": 443,
+        "literal": "capability.index_rollback"
+      },
+      {
+        "line": 456,
+        "literal": "capability.index_stale"
+      }
+    ],
+    "capabilities.py#19": [
+      {
+        "line": 534,
+        "literal": "capability.index_rollback"
+      }
+    ],
+    "capabilities.py#2": [],
+    "capabilities.py#20": [],
+    "capabilities.py#21": [],
+    "capabilities.py#22": [],
+    "capabilities.py#23": [
+      {
+        "line": 575,
+        "literal": "capability.malformed"
+      },
+      {
+        "line": 580,
+        "literal": "capability.malformed"
+      }
+    ],
+    "capabilities.py#24": [],
+    "capabilities.py#25": [],
+    "capabilities.py#26": [],
+    "capabilities.py#27": [],
+    "capabilities.py#28": [
+      {
+        "line": 606,
+        "literal": "capability.malformed"
+      },
+      {
+        "line": 610,
+        "literal": "capability.malformed"
+      },
+      {
+        "line": 612,
+        "literal": "capability.malformed"
+      },
+      {
+        "line": 614,
+        "literal": "capability.malformed"
+      },
+      {
+        "line": 616,
+        "literal": "capability.malformed"
+      },
+      {
+        "line": 620,
+        "literal": "capability.malformed"
+      },
+      {
+        "line": 623,
+        "literal": "capability.malformed"
+      },
+      {
+        "line": 625,
+        "literal": "capability.malformed"
+      }
+    ],
+    "capabilities.py#3": [
+      {
+        "line": 60,
+        "literal": "capability.missing"
+      }
+    ],
+    "capabilities.py#4": [],
+    "capabilities.py#5": [
+      {
+        "line": 109,
+        "literal": "capability.toml"
+      },
+      {
+        "line": 112,
+        "literal": "capability.malformed"
+      },
+      {
+        "line": 118,
+        "literal": "capability.malformed"
+      }
+    ],
+    "capabilities.py#6": [
+      {
+        "line": 156,
+        "literal": "capability.not_approved"
+      }
+    ],
+    "capabilities.py#7": [],
+    "capabilities.py#8": [
+      {
+        "line": 187,
+        "literal": "capability.not_approved"
+      },
+      {
+        "line": 202,
+        "literal": "capability.not_approved"
+      }
+    ],
+    "capabilities.py#9": [],
+    "chat_compaction.py#0": [],
+    "chat_compaction.py#1": [],
+    "chat_compaction.py#10": [
+      {
+        "line": 270,
+        "literal": "chat.compaction_marker_failed"
+      },
+      {
+        "line": 288,
+        "literal": "chat.compaction_marker_unavailable"
+      },
+      {
+        "line": 296,
+        "literal": "chat.compaction_marker_failed"
+      },
+      {
+        "line": 331,
+        "literal": "chat.compaction"
+      }
+    ],
+    "chat_compaction.py#11": [
+      {
+        "line": 364,
+        "literal": "chat.compaction"
+      },
+      {
+        "line": 374,
+        "literal": "chat.compaction"
+      },
+      {
+        "line": 394,
+        "literal": "chat.turn_start"
+      },
+      {
+        "line": 396,
+        "literal": "chat.tool_proposed"
+      },
+      {
+        "line": 404,
+        "literal": "chat.user_message"
+      },
+      {
+        "line": 413,
+        "literal": "chat.assistant_message"
+      },
+      {
+        "line": 422,
+        "literal": "chat.tool_result"
+      }
+    ],
+    "chat_compaction.py#12": [],
+    "chat_compaction.py#2": [],
+    "chat_compaction.py#3": [],
+    "chat_compaction.py#4": [],
+    "chat_compaction.py#5": [],
+    "chat_compaction.py#6": [],
+    "chat_compaction.py#7": [],
+    "chat_compaction.py#8": [
+      {
+        "line": 158,
+        "literal": "chat.turn_start"
+      }
+    ],
+    "chat_compaction.py#9": [
+      {
+        "line": 215,
+        "literal": "chat.compaction"
+      },
+      {
+        "line": 233,
+        "literal": "chat.compaction_marker_failed"
+      },
+      {
+        "line": 244,
+        "literal": "chat.compaction"
+      },
+      {
+        "line": 256,
+        "literal": "chat.compaction"
+      }
+    ],
+    "dream.py#0": [
+      {
+        "line": 51,
+        "literal": "dream.entry"
+      },
+      {
+        "line": 54,
+        "literal": "dream.refusal_evidence"
+      },
+      {
+        "line": 55,
+        "literal": "dream.foreign_evidence"
+      }
+    ],
+    "dream.py#1": [],
+    "dream.py#10": [],
+    "dream.py#11": [],
+    "dream.py#12": [],
+    "dream.py#13": [],
+    "dream.py#14": [],
+    "dream.py#15": [],
+    "dream.py#16": [],
+    "dream.py#17": [],
+    "dream.py#18": [
+      {
+        "line": 290,
+        "literal": "dream.propose_failed"
+      },
+      {
+        "line": 298,
+        "literal": "chat.assistant_message"
+      },
+      {
+        "line": 306,
+        "literal": "dream.propose_malformed"
+      },
+      {
+        "line": 309,
+        "literal": "dream.propose_failed"
+      },
+      {
+        "line": 332,
+        "literal": "dream.staging_failed"
+      }
+    ],
+    "dream.py#19": [],
+    "dream.py#2": [],
+    "dream.py#20": [
+      {
+        "line": 351,
+        "literal": "chat.turn_start"
+      },
+      {
+        "line": 353,
+        "literal": "chat.tool_proposed"
+      },
+      {
+        "line": 356,
+        "literal": "chat.turn_end"
+      }
+    ],
+    "dream.py#21": [],
+    "dream.py#22": [
+      {
+        "line": 387,
+        "literal": "run.goal"
+      },
+      {
+        "line": 400,
+        "literal": "run.goal"
+      },
+      {
+        "line": 407,
+        "literal": "chat.tool_proposed"
+      }
+    ],
+    "dream.py#23": [],
+    "dream.py#24": [
+      {
+        "line": 499,
+        "literal": "dream.due"
+      }
+    ],
+    "dream.py#25": [
+      {
+        "line": 548,
+        "literal": "dream.report"
+      },
+      {
+        "line": 557,
+        "literal": "dream.report"
+      }
+    ],
+    "dream.py#26": [
+      {
+        "line": 634,
+        "literal": "dream.due"
+      },
+      {
+        "line": 636,
+        "literal": "dream.report"
+      }
+    ],
+    "dream.py#27": [],
+    "dream.py#3": [
+      {
+        "line": 72,
+        "literal": "chat.turn_start"
+      },
+      {
+        "line": 82,
+        "literal": "chat.turn_start"
+      },
+      {
+        "line": 84,
+        "literal": "chat.user_message"
+      }
+    ],
+    "dream.py#4": [],
+    "dream.py#5": [
+      {
+        "line": 96,
+        "literal": "run.goal"
+      },
+      {
+        "line": 103,
+        "literal": "chat.turn_start"
+      }
+    ],
+    "dream.py#6": [],
+    "dream.py#7": [],
+    "dream.py#8": [],
+    "dream.py#9": [
+      {
+        "line": 153,
+        "literal": "chat.tool_proposed"
+      },
+      {
+        "line": 157,
+        "literal": "chat.tool_result"
+      },
+      {
+        "line": 170,
+        "literal": "auth.consent_requested"
+      },
+      {
+        "line": 179,
+        "literal": "chat.turn_end"
+      },
+      {
+        "line": 185,
+        "literal": "chat.turn_start"
+      }
+    ],
+    "launcher.py#0": [
+      {
+        "line": 26,
+        "literal": "phreak.launcher.inline"
+      }
+    ],
+    "launcher.py#1": [],
+    "launcher.py#10": [],
+    "launcher.py#11": [
+      {
+        "line": 106,
+        "literal": "launcher.custody"
+      }
+    ],
+    "launcher.py#12": [],
+    "launcher.py#13": [],
+    "launcher.py#14": [],
+    "launcher.py#15": [
+      {
+        "line": 136,
+        "literal": "launcher.custody"
+      }
+    ],
+    "launcher.py#16": [],
+    "launcher.py#17": [],
+    "launcher.py#18": [],
+    "launcher.py#19": [],
+    "launcher.py#2": [],
+    "launcher.py#20": [],
+    "launcher.py#21": [],
+    "launcher.py#22": [],
+    "launcher.py#23": [],
+    "launcher.py#24": [],
+    "launcher.py#25": [],
+    "launcher.py#26": [],
+    "launcher.py#27": [],
+    "launcher.py#28": [],
+    "launcher.py#29": [
+      {
+        "line": 206,
+        "literal": "module.signature_invalid"
+      },
+      {
+        "line": 208,
+        "literal": "module.signature_invalid"
+      },
+      {
+        "line": 210,
+        "literal": "module.signature_invalid"
+      },
+      {
+        "line": 212,
+        "literal": "module.signature_invalid"
+      },
+      {
+        "line": 216,
+        "literal": "module.signature_invalid"
+      },
+      {
+        "line": 218,
+        "literal": "module.signature_invalid"
+      },
+      {
+        "line": 223,
+        "literal": "module.package_manifest"
+      },
+      {
+        "line": 225,
+        "literal": "module.package_manifest"
+      },
+      {
+        "line": 227,
+        "literal": "module.package_manifest"
+      },
+      {
+        "line": 231,
+        "literal": "module.package_digest"
+      },
+      {
+        "line": 233,
+        "literal": "module.package_digest"
+      }
+    ],
+    "launcher.py#3": [],
+    "launcher.py#30": [],
+    "launcher.py#31": [],
+    "launcher.py#32": [
+      {
+        "line": 277,
+        "literal": "module.missing"
+      },
+      {
+        "line": 279,
+        "literal": "launcher.custody"
+      },
+      {
+        "line": 286,
+        "literal": "module.not_admitted"
+      },
+      {
+        "line": 295,
+        "literal": "module.not_admitted"
+      },
+      {
+        "line": 305,
+        "literal": "launcher.start_failed"
+      },
+      {
+        "line": 328,
+        "literal": "config.invalid"
+      },
+      {
+        "line": 328,
+        "literal": "module.load_failed"
+      }
+    ],
+    "launcher.py#33": [],
+    "launcher.py#4": [],
+    "launcher.py#5": [],
+    "launcher.py#6": [],
+    "launcher.py#7": [
+      {
+        "line": 79,
+        "literal": "launcher.custody"
+      }
+    ],
+    "launcher.py#8": [],
+    "launcher.py#9": [
+      {
+        "line": 84,
+        "literal": "launcher.custody"
+      }
+    ],
+    "operator_action.py#0": [
+      {
+        "line": 55,
+        "literal": "host_user_action.unavailable"
+      }
+    ],
+    "operator_action.py#1": [
+      {
+        "line": 91,
+        "literal": "host_user_action.unavailable"
+      },
+      {
+        "line": 96,
+        "literal": "host_user_action.session_unavailable"
+      },
+      {
+        "line": 102,
+        "literal": "phreak.general"
+      },
+      {
+        "line": 103,
+        "literal": "host_user_action.unavailable"
+      },
+      {
+        "line": 106,
+        "literal": "host_user_action.unavailable"
+      },
+      {
+        "line": 108,
+        "literal": "host_user_action.unavailable"
+      },
+      {
+        "line": 119,
+        "literal": "host_user_action.session_unavailable"
+      }
+    ],
+    "peer_recover_door.py#0": [
+      {
+        "line": 34,
+        "literal": "peer.pair_not_enrolled"
+      },
+      {
+        "line": 34,
+        "literal": "peer_recover.not_member"
+      },
+      {
+        "line": 35,
+        "literal": "peer_recover.presence_refused"
+      },
+      {
+        "line": 35,
+        "literal": "presence.user_cancelled"
+      },
+      {
+        "line": 36,
+        "literal": "peer_recover.presence_refused"
+      },
+      {
+        "line": 36,
+        "literal": "presence.authentication_failed"
+      },
+      {
+        "line": 37,
+        "literal": "peer.presence_unavailable"
+      },
+      {
+        "line": 37,
+        "literal": "peer_recover.presence_unavailable"
+      },
+      {
+        "line": 38,
+        "literal": "peer_recover.presence_unavailable"
+      },
+      {
+        "line": 38,
+        "literal": "presence.unavailable"
+      },
+      {
+        "line": 41,
+        "literal": "peer.session_live"
+      },
+      {
+        "line": 41,
+        "literal": "peer_recover.session_live"
+      }
+    ],
+    "peer_recover_door.py#1": [],
+    "peer_recover_door.py#2": [],
+    "peer_recover_door.py#3": [],
+    "peer_recover_door.py#4": [],
+    "peer_recover_door.py#5": [],
+    "peer_recover_door.py#6": [],
+    "peer_recover_door.py#7": [
+      {
+        "line": 70,
+        "literal": "peer_recover.owner_here_only"
+      },
+      {
+        "line": 74,
+        "literal": "door.bad_request"
+      },
+      {
+        "line": 80,
+        "literal": "door.bad_request"
+      },
+      {
+        "line": 82,
+        "literal": "mesh.not_enrolled"
+      },
+      {
+        "line": 88,
+        "literal": "peer_recover.not_member"
+      },
+      {
+        "line": 90,
+        "literal": "peer_recover.stale_roster_head"
+      },
+      {
+        "line": 97,
+        "literal": "peer_recover.no_failed_session"
+      },
+      {
+        "line": 101,
+        "literal": "peer.recovery_unknown"
+      }
+    ],
+    "peer_recover_door.py#8": [
+      {
+        "line": 108,
+        "literal": "peer.recovery_failed"
+      },
+      {
+        "line": 114,
+        "literal": "peer.platform_unqualified"
+      }
+    ],
+    "run_driver.py#0": [],
+    "run_driver.py#1": [],
+    "run_driver.py#10": [],
+    "run_driver.py#11": [],
+    "run_driver.py#12": [],
+    "run_driver.py#13": [],
+    "run_driver.py#14": [],
+    "run_driver.py#15": [
+      {
+        "line": 186,
+        "literal": "run.goal"
+      },
+      {
+        "line": 201,
+        "literal": "run.goal"
+      },
+      {
+        "line": 214,
+        "literal": "chat.assistant_message"
+      }
+    ],
+    "run_driver.py#16": [
+      {
+        "line": 257,
+        "literal": "run.not_executor"
+      },
+      {
+        "line": 273,
+        "literal": "limit.tokens"
+      },
+      {
+        "line": 274,
+        "literal": "limit.tokens"
+      },
+      {
+        "line": 288,
+        "literal": "limit.tokens"
+      },
+      {
+        "line": 289,
+        "literal": "limit.tokens"
+      },
+      {
+        "line": 291,
+        "literal": "run.goal"
+      }
+    ],
+    "run_driver.py#17": [
+      {
+        "line": 335,
+        "literal": "run.goal"
+      },
+      {
+        "line": 337,
+        "literal": "run.goal"
+      },
+      {
+        "line": 359,
+        "literal": "run.goal"
+      },
+      {
+        "line": 386,
+        "literal": "run.goal"
+      },
+      {
+        "line": 417,
+        "literal": "judge.unavailable"
+      }
+    ],
+    "run_driver.py#18": [
+      {
+        "line": 448,
+        "literal": "run.goal"
+      },
+      {
+        "line": 472,
+        "literal": "chat.compaction_marker_unavailable"
+      },
+      {
+        "line": 480,
+        "literal": "chat.compaction_marker_failed"
+      }
+    ],
+    "run_driver.py#19": [
+      {
+        "line": 535,
+        "literal": "chat.assistant_message"
+      }
+    ],
+    "run_driver.py#2": [],
+    "run_driver.py#20": [],
+    "run_driver.py#21": [],
+    "run_driver.py#22": [],
+    "run_driver.py#23": [
+      {
+        "line": 563,
+        "literal": "reader.failed"
+      },
+      {
+        "line": 565,
+        "literal": "reader.failed"
+      },
+      {
+        "line": 572,
+        "literal": "chat.assistant_message"
+      }
+    ],
+    "run_driver.py#24": [],
+    "run_driver.py#25": [],
+    "run_driver.py#26": [],
+    "run_driver.py#3": [],
+    "run_driver.py#4": [],
+    "run_driver.py#5": [],
+    "run_driver.py#6": [],
+    "run_driver.py#7": [],
+    "run_driver.py#8": [],
+    "run_driver.py#9": [],
+    "scheduler.py#0": [
+      {
+        "line": 41,
+        "literal": "unattended.paused"
+      },
+      {
+        "line": 41,
+        "literal": "unattended.removed"
+      },
+      {
+        "line": 41,
+        "literal": "unattended.run_not_active"
+      },
+      {
+        "line": 41,
+        "literal": "unattended.waiting_consent"
+      }
+    ],
+    "scheduler.py#1": [],
+    "scheduler.py#10": [],
+    "scheduler.py#11": [
+      {
+        "line": 96,
+        "literal": "schedule.runs_unavailable"
+      }
+    ],
+    "scheduler.py#12": [],
+    "scheduler.py#13": [
+      {
+        "line": 134,
+        "literal": "run.busy"
+      },
+      {
+        "line": 178,
+        "literal": "run.invalid"
+      },
+      {
+        "line": 181,
+        "literal": "run.signed_feed_unavailable"
+      },
+      {
+        "line": 187,
+        "literal": "run.signed_feed_unavailable"
+      }
+    ],
+    "scheduler.py#14": [
+      {
+        "line": 207,
+        "literal": "run.signed_feed_unavailable"
+      },
+      {
+        "line": 217,
+        "literal": "run.signed_feed_unavailable"
+      },
+      {
+        "line": 225,
+        "literal": "run.goal"
+      },
+      {
+        "line": 232,
+        "literal": "run.schedule"
+      },
+      {
+        "line": 248,
+        "literal": "run.journal_missing"
+      },
+      {
+        "line": 257,
+        "literal": "run.goal"
+      }
+    ],
+    "scheduler.py#15": [
+      {
+        "line": 328,
+        "literal": "schedule.no_material"
+      },
+      {
+        "line": 329,
+        "literal": "schedule.no_material"
+      },
+      {
+        "line": 337,
+        "literal": "run.schedule"
+      },
+      {
+        "line": 367,
+        "literal": "run.schedule"
+      }
+    ],
+    "scheduler.py#16": [
+      {
+        "line": 390,
+        "literal": "unattended.budget_spent"
+      }
+    ],
+    "scheduler.py#17": [
+      {
+        "line": 477,
+        "literal": "turn.failed"
+      },
+      {
+        "line": 479,
+        "literal": "turn.malformed"
+      },
+      {
+        "line": 501,
+        "literal": "run.goal"
+      },
+      {
+        "line": 503,
+        "literal": "run.goal"
+      },
+      {
+        "line": 531,
+        "literal": "chat.assistant_message"
+      },
+      {
+        "line": 531,
+        "literal": "chat.user_message"
+      }
+    ],
+    "scheduler.py#18": [
+      {
+        "line": 579,
+        "literal": "chat.assistant_message"
+      },
+      {
+        "line": 592,
+        "literal": "schedule.staging_unavailable"
+      },
+      {
+        "line": 599,
+        "literal": "schedule.synthesis_malformed"
+      },
+      {
+        "line": 611,
+        "literal": "learn.proposal"
+      },
+      {
+        "line": 619,
+        "literal": "schedule.staging_unavailable"
+      }
+    ],
+    "scheduler.py#19": [],
+    "scheduler.py#2": [],
+    "scheduler.py#20": [],
+    "scheduler.py#21": [],
+    "scheduler.py#22": [
+      {
+        "line": 654,
+        "literal": "run.journal_unsigned"
+      },
+      {
+        "line": 659,
+        "literal": "run.goal"
+      },
+      {
+        "line": 667,
+        "literal": "run.journal_contradicts"
+      }
+    ],
+    "scheduler.py#23": [
+      {
+        "line": 673,
+        "literal": "run.goal"
+      },
+      {
+        "line": 676,
+        "literal": "run.unknown"
+      }
+    ],
+    "scheduler.py#3": [],
+    "scheduler.py#4": [],
+    "scheduler.py#5": [],
+    "scheduler.py#6": [],
+    "scheduler.py#7": [],
+    "scheduler.py#8": [],
+    "scheduler.py#9": [],
+    "signing_helper.py#0": [
+      {
+        "line": 26,
+        "literal": "phreak_host.signing_helper"
+      },
+      {
+        "line": 30,
+        "literal": "signing.malformed"
+      },
+      {
+        "line": 31,
+        "literal": "signing.not_admitted"
+      },
+      {
+        "line": 32,
+        "literal": "signing.grant_missing"
+      },
+      {
+        "line": 33,
+        "literal": "signing.key_unknown"
+      },
+      {
+        "line": 34,
+        "literal": "signing.alg_refused"
+      },
+      {
+        "line": 35,
+        "literal": "signing.failed"
+      }
+    ],
+    "signing_helper.py#1": [],
+    "signing_helper.py#10": [],
+    "signing_helper.py#11": [],
+    "signing_helper.py#12": [],
+    "signing_helper.py#2": [],
+    "signing_helper.py#3": [],
+    "signing_helper.py#4": [],
+    "signing_helper.py#5": [],
+    "signing_helper.py#6": [],
+    "signing_helper.py#7": [
+      {
+        "line": 110,
+        "literal": "signing.failed"
+      },
+      {
+        "line": 117,
+        "literal": "signing.malformed"
+      },
+      {
+        "line": 119,
+        "literal": "signing.malformed"
+      },
+      {
+        "line": 137,
+        "literal": "signing.key_unknown"
+      },
+      {
+        "line": 139,
+        "literal": "signing.alg_refused"
+      },
+      {
+        "line": 142,
+        "literal": "signing.failed"
+      }
+    ],
+    "signing_helper.py#8": [],
+    "signing_helper.py#9": [
+      {
+        "line": 182,
+        "literal": "signing.malformed"
+      }
+    ],
+    "unattended.py#0": [],
+    "unattended.py#1": [],
+    "unattended.py#10": [],
+    "unattended.py#11": [
+      {
+        "line": 105,
+        "literal": "unattended.invalid"
+      }
+    ],
+    "unattended.py#12": [],
+    "unattended.py#13": [],
+    "unattended.py#14": [],
+    "unattended.py#15": [],
+    "unattended.py#16": [],
+    "unattended.py#17": [],
+    "unattended.py#18": [],
+    "unattended.py#19": [],
+    "unattended.py#2": [],
+    "unattended.py#20": [],
+    "unattended.py#21": [
+      {
+        "line": 153,
+        "literal": "unattended.invalid"
+      },
+      {
+        "line": 160,
+        "literal": "unattended.invalid"
+      },
+      {
+        "line": 163,
+        "literal": "unattended.invalid"
+      },
+      {
+        "line": 165,
+        "literal": "unattended.approval_mismatch"
+      },
+      {
+        "line": 168,
+        "literal": "unattended.id_removed"
+      },
+      {
+        "line": 170,
+        "literal": "unattended.exists"
+      },
+      {
+        "line": 172,
+        "literal": "unattended.policy_changed"
+      },
+      {
+        "line": 176,
+        "literal": "unattended.unknown"
+      }
+    ],
+    "unattended.py#22": [],
+    "unattended.py#23": [
+      {
+        "line": 188,
+        "literal": "unattended.removed"
+      },
+      {
+        "line": 190,
+        "literal": "unattended.paused"
+      },
+      {
+        "line": 194,
+        "literal": "unattended.policy_changed"
+      },
+      {
+        "line": 196,
+        "literal": "unattended.agent_not_armed"
+      },
+      {
+        "line": 198,
+        "literal": "unattended.budget_off"
+      },
+      {
+        "line": 200,
+        "literal": "unattended.no_lease"
+      },
+      {
+        "line": 208,
+        "literal": "unattended.waiting_consent"
+      },
+      {
+        "line": 209,
+        "literal": "unattended.run_not_active"
+      },
+      {
+        "line": 212,
+        "literal": "limit.rounds"
+      },
+      {
+        "line": 212,
+        "literal": "unattended.budget_spent"
+      },
+      {
+        "line": 214,
+        "literal": "limit.tokens"
+      },
+      {
+        "line": 214,
+        "literal": "unattended.budget_spent"
+      }
+    ],
+    "unattended.py#24": [],
+    "unattended.py#25": [],
+    "unattended.py#26": [],
+    "unattended.py#27": [
+      {
+        "line": 236,
+        "literal": "limit.rounds"
+      },
+      {
+        "line": 238,
+        "literal": "limit.tokens"
+      }
+    ],
+    "unattended.py#28": [],
+    "unattended.py#29": [
+      {
+        "line": 248,
+        "literal": "run.schedule"
+      },
+      {
+        "line": 253,
+        "literal": "run.goal"
+      }
+    ],
+    "unattended.py#3": [],
+    "unattended.py#30": [],
+    "unattended.py#31": [
+      {
+        "line": 267,
+        "literal": "unattended.not_synthesis"
+      },
+      {
+        "line": 268,
+        "literal": "learn.proposal"
+      },
+      {
+        "line": 269,
+        "literal": "unattended.adoption_forbidden"
+      },
+      {
+        "line": 275,
+        "literal": "unattended.scope_wider"
+      }
+    ],
+    "unattended.py#32": [
+      {
+        "line": 306,
+        "literal": "unattended.unknown_vector"
+      }
+    ],
+    "unattended.py#4": [],
+    "unattended.py#5": [],
+    "unattended.py#6": [],
+    "unattended.py#7": [],
+    "unattended.py#8": [],
+    "unattended.py#9": [],
+    "warden.py#0": [
+      {
+        "line": 26,
+        "literal": "phreak.warden.embedded"
+      },
+      {
+        "line": 27,
+        "literal": "phreak.warden.remote"
+      }
+    ],
+    "warden.py#1": [],
+    "warden.py#10": [],
+    "warden.py#11": [],
+    "warden.py#12": [],
+    "warden.py#13": [],
+    "warden.py#14": [],
+    "warden.py#15": [],
+    "warden.py#16": [],
+    "warden.py#17": [],
+    "warden.py#18": [],
+    "warden.py#19": [
+      {
+        "line": 260,
+        "literal": "warden.unavailable"
+      }
+    ],
+    "warden.py#2": [],
+    "warden.py#20": [],
+    "warden.py#21": [],
+    "warden.py#22": [],
+    "warden.py#23": [],
+    "warden.py#24": [
+      {
+        "line": 373,
+        "literal": "budget.key_changed"
+      },
+      {
+        "line": 374,
+        "literal": "budget.state_invalid"
+      },
+      {
+        "line": 375,
+        "literal": "budget.source_unavailable"
+      },
+      {
+        "line": 376,
+        "literal": "budget.custody_unavailable"
+      },
+      {
+        "line": 377,
+        "literal": "budget.key_unavailable"
+      },
+      {
+        "line": 378,
+        "literal": "budget.state_unreadable"
+      },
+      {
+        "line": 388,
+        "literal": "budget.source_unavailable"
+      },
+      {
+        "line": 388,
+        "literal": "budget.state_invalid"
+      },
+      {
+        "line": 388,
+        "literal": "budget.two_sources"
+      }
+    ],
+    "warden.py#25": [],
+    "warden.py#3": [],
+    "warden.py#4": [],
+    "warden.py#5": [],
+    "warden.py#6": [],
+    "warden.py#7": [],
+    "warden.py#8": [],
+    "warden.py#9": []
+  },
+  "facets": [
+    {
+      "end_line": 89,
+      "file": "appearance.py",
+      "id": "appearance.py#0",
+      "index": 0,
+      "lines": 89,
+      "sha256": "sha256:2363fd62045b0f3acce0026dc59875294b6110b278ed568ea6ce1a1a49a51c0b",
+      "start_line": 1
+    },
+    {
+      "end_line": 95,
+      "file": "appearance.py",
+      "id": "appearance.py#1",
+      "index": 1,
+      "lines": 6,
+      "sha256": "sha256:85698afadcb345de03e841c1a9c3b48745bd24fc9940512d2faaf794364bd6ef",
+      "start_line": 90
+    },
+    {
+      "end_line": 97,
+      "file": "appearance.py",
+      "id": "appearance.py#2",
+      "index": 2,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 96
+    },
+    {
+      "end_line": 102,
+      "file": "appearance.py",
+      "id": "appearance.py#3",
+      "index": 3,
+      "lines": 5,
+      "sha256": "sha256:b8fff46bb60abdae7d1e10f9d8990a89169b5ed10206d951c9b0b3a09b9ded2f",
+      "start_line": 98
+    },
+    {
+      "end_line": 104,
+      "file": "appearance.py",
+      "id": "appearance.py#4",
+      "index": 4,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 103
+    },
+    {
+      "end_line": 109,
+      "file": "appearance.py",
+      "id": "appearance.py#5",
+      "index": 5,
+      "lines": 5,
+      "sha256": "sha256:2817d305a80b8914143e77839559ae469131f44db77aa3dacc19ab2da662fd02",
+      "start_line": 105
+    },
+    {
+      "end_line": 111,
+      "file": "appearance.py",
+      "id": "appearance.py#6",
+      "index": 6,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 110
+    },
+    {
+      "end_line": 120,
+      "file": "appearance.py",
+      "id": "appearance.py#7",
+      "index": 7,
+      "lines": 9,
+      "sha256": "sha256:3a14985261110be503539cfd7e306ab8c57b5ea434a079f2d514665678f7be04",
+      "start_line": 112
+    },
+    {
+      "end_line": 122,
+      "file": "appearance.py",
+      "id": "appearance.py#8",
+      "index": 8,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 121
+    },
+    {
+      "end_line": 125,
+      "file": "appearance.py",
+      "id": "appearance.py#9",
+      "index": 9,
+      "lines": 3,
+      "sha256": "sha256:56aaa60d4d22eb80f098780754d0ad2b5340f0a6d3e24cbf3d0d0a4572ec08ec",
+      "start_line": 123
+    },
+    {
+      "end_line": 127,
+      "file": "appearance.py",
+      "id": "appearance.py#10",
+      "index": 10,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 126
+    },
+    {
+      "end_line": 130,
+      "file": "appearance.py",
+      "id": "appearance.py#11",
+      "index": 11,
+      "lines": 3,
+      "sha256": "sha256:e3c47c90815efa85f7015dbb0a7c789bf52720b75d586b1087757ac3c9059491",
+      "start_line": 128
+    },
+    {
+      "end_line": 132,
+      "file": "appearance.py",
+      "id": "appearance.py#12",
+      "index": 12,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 131
+    },
+    {
+      "end_line": 137,
+      "file": "appearance.py",
+      "id": "appearance.py#13",
+      "index": 13,
+      "lines": 5,
+      "sha256": "sha256:5a3634ea2ebbdf04e998e56d2b07afddabdd7f9b7ad69bea9763b32dce2564a2",
+      "start_line": 133
+    },
+    {
+      "end_line": 139,
+      "file": "appearance.py",
+      "id": "appearance.py#14",
+      "index": 14,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 138
+    },
+    {
+      "end_line": 160,
+      "file": "appearance.py",
+      "id": "appearance.py#15",
+      "index": 15,
+      "lines": 21,
+      "sha256": "sha256:5538e3f13987d1a41bf69e0a694127a7160804ed2e70635837bed36533dfd47d",
+      "start_line": 140
+    },
+    {
+      "end_line": 162,
+      "file": "appearance.py",
+      "id": "appearance.py#16",
+      "index": 16,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 161
+    },
+    {
+      "end_line": 216,
+      "file": "appearance.py",
+      "id": "appearance.py#17",
+      "index": 17,
+      "lines": 54,
+      "sha256": "sha256:4580bda583a2015fbecd06256439f666918f5c01c5f9cda2158c216f9227dfc2",
+      "start_line": 163
+    },
+    {
+      "end_line": 218,
+      "file": "appearance.py",
+      "id": "appearance.py#18",
+      "index": 18,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 217
+    },
+    {
+      "end_line": 228,
+      "file": "appearance.py",
+      "id": "appearance.py#19",
+      "index": 19,
+      "lines": 10,
+      "sha256": "sha256:6dfd12ca7d66b0bda2eb0c15dd682d1bbf2ac8aad8fe06d627c02c97e99e1a81",
+      "start_line": 219
+    },
+    {
+      "end_line": 230,
+      "file": "appearance.py",
+      "id": "appearance.py#20",
+      "index": 20,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 229
+    },
+    {
+      "end_line": 253,
+      "file": "appearance.py",
+      "id": "appearance.py#21",
+      "index": 21,
+      "lines": 23,
+      "sha256": "sha256:5f19b156e837b860491bd646dca1f1edf2d1c8c58c552289089b1dabe5e8d505",
+      "start_line": 231
+    },
+    {
+      "end_line": 255,
+      "file": "appearance.py",
+      "id": "appearance.py#22",
+      "index": 22,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 254
+    },
+    {
+      "end_line": 268,
+      "file": "appearance.py",
+      "id": "appearance.py#23",
+      "index": 23,
+      "lines": 13,
+      "sha256": "sha256:952f8249b3ef30eaf9efec4ab8e5afd967ce4f93caa6c3b1de1aec803a4fdbd7",
+      "start_line": 256
+    },
+    {
+      "end_line": 358,
+      "file": "appearance.py",
+      "id": "appearance.py#24",
+      "index": 24,
+      "lines": 90,
+      "sha256": "sha256:363b94f308be73f75ff5ee5a1f140bc36031a23bf807d3e6e78e0d4b8994e0d2",
+      "start_line": 269
+    },
+    {
+      "end_line": 387,
+      "file": "appearance.py",
+      "id": "appearance.py#25",
+      "index": 25,
+      "lines": 29,
+      "sha256": "sha256:f4e685389cf6c25dd8c5a24b1bb09c18d07f71c1ba170a6d1f9ae839caac3a67",
+      "start_line": 359
+    },
+    {
+      "end_line": 38,
+      "file": "capabilities.py",
+      "id": "capabilities.py#0",
+      "index": 0,
+      "lines": 38,
+      "sha256": "sha256:473778e504dd34573d73575072d498882e8b10cf9dbc832608eb1b4bfdbdfc40",
+      "start_line": 1
+    },
+    {
+      "end_line": 42,
+      "file": "capabilities.py",
+      "id": "capabilities.py#1",
+      "index": 1,
+      "lines": 4,
+      "sha256": "sha256:588fb9bc83637dd05c18bc9479e4aa0ba88d519dec4a60a62a3b5296e3450824",
+      "start_line": 39
+    },
+    {
+      "end_line": 44,
+      "file": "capabilities.py",
+      "id": "capabilities.py#2",
+      "index": 2,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 43
+    },
+    {
+      "end_line": 62,
+      "file": "capabilities.py",
+      "id": "capabilities.py#3",
+      "index": 3,
+      "lines": 18,
+      "sha256": "sha256:f575f595d9d5385dc7231a441849802ef54ab22f1032843a2ead7d94e87e0d4e",
+      "start_line": 45
+    },
+    {
+      "end_line": 64,
+      "file": "capabilities.py",
+      "id": "capabilities.py#4",
+      "index": 4,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 63
+    },
+    {
+      "end_line": 154,
+      "file": "capabilities.py",
+      "id": "capabilities.py#5",
+      "index": 5,
+      "lines": 90,
+      "sha256": "sha256:173923ab81c1381ee0eecc89033a44326844505d14a7c72fc264db568b7552b0",
+      "start_line": 65
+    },
+    {
+      "end_line": 164,
+      "file": "capabilities.py",
+      "id": "capabilities.py#6",
+      "index": 6,
+      "lines": 10,
+      "sha256": "sha256:321f37bc26866ae212861514dee7ab5ba045e267456494fecdfd88dee120a2f7",
+      "start_line": 155
+    },
+    {
+      "end_line": 166,
+      "file": "capabilities.py",
+      "id": "capabilities.py#7",
+      "index": 7,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 165
+    },
+    {
+      "end_line": 204,
+      "file": "capabilities.py",
+      "id": "capabilities.py#8",
+      "index": 8,
+      "lines": 38,
+      "sha256": "sha256:079bb71c56dffa47983db2c6fe8b8eb39e8e1a0039c0551c9e0ed7b6e9d75379",
+      "start_line": 167
+    },
+    {
+      "end_line": 206,
+      "file": "capabilities.py",
+      "id": "capabilities.py#9",
+      "index": 9,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 205
+    },
+    {
+      "end_line": 221,
+      "file": "capabilities.py",
+      "id": "capabilities.py#10",
+      "index": 10,
+      "lines": 15,
+      "sha256": "sha256:3ca1035db7e48545b5f1160b537d1bc501d0031283f28cd684259bcb6c661006",
+      "start_line": 207
+    },
+    {
+      "end_line": 223,
+      "file": "capabilities.py",
+      "id": "capabilities.py#11",
+      "index": 11,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 222
+    },
+    {
+      "end_line": 227,
+      "file": "capabilities.py",
+      "id": "capabilities.py#12",
+      "index": 12,
+      "lines": 4,
+      "sha256": "sha256:8ff329132a71dce839fc438fb97252afb96c2ca0e6fe188be31fd5174bb20ea6",
+      "start_line": 224
+    },
+    {
+      "end_line": 229,
+      "file": "capabilities.py",
+      "id": "capabilities.py#13",
+      "index": 13,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 228
+    },
+    {
+      "end_line": 238,
+      "file": "capabilities.py",
+      "id": "capabilities.py#14",
+      "index": 14,
+      "lines": 9,
+      "sha256": "sha256:6d6a6c6cfc048d9648016ecdeead76f8dfefcc58aba15d8626928aa5d4d0001f",
+      "start_line": 230
+    },
+    {
+      "end_line": 245,
+      "file": "capabilities.py",
+      "id": "capabilities.py#15",
+      "index": 15,
+      "lines": 7,
+      "sha256": "sha256:34f0c5c993f5533e73433c4642dc5bab972a2f90db55860fcd94d04e302884f6",
+      "start_line": 239
+    },
+    {
+      "end_line": 335,
+      "file": "capabilities.py",
+      "id": "capabilities.py#16",
+      "index": 16,
+      "lines": 90,
+      "sha256": "sha256:aea29c71f153946e5bd9070be8ff8cf637aca64fbdadd5927af9d15104bd8967",
+      "start_line": 246
+    },
+    {
+      "end_line": 425,
+      "file": "capabilities.py",
+      "id": "capabilities.py#17",
+      "index": 17,
+      "lines": 90,
+      "sha256": "sha256:48e7b20edf6d11be2cd952a6123eefc471308d762041888a8b1f7c09ba133914",
+      "start_line": 336
+    },
+    {
+      "end_line": 515,
+      "file": "capabilities.py",
+      "id": "capabilities.py#18",
+      "index": 18,
+      "lines": 90,
+      "sha256": "sha256:9408d576c6676c25bf525d87e970c37cc554be8c3dedb355971e030e69251417",
+      "start_line": 426
+    },
+    {
+      "end_line": 553,
+      "file": "capabilities.py",
+      "id": "capabilities.py#19",
+      "index": 19,
+      "lines": 38,
+      "sha256": "sha256:a082835fd86660074cca9c3ac7aad25bd55146be5a669f914ea8af084e03c80b",
+      "start_line": 516
+    },
+    {
+      "end_line": 555,
+      "file": "capabilities.py",
+      "id": "capabilities.py#20",
+      "index": 20,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 554
+    },
+    {
+      "end_line": 563,
+      "file": "capabilities.py",
+      "id": "capabilities.py#21",
+      "index": 21,
+      "lines": 8,
+      "sha256": "sha256:212e35545a9a916c97d70923794cd8165589a3ca372af37ea4f291ed480d0d32",
+      "start_line": 556
+    },
+    {
+      "end_line": 565,
+      "file": "capabilities.py",
+      "id": "capabilities.py#22",
+      "index": 22,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 564
+    },
+    {
+      "end_line": 584,
+      "file": "capabilities.py",
+      "id": "capabilities.py#23",
+      "index": 23,
+      "lines": 19,
+      "sha256": "sha256:485b7f936434c3e4855848357a27e5ced52b5d97ef067f7b8752cf8baca11c59",
+      "start_line": 566
+    },
+    {
+      "end_line": 586,
+      "file": "capabilities.py",
+      "id": "capabilities.py#24",
+      "index": 24,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 585
+    },
+    {
+      "end_line": 590,
+      "file": "capabilities.py",
+      "id": "capabilities.py#25",
+      "index": 25,
+      "lines": 4,
+      "sha256": "sha256:6c17ffe7e399fb6f1f9555b40bf7903fcf7132e2fa52f97d771e4034a27f7097",
+      "start_line": 587
+    },
+    {
+      "end_line": 592,
+      "file": "capabilities.py",
+      "id": "capabilities.py#26",
+      "index": 26,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 591
+    },
+    {
+      "end_line": 596,
+      "file": "capabilities.py",
+      "id": "capabilities.py#27",
+      "index": 27,
+      "lines": 4,
+      "sha256": "sha256:2b9a800f47f33b805a23a3246ad0e20fe37e186ad7c745dad0e820bbb4288c28",
+      "start_line": 593
+    },
+    {
+      "end_line": 627,
+      "file": "capabilities.py",
+      "id": "capabilities.py#28",
+      "index": 28,
+      "lines": 31,
+      "sha256": "sha256:09ba0d32c760a0a87d4d642ebd43a8bcbc8137ab6dd32127c0e33526c64555c1",
+      "start_line": 597
+    },
+    {
+      "end_line": 53,
+      "file": "chat_compaction.py",
+      "id": "chat_compaction.py#0",
+      "index": 0,
+      "lines": 53,
+      "sha256": "sha256:fe967220447961c11db395c5844883720890a915082d9f55668d1f87bf8ce8e9",
+      "start_line": 1
+    },
+    {
+      "end_line": 55,
+      "file": "chat_compaction.py",
+      "id": "chat_compaction.py#1",
+      "index": 1,
+      "lines": 2,
+      "sha256": "sha256:12d7d75469a5849c1e975f41dc8928ba66b7d90f6652604d3535a81a994f4ee0",
+      "start_line": 54
+    },
+    {
+      "end_line": 57,
+      "file": "chat_compaction.py",
+      "id": "chat_compaction.py#2",
+      "index": 2,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 56
+    },
+    {
+      "end_line": 60,
+      "file": "chat_compaction.py",
+      "id": "chat_compaction.py#3",
+      "index": 3,
+      "lines": 3,
+      "sha256": "sha256:604c81f124c962b5733c94cf3a71834a6602d3bfee54d03adc98a9026e1deeae",
+      "start_line": 58
+    },
+    {
+      "end_line": 62,
+      "file": "chat_compaction.py",
+      "id": "chat_compaction.py#4",
+      "index": 4,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 61
+    },
+    {
+      "end_line": 76,
+      "file": "chat_compaction.py",
+      "id": "chat_compaction.py#5",
+      "index": 5,
+      "lines": 14,
+      "sha256": "sha256:68b112869ed26f75add0ddbd16a8fb72ebe39824cc7e6d4b3a824234dc7682d1",
+      "start_line": 63
+    },
+    {
+      "end_line": 78,
+      "file": "chat_compaction.py",
+      "id": "chat_compaction.py#6",
+      "index": 6,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 77
+    },
+    {
+      "end_line": 86,
+      "file": "chat_compaction.py",
+      "id": "chat_compaction.py#7",
+      "index": 7,
+      "lines": 8,
+      "sha256": "sha256:8b42234ee330377383fee48f18de48eba1acb55af1a64bef9cbc3169bc62f594",
+      "start_line": 79
+    },
+    {
+      "end_line": 176,
+      "file": "chat_compaction.py",
+      "id": "chat_compaction.py#8",
+      "index": 8,
+      "lines": 90,
+      "sha256": "sha256:e27274d4bce047091228e1bcb74a53559d178cda28b5f91492fbc0d4e530f409",
+      "start_line": 87
+    },
+    {
+      "end_line": 266,
+      "file": "chat_compaction.py",
+      "id": "chat_compaction.py#9",
+      "index": 9,
+      "lines": 90,
+      "sha256": "sha256:5dec5a1b94d4af2c938a53ce3465b65eb6dadf800b4cadebdc1fea1d0de1fff3",
+      "start_line": 177
+    },
+    {
+      "end_line": 356,
+      "file": "chat_compaction.py",
+      "id": "chat_compaction.py#10",
+      "index": 10,
+      "lines": 90,
+      "sha256": "sha256:8a9e680359ce5eeb1115bfcd53b24025035fc4615e441914730501fb271bba92",
+      "start_line": 267
+    },
+    {
+      "end_line": 446,
+      "file": "chat_compaction.py",
+      "id": "chat_compaction.py#11",
+      "index": 11,
+      "lines": 90,
+      "sha256": "sha256:806522097d704059a21c690927effe8d08a717443c00899ed6759588012efa79",
+      "start_line": 357
+    },
+    {
+      "end_line": 456,
+      "file": "chat_compaction.py",
+      "id": "chat_compaction.py#12",
+      "index": 12,
+      "lines": 10,
+      "sha256": "sha256:744eca20b5006e59786f2d396996aacc9712bc2c6954facfe61845f7c4932ec5",
+      "start_line": 447
+    },
+    {
+      "end_line": 60,
+      "file": "dream.py",
+      "id": "dream.py#0",
+      "index": 0,
+      "lines": 60,
+      "sha256": "sha256:b23e930c70ab34678041f82244f83f590288002306f5095b59b62df261a8d1fd",
+      "start_line": 1
+    },
+    {
+      "end_line": 63,
+      "file": "dream.py",
+      "id": "dream.py#1",
+      "index": 1,
+      "lines": 3,
+      "sha256": "sha256:cd64a8b5cba2bb9ba701c82e497924d521e839bccc45e4ce2d9d60460129cdb9",
+      "start_line": 61
+    },
+    {
+      "end_line": 65,
+      "file": "dream.py",
+      "id": "dream.py#2",
+      "index": 2,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 64
+    },
+    {
+      "end_line": 88,
+      "file": "dream.py",
+      "id": "dream.py#3",
+      "index": 3,
+      "lines": 23,
+      "sha256": "sha256:6af58d5e1ab928d7b97b7796f2051f2ab689d20e866f82f251aba8cf7da9c306",
+      "start_line": 66
+    },
+    {
+      "end_line": 90,
+      "file": "dream.py",
+      "id": "dream.py#4",
+      "index": 4,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 89
+    },
+    {
+      "end_line": 105,
+      "file": "dream.py",
+      "id": "dream.py#5",
+      "index": 5,
+      "lines": 15,
+      "sha256": "sha256:e930eda56a5de83d5fd26c7fc048d5de94ab9fa66241e331a7b3fe7cdc63134a",
+      "start_line": 91
+    },
+    {
+      "end_line": 107,
+      "file": "dream.py",
+      "id": "dream.py#6",
+      "index": 6,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 106
+    },
+    {
+      "end_line": 116,
+      "file": "dream.py",
+      "id": "dream.py#7",
+      "index": 7,
+      "lines": 9,
+      "sha256": "sha256:c10f65d8d03ed9dbe6ac62e2f800b94d1facb7a5889bb79fd8037ab4275e4111",
+      "start_line": 108
+    },
+    {
+      "end_line": 118,
+      "file": "dream.py",
+      "id": "dream.py#8",
+      "index": 8,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 117
+    },
+    {
+      "end_line": 208,
+      "file": "dream.py",
+      "id": "dream.py#9",
+      "index": 9,
+      "lines": 90,
+      "sha256": "sha256:a50f98d0c855665a23b3d506914147ae63f7e263e6c4345cd9b41261381b6a80",
+      "start_line": 119
+    },
+    {
+      "end_line": 209,
+      "file": "dream.py",
+      "id": "dream.py#10",
+      "index": 10,
+      "lines": 1,
+      "sha256": "sha256:4893f40e3781eb896c82d046a08067a11e35cdf2f1dfaf26fea90b8db6676413",
+      "start_line": 209
+    },
+    {
+      "end_line": 211,
+      "file": "dream.py",
+      "id": "dream.py#11",
+      "index": 11,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 210
+    },
+    {
+      "end_line": 222,
+      "file": "dream.py",
+      "id": "dream.py#12",
+      "index": 12,
+      "lines": 11,
+      "sha256": "sha256:a4d6a84a288f96bfdff861ed7b071d2375686cab1e8c95114b04e5db0505b90e",
+      "start_line": 212
+    },
+    {
+      "end_line": 224,
+      "file": "dream.py",
+      "id": "dream.py#13",
+      "index": 13,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 223
+    },
+    {
+      "end_line": 236,
+      "file": "dream.py",
+      "id": "dream.py#14",
+      "index": 14,
+      "lines": 12,
+      "sha256": "sha256:b90d98ce573759f4d34f9b32372446134148c39b0443f5f8b22dbc213051ae09",
+      "start_line": 225
+    },
+    {
+      "end_line": 238,
+      "file": "dream.py",
+      "id": "dream.py#15",
+      "index": 15,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 237
+    },
+    {
+      "end_line": 249,
+      "file": "dream.py",
+      "id": "dream.py#16",
+      "index": 16,
+      "lines": 11,
+      "sha256": "sha256:d0a66c327e001fdac15ecd69f76a27adf503c766801288112e4e7b15e135a5ac",
+      "start_line": 239
+    },
+    {
+      "end_line": 264,
+      "file": "dream.py",
+      "id": "dream.py#17",
+      "index": 17,
+      "lines": 15,
+      "sha256": "sha256:9cddaf5b86f494e7e9ad5c00b8f2adb0113e1e5d1d1cd7af555e3806c81a3fdb",
+      "start_line": 250
+    },
+    {
+      "end_line": 334,
+      "file": "dream.py",
+      "id": "dream.py#18",
+      "index": 18,
+      "lines": 70,
+      "sha256": "sha256:5948b017bb7a30a76abdc2682954feb0087bb4986cbc2fdb6087d1dadfe0306f",
+      "start_line": 265
+    },
+    {
+      "end_line": 336,
+      "file": "dream.py",
+      "id": "dream.py#19",
+      "index": 19,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 335
+    },
+    {
+      "end_line": 368,
+      "file": "dream.py",
+      "id": "dream.py#20",
+      "index": 20,
+      "lines": 32,
+      "sha256": "sha256:d4555f102502263980127f32b1f1ed88e493e47229e14e3bc27fea90b9150e33",
+      "start_line": 337
+    },
+    {
+      "end_line": 370,
+      "file": "dream.py",
+      "id": "dream.py#21",
+      "index": 21,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 369
+    },
+    {
+      "end_line": 441,
+      "file": "dream.py",
+      "id": "dream.py#22",
+      "index": 22,
+      "lines": 71,
+      "sha256": "sha256:99eb6b8fde6953987bd56280215388528046b848f89af96cac79b0b1bef80bff",
+      "start_line": 371
+    },
+    {
+      "end_line": 443,
+      "file": "dream.py",
+      "id": "dream.py#23",
+      "index": 23,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 442
+    },
+    {
+      "end_line": 533,
+      "file": "dream.py",
+      "id": "dream.py#24",
+      "index": 24,
+      "lines": 90,
+      "sha256": "sha256:63a7abe07bd2785b53b1df96697278effbb2e45c02084c812874e922ab3de674",
+      "start_line": 444
+    },
+    {
+      "end_line": 623,
+      "file": "dream.py",
+      "id": "dream.py#25",
+      "index": 25,
+      "lines": 90,
+      "sha256": "sha256:d511d25a0ec76373730a7caddf4ece2741cde550a5c8e7475683f3988dd3f6bb",
+      "start_line": 534
+    },
+    {
+      "end_line": 657,
+      "file": "dream.py",
+      "id": "dream.py#26",
+      "index": 26,
+      "lines": 34,
+      "sha256": "sha256:41bb72c01342dfdac3b8c80ff5474cfd5fc67ad8b51a2fab8ec6d5a4df61c120",
+      "start_line": 624
+    },
+    {
+      "end_line": 663,
+      "file": "dream.py",
+      "id": "dream.py#27",
+      "index": 27,
+      "lines": 6,
+      "sha256": "sha256:58906f8293c763499c6cc28408dfcd66b9231a98a55815c704e58174a5c14f51",
+      "start_line": 658
+    },
+    {
+      "end_line": 42,
+      "file": "launcher.py",
+      "id": "launcher.py#0",
+      "index": 0,
+      "lines": 42,
+      "sha256": "sha256:4f41707d2965efc3164e0a42ce4796fd69f48d0f6bce84fe1c543471be49c3a3",
+      "start_line": 1
+    },
+    {
+      "end_line": 52,
+      "file": "launcher.py",
+      "id": "launcher.py#1",
+      "index": 1,
+      "lines": 10,
+      "sha256": "sha256:8d02f9723df46807e257ad5ea620bdcdb42a1fb1eae91cd715d27621c81a473a",
+      "start_line": 43
+    },
+    {
+      "end_line": 54,
+      "file": "launcher.py",
+      "id": "launcher.py#2",
+      "index": 2,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 53
+    },
+    {
+      "end_line": 61,
+      "file": "launcher.py",
+      "id": "launcher.py#3",
+      "index": 3,
+      "lines": 7,
+      "sha256": "sha256:71debc1568c72d836a25fef1d2c6faa4ab96137af20a3e686fb533d543499203",
+      "start_line": 55
+    },
+    {
+      "end_line": 63,
+      "file": "launcher.py",
+      "id": "launcher.py#4",
+      "index": 4,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 62
+    },
+    {
+      "end_line": 69,
+      "file": "launcher.py",
+      "id": "launcher.py#5",
+      "index": 5,
+      "lines": 6,
+      "sha256": "sha256:7cc7c6399a5bfc8a7f883f12ad4129789ce8e10963dd87fd4541324e224b650e",
+      "start_line": 64
+    },
+    {
+      "end_line": 71,
+      "file": "launcher.py",
+      "id": "launcher.py#6",
+      "index": 6,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 70
+    },
+    {
+      "end_line": 79,
+      "file": "launcher.py",
+      "id": "launcher.py#7",
+      "index": 7,
+      "lines": 8,
+      "sha256": "sha256:1a33b70e3c52ea745db3a5afc0446cd60b818818162a9f78261d6e8d25460ead",
+      "start_line": 72
+    },
+    {
+      "end_line": 81,
+      "file": "launcher.py",
+      "id": "launcher.py#8",
+      "index": 8,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 80
+    },
+    {
+      "end_line": 84,
+      "file": "launcher.py",
+      "id": "launcher.py#9",
+      "index": 9,
+      "lines": 3,
+      "sha256": "sha256:a4923033942b7650e60dcfe4037b1bbc9732af024179eefa7a6b584cb3864296",
+      "start_line": 82
+    },
+    {
+      "end_line": 86,
+      "file": "launcher.py",
+      "id": "launcher.py#10",
+      "index": 10,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 85
+    },
+    {
+      "end_line": 107,
+      "file": "launcher.py",
+      "id": "launcher.py#11",
+      "index": 11,
+      "lines": 21,
+      "sha256": "sha256:19568a2227fbd238fc9011c11bc7a38cf2f96b3089f8f783535a357b8af8bc3b",
+      "start_line": 87
+    },
+    {
+      "end_line": 109,
+      "file": "launcher.py",
+      "id": "launcher.py#12",
+      "index": 12,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 108
+    },
+    {
+      "end_line": 118,
+      "file": "launcher.py",
+      "id": "launcher.py#13",
+      "index": 13,
+      "lines": 9,
+      "sha256": "sha256:f1fbeebee5c274e3d064f47bdef0a58ad11862469f0eb0638e872bc1c58cafb9",
+      "start_line": 110
+    },
+    {
+      "end_line": 120,
+      "file": "launcher.py",
+      "id": "launcher.py#14",
+      "index": 14,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 119
+    },
+    {
+      "end_line": 138,
+      "file": "launcher.py",
+      "id": "launcher.py#15",
+      "index": 15,
+      "lines": 18,
+      "sha256": "sha256:64fc607c5b61681d12f230623f5e61659f982aa62b1f4c05207f723f168fe6df",
+      "start_line": 121
+    },
+    {
+      "end_line": 140,
+      "file": "launcher.py",
+      "id": "launcher.py#16",
+      "index": 16,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 139
+    },
+    {
+      "end_line": 165,
+      "file": "launcher.py",
+      "id": "launcher.py#17",
+      "index": 17,
+      "lines": 25,
+      "sha256": "sha256:8c515578b18eed66e079335084743d7af58ff943d86432f01f530e4a8837640a",
+      "start_line": 141
+    },
+    {
+      "end_line": 167,
+      "file": "launcher.py",
+      "id": "launcher.py#18",
+      "index": 18,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 166
+    },
+    {
+      "end_line": 169,
+      "file": "launcher.py",
+      "id": "launcher.py#19",
+      "index": 19,
+      "lines": 2,
+      "sha256": "sha256:eb510f4701145efa5c0e0ae946fbb1383846353a3edb9de023009ad58762c30c",
+      "start_line": 168
+    },
+    {
+      "end_line": 171,
+      "file": "launcher.py",
+      "id": "launcher.py#20",
+      "index": 20,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 170
+    },
+    {
+      "end_line": 175,
+      "file": "launcher.py",
+      "id": "launcher.py#21",
+      "index": 21,
+      "lines": 4,
+      "sha256": "sha256:75a5d1f76760c1d603256f7d907cec4f006d73a2386a36cdc46eede497f2bec4",
+      "start_line": 172
+    },
+    {
+      "end_line": 177,
+      "file": "launcher.py",
+      "id": "launcher.py#22",
+      "index": 22,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 176
+    },
+    {
+      "end_line": 182,
+      "file": "launcher.py",
+      "id": "launcher.py#23",
+      "index": 23,
+      "lines": 5,
+      "sha256": "sha256:53c0c225d39ca435364e6ffcc0a44eff02fb6c9987166d8a705f577dec9d327e",
+      "start_line": 178
+    },
+    {
+      "end_line": 184,
+      "file": "launcher.py",
+      "id": "launcher.py#24",
+      "index": 24,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 183
+    },
+    {
+      "end_line": 191,
+      "file": "launcher.py",
+      "id": "launcher.py#25",
+      "index": 25,
+      "lines": 7,
+      "sha256": "sha256:2ff0b3d7c08fbe63d7b7ed997af0cbf12ff62d6eb1b999a3f89f62995f117969",
+      "start_line": 185
+    },
+    {
+      "end_line": 193,
+      "file": "launcher.py",
+      "id": "launcher.py#26",
+      "index": 26,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 192
+    },
+    {
+      "end_line": 201,
+      "file": "launcher.py",
+      "id": "launcher.py#27",
+      "index": 27,
+      "lines": 8,
+      "sha256": "sha256:d2b44694ab9930aab69a5102b8aca38fd90f45a9a0682937eb105885e92f5eaa",
+      "start_line": 194
+    },
+    {
+      "end_line": 203,
+      "file": "launcher.py",
+      "id": "launcher.py#28",
+      "index": 28,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 202
+    },
+    {
+      "end_line": 234,
+      "file": "launcher.py",
+      "id": "launcher.py#29",
+      "index": 29,
+      "lines": 31,
+      "sha256": "sha256:3cfed4c0d6ef51304bc6de28c75a252a4316fb6d001e0d351338d491433c1759",
+      "start_line": 204
+    },
+    {
+      "end_line": 236,
+      "file": "launcher.py",
+      "id": "launcher.py#30",
+      "index": 30,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 235
+    },
+    {
+      "end_line": 248,
+      "file": "launcher.py",
+      "id": "launcher.py#31",
+      "index": 31,
+      "lines": 12,
+      "sha256": "sha256:7380aa74c8aa8b9d96c1eb8111d8ba16e9f6be805162a84557b1c4f64d536db5",
+      "start_line": 237
+    },
+    {
+      "end_line": 338,
+      "file": "launcher.py",
+      "id": "launcher.py#32",
+      "index": 32,
+      "lines": 90,
+      "sha256": "sha256:fa491b9b929618ab14c525098e0ea0d41dae229dcdaed8034ffd34a83d1e6ad4",
+      "start_line": 249
+    },
+    {
+      "end_line": 347,
+      "file": "launcher.py",
+      "id": "launcher.py#33",
+      "index": 33,
+      "lines": 9,
+      "sha256": "sha256:b1846b5523626f8dce7377e12f3ff36d81d77b179e76d37ba041c555ad04fa4b",
+      "start_line": 339
+    },
+    {
+      "end_line": 90,
+      "file": "operator_action.py",
+      "id": "operator_action.py#0",
+      "index": 0,
+      "lines": 90,
+      "sha256": "sha256:0d5608dc16bf58c36cbdc277dafa78ed930dbfb7aa674798642dfa8c9c2e574a",
+      "start_line": 1
+    },
+    {
+      "end_line": 125,
+      "file": "operator_action.py",
+      "id": "operator_action.py#1",
+      "index": 1,
+      "lines": 35,
+      "sha256": "sha256:9002bd98340728a5456ac449f85dfcced6806b734ee0f1d88c75d8574fa3ba5c",
+      "start_line": 91
+    },
+    {
+      "end_line": 44,
+      "file": "peer_recover_door.py",
+      "id": "peer_recover_door.py#0",
+      "index": 0,
+      "lines": 44,
+      "sha256": "sha256:e6bb09cc6b75c28548172b70539c5bc11eee6e8edabd6700dcb7b2335efe3bc6",
+      "start_line": 1
+    },
+    {
+      "end_line": 50,
+      "file": "peer_recover_door.py",
+      "id": "peer_recover_door.py#1",
+      "index": 1,
+      "lines": 6,
+      "sha256": "sha256:316745d32dd9a4c157203b126fc258b0cba87a7013a5128919537d144514bd08",
+      "start_line": 45
+    },
+    {
+      "end_line": 52,
+      "file": "peer_recover_door.py",
+      "id": "peer_recover_door.py#2",
+      "index": 2,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 51
+    },
+    {
+      "end_line": 54,
+      "file": "peer_recover_door.py",
+      "id": "peer_recover_door.py#3",
+      "index": 3,
+      "lines": 2,
+      "sha256": "sha256:ddc0e3d5a5a06c4392ad7b4fb96ba5ef486cd1f3235f432c796bcbe9b71e1b09",
+      "start_line": 53
+    },
+    {
+      "end_line": 56,
+      "file": "peer_recover_door.py",
+      "id": "peer_recover_door.py#4",
+      "index": 4,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 55
+    },
+    {
+      "end_line": 58,
+      "file": "peer_recover_door.py",
+      "id": "peer_recover_door.py#5",
+      "index": 5,
+      "lines": 2,
+      "sha256": "sha256:47bf014f00f157d9bfda29d3fc21569e5b066a28655c66c96fc57786995ee494",
+      "start_line": 57
+    },
+    {
+      "end_line": 60,
+      "file": "peer_recover_door.py",
+      "id": "peer_recover_door.py#6",
+      "index": 6,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 59
+    },
+    {
+      "end_line": 102,
+      "file": "peer_recover_door.py",
+      "id": "peer_recover_door.py#7",
+      "index": 7,
+      "lines": 42,
+      "sha256": "sha256:3a462593eb25d89f853a3e648fcda0d91bbeae59f32b133f1fdde4c5d7515254",
+      "start_line": 61
+    },
+    {
+      "end_line": 114,
+      "file": "peer_recover_door.py",
+      "id": "peer_recover_door.py#8",
+      "index": 8,
+      "lines": 12,
+      "sha256": "sha256:152fcd6217443cae4b83e80788d9895a580ea4a12f0b62809df9d31217e93e1a",
+      "start_line": 103
+    },
+    {
+      "end_line": 49,
+      "file": "run_driver.py",
+      "id": "run_driver.py#0",
+      "index": 0,
+      "lines": 49,
+      "sha256": "sha256:c8bda0c6adace620a401dee9717006a484694942627c527dc83bbac6a5b29539",
+      "start_line": 1
+    },
+    {
+      "end_line": 55,
+      "file": "run_driver.py",
+      "id": "run_driver.py#1",
+      "index": 1,
+      "lines": 6,
+      "sha256": "sha256:73c5b7754d980af098a3c5ae52b08b08948d659825e2fae07aae410afeaaada5",
+      "start_line": 50
+    },
+    {
+      "end_line": 57,
+      "file": "run_driver.py",
+      "id": "run_driver.py#2",
+      "index": 2,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 56
+    },
+    {
+      "end_line": 68,
+      "file": "run_driver.py",
+      "id": "run_driver.py#3",
+      "index": 3,
+      "lines": 11,
+      "sha256": "sha256:44ff6ac9f04aea13405e1e371bf8dfea2be5f6afbdcad15f9f9d7b3717c89e4d",
+      "start_line": 58
+    },
+    {
+      "end_line": 70,
+      "file": "run_driver.py",
+      "id": "run_driver.py#4",
+      "index": 4,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 69
+    },
+    {
+      "end_line": 76,
+      "file": "run_driver.py",
+      "id": "run_driver.py#5",
+      "index": 5,
+      "lines": 6,
+      "sha256": "sha256:371ac3c689d7a04ed1c1391ee49ec35216a6d1229096ad4087a74587099211e6",
+      "start_line": 71
+    },
+    {
+      "end_line": 78,
+      "file": "run_driver.py",
+      "id": "run_driver.py#6",
+      "index": 6,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 77
+    },
+    {
+      "end_line": 82,
+      "file": "run_driver.py",
+      "id": "run_driver.py#7",
+      "index": 7,
+      "lines": 4,
+      "sha256": "sha256:0327bb7fec031845f38500112cba0debb33310a8dbae7916b53981d2e26a0ffa",
+      "start_line": 79
+    },
+    {
+      "end_line": 84,
+      "file": "run_driver.py",
+      "id": "run_driver.py#8",
+      "index": 8,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 83
+    },
+    {
+      "end_line": 86,
+      "file": "run_driver.py",
+      "id": "run_driver.py#9",
+      "index": 9,
+      "lines": 2,
+      "sha256": "sha256:1c49942201bc02841d6187009b829a52cc4209255b9e2b0eee7d827296d2511a",
+      "start_line": 85
+    },
+    {
+      "end_line": 88,
+      "file": "run_driver.py",
+      "id": "run_driver.py#10",
+      "index": 10,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 87
+    },
+    {
+      "end_line": 103,
+      "file": "run_driver.py",
+      "id": "run_driver.py#11",
+      "index": 11,
+      "lines": 15,
+      "sha256": "sha256:b3e724b75d83977a4745581691985ff3b504e3374a5ae330f27269c2a6dbef81",
+      "start_line": 89
+    },
+    {
+      "end_line": 105,
+      "file": "run_driver.py",
+      "id": "run_driver.py#12",
+      "index": 12,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 104
+    },
+    {
+      "end_line": 146,
+      "file": "run_driver.py",
+      "id": "run_driver.py#13",
+      "index": 13,
+      "lines": 41,
+      "sha256": "sha256:f067c24f120efb79207d216c67d0cfced0f7ceaa5d49f56b1f70d271a6a85689",
+      "start_line": 106
+    },
+    {
+      "end_line": 148,
+      "file": "run_driver.py",
+      "id": "run_driver.py#14",
+      "index": 14,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 147
+    },
+    {
+      "end_line": 238,
+      "file": "run_driver.py",
+      "id": "run_driver.py#15",
+      "index": 15,
+      "lines": 90,
+      "sha256": "sha256:cd76339a8579af3409959b189ad6b02fbd466280b072d80836508766f78e996c",
+      "start_line": 149
+    },
+    {
+      "end_line": 328,
+      "file": "run_driver.py",
+      "id": "run_driver.py#16",
+      "index": 16,
+      "lines": 90,
+      "sha256": "sha256:f06810bf507e29f705d2594e6318d71f9159a2595087989d7072f392b2135f79",
+      "start_line": 239
+    },
+    {
+      "end_line": 418,
+      "file": "run_driver.py",
+      "id": "run_driver.py#17",
+      "index": 17,
+      "lines": 90,
+      "sha256": "sha256:829eb97345599c211ac7ebafac5a7ea5eda490b4e50c463b9a6d931c6845c8a3",
+      "start_line": 329
+    },
+    {
+      "end_line": 508,
+      "file": "run_driver.py",
+      "id": "run_driver.py#18",
+      "index": 18,
+      "lines": 90,
+      "sha256": "sha256:ba94d210a215ce02efa138423acadb2e803f4895f316f7e1ecd8c29067d2a319",
+      "start_line": 419
+    },
+    {
+      "end_line": 537,
+      "file": "run_driver.py",
+      "id": "run_driver.py#19",
+      "index": 19,
+      "lines": 29,
+      "sha256": "sha256:b47da03b8fdcc2b15f4c756f2cdc8ae263f6eb5518113f40dd7563ec6fd772f6",
+      "start_line": 509
+    },
+    {
+      "end_line": 539,
+      "file": "run_driver.py",
+      "id": "run_driver.py#20",
+      "index": 20,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 538
+    },
+    {
+      "end_line": 541,
+      "file": "run_driver.py",
+      "id": "run_driver.py#21",
+      "index": 21,
+      "lines": 2,
+      "sha256": "sha256:327977cf0d41c63be470e7f86e48160a87d1fba3861a0c142a67112a0a2c2a57",
+      "start_line": 540
+    },
+    {
+      "end_line": 543,
+      "file": "run_driver.py",
+      "id": "run_driver.py#22",
+      "index": 22,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 542
+    },
+    {
+      "end_line": 588,
+      "file": "run_driver.py",
+      "id": "run_driver.py#23",
+      "index": 23,
+      "lines": 45,
+      "sha256": "sha256:d0b6945ead9a9c07df5dcf37fdd0312052bce850e1a97ddaf0e099661225e3f7",
+      "start_line": 544
+    },
+    {
+      "end_line": 590,
+      "file": "run_driver.py",
+      "id": "run_driver.py#24",
+      "index": 24,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 589
+    },
+    {
+      "end_line": 607,
+      "file": "run_driver.py",
+      "id": "run_driver.py#25",
+      "index": 25,
+      "lines": 17,
+      "sha256": "sha256:9232031b60cc110e1da597220ad5e1a7ee5db6e0dcdc1e4efca990a528af5458",
+      "start_line": 591
+    },
+    {
+      "end_line": 623,
+      "file": "run_driver.py",
+      "id": "run_driver.py#26",
+      "index": 26,
+      "lines": 16,
+      "sha256": "sha256:12907068bd0bdc2207c5ee5d6efe0fb7bcf392caeb8162e98daba0936067cad8",
+      "start_line": 608
+    },
+    {
+      "end_line": 55,
+      "file": "scheduler.py",
+      "id": "scheduler.py#0",
+      "index": 0,
+      "lines": 55,
+      "sha256": "sha256:eaad7f9ff697a5bd9eb9a47f9fefee4e38e6af5f8c20f2b58b1cad7b513014a7",
+      "start_line": 1
+    },
+    {
+      "end_line": 57,
+      "file": "scheduler.py",
+      "id": "scheduler.py#1",
+      "index": 1,
+      "lines": 2,
+      "sha256": "sha256:26d522498616e25de66f19a3d18cc8aeec35a3310b4577f276a0369780454df8",
+      "start_line": 56
+    },
+    {
+      "end_line": 59,
+      "file": "scheduler.py",
+      "id": "scheduler.py#2",
+      "index": 2,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 58
+    },
+    {
+      "end_line": 62,
+      "file": "scheduler.py",
+      "id": "scheduler.py#3",
+      "index": 3,
+      "lines": 3,
+      "sha256": "sha256:923035d0aeec39618dbec933379399c0c55ed23cfd7246a976b8f6cfc9b7a64c",
+      "start_line": 60
+    },
+    {
+      "end_line": 64,
+      "file": "scheduler.py",
+      "id": "scheduler.py#4",
+      "index": 4,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 63
+    },
+    {
+      "end_line": 68,
+      "file": "scheduler.py",
+      "id": "scheduler.py#5",
+      "index": 5,
+      "lines": 4,
+      "sha256": "sha256:66019b7020b9b7727fb3f385a1b248b663cd74cb0b5cdf2f02a442e43ed7e54c",
+      "start_line": 65
+    },
+    {
+      "end_line": 70,
+      "file": "scheduler.py",
+      "id": "scheduler.py#6",
+      "index": 6,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 69
+    },
+    {
+      "end_line": 84,
+      "file": "scheduler.py",
+      "id": "scheduler.py#7",
+      "index": 7,
+      "lines": 14,
+      "sha256": "sha256:f2dc036daf6e2b3f4f96e4e4ac7e3f63472453c8f71b4ac32e06484c407854f7",
+      "start_line": 71
+    },
+    {
+      "end_line": 86,
+      "file": "scheduler.py",
+      "id": "scheduler.py#8",
+      "index": 8,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 85
+    },
+    {
+      "end_line": 88,
+      "file": "scheduler.py",
+      "id": "scheduler.py#9",
+      "index": 9,
+      "lines": 2,
+      "sha256": "sha256:3657267160308ffe4133756ea738b852ecf6399829f3c9f64cc100e47e9a8038",
+      "start_line": 87
+    },
+    {
+      "end_line": 90,
+      "file": "scheduler.py",
+      "id": "scheduler.py#10",
+      "index": 10,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 89
+    },
+    {
+      "end_line": 97,
+      "file": "scheduler.py",
+      "id": "scheduler.py#11",
+      "index": 11,
+      "lines": 7,
+      "sha256": "sha256:b2c0585af8226d3bf025310406609053ab38564f87a89331ab1658db8c24b713",
+      "start_line": 91
+    },
+    {
+      "end_line": 99,
+      "file": "scheduler.py",
+      "id": "scheduler.py#12",
+      "index": 12,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 98
+    },
+    {
+      "end_line": 189,
+      "file": "scheduler.py",
+      "id": "scheduler.py#13",
+      "index": 13,
+      "lines": 90,
+      "sha256": "sha256:a56d9ce24badf79a66673c4955f81a52e496599c0209b2c5d6fee3f6d993723c",
+      "start_line": 100
+    },
+    {
+      "end_line": 279,
+      "file": "scheduler.py",
+      "id": "scheduler.py#14",
+      "index": 14,
+      "lines": 90,
+      "sha256": "sha256:a15eb168481a961ff3e6a1add4901660a94b15791298bae4e0a70feef7182a20",
+      "start_line": 190
+    },
+    {
+      "end_line": 369,
+      "file": "scheduler.py",
+      "id": "scheduler.py#15",
+      "index": 15,
+      "lines": 90,
+      "sha256": "sha256:1b76d44ee0bae2c1b698a45f227eda8a0fece786b5d3797e72980690fd1f1c39",
+      "start_line": 280
+    },
+    {
+      "end_line": 459,
+      "file": "scheduler.py",
+      "id": "scheduler.py#16",
+      "index": 16,
+      "lines": 90,
+      "sha256": "sha256:f5f41425b85c84e9485278e7d3f4c625339e2e9cd9821a3504a4343f7e2cc7e2",
+      "start_line": 370
+    },
+    {
+      "end_line": 549,
+      "file": "scheduler.py",
+      "id": "scheduler.py#17",
+      "index": 17,
+      "lines": 90,
+      "sha256": "sha256:3acb7ebd13a1c76d4ac0d055f5cda733a92ab612f044b88cd26f1809b3b9643a",
+      "start_line": 460
+    },
+    {
+      "end_line": 633,
+      "file": "scheduler.py",
+      "id": "scheduler.py#18",
+      "index": 18,
+      "lines": 84,
+      "sha256": "sha256:a92d8d8c395dfc274299cee19a80058f2e27e951b3048beb720cf040222f3283",
+      "start_line": 550
+    },
+    {
+      "end_line": 638,
+      "file": "scheduler.py",
+      "id": "scheduler.py#19",
+      "index": 19,
+      "lines": 5,
+      "sha256": "sha256:3d36adaeef9fd3a7261528cd0dd4fb7facc0b2c169cfef8e0f73b551ae10ba89",
+      "start_line": 634
+    },
+    {
+      "end_line": 644,
+      "file": "scheduler.py",
+      "id": "scheduler.py#20",
+      "index": 20,
+      "lines": 6,
+      "sha256": "sha256:4f9f8da4034073f4d4463d1a225edcc041a6fa01d38414570fa906b0da6291d3",
+      "start_line": 639
+    },
+    {
+      "end_line": 646,
+      "file": "scheduler.py",
+      "id": "scheduler.py#21",
+      "index": 21,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 645
+    },
+    {
+      "end_line": 668,
+      "file": "scheduler.py",
+      "id": "scheduler.py#22",
+      "index": 22,
+      "lines": 22,
+      "sha256": "sha256:9c7126b7367582d62f2e154eebdb0760abd17da6485e55303db7c9f7cff10d1f",
+      "start_line": 647
+    },
+    {
+      "end_line": 676,
+      "file": "scheduler.py",
+      "id": "scheduler.py#23",
+      "index": 23,
+      "lines": 8,
+      "sha256": "sha256:58966734c6c01c4865214c5497beedf54612a75ea225d6266298751e11efb512",
+      "start_line": 669
+    },
+    {
+      "end_line": 38,
+      "file": "signing_helper.py",
+      "id": "signing_helper.py#0",
+      "index": 0,
+      "lines": 38,
+      "sha256": "sha256:94abaab40cd9f324fe7b91fc36cd6efec49bcd1948a395867afa0d4ca9bb7c09",
+      "start_line": 1
+    },
+    {
+      "end_line": 46,
+      "file": "signing_helper.py",
+      "id": "signing_helper.py#1",
+      "index": 1,
+      "lines": 8,
+      "sha256": "sha256:917bb731e6160651ee426e64c1a6a108c55e9e2f81db996ee75fd0063598f369",
+      "start_line": 39
+    },
+    {
+      "end_line": 48,
+      "file": "signing_helper.py",
+      "id": "signing_helper.py#2",
+      "index": 2,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 47
+    },
+    {
+      "end_line": 71,
+      "file": "signing_helper.py",
+      "id": "signing_helper.py#3",
+      "index": 3,
+      "lines": 23,
+      "sha256": "sha256:5ba5de337882ec2a93c59477c85f757216b80d2cd6bcc05803d8d98128d102a8",
+      "start_line": 49
+    },
+    {
+      "end_line": 73,
+      "file": "signing_helper.py",
+      "id": "signing_helper.py#4",
+      "index": 4,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 72
+    },
+    {
+      "end_line": 75,
+      "file": "signing_helper.py",
+      "id": "signing_helper.py#5",
+      "index": 5,
+      "lines": 2,
+      "sha256": "sha256:a14273754ecf9d8635b3208439da20294185e127ced4bc3f1ad16237597b58d1",
+      "start_line": 74
+    },
+    {
+      "end_line": 77,
+      "file": "signing_helper.py",
+      "id": "signing_helper.py#6",
+      "index": 6,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 76
+    },
+    {
+      "end_line": 157,
+      "file": "signing_helper.py",
+      "id": "signing_helper.py#7",
+      "index": 7,
+      "lines": 80,
+      "sha256": "sha256:64893111b886ce96e82a587a0d102b63967dbb3fda88fad08d1660f430b8635c",
+      "start_line": 78
+    },
+    {
+      "end_line": 159,
+      "file": "signing_helper.py",
+      "id": "signing_helper.py#8",
+      "index": 8,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 158
+    },
+    {
+      "end_line": 193,
+      "file": "signing_helper.py",
+      "id": "signing_helper.py#9",
+      "index": 9,
+      "lines": 34,
+      "sha256": "sha256:26515d54e0d1ac477891366dc00e9f32caada4d084161e7d9afae4832622dbe1",
+      "start_line": 160
+    },
+    {
+      "end_line": 200,
+      "file": "signing_helper.py",
+      "id": "signing_helper.py#10",
+      "index": 10,
+      "lines": 7,
+      "sha256": "sha256:f95d0415ab22c647cd9e21cf0e7a3570c5fa86fdc91ab8d3980df53ae8af3263",
+      "start_line": 194
+    },
+    {
+      "end_line": 245,
+      "file": "signing_helper.py",
+      "id": "signing_helper.py#11",
+      "index": 11,
+      "lines": 45,
+      "sha256": "sha256:87faacb78bf06b258d00ea62a341771ab8752d34475427fd513d1984ce79860e",
+      "start_line": 201
+    },
+    {
+      "end_line": 260,
+      "file": "signing_helper.py",
+      "id": "signing_helper.py#12",
+      "index": 12,
+      "lines": 15,
+      "sha256": "sha256:a3f0dc2880da3060ff9bd71a5baced4dd5497fad8da7973883f3dc40b7acce82",
+      "start_line": 246
+    },
+    {
+      "end_line": 37,
+      "file": "unattended.py",
+      "id": "unattended.py#0",
+      "index": 0,
+      "lines": 37,
+      "sha256": "sha256:4a230b2a4ddff8cb49f95ca37de3aed4e04f159b0c742f141eb83defb1c732a5",
+      "start_line": 1
+    },
+    {
+      "end_line": 44,
+      "file": "unattended.py",
+      "id": "unattended.py#1",
+      "index": 1,
+      "lines": 7,
+      "sha256": "sha256:948fba444cad6835aa9ac3289e5177635d298e643777d570a301dbfd6b2a5009",
+      "start_line": 38
+    },
+    {
+      "end_line": 46,
+      "file": "unattended.py",
+      "id": "unattended.py#2",
+      "index": 2,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 45
+    },
+    {
+      "end_line": 49,
+      "file": "unattended.py",
+      "id": "unattended.py#3",
+      "index": 3,
+      "lines": 3,
+      "sha256": "sha256:9d5b798bf3e259aef89cb8253857f01db0ff314fb7bf3311b42d882eff3a3f99",
+      "start_line": 47
+    },
+    {
+      "end_line": 51,
+      "file": "unattended.py",
+      "id": "unattended.py#4",
+      "index": 4,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 50
+    },
+    {
+      "end_line": 53,
+      "file": "unattended.py",
+      "id": "unattended.py#5",
+      "index": 5,
+      "lines": 2,
+      "sha256": "sha256:15da2bea66128b9a86f28449c483a7ff47dbfa7ae06d4fa405c7dc47f420130e",
+      "start_line": 52
+    },
+    {
+      "end_line": 55,
+      "file": "unattended.py",
+      "id": "unattended.py#6",
+      "index": 6,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 54
+    },
+    {
+      "end_line": 57,
+      "file": "unattended.py",
+      "id": "unattended.py#7",
+      "index": 7,
+      "lines": 2,
+      "sha256": "sha256:6272427b3f54cdfbb32832851f00ab8364c3880285b0bc92f6aed85e6785dbfb",
+      "start_line": 56
+    },
+    {
+      "end_line": 59,
+      "file": "unattended.py",
+      "id": "unattended.py#8",
+      "index": 8,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 58
+    },
+    {
+      "end_line": 65,
+      "file": "unattended.py",
+      "id": "unattended.py#9",
+      "index": 9,
+      "lines": 6,
+      "sha256": "sha256:4f487b632550b60820e602cf9b8ead157d778a901ce75bad8556b52d28b9e2ac",
+      "start_line": 60
+    },
+    {
+      "end_line": 67,
+      "file": "unattended.py",
+      "id": "unattended.py#10",
+      "index": 10,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 66
+    },
+    {
+      "end_line": 105,
+      "file": "unattended.py",
+      "id": "unattended.py#11",
+      "index": 11,
+      "lines": 38,
+      "sha256": "sha256:5329f44b259dc4935502557af4dd9888149bb42a59e5909ff7f6953a52ff4009",
+      "start_line": 68
+    },
+    {
+      "end_line": 107,
+      "file": "unattended.py",
+      "id": "unattended.py#12",
+      "index": 12,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 106
+    },
+    {
+      "end_line": 110,
+      "file": "unattended.py",
+      "id": "unattended.py#13",
+      "index": 13,
+      "lines": 3,
+      "sha256": "sha256:3d64d4dff2561ec6161600008a8559d25651666fab37206ad322b8580379cd83",
+      "start_line": 108
+    },
+    {
+      "end_line": 112,
+      "file": "unattended.py",
+      "id": "unattended.py#14",
+      "index": 14,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 111
+    },
+    {
+      "end_line": 115,
+      "file": "unattended.py",
+      "id": "unattended.py#15",
+      "index": 15,
+      "lines": 3,
+      "sha256": "sha256:80dd415c3c609f94ed6940d2dd710c4bfb56d89df47275ea84642e7a002e4f20",
+      "start_line": 113
+    },
+    {
+      "end_line": 117,
+      "file": "unattended.py",
+      "id": "unattended.py#16",
+      "index": 16,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 116
+    },
+    {
+      "end_line": 127,
+      "file": "unattended.py",
+      "id": "unattended.py#17",
+      "index": 17,
+      "lines": 10,
+      "sha256": "sha256:425a0c3d1a47fbfe1562344e5dbb981f591e48b98b2020fbd078c0b0105a0127",
+      "start_line": 118
+    },
+    {
+      "end_line": 129,
+      "file": "unattended.py",
+      "id": "unattended.py#18",
+      "index": 18,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 128
+    },
+    {
+      "end_line": 144,
+      "file": "unattended.py",
+      "id": "unattended.py#19",
+      "index": 19,
+      "lines": 15,
+      "sha256": "sha256:26f0d225b3360381c7b4836cd0cb31f9745e7894d4ae3111e88eaa5c8cc61ab7",
+      "start_line": 130
+    },
+    {
+      "end_line": 146,
+      "file": "unattended.py",
+      "id": "unattended.py#20",
+      "index": 20,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 145
+    },
+    {
+      "end_line": 181,
+      "file": "unattended.py",
+      "id": "unattended.py#21",
+      "index": 21,
+      "lines": 35,
+      "sha256": "sha256:09376711b85c823cbc953c42e9ca203502d843a766bd6b94c2314df20cd31081",
+      "start_line": 147
+    },
+    {
+      "end_line": 183,
+      "file": "unattended.py",
+      "id": "unattended.py#22",
+      "index": 22,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 182
+    },
+    {
+      "end_line": 218,
+      "file": "unattended.py",
+      "id": "unattended.py#23",
+      "index": 23,
+      "lines": 35,
+      "sha256": "sha256:9aae5321a63189a5c264b5452fbc9cf51bc713639ad2cdd7df438cbed9a90ba2",
+      "start_line": 184
+    },
+    {
+      "end_line": 220,
+      "file": "unattended.py",
+      "id": "unattended.py#24",
+      "index": 24,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 219
+    },
+    {
+      "end_line": 222,
+      "file": "unattended.py",
+      "id": "unattended.py#25",
+      "index": 25,
+      "lines": 2,
+      "sha256": "sha256:30290ad6c92874e4559a0ee76af957c4e7b1c9711cb8a058b376cd5c29b5ff93",
+      "start_line": 221
+    },
+    {
+      "end_line": 224,
+      "file": "unattended.py",
+      "id": "unattended.py#26",
+      "index": 26,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 223
+    },
+    {
+      "end_line": 239,
+      "file": "unattended.py",
+      "id": "unattended.py#27",
+      "index": 27,
+      "lines": 15,
+      "sha256": "sha256:1a06df17b701c2a7c1fddab7a84905ce7926688e35e839cb79ddc59defec88ef",
+      "start_line": 225
+    },
+    {
+      "end_line": 241,
+      "file": "unattended.py",
+      "id": "unattended.py#28",
+      "index": 28,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 240
+    },
+    {
+      "end_line": 259,
+      "file": "unattended.py",
+      "id": "unattended.py#29",
+      "index": 29,
+      "lines": 18,
+      "sha256": "sha256:1bb25a5bf679ea9184cd98aaac16af89e8ced14358d43063406b66e2a7231f7c",
+      "start_line": 242
+    },
+    {
+      "end_line": 261,
+      "file": "unattended.py",
+      "id": "unattended.py#30",
+      "index": 30,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 260
+    },
+    {
+      "end_line": 275,
+      "file": "unattended.py",
+      "id": "unattended.py#31",
+      "index": 31,
+      "lines": 14,
+      "sha256": "sha256:9b65856ceebd6e6f5d069bdec31b76a5cca9d583ec37c1ca3b7852f96e97ed52",
+      "start_line": 262
+    },
+    {
+      "end_line": 306,
+      "file": "unattended.py",
+      "id": "unattended.py#32",
+      "index": 32,
+      "lines": 31,
+      "sha256": "sha256:64467559e5a6b785d0d8823a4beecd782e8b939fb2ea223f60ff0797d30ca565",
+      "start_line": 276
+    },
+    {
+      "end_line": 30,
+      "file": "warden.py",
+      "id": "warden.py#0",
+      "index": 0,
+      "lines": 30,
+      "sha256": "sha256:9e5a3670fa2f277ee11a78db00fd8ccba44efccf5a4f3956485eb66596af9020",
+      "start_line": 1
+    },
+    {
+      "end_line": 40,
+      "file": "warden.py",
+      "id": "warden.py#1",
+      "index": 1,
+      "lines": 10,
+      "sha256": "sha256:a291df2d0f96786798ec151e0efe7a51754cefeded0cbd672952f9a27e24a6ed",
+      "start_line": 31
+    },
+    {
+      "end_line": 42,
+      "file": "warden.py",
+      "id": "warden.py#2",
+      "index": 2,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 41
+    },
+    {
+      "end_line": 44,
+      "file": "warden.py",
+      "id": "warden.py#3",
+      "index": 3,
+      "lines": 2,
+      "sha256": "sha256:52f9285b06de1099d8d027edde3255669994eabe0ac11f6c544c22a7f23770b3",
+      "start_line": 43
+    },
+    {
+      "end_line": 46,
+      "file": "warden.py",
+      "id": "warden.py#4",
+      "index": 4,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 45
+    },
+    {
+      "end_line": 54,
+      "file": "warden.py",
+      "id": "warden.py#5",
+      "index": 5,
+      "lines": 8,
+      "sha256": "sha256:3725457f656896b0d057679c076cac2816b5a750cd91cc975110546f7e752aa9",
+      "start_line": 47
+    },
+    {
+      "end_line": 56,
+      "file": "warden.py",
+      "id": "warden.py#6",
+      "index": 6,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 55
+    },
+    {
+      "end_line": 64,
+      "file": "warden.py",
+      "id": "warden.py#7",
+      "index": 7,
+      "lines": 8,
+      "sha256": "sha256:4be33cbba3caa2868652713506c7a0142a251c8c664488016097c0d660b10493",
+      "start_line": 57
+    },
+    {
+      "end_line": 66,
+      "file": "warden.py",
+      "id": "warden.py#8",
+      "index": 8,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 65
+    },
+    {
+      "end_line": 93,
+      "file": "warden.py",
+      "id": "warden.py#9",
+      "index": 9,
+      "lines": 27,
+      "sha256": "sha256:c196b8a5fe5a4d7140a368ae305fd67e130be203b0da8ee8bba8cc79000005c0",
+      "start_line": 67
+    },
+    {
+      "end_line": 95,
+      "file": "warden.py",
+      "id": "warden.py#10",
+      "index": 10,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 94
+    },
+    {
+      "end_line": 99,
+      "file": "warden.py",
+      "id": "warden.py#11",
+      "index": 11,
+      "lines": 4,
+      "sha256": "sha256:b1b47c59b0c730837c8e159b1d0b1b2b156ae1e486204137c77491b2a9d77596",
+      "start_line": 96
+    },
+    {
+      "end_line": 101,
+      "file": "warden.py",
+      "id": "warden.py#12",
+      "index": 12,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 100
+    },
+    {
+      "end_line": 103,
+      "file": "warden.py",
+      "id": "warden.py#13",
+      "index": 13,
+      "lines": 2,
+      "sha256": "sha256:34c26a2c75520fbe0b02b14f3eb843e0399f3c0e178ab2e6d84398d1a2551251",
+      "start_line": 102
+    },
+    {
+      "end_line": 105,
+      "file": "warden.py",
+      "id": "warden.py#14",
+      "index": 14,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 104
+    },
+    {
+      "end_line": 111,
+      "file": "warden.py",
+      "id": "warden.py#15",
+      "index": 15,
+      "lines": 6,
+      "sha256": "sha256:7880908c95022a8a09407ffff2fda0423d0e27e5f83f168868b9d05c922e0633",
+      "start_line": 106
+    },
+    {
+      "end_line": 113,
+      "file": "warden.py",
+      "id": "warden.py#16",
+      "index": 16,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 112
+    },
+    {
+      "end_line": 179,
+      "file": "warden.py",
+      "id": "warden.py#17",
+      "index": 17,
+      "lines": 66,
+      "sha256": "sha256:6c7eea30e0d2c165e33a8836d4f9ac01f56a47a1843bdfde55d9eefcc1d9684f",
+      "start_line": 114
+    },
+    {
+      "end_line": 184,
+      "file": "warden.py",
+      "id": "warden.py#18",
+      "index": 18,
+      "lines": 5,
+      "sha256": "sha256:34165217eb6344328333c1d9ad5ed513c3055ec209dc2c192f4273fe2f0cef2e",
+      "start_line": 180
+    },
+    {
+      "end_line": 274,
+      "file": "warden.py",
+      "id": "warden.py#19",
+      "index": 19,
+      "lines": 90,
+      "sha256": "sha256:81f2aa0a86a66f1cea9e3da85cf0868b216f075c735fdba8e8ec8acb07d6826d",
+      "start_line": 185
+    },
+    {
+      "end_line": 319,
+      "file": "warden.py",
+      "id": "warden.py#20",
+      "index": 20,
+      "lines": 45,
+      "sha256": "sha256:dd1b86b3126708e2ac3f5ded9ba81a9eb415efbeef10acc550fbd7a243038807",
+      "start_line": 275
+    },
+    {
+      "end_line": 321,
+      "file": "warden.py",
+      "id": "warden.py#21",
+      "index": 21,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 320
+    },
+    {
+      "end_line": 350,
+      "file": "warden.py",
+      "id": "warden.py#22",
+      "index": 22,
+      "lines": 29,
+      "sha256": "sha256:1b576e31ae13c641715e378b74e76a1b9c731c115e098449d15ef4f558066988",
+      "start_line": 322
+    },
+    {
+      "end_line": 352,
+      "file": "warden.py",
+      "id": "warden.py#23",
+      "index": 23,
+      "lines": 2,
+      "sha256": "sha256:75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 351
+    },
+    {
+      "end_line": 391,
+      "file": "warden.py",
+      "id": "warden.py#24",
+      "index": 24,
+      "lines": 39,
+      "sha256": "sha256:d67e975d5e534c3d56cd15bf2281434f0c98e3cf493bbc547eedcdaef7e8f563",
+      "start_line": 353
+    },
+    {
+      "end_line": 423,
+      "file": "warden.py",
+      "id": "warden.py#25",
+      "index": 25,
+      "lines": 32,
+      "sha256": "sha256:fb187b11da9f9499bf5c7e9b57c4ac93da0b669a0f2594c657ef8fb7f76b9075",
+      "start_line": 392
+    }
+  ],
+  "format": "phreak.swarm-truth/v1",
+  "tasks": {
+    "t1_find_count": {
+      "count": 9,
+      "file": "appearance.py",
+      "literals": [
+        "appearance.action_invalid",
+        "appearance.adapter_unavailable",
+        "appearance.capacity_reached",
+        "appearance.contrast_refused",
+        "appearance.invalid_color",
+        "appearance.proof_expired",
+        "appearance.proof_invalid",
+        "appearance.proof_mismatch",
+        "appearance.session_revoked"
+      ],
+      "occurrences": 32,
+      "pattern": "[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+",
+      "predicate": "distinct string literal values matching the dotted code pattern"
+    },
+    "t2_map_codes": {
+      "distinct_literals": 122,
+      "line_tolerance": 3,
+      "per_file": {
+        "appearance.py": {
+          "distinct": 9,
+          "occurrences": 32
+        },
+        "capabilities.py": {
+          "distinct": 8,
+          "occurrences": 31
+        },
+        "chat_compaction.py": {
+          "distinct": 8,
+          "occurrences": 16
+        },
+        "dream.py": {
+          "distinct": 16,
+          "occurrences": 29
+        },
+        "launcher.py": {
+          "distinct": 10,
+          "occurrences": 23
+        },
+        "operator_action.py": {
+          "distinct": 3,
+          "occurrences": 8
+        },
+        "peer_recover_door.py": {
+          "distinct": 18,
+          "occurrences": 22
+        },
+        "run_driver.py": {
+          "distinct": 8,
+          "occurrences": 21
+        },
+        "scheduler.py": {
+          "distinct": 23,
+          "occurrences": 36
+        },
+        "signing_helper.py": {
+          "distinct": 7,
+          "occurrences": 14
+        },
+        "unattended.py": {
+          "distinct": 23,
+          "occurrences": 30
+        },
+        "warden.py": {
+          "distinct": 10,
+          "occurrences": 12
+        }
+      },
+      "predicate": "set of (literal, file, line) triples over the whole corpus",
+      "triples": [
+        {
+          "file": "appearance.py",
+          "line": 137,
+          "literal": "appearance.contrast_refused"
+        },
+        {
+          "file": "appearance.py",
+          "line": 253,
+          "literal": "appearance.action_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 160,
+          "literal": "appearance.contrast_refused"
+        },
+        {
+          "file": "appearance.py",
+          "line": 233,
+          "literal": "appearance.action_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 259,
+          "literal": "appearance.action_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 262,
+          "literal": "appearance.action_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 267,
+          "literal": "appearance.action_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 143,
+          "literal": "appearance.invalid_color"
+        },
+        {
+          "file": "appearance.py",
+          "line": 146,
+          "literal": "appearance.contrast_refused"
+        },
+        {
+          "file": "appearance.py",
+          "line": 148,
+          "literal": "appearance.contrast_refused"
+        },
+        {
+          "file": "appearance.py",
+          "line": 150,
+          "literal": "appearance.contrast_refused"
+        },
+        {
+          "file": "appearance.py",
+          "line": 152,
+          "literal": "appearance.contrast_refused"
+        },
+        {
+          "file": "appearance.py",
+          "line": 154,
+          "literal": "appearance.contrast_refused"
+        },
+        {
+          "file": "appearance.py",
+          "line": 157,
+          "literal": "appearance.contrast_refused"
+        },
+        {
+          "file": "appearance.py",
+          "line": 190,
+          "literal": "appearance.action_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 201,
+          "literal": "appearance.action_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 223,
+          "literal": "appearance.action_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 226,
+          "literal": "appearance.action_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 237,
+          "literal": "appearance.action_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 240,
+          "literal": "appearance.action_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 244,
+          "literal": "appearance.action_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 248,
+          "literal": "appearance.action_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 250,
+          "literal": "appearance.action_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 205,
+          "literal": "appearance.capacity_reached"
+        },
+        {
+          "file": "appearance.py",
+          "line": 321,
+          "literal": "appearance.capacity_reached"
+        },
+        {
+          "file": "appearance.py",
+          "line": 344,
+          "literal": "appearance.session_revoked"
+        },
+        {
+          "file": "appearance.py",
+          "line": 347,
+          "literal": "appearance.capacity_reached"
+        },
+        {
+          "file": "appearance.py",
+          "line": 370,
+          "literal": "appearance.session_revoked"
+        },
+        {
+          "file": "appearance.py",
+          "line": 374,
+          "literal": "appearance.proof_invalid"
+        },
+        {
+          "file": "appearance.py",
+          "line": 378,
+          "literal": "appearance.proof_expired"
+        },
+        {
+          "file": "appearance.py",
+          "line": 380,
+          "literal": "appearance.proof_mismatch"
+        },
+        {
+          "file": "appearance.py",
+          "line": 384,
+          "literal": "appearance.adapter_unavailable"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 187,
+          "literal": "capability.not_approved"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 612,
+          "literal": "capability.malformed"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 614,
+          "literal": "capability.malformed"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 616,
+          "literal": "capability.malformed"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 60,
+          "literal": "capability.missing"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 118,
+          "literal": "capability.malformed"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 156,
+          "literal": "capability.not_approved"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 202,
+          "literal": "capability.not_approved"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 219,
+          "literal": "capability.not_approved"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 303,
+          "literal": "capability.index_stale"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 312,
+          "literal": "capability.missing"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 315,
+          "literal": "capability.revoked"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 325,
+          "literal": "capability.asset_mismatch"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 361,
+          "literal": "capability.index_stale"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 387,
+          "literal": "capability.index_stale"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 437,
+          "literal": "capability.index_stale"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 443,
+          "literal": "capability.index_rollback"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 456,
+          "literal": "capability.index_stale"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 606,
+          "literal": "capability.malformed"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 610,
+          "literal": "capability.malformed"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 620,
+          "literal": "capability.malformed"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 623,
+          "literal": "capability.malformed"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 625,
+          "literal": "capability.malformed"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 112,
+          "literal": "capability.malformed"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 383,
+          "literal": "capability.index_stale"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 534,
+          "literal": "capability.index_rollback"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 575,
+          "literal": "capability.malformed"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 580,
+          "literal": "capability.malformed"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 346,
+          "literal": "capability.toml"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 403,
+          "literal": "capability.malformed"
+        },
+        {
+          "file": "capabilities.py",
+          "line": 109,
+          "literal": "capability.toml"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 215,
+          "literal": "chat.compaction"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 233,
+          "literal": "chat.compaction_marker_failed"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 288,
+          "literal": "chat.compaction_marker_unavailable"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 270,
+          "literal": "chat.compaction_marker_failed"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 296,
+          "literal": "chat.compaction_marker_failed"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 394,
+          "literal": "chat.turn_start"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 396,
+          "literal": "chat.tool_proposed"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 404,
+          "literal": "chat.user_message"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 244,
+          "literal": "chat.compaction"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 256,
+          "literal": "chat.compaction"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 331,
+          "literal": "chat.compaction"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 364,
+          "literal": "chat.compaction"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 413,
+          "literal": "chat.assistant_message"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 422,
+          "literal": "chat.tool_result"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 158,
+          "literal": "chat.turn_start"
+        },
+        {
+          "file": "chat_compaction.py",
+          "line": 374,
+          "literal": "chat.compaction"
+        },
+        {
+          "file": "dream.py",
+          "line": 51,
+          "literal": "dream.entry"
+        },
+        {
+          "file": "dream.py",
+          "line": 54,
+          "literal": "dream.refusal_evidence"
+        },
+        {
+          "file": "dream.py",
+          "line": 55,
+          "literal": "dream.foreign_evidence"
+        },
+        {
+          "file": "dream.py",
+          "line": 306,
+          "literal": "dream.propose_malformed"
+        },
+        {
+          "file": "dream.py",
+          "line": 153,
+          "literal": "chat.tool_proposed"
+        },
+        {
+          "file": "dream.py",
+          "line": 157,
+          "literal": "chat.tool_result"
+        },
+        {
+          "file": "dream.py",
+          "line": 290,
+          "literal": "dream.propose_failed"
+        },
+        {
+          "file": "dream.py",
+          "line": 309,
+          "literal": "dream.propose_failed"
+        },
+        {
+          "file": "dream.py",
+          "line": 351,
+          "literal": "chat.turn_start"
+        },
+        {
+          "file": "dream.py",
+          "line": 407,
+          "literal": "chat.tool_proposed"
+        },
+        {
+          "file": "dream.py",
+          "line": 499,
+          "literal": "dream.due"
+        },
+        {
+          "file": "dream.py",
+          "line": 548,
+          "literal": "dream.report"
+        },
+        {
+          "file": "dream.py",
+          "line": 72,
+          "literal": "chat.turn_start"
+        },
+        {
+          "file": "dream.py",
+          "line": 82,
+          "literal": "chat.turn_start"
+        },
+        {
+          "file": "dream.py",
+          "line": 96,
+          "literal": "run.goal"
+        },
+        {
+          "file": "dream.py",
+          "line": 170,
+          "literal": "auth.consent_requested"
+        },
+        {
+          "file": "dream.py",
+          "line": 185,
+          "literal": "chat.turn_start"
+        },
+        {
+          "file": "dream.py",
+          "line": 332,
+          "literal": "dream.staging_failed"
+        },
+        {
+          "file": "dream.py",
+          "line": 353,
+          "literal": "chat.tool_proposed"
+        },
+        {
+          "file": "dream.py",
+          "line": 400,
+          "literal": "run.goal"
+        },
+        {
+          "file": "dream.py",
+          "line": 557,
+          "literal": "dream.report"
+        },
+        {
+          "file": "dream.py",
+          "line": 84,
+          "literal": "chat.user_message"
+        },
+        {
+          "file": "dream.py",
+          "line": 103,
+          "literal": "chat.turn_start"
+        },
+        {
+          "file": "dream.py",
+          "line": 356,
+          "literal": "chat.turn_end"
+        },
+        {
+          "file": "dream.py",
+          "line": 387,
+          "literal": "run.goal"
+        },
+        {
+          "file": "dream.py",
+          "line": 179,
+          "literal": "chat.turn_end"
+        },
+        {
+          "file": "dream.py",
+          "line": 298,
+          "literal": "chat.assistant_message"
+        },
+        {
+          "file": "dream.py",
+          "line": 634,
+          "literal": "dream.due"
+        },
+        {
+          "file": "dream.py",
+          "line": 636,
+          "literal": "dream.report"
+        },
+        {
+          "file": "launcher.py",
+          "line": 26,
+          "literal": "phreak.launcher.inline"
+        },
+        {
+          "file": "launcher.py",
+          "line": 79,
+          "literal": "launcher.custody"
+        },
+        {
+          "file": "launcher.py",
+          "line": 84,
+          "literal": "launcher.custody"
+        },
+        {
+          "file": "launcher.py",
+          "line": 206,
+          "literal": "module.signature_invalid"
+        },
+        {
+          "file": "launcher.py",
+          "line": 208,
+          "literal": "module.signature_invalid"
+        },
+        {
+          "file": "launcher.py",
+          "line": 210,
+          "literal": "module.signature_invalid"
+        },
+        {
+          "file": "launcher.py",
+          "line": 212,
+          "literal": "module.signature_invalid"
+        },
+        {
+          "file": "launcher.py",
+          "line": 218,
+          "literal": "module.signature_invalid"
+        },
+        {
+          "file": "launcher.py",
+          "line": 225,
+          "literal": "module.package_manifest"
+        },
+        {
+          "file": "launcher.py",
+          "line": 227,
+          "literal": "module.package_manifest"
+        },
+        {
+          "file": "launcher.py",
+          "line": 233,
+          "literal": "module.package_digest"
+        },
+        {
+          "file": "launcher.py",
+          "line": 136,
+          "literal": "launcher.custody"
+        },
+        {
+          "file": "launcher.py",
+          "line": 216,
+          "literal": "module.signature_invalid"
+        },
+        {
+          "file": "launcher.py",
+          "line": 223,
+          "literal": "module.package_manifest"
+        },
+        {
+          "file": "launcher.py",
+          "line": 231,
+          "literal": "module.package_digest"
+        },
+        {
+          "file": "launcher.py",
+          "line": 295,
+          "literal": "module.not_admitted"
+        },
+        {
+          "file": "launcher.py",
+          "line": 305,
+          "literal": "launcher.start_failed"
+        },
+        {
+          "file": "launcher.py",
+          "line": 277,
+          "literal": "module.missing"
+        },
+        {
+          "file": "launcher.py",
+          "line": 279,
+          "literal": "launcher.custody"
+        },
+        {
+          "file": "launcher.py",
+          "line": 286,
+          "literal": "module.not_admitted"
+        },
+        {
+          "file": "launcher.py",
+          "line": 106,
+          "literal": "launcher.custody"
+        },
+        {
+          "file": "launcher.py",
+          "line": 328,
+          "literal": "config.invalid"
+        },
+        {
+          "file": "launcher.py",
+          "line": 328,
+          "literal": "module.load_failed"
+        },
+        {
+          "file": "operator_action.py",
+          "line": 55,
+          "literal": "host_user_action.unavailable"
+        },
+        {
+          "file": "operator_action.py",
+          "line": 91,
+          "literal": "host_user_action.unavailable"
+        },
+        {
+          "file": "operator_action.py",
+          "line": 96,
+          "literal": "host_user_action.session_unavailable"
+        },
+        {
+          "file": "operator_action.py",
+          "line": 119,
+          "literal": "host_user_action.session_unavailable"
+        },
+        {
+          "file": "operator_action.py",
+          "line": 102,
+          "literal": "phreak.general"
+        },
+        {
+          "file": "operator_action.py",
+          "line": 103,
+          "literal": "host_user_action.unavailable"
+        },
+        {
+          "file": "operator_action.py",
+          "line": 106,
+          "literal": "host_user_action.unavailable"
+        },
+        {
+          "file": "operator_action.py",
+          "line": 108,
+          "literal": "host_user_action.unavailable"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 34,
+          "literal": "peer.pair_not_enrolled"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 35,
+          "literal": "presence.user_cancelled"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 36,
+          "literal": "presence.authentication_failed"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 37,
+          "literal": "peer.presence_unavailable"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 38,
+          "literal": "presence.unavailable"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 41,
+          "literal": "peer.session_live"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 34,
+          "literal": "peer_recover.not_member"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 35,
+          "literal": "peer_recover.presence_refused"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 36,
+          "literal": "peer_recover.presence_refused"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 37,
+          "literal": "peer_recover.presence_unavailable"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 38,
+          "literal": "peer_recover.presence_unavailable"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 41,
+          "literal": "peer_recover.session_live"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 70,
+          "literal": "peer_recover.owner_here_only"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 80,
+          "literal": "door.bad_request"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 82,
+          "literal": "mesh.not_enrolled"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 88,
+          "literal": "peer_recover.not_member"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 90,
+          "literal": "peer_recover.stale_roster_head"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 97,
+          "literal": "peer_recover.no_failed_session"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 101,
+          "literal": "peer.recovery_unknown"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 108,
+          "literal": "peer.recovery_failed"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 74,
+          "literal": "door.bad_request"
+        },
+        {
+          "file": "peer_recover_door.py",
+          "line": 114,
+          "literal": "peer.platform_unqualified"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 291,
+          "literal": "run.goal"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 335,
+          "literal": "run.goal"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 386,
+          "literal": "run.goal"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 448,
+          "literal": "run.goal"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 214,
+          "literal": "chat.assistant_message"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 257,
+          "literal": "run.not_executor"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 337,
+          "literal": "run.goal"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 359,
+          "literal": "run.goal"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 472,
+          "literal": "chat.compaction_marker_unavailable"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 273,
+          "literal": "limit.tokens"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 274,
+          "literal": "limit.tokens"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 288,
+          "literal": "limit.tokens"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 289,
+          "literal": "limit.tokens"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 417,
+          "literal": "judge.unavailable"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 480,
+          "literal": "chat.compaction_marker_failed"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 565,
+          "literal": "reader.failed"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 186,
+          "literal": "run.goal"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 201,
+          "literal": "run.goal"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 535,
+          "literal": "chat.assistant_message"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 563,
+          "literal": "reader.failed"
+        },
+        {
+          "file": "run_driver.py",
+          "line": 572,
+          "literal": "chat.assistant_message"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 41,
+          "literal": "unattended.removed"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 41,
+          "literal": "unattended.paused"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 41,
+          "literal": "unattended.waiting_consent"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 41,
+          "literal": "unattended.run_not_active"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 676,
+          "literal": "run.unknown"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 96,
+          "literal": "schedule.runs_unavailable"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 257,
+          "literal": "run.goal"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 337,
+          "literal": "run.schedule"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 367,
+          "literal": "run.schedule"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 501,
+          "literal": "run.goal"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 654,
+          "literal": "run.journal_unsigned"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 667,
+          "literal": "run.journal_contradicts"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 134,
+          "literal": "run.busy"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 178,
+          "literal": "run.invalid"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 181,
+          "literal": "run.signed_feed_unavailable"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 207,
+          "literal": "run.signed_feed_unavailable"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 217,
+          "literal": "run.signed_feed_unavailable"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 390,
+          "literal": "unattended.budget_spent"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 479,
+          "literal": "turn.malformed"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 503,
+          "literal": "run.goal"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 592,
+          "literal": "schedule.staging_unavailable"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 673,
+          "literal": "run.goal"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 248,
+          "literal": "run.journal_missing"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 328,
+          "literal": "schedule.no_material"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 329,
+          "literal": "schedule.no_material"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 477,
+          "literal": "turn.failed"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 531,
+          "literal": "chat.user_message"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 531,
+          "literal": "chat.assistant_message"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 579,
+          "literal": "chat.assistant_message"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 599,
+          "literal": "schedule.synthesis_malformed"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 611,
+          "literal": "learn.proposal"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 187,
+          "literal": "run.signed_feed_unavailable"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 619,
+          "literal": "schedule.staging_unavailable"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 659,
+          "literal": "run.goal"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 225,
+          "literal": "run.goal"
+        },
+        {
+          "file": "scheduler.py",
+          "line": 232,
+          "literal": "run.schedule"
+        },
+        {
+          "file": "signing_helper.py",
+          "line": 26,
+          "literal": "phreak_host.signing_helper"
+        },
+        {
+          "file": "signing_helper.py",
+          "line": 30,
+          "literal": "signing.malformed"
+        },
+        {
+          "file": "signing_helper.py",
+          "line": 31,
+          "literal": "signing.not_admitted"
+        },
+        {
+          "file": "signing_helper.py",
+          "line": 32,
+          "literal": "signing.grant_missing"
+        },
+        {
+          "file": "signing_helper.py",
+          "line": 33,
+          "literal": "signing.key_unknown"
+        },
+        {
+          "file": "signing_helper.py",
+          "line": 34,
+          "literal": "signing.alg_refused"
+        },
+        {
+          "file": "signing_helper.py",
+          "line": 35,
+          "literal": "signing.failed"
+        },
+        {
+          "file": "signing_helper.py",
+          "line": 110,
+          "literal": "signing.failed"
+        },
+        {
+          "file": "signing_helper.py",
+          "line": 119,
+          "literal": "signing.malformed"
+        },
+        {
+          "file": "signing_helper.py",
+          "line": 137,
+          "literal": "signing.key_unknown"
+        },
+        {
+          "file": "signing_helper.py",
+          "line": 139,
+          "literal": "signing.alg_refused"
+        },
+        {
+          "file": "signing_helper.py",
+          "line": 142,
+          "literal": "signing.failed"
+        },
+        {
+          "file": "signing_helper.py",
+          "line": 117,
+          "literal": "signing.malformed"
+        },
+        {
+          "file": "signing_helper.py",
+          "line": 182,
+          "literal": "signing.malformed"
+        },
+        {
+          "file": "unattended.py",
+          "line": 236,
+          "literal": "limit.rounds"
+        },
+        {
+          "file": "unattended.py",
+          "line": 306,
+          "literal": "unattended.unknown_vector"
+        },
+        {
+          "file": "unattended.py",
+          "line": 105,
+          "literal": "unattended.invalid"
+        },
+        {
+          "file": "unattended.py",
+          "line": 153,
+          "literal": "unattended.invalid"
+        },
+        {
+          "file": "unattended.py",
+          "line": 165,
+          "literal": "unattended.approval_mismatch"
+        },
+        {
+          "file": "unattended.py",
+          "line": 176,
+          "literal": "unattended.unknown"
+        },
+        {
+          "file": "unattended.py",
+          "line": 188,
+          "literal": "unattended.removed"
+        },
+        {
+          "file": "unattended.py",
+          "line": 190,
+          "literal": "unattended.paused"
+        },
+        {
+          "file": "unattended.py",
+          "line": 194,
+          "literal": "unattended.policy_changed"
+        },
+        {
+          "file": "unattended.py",
+          "line": 196,
+          "literal": "unattended.agent_not_armed"
+        },
+        {
+          "file": "unattended.py",
+          "line": 198,
+          "literal": "unattended.budget_off"
+        },
+        {
+          "file": "unattended.py",
+          "line": 200,
+          "literal": "unattended.no_lease"
+        },
+        {
+          "file": "unattended.py",
+          "line": 209,
+          "literal": "unattended.run_not_active"
+        },
+        {
+          "file": "unattended.py",
+          "line": 212,
+          "literal": "unattended.budget_spent"
+        },
+        {
+          "file": "unattended.py",
+          "line": 212,
+          "literal": "limit.rounds"
+        },
+        {
+          "file": "unattended.py",
+          "line": 214,
+          "literal": "unattended.budget_spent"
+        },
+        {
+          "file": "unattended.py",
+          "line": 214,
+          "literal": "limit.tokens"
+        },
+        {
+          "file": "unattended.py",
+          "line": 238,
+          "literal": "limit.tokens"
+        },
+        {
+          "file": "unattended.py",
+          "line": 267,
+          "literal": "unattended.not_synthesis"
+        },
+        {
+          "file": "unattended.py",
+          "line": 268,
+          "literal": "learn.proposal"
+        },
+        {
+          "file": "unattended.py",
+          "line": 269,
+          "literal": "unattended.adoption_forbidden"
+        },
+        {
+          "file": "unattended.py",
+          "line": 275,
+          "literal": "unattended.scope_wider"
+        },
+        {
+          "file": "unattended.py",
+          "line": 160,
+          "literal": "unattended.invalid"
+        },
+        {
+          "file": "unattended.py",
+          "line": 163,
+          "literal": "unattended.invalid"
+        },
+        {
+          "file": "unattended.py",
+          "line": 168,
+          "literal": "unattended.id_removed"
+        },
+        {
+          "file": "unattended.py",
+          "line": 170,
+          "literal": "unattended.exists"
+        },
+        {
+          "file": "unattended.py",
+          "line": 172,
+          "literal": "unattended.policy_changed"
+        },
+        {
+          "file": "unattended.py",
+          "line": 208,
+          "literal": "unattended.waiting_consent"
+        },
+        {
+          "file": "unattended.py",
+          "line": 248,
+          "literal": "run.schedule"
+        },
+        {
+          "file": "unattended.py",
+          "line": 253,
+          "literal": "run.goal"
+        },
+        {
+          "file": "warden.py",
+          "line": 26,
+          "literal": "phreak.warden.embedded"
+        },
+        {
+          "file": "warden.py",
+          "line": 27,
+          "literal": "phreak.warden.remote"
+        },
+        {
+          "file": "warden.py",
+          "line": 260,
+          "literal": "warden.unavailable"
+        },
+        {
+          "file": "warden.py",
+          "line": 373,
+          "literal": "budget.key_changed"
+        },
+        {
+          "file": "warden.py",
+          "line": 374,
+          "literal": "budget.state_invalid"
+        },
+        {
+          "file": "warden.py",
+          "line": 375,
+          "literal": "budget.source_unavailable"
+        },
+        {
+          "file": "warden.py",
+          "line": 376,
+          "literal": "budget.custody_unavailable"
+        },
+        {
+          "file": "warden.py",
+          "line": 377,
+          "literal": "budget.key_unavailable"
+        },
+        {
+          "file": "warden.py",
+          "line": 378,
+          "literal": "budget.state_unreadable"
+        },
+        {
+          "file": "warden.py",
+          "line": 388,
+          "literal": "budget.state_invalid"
+        },
+        {
+          "file": "warden.py",
+          "line": 388,
+          "literal": "budget.source_unavailable"
+        },
+        {
+          "file": "warden.py",
+          "line": 388,
+          "literal": "budget.two_sources"
+        }
+      ]
+    }
+  }
+}

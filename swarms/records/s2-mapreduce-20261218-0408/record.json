@@ -1,0 +1,682 @@
+{
+  "agents": [
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#13",
+      "id": "map-capabilities-py-13",
+      "latency_ms": 4891,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 132,
+      "request_bytes": 1052,
+      "role": "mapper",
+      "tokens": 353,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#13",
+      "id": "map-appearance-py-13",
+      "latency_ms": 5111,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 251,
+      "request_bytes": 1335,
+      "role": "mapper",
+      "tokens": 473,
+      "verdict": {
+        "claim_count": 1
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#0",
+      "id": "map-appearance-py-0",
+      "latency_ms": 5887,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 202,
+      "request_bytes": 3877,
+      "role": "mapper",
+      "tokens": 1267,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#0",
+      "id": "map-capabilities-py-0",
+      "latency_ms": 7268,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 288,
+      "request_bytes": 2565,
+      "role": "mapper",
+      "tokens": 1353,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#26",
+      "id": "map-capabilities-py-26",
+      "latency_ms": 3550,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 174,
+      "request_bytes": 1052,
+      "role": "mapper",
+      "tokens": 334,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py#10",
+      "id": "map-dream-py-10",
+      "latency_ms": 2937,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 154,
+      "request_bytes": 1041,
+      "role": "mapper",
+      "tokens": 273,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py#23",
+      "id": "map-dream-py-23",
+      "latency_ms": 2929,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 150,
+      "request_bytes": 1038,
+      "role": "mapper",
+      "tokens": 351,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#8",
+      "id": "map-launcher-py-8",
+      "latency_ms": 3385,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 210,
+      "request_bytes": 1041,
+      "role": "mapper",
+      "tokens": 371,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#21",
+      "id": "map-launcher-py-21",
+      "latency_ms": 3108,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 184,
+      "request_bytes": 1236,
+      "role": "mapper",
+      "tokens": 508,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py#2",
+      "id": "map-run_driver-py-2",
+      "latency_ms": 2605,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 163,
+      "request_bytes": 1045,
+      "role": "mapper",
+      "tokens": 338,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#1",
+      "id": "map-scheduler-py-1",
+      "latency_ms": 2747,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 122,
+      "request_bytes": 1097,
+      "role": "mapper",
+      "tokens": 396,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "operator_action.py#0",
+      "id": "map-operator_action-py-0",
+      "latency_ms": 8030,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 375,
+      "request_bytes": 4293,
+      "role": "mapper",
+      "tokens": 2362,
+      "verdict": {
+        "claim_count": 1
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "signing_helper.py#3",
+      "id": "map-signing_helper-py-3",
+      "latency_ms": 3576,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 204,
+      "request_bytes": 2015,
+      "role": "mapper",
+      "tokens": 946,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "chat_compaction.py#10",
+      "id": "map-chat_compaction-py-10",
+      "latency_ms": 19107,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 542,
+      "request_bytes": 5562,
+      "role": "mapper",
+      "tokens": 3107,
+      "verdict": {
+        "claim_count": 4
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py#15",
+      "id": "map-run_driver-py-15",
+      "latency_ms": 11919,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 529,
+      "request_bytes": 4816,
+      "role": "mapper",
+      "tokens": 3651,
+      "verdict": {
+        "claim_count": 3
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#3",
+      "id": "map-unattended-py-3",
+      "latency_ms": 4656,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 235,
+      "request_bytes": 1270,
+      "role": "mapper",
+      "tokens": 526,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#16",
+      "id": "map-unattended-py-16",
+      "latency_ms": 3618,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 197,
+      "request_bytes": 1048,
+      "role": "mapper",
+      "tokens": 345,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#29",
+      "id": "map-unattended-py-29",
+      "latency_ms": 4977,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 296,
+      "request_bytes": 2014,
+      "role": "mapper",
+      "tokens": 1056,
+      "verdict": {
+        "claim_count": 2
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "warden.py#9",
+      "id": "map-warden-py-9",
+      "latency_ms": 3899,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 244,
+      "request_bytes": 2518,
+      "role": "mapper",
+      "tokens": 1098,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#14",
+      "id": "map-scheduler-py-14",
+      "latency_ms": 21196,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 622,
+      "request_bytes": 5388,
+      "role": "mapper",
+      "tokens": 3482,
+      "verdict": {
+        "claim_count": 6
+      }
+    }
+  ],
+  "config": {
+    "facet_sample_rule": "every 13th facet of the frozen list",
+    "facets": [
+      "appearance.py#0",
+      "appearance.py#13",
+      "capabilities.py#0",
+      "capabilities.py#13",
+      "capabilities.py#26",
+      "chat_compaction.py#10",
+      "dream.py#10",
+      "dream.py#23",
+      "launcher.py#8",
+      "launcher.py#21",
+      "operator_action.py#0",
+      "run_driver.py#2",
+      "run_driver.py#15",
+      "scheduler.py#1",
+      "scheduler.py#14",
+      "signing_helper.py#3",
+      "unattended.py#3",
+      "unattended.py#16",
+      "unattended.py#29",
+      "warden.py#9"
+    ],
+    "workers": 4
+  },
+  "created_utc": "2026-12-18T04:09:35Z",
+  "format": "phreak.swarm-run/v1",
+  "ground_truth": {
+    "corpus_digest": "sha256:7b1dbde5a3423376c64dbcbec762a7aaed8753de895f90d36fe7f725ab8560df",
+    "counts": {
+      "corpus_distinct_literals": 122,
+      "covered_facets": 20
+    },
+    "digest": "sha256:0eb308f381ca8a06dc228cbe709a3d5ec6c076c04cf0d43777f75649f5a6a274"
+  },
+  "limits": [
+    "The fold dedups claims by the literal and file pair and keeps the first report.",
+    "The line member of a claim scores against the slice start offset with the frozen tolerance.",
+    "The facet sample never reads the ground truth, so empty facets are a measured waste signal."
+  ],
+  "model": {
+    "bridge_sha256": "sha256:63a36239f4664c7f858a79d9de72d2c6acbbf178fd06c43ca8ca05105565b5f0",
+    "client": "phreak.model.http",
+    "id": "zai-org/GLM-5.3-Flash",
+    "mode": "live",
+    "provider": "api-llm-factory.ai.uky.edu"
+  },
+  "node": {
+    "concurrency_bound": 4,
+    "executor": "bridge-subprocess",
+    "platform": "windows"
+  },
+  "results": {
+    "claims": [
+      {
+        "agent": "map-appearance-py-13",
+        "facet": "appearance.py#13",
+        "file": "appearance.py",
+        "line_correct": true,
+        "literal": "appearance.contrast_refused",
+        "pair_correct": true,
+        "reported_line": 5
+      },
+      {
+        "agent": "map-chat_compaction-py-10",
+        "facet": "chat_compaction.py#10",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.compaction_marker_failed",
+        "pair_correct": true,
+        "reported_line": 4
+      },
+      {
+        "agent": "map-chat_compaction-py-10",
+        "facet": "chat_compaction.py#10",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.compaction_marker_unavailable",
+        "pair_correct": true,
+        "reported_line": 23
+      },
+      {
+        "agent": "map-chat_compaction-py-10",
+        "facet": "chat_compaction.py#10",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.compaction",
+        "pair_correct": true,
+        "reported_line": 67
+      },
+      {
+        "agent": "map-operator_action-py-0",
+        "facet": "operator_action.py#0",
+        "file": "operator_action.py",
+        "line_correct": true,
+        "literal": "host_user_action.unavailable",
+        "pair_correct": true,
+        "reported_line": 55
+      },
+      {
+        "agent": "map-run_driver-py-15",
+        "facet": "run_driver.py#15",
+        "file": "run_driver.py",
+        "line_correct": true,
+        "literal": "run.goal",
+        "pair_correct": true,
+        "reported_line": 38
+      },
+      {
+        "agent": "map-run_driver-py-15",
+        "facet": "run_driver.py#15",
+        "file": "run_driver.py",
+        "line_correct": true,
+        "literal": "chat.assistant_message",
+        "pair_correct": true,
+        "reported_line": 66
+      },
+      {
+        "agent": "map-scheduler-py-14",
+        "facet": "scheduler.py#14",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "run.signed_feed_unavailable",
+        "pair_correct": true,
+        "reported_line": 18
+      },
+      {
+        "agent": "map-scheduler-py-14",
+        "facet": "scheduler.py#14",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "run.goal",
+        "pair_correct": true,
+        "reported_line": 36
+      },
+      {
+        "agent": "map-scheduler-py-14",
+        "facet": "scheduler.py#14",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "run.schedule",
+        "pair_correct": true,
+        "reported_line": 43
+      },
+      {
+        "agent": "map-scheduler-py-14",
+        "facet": "scheduler.py#14",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "run.journal_missing",
+        "pair_correct": true,
+        "reported_line": 59
+      },
+      {
+        "agent": "map-unattended-py-29",
+        "facet": "unattended.py#29",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "run.schedule",
+        "pair_correct": true,
+        "reported_line": 7
+      },
+      {
+        "agent": "map-unattended-py-29",
+        "facet": "unattended.py#29",
+        "file": "unattended.py",
+        "line_correct": false,
+        "literal": "run.goal",
+        "pair_correct": true,
+        "reported_line": 8
+      }
+    ],
+    "facet_yield": [
+      {
+        "claims": 0,
+        "facet": "appearance.py#0",
+        "file": "appearance.py",
+        "lines": 89,
+        "truth_codes": 0
+      },
+      {
+        "claims": 1,
+        "facet": "appearance.py#13",
+        "file": "appearance.py",
+        "lines": 5,
+        "truth_codes": 1
+      },
+      {
+        "claims": 0,
+        "facet": "capabilities.py#0",
+        "file": "capabilities.py",
+        "lines": 38,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "capabilities.py#13",
+        "file": "capabilities.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "capabilities.py#26",
+        "file": "capabilities.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 3,
+        "facet": "chat_compaction.py#10",
+        "file": "chat_compaction.py",
+        "lines": 90,
+        "truth_codes": 4
+      },
+      {
+        "claims": 0,
+        "facet": "dream.py#10",
+        "file": "dream.py",
+        "lines": 1,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "dream.py#23",
+        "file": "dream.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "launcher.py#8",
+        "file": "launcher.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "launcher.py#21",
+        "file": "launcher.py",
+        "lines": 4,
+        "truth_codes": 0
+      },
+      {
+        "claims": 1,
+        "facet": "operator_action.py#0",
+        "file": "operator_action.py",
+        "lines": 90,
+        "truth_codes": 1
+      },
+      {
+        "claims": 0,
+        "facet": "run_driver.py#2",
+        "file": "run_driver.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 2,
+        "facet": "run_driver.py#15",
+        "file": "run_driver.py",
+        "lines": 90,
+        "truth_codes": 3
+      },
+      {
+        "claims": 0,
+        "facet": "scheduler.py#1",
+        "file": "scheduler.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 4,
+        "facet": "scheduler.py#14",
+        "file": "scheduler.py",
+        "lines": 90,
+        "truth_codes": 6
+      },
+      {
+        "claims": 0,
+        "facet": "signing_helper.py#3",
+        "file": "signing_helper.py",
+        "lines": 23,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "unattended.py#3",
+        "file": "unattended.py",
+        "lines": 3,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "unattended.py#16",
+        "file": "unattended.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 2,
+        "facet": "unattended.py#29",
+        "file": "unattended.py",
+        "lines": 18,
+        "truth_codes": 2
+      },
+      {
+        "claims": 0,
+        "facet": "warden.py#9",
+        "file": "warden.py",
+        "lines": 27,
+        "truth_codes": 0
+      }
+    ],
+    "fold": {
+      "claim_precision_pair": 1.0,
+      "claim_precision_triple": 0.923,
+      "claims": 13,
+      "corpus_recall": 0.082,
+      "covered_recall": 1.0,
+      "covered_truth_occurrences": 17,
+      "distinct_literals_found": 10,
+      "duplicate_claims": 4,
+      "empty_agents": 14,
+      "pair_correct": 13,
+      "triple_correct": 12
+    }
+  },
+  "run_id": "phreak.swarm:s2-mapreduce-20261218-0408",
+  "strategy": "mapreduce",
+  "task": "t2_map_codes",
+  "totals": {
+    "calls": 20,
+    "session_tokens_before_run": 17311,
+    "tokens": 22590
+  },
+  "wall_clock_ms": 41858
+}

@@ -1,0 +1,258 @@
+{
+  "agents": [
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#first-half",
+      "id": "half-first-half-n1-a1",
+      "latency_ms": 17797,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 7468,
+      "role": "finder",
+      "tokens": 3451,
+      "verdict": {
+        "count": 1,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#second-half",
+      "id": "half-second-half-n1-a1",
+      "latency_ms": 9810,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 66,
+      "request_bytes": 8723,
+      "role": "finder",
+      "tokens": 4509,
+      "verdict": {
+        "count": 23,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#first-half",
+      "id": "half-first-half-n2-a1",
+      "latency_ms": 5319,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 7468,
+      "role": "finder",
+      "tokens": 2901,
+      "verdict": {
+        "count": 1,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#first-half",
+      "id": "half-first-half-n2-a2",
+      "latency_ms": 5535,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 7468,
+      "role": "finder",
+      "tokens": 2982,
+      "verdict": {
+        "count": 1,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#second-half",
+      "id": "half-second-half-n2-a1",
+      "latency_ms": 9682,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 66,
+      "request_bytes": 8723,
+      "role": "finder",
+      "tokens": 3942,
+      "verdict": {
+        "count": 23,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "unattended.py#second-half",
+      "id": "half-second-half-n2-a2",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 8723,
+      "role": "finder",
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    }
+  ],
+  "config": {
+    "early_termination": "chunk granularity at the worker bound",
+    "ns": [
+      1,
+      2
+    ],
+    "same_prompt_for_every_agent": true,
+    "workers": 4
+  },
+  "created_utc": "2026-12-18T04:41:18Z",
+  "format": "phreak.swarm-run/v1",
+  "ground_truth": {
+    "corpus_digest": "sha256:7b1dbde5a3423376c64dbcbec762a7aaed8753de895f90d36fe7f725ab8560df",
+    "counts": {
+      "count_targets": [
+        {
+          "file": "unattended.py",
+          "part": "first-half",
+          "truth_count": 1
+        },
+        {
+          "file": "unattended.py",
+          "part": "second-half",
+          "truth_count": 23
+        }
+      ]
+    },
+    "digest": "sha256:0eb308f381ca8a06dc228cbe709a3d5ec6c076c04cf0d43777f75649f5a6a274"
+  },
+  "limits": [
+    "Every agent sees the whole file in its prompt, so the task measures fan out redundancy and not context growth.",
+    "The full fan out cost is a counterfactual computed from the measured tokens per agent of the same run.",
+    "The curve stops early when the shared spend file crosses its soft stop."
+  ],
+  "model": {
+    "bridge_sha256": "sha256:63a36239f4664c7f858a79d9de72d2c6acbbf178fd06c43ca8ca05105565b5f0",
+    "client": "phreak.model.http",
+    "id": "zai-org/GLM-5.3-Flash",
+    "mode": "live",
+    "provider": "api-llm-factory.ai.uky.edu"
+  },
+  "node": {
+    "concurrency_bound": 4,
+    "executor": "bridge-subprocess",
+    "platform": "windows"
+  },
+  "results": {
+    "curve": [
+      {
+        "correct_found": true,
+        "distinct_answers": [
+          1
+        ],
+        "duplicate_agents": 0,
+        "file": "unattended.py",
+        "first_correct_call_index": 1,
+        "line_range": [
+          1,
+          153
+        ],
+        "n": 1,
+        "part": "first-half",
+        "request_bytes": 7468,
+        "skipped_by_early_stop": 0,
+        "spawned": 1,
+        "tokens": 3451,
+        "tokens_per_agent": 3451.0,
+        "truth_count": 1,
+        "wall_clock_ms": 17829
+      },
+      {
+        "correct_found": true,
+        "distinct_answers": [
+          23
+        ],
+        "duplicate_agents": 0,
+        "file": "unattended.py",
+        "first_correct_call_index": 1,
+        "line_range": [
+          154,
+          306
+        ],
+        "n": 1,
+        "part": "second-half",
+        "request_bytes": 8723,
+        "skipped_by_early_stop": 0,
+        "spawned": 1,
+        "tokens": 4509,
+        "tokens_per_agent": 4509.0,
+        "truth_count": 23,
+        "wall_clock_ms": 9814
+      },
+      {
+        "correct_found": true,
+        "distinct_answers": [
+          1
+        ],
+        "duplicate_agents": 1,
+        "file": "unattended.py",
+        "first_correct_call_index": 1,
+        "line_range": [
+          1,
+          153
+        ],
+        "n": 2,
+        "part": "first-half",
+        "request_bytes": 7468,
+        "skipped_by_early_stop": 0,
+        "spawned": 2,
+        "tokens": 5883,
+        "tokens_per_agent": 2941.5,
+        "truth_count": 1,
+        "wall_clock_ms": 5554
+      },
+      {
+        "correct_found": true,
+        "distinct_answers": [
+          23
+        ],
+        "duplicate_agents": 0,
+        "file": "unattended.py",
+        "first_correct_call_index": 1,
+        "line_range": [
+          154,
+          306
+        ],
+        "n": 2,
+        "part": "second-half",
+        "request_bytes": 8723,
+        "skipped_by_early_stop": 0,
+        "spawned": 2,
+        "tokens": 3942,
+        "tokens_per_agent": 1971.0,
+        "truth_count": 23,
+        "wall_clock_ms": 110500
+      }
+    ]
+  },
+  "run_id": "phreak.swarm:s1-fanout-halves-20261218-0438",
+  "strategy": "fanout-find",
+  "task": "t1_find_count",
+  "totals": {
+    "calls": 6,
+    "session_tokens_before_run": 219699,
+    "tokens": 17785
+  },
+  "wall_clock_ms": 143781
+}

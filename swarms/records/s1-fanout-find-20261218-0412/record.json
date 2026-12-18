@@ -1,0 +1,332 @@
+{
+  "agents": [
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n1-a1",
+      "latency_ms": 5153,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 4317,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n2-a1",
+      "latency_ms": 6398,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 4766,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n2-a2",
+      "latency_ms": 8765,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 4954,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n4-a1",
+      "latency_ms": 5246,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 4420,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n4-a3",
+      "latency_ms": 5901,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 4620,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n4-a2",
+      "latency_ms": 7397,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 4984,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n4-a4",
+      "latency_ms": 8148,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 5169,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n8-a4",
+      "latency_ms": 4683,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 4285,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n8-a3",
+      "latency_ms": 5364,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 4390,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n8-a1",
+      "latency_ms": 5831,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 4418,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n8-a2",
+      "latency_ms": 6044,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 4461,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    }
+  ],
+  "config": {
+    "early_termination": "chunk granularity at the worker bound",
+    "ns": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "same_prompt_for_every_agent": true,
+    "workers": 4
+  },
+  "created_utc": "2026-12-18T04:12:47Z",
+  "format": "phreak.swarm-run/v1",
+  "ground_truth": {
+    "corpus_digest": "sha256:7b1dbde5a3423376c64dbcbec762a7aaed8753de895f90d36fe7f725ab8560df",
+    "counts": {
+      "t1_distinct_literals": 9
+    },
+    "digest": "sha256:0eb308f381ca8a06dc228cbe709a3d5ec6c076c04cf0d43777f75649f5a6a274"
+  },
+  "limits": [
+    "Every agent sees the whole file in its prompt, so the task measures fan out redundancy and not context growth.",
+    "The full fan out cost is a counterfactual computed from the measured tokens per agent of the same run.",
+    "The curve stops early when the shared spend file crosses its soft stop."
+  ],
+  "model": {
+    "bridge_sha256": "sha256:63a36239f4664c7f858a79d9de72d2c6acbbf178fd06c43ca8ca05105565b5f0",
+    "client": "phreak.model.http",
+    "id": "zai-org/GLM-5.3-Flash",
+    "mode": "live",
+    "provider": "api-llm-factory.ai.uky.edu"
+  },
+  "node": {
+    "concurrency_bound": 4,
+    "executor": "bridge-subprocess",
+    "platform": "windows"
+  },
+  "results": {
+    "curve": [
+      {
+        "calls": 1,
+        "correct_found": true,
+        "counterfactual_full_fanout_tokens": 4317,
+        "distinct_answers": [
+          9
+        ],
+        "duplicate_agents": 0,
+        "first_correct_call_index": 1,
+        "majority_answer": 9,
+        "majority_correct": true,
+        "n": 1,
+        "skipped_by_early_stop": 0,
+        "spawned": 1,
+        "tokens": 4317,
+        "tokens_per_agent": 4317.0,
+        "truth_count": 9,
+        "wall_clock_ms": 5912,
+        "waste_tokens_after_first_correct": 0
+      },
+      {
+        "calls": 2,
+        "correct_found": true,
+        "counterfactual_full_fanout_tokens": 9720,
+        "distinct_answers": [
+          9
+        ],
+        "duplicate_agents": 1,
+        "first_correct_call_index": 1,
+        "majority_answer": 9,
+        "majority_correct": true,
+        "n": 2,
+        "skipped_by_early_stop": 0,
+        "spawned": 2,
+        "tokens": 9720,
+        "tokens_per_agent": 4860.0,
+        "truth_count": 9,
+        "wall_clock_ms": 9103,
+        "waste_tokens_after_first_correct": 4954
+      },
+      {
+        "calls": 4,
+        "correct_found": true,
+        "counterfactual_full_fanout_tokens": 19193,
+        "distinct_answers": [
+          9
+        ],
+        "duplicate_agents": 3,
+        "first_correct_call_index": 1,
+        "majority_answer": 9,
+        "majority_correct": true,
+        "n": 4,
+        "skipped_by_early_stop": 0,
+        "spawned": 4,
+        "tokens": 19193,
+        "tokens_per_agent": 4798.2,
+        "truth_count": 9,
+        "wall_clock_ms": 9682,
+        "waste_tokens_after_first_correct": 14773
+      },
+      {
+        "calls": 4,
+        "correct_found": true,
+        "counterfactual_full_fanout_tokens": 35108,
+        "distinct_answers": [
+          9
+        ],
+        "duplicate_agents": 3,
+        "first_correct_call_index": 1,
+        "majority_answer": 9,
+        "majority_correct": true,
+        "n": 8,
+        "skipped_by_early_stop": 4,
+        "spawned": 4,
+        "tokens": 17554,
+        "tokens_per_agent": 4388.5,
+        "truth_count": 9,
+        "wall_clock_ms": 6242,
+        "waste_tokens_after_first_correct": 13269
+      }
+    ]
+  },
+  "run_id": "phreak.swarm:s1-fanout-find-20261218-0412",
+  "strategy": "fanout-find",
+  "task": "t1_find_count",
+  "totals": {
+    "calls": 11,
+    "session_tokens_before_run": 39901,
+    "tokens": 50784
+  },
+  "wall_clock_ms": 31032
+}

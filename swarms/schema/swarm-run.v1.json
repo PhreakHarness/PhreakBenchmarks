@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "phreak.swarm-run/v1",
+  "type": "object",
+  "required": [
+    "format",
+    "run_id",
+    "created_utc",
+    "strategy",
+    "task",
+    "model",
+    "node",
+    "wall_clock_ms",
+    "totals",
+    "agents",
+    "ground_truth",
+    "limits"
+  ],
+  "properties": {
+    "format": {"const": "phreak.swarm-run/v1"},
+    "run_id": {"type": "string", "pattern": "^phreak\\.swarm:[a-z0-9]+(-[a-z0-9]+)*-[0-9]{8}-[0-9]{4}$"},
+    "created_utc": {"type": "string", "format": "date-time"},
+    "strategy": {"type": "string", "enum": ["fanout-find", "mapreduce", "frontier", "verify"]},
+    "task": {"type": "string", "enum": ["t1_find_count", "t2_map_codes", "t2_map_codes+verify"]},
+    "model": {
+      "type": "object",
+      "required": ["id", "mode", "provider", "client", "bridge_sha256"],
+      "properties": {
+        "id": {"type": "string"},
+        "mode": {"const": "live"},
+        "provider": {"type": "string"},
+        "client": {"type": "string"},
+        "bridge_sha256": {"type": ["string", "null"]}
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["platform", "executor", "concurrency_bound"],
+      "properties": {
+        "platform": {"type": "string"},
+        "executor": {"type": "string"},
+        "concurrency_bound": {"type": "integer", "minimum": 1}
+      }
+    },
+    "wall_clock_ms": {"type": "integer", "minimum": 0},
+    "totals": {
+      "type": "object",
+      "required": ["calls", "tokens"],
+      "properties": {
+        "calls": {"type": "integer", "minimum": 0},
+        "tokens": {"type": "integer", "minimum": 0},
+        "session_tokens_before_run": {"type": "integer", "minimum": 0}
+      }
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "ok", "tokens", "parse_ok", "verdict"],
+        "properties": {
+          "id": {"type": "string"},
+          "role": {"type": "string"},
+          "facet": {"type": ["string", "null"]},
+          "round": {"type": ["integer", "null"]},
+          "ok": {"type": "boolean"},
+          "code": {"type": ["string", "null"]},
+          "tokens": {"type": ["integer", "null"]},
+          "request_bytes": {"type": ["integer", "null"]},
+          "reply_bytes": {"type": ["integer", "null"]},
+          "latency_ms": {"type": ["integer", "null"]},
+          "attempts": {"type": "integer"},
+          "parse_ok": {"type": "boolean"},
+          "answer": {"type": ["object", "null"]},
+          "verdict": {"type": "object"}
+        }
+      }
+    },
+    "ground_truth": {
+      "type": "object",
+      "required": ["corpus_digest", "digest"],
+      "properties": {
+        "corpus_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "counts": {"type": "object"}
+      }
+    },
+    "config": {"type": "object"},
+    "results": {"type": "object"},
+    "limits": {"type": "array", "items": {"type": "string"}}
+  }
+}

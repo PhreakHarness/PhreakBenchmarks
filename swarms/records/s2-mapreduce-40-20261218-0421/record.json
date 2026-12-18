@@ -1,0 +1,1587 @@
+{
+  "agents": [
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#18",
+      "id": "map-appearance-py-18",
+      "latency_ms": 2062,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 197,
+      "request_bytes": 1048,
+      "role": "mapper",
+      "tokens": 339,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#6",
+      "id": "map-appearance-py-6",
+      "latency_ms": 2086,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 137,
+      "request_bytes": 1047,
+      "role": "mapper",
+      "tokens": 335,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#12",
+      "id": "map-appearance-py-12",
+      "latency_ms": 2446,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 140,
+      "request_bytes": 1048,
+      "role": "mapper",
+      "tokens": 414,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#0",
+      "id": "map-appearance-py-0",
+      "latency_ms": 2600,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 186,
+      "request_bytes": 3877,
+      "role": "mapper",
+      "tokens": 1197,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#4",
+      "id": "map-capabilities-py-4",
+      "latency_ms": 4073,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 197,
+      "request_bytes": 1049,
+      "role": "mapper",
+      "tokens": 394,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#22",
+      "id": "map-capabilities-py-22",
+      "latency_ms": 2080,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 175,
+      "request_bytes": 1052,
+      "role": "mapper",
+      "tokens": 285,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#10",
+      "id": "map-capabilities-py-10",
+      "latency_ms": 7602,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 559,
+      "request_bytes": 1936,
+      "role": "mapper",
+      "tokens": 1738,
+      "verdict": {
+        "claim_count": 1
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#28",
+      "id": "map-capabilities-py-28",
+      "latency_ms": 5905,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 651,
+      "request_bytes": 2927,
+      "role": "mapper",
+      "tokens": 1772,
+      "verdict": {
+        "claim_count": 8
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "chat_compaction.py#5",
+      "id": "map-chat_compaction-py-5",
+      "latency_ms": 5925,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 237,
+      "request_bytes": 2065,
+      "role": "mapper",
+      "tokens": 1124,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py#4",
+      "id": "map-dream-py-4",
+      "latency_ms": 2477,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 125,
+      "request_bytes": 1035,
+      "role": "mapper",
+      "tokens": 382,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py#10",
+      "id": "map-dream-py-10",
+      "latency_ms": 1293,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 146,
+      "request_bytes": 1041,
+      "role": "mapper",
+      "tokens": 290,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#24",
+      "id": "map-appearance-py-24",
+      "latency_ms": 19033,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 429,
+      "request_bytes": 4741,
+      "role": "mapper",
+      "tokens": 2535,
+      "verdict": {
+        "claim_count": 3
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py#16",
+      "id": "map-dream-py-16",
+      "latency_ms": 2870,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 196,
+      "request_bytes": 1763,
+      "role": "mapper",
+      "tokens": 782,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#16",
+      "id": "map-capabilities-py-16",
+      "latency_ms": 20411,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 466,
+      "request_bytes": 6208,
+      "role": "mapper",
+      "tokens": 3379,
+      "verdict": {
+        "claim_count": 4
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#6",
+      "id": "map-launcher-py-6",
+      "latency_ms": 1444,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 174,
+      "request_bytes": 1041,
+      "role": "mapper",
+      "tokens": 346,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "chat_compaction.py#11",
+      "id": "map-chat_compaction-py-11",
+      "latency_ms": 10842,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 595,
+      "request_bytes": 5850,
+      "role": "mapper",
+      "tokens": 3555,
+      "verdict": {
+        "claim_count": 7
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#18",
+      "id": "map-launcher-py-18",
+      "latency_ms": 1594,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 125,
+      "request_bytes": 1044,
+      "role": "mapper",
+      "tokens": 348,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#0",
+      "id": "map-launcher-py-0",
+      "latency_ms": 3907,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 292,
+      "request_bytes": 2014,
+      "role": "mapper",
+      "tokens": 1164,
+      "verdict": {
+        "claim_count": 1
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#12",
+      "id": "map-launcher-py-12",
+      "latency_ms": 1652,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 181,
+      "request_bytes": 1044,
+      "role": "mapper",
+      "tokens": 325,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#30",
+      "id": "map-launcher-py-30",
+      "latency_ms": 3262,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 158,
+      "request_bytes": 1044,
+      "role": "mapper",
+      "tokens": 383,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#24",
+      "id": "map-launcher-py-24",
+      "latency_ms": 3263,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 137,
+      "request_bytes": 1044,
+      "role": "mapper",
+      "tokens": 366,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "peer_recover_door.py#6",
+      "id": "map-peer_recover_door-py-6",
+      "latency_ms": 3217,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 217,
+      "request_bytes": 1059,
+      "role": "mapper",
+      "tokens": 411,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py#3",
+      "id": "map-run_driver-py-3",
+      "latency_ms": 5159,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 191,
+      "request_bytes": 1625,
+      "role": "mapper",
+      "tokens": 779,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py#9",
+      "id": "map-run_driver-py-9",
+      "latency_ms": 3253,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 162,
+      "request_bytes": 1174,
+      "role": "mapper",
+      "tokens": 387,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py#22",
+      "id": "map-dream-py-22",
+      "latency_ms": 18865,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 320,
+      "request_bytes": 3907,
+      "role": "mapper",
+      "tokens": 2971,
+      "verdict": {
+        "claim_count": 3
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py#21",
+      "id": "map-run_driver-py-21",
+      "latency_ms": 2882,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 189,
+      "request_bytes": 1160,
+      "role": "mapper",
+      "tokens": 489,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#6",
+      "id": "map-scheduler-py-6",
+      "latency_ms": 3310,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 201,
+      "request_bytes": 1043,
+      "role": "mapper",
+      "tokens": 520,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py#15",
+      "id": "map-run_driver-py-15",
+      "latency_ms": 10062,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 370,
+      "request_bytes": 4816,
+      "role": "mapper",
+      "tokens": 2634,
+      "verdict": {
+        "claim_count": 3
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#12",
+      "id": "map-scheduler-py-12",
+      "latency_ms": 2036,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 173,
+      "request_bytes": 1044,
+      "role": "mapper",
+      "tokens": 378,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#0",
+      "id": "map-scheduler-py-0",
+      "latency_ms": 8933,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 588,
+      "request_bytes": 3900,
+      "role": "mapper",
+      "tokens": 2670,
+      "verdict": {
+        "claim_count": 4
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "signing_helper.py#6",
+      "id": "map-signing_helper-py-6",
+      "latency_ms": 2965,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 145,
+      "request_bytes": 1053,
+      "role": "mapper",
+      "tokens": 537,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "signing_helper.py#12",
+      "id": "map-signing_helper-py-12",
+      "latency_ms": 2498,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 300,
+      "request_bytes": 1689,
+      "role": "mapper",
+      "tokens": 780,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "signing_helper.py#0",
+      "id": "map-signing_helper-py-0",
+      "latency_ms": 9077,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 709,
+      "request_bytes": 2638,
+      "role": "mapper",
+      "tokens": 2477,
+      "verdict": {
+        "claim_count": 7
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#5",
+      "id": "map-unattended-py-5",
+      "latency_ms": 2034,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 209,
+      "request_bytes": 1136,
+      "role": "mapper",
+      "tokens": 456,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "peer_recover_door.py#0",
+      "id": "map-peer_recover_door-py-0",
+      "latency_ms": 31652,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 1041,
+      "request_bytes": 3273,
+      "role": "mapper",
+      "tokens": 2985,
+      "verdict": {
+        "claim_count": 12
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#11",
+      "id": "map-unattended-py-11",
+      "latency_ms": 4264,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 283,
+      "request_bytes": 2917,
+      "role": "mapper",
+      "tokens": 1563,
+      "verdict": {
+        "claim_count": 1
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#17",
+      "id": "map-unattended-py-17",
+      "latency_ms": 4247,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 222,
+      "request_bytes": 1508,
+      "role": "mapper",
+      "tokens": 625,
+      "verdict": {
+        "claim_count": 0
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#29",
+      "id": "map-unattended-py-29",
+      "latency_ms": 3923,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 297,
+      "request_bytes": 2014,
+      "role": "mapper",
+      "tokens": 979,
+      "verdict": {
+        "claim_count": 2
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#23",
+      "id": "map-unattended-py-23",
+      "latency_ms": 6626,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 927,
+      "request_bytes": 3094,
+      "role": "mapper",
+      "tokens": 2276,
+      "verdict": {
+        "claim_count": 12
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 2,
+      "code": null,
+      "facet": "scheduler.py#18",
+      "id": "map-scheduler-py-18",
+      "latency_ms": 18798,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 592,
+      "request_bytes": 5051,
+      "role": "mapper",
+      "tokens": 4073,
+      "verdict": {
+        "claim_count": 5
+      }
+    }
+  ],
+  "config": {
+    "facet_sample_rule": "every 6th facet of the frozen list",
+    "facets": [
+      "appearance.py#0",
+      "appearance.py#6",
+      "appearance.py#12",
+      "appearance.py#18",
+      "appearance.py#24",
+      "capabilities.py#4",
+      "capabilities.py#10",
+      "capabilities.py#16",
+      "capabilities.py#22",
+      "capabilities.py#28",
+      "chat_compaction.py#5",
+      "chat_compaction.py#11",
+      "dream.py#4",
+      "dream.py#10",
+      "dream.py#16",
+      "dream.py#22",
+      "launcher.py#0",
+      "launcher.py#6",
+      "launcher.py#12",
+      "launcher.py#18",
+      "launcher.py#24",
+      "launcher.py#30",
+      "peer_recover_door.py#0",
+      "peer_recover_door.py#6",
+      "run_driver.py#3",
+      "run_driver.py#9",
+      "run_driver.py#15",
+      "run_driver.py#21",
+      "scheduler.py#0",
+      "scheduler.py#6",
+      "scheduler.py#12",
+      "scheduler.py#18",
+      "signing_helper.py#0",
+      "signing_helper.py#6",
+      "signing_helper.py#12",
+      "unattended.py#5",
+      "unattended.py#11",
+      "unattended.py#17",
+      "unattended.py#23",
+      "unattended.py#29"
+    ],
+    "workers": 4
+  },
+  "created_utc": "2026-12-18T04:23:14Z",
+  "format": "phreak.swarm-run/v1",
+  "ground_truth": {
+    "corpus_digest": "sha256:7b1dbde5a3423376c64dbcbec762a7aaed8753de895f90d36fe7f725ab8560df",
+    "counts": {
+      "corpus_distinct_literals": 122,
+      "covered_facets": 40
+    },
+    "digest": "sha256:0eb308f381ca8a06dc228cbe709a3d5ec6c076c04cf0d43777f75649f5a6a274"
+  },
+  "limits": [
+    "The fold dedups claims by the literal and file pair and keeps the first report.",
+    "The line member of a claim scores against the slice start offset with the frozen tolerance.",
+    "The facet sample never reads the ground truth, so empty facets are a measured waste signal."
+  ],
+  "model": {
+    "bridge_sha256": "sha256:63a36239f4664c7f858a79d9de72d2c6acbbf178fd06c43ca8ca05105565b5f0",
+    "client": "phreak.model.http",
+    "id": "zai-org/GLM-5.3-Flash",
+    "mode": "live",
+    "provider": "api-llm-factory.ai.uky.edu"
+  },
+  "node": {
+    "concurrency_bound": 4,
+    "executor": "bridge-subprocess",
+    "platform": "windows"
+  },
+  "results": {
+    "claims": [
+      {
+        "agent": "map-appearance-py-24",
+        "facet": "appearance.py#24",
+        "file": "appearance.py",
+        "line_correct": true,
+        "literal": "appearance.capacity_reached",
+        "pair_correct": true,
+        "reported_line": 51
+      },
+      {
+        "agent": "map-appearance-py-24",
+        "facet": "appearance.py#24",
+        "file": "appearance.py",
+        "line_correct": true,
+        "literal": "appearance.session_revoked",
+        "pair_correct": true,
+        "reported_line": 74
+      },
+      {
+        "agent": "map-capabilities-py-10",
+        "facet": "capabilities.py#10",
+        "file": "capabilities.py",
+        "line_correct": true,
+        "literal": "capability.not_approved",
+        "pair_correct": true,
+        "reported_line": 13
+      },
+      {
+        "agent": "map-capabilities-py-16",
+        "facet": "capabilities.py#16",
+        "file": "capabilities.py",
+        "line_correct": true,
+        "literal": "capability.index_stale",
+        "pair_correct": true,
+        "reported_line": 58
+      },
+      {
+        "agent": "map-capabilities-py-16",
+        "facet": "capabilities.py#16",
+        "file": "capabilities.py",
+        "line_correct": true,
+        "literal": "capability.missing",
+        "pair_correct": true,
+        "reported_line": 67
+      },
+      {
+        "agent": "map-capabilities-py-16",
+        "facet": "capabilities.py#16",
+        "file": "capabilities.py",
+        "line_correct": true,
+        "literal": "capability.revoked",
+        "pair_correct": true,
+        "reported_line": 70
+      },
+      {
+        "agent": "map-capabilities-py-16",
+        "facet": "capabilities.py#16",
+        "file": "capabilities.py",
+        "line_correct": true,
+        "literal": "capability.asset_mismatch",
+        "pair_correct": true,
+        "reported_line": 80
+      },
+      {
+        "agent": "map-capabilities-py-28",
+        "facet": "capabilities.py#28",
+        "file": "capabilities.py",
+        "line_correct": true,
+        "literal": "capability.malformed",
+        "pair_correct": true,
+        "reported_line": 8
+      },
+      {
+        "agent": "map-chat_compaction-py-11",
+        "facet": "chat_compaction.py#11",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.compaction",
+        "pair_correct": true,
+        "reported_line": 8
+      },
+      {
+        "agent": "map-chat_compaction-py-11",
+        "facet": "chat_compaction.py#11",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.turn_start",
+        "pair_correct": true,
+        "reported_line": 38
+      },
+      {
+        "agent": "map-chat_compaction-py-11",
+        "facet": "chat_compaction.py#11",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.tool_proposed",
+        "pair_correct": true,
+        "reported_line": 40
+      },
+      {
+        "agent": "map-chat_compaction-py-11",
+        "facet": "chat_compaction.py#11",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.user_message",
+        "pair_correct": true,
+        "reported_line": 48
+      },
+      {
+        "agent": "map-chat_compaction-py-11",
+        "facet": "chat_compaction.py#11",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.assistant_message",
+        "pair_correct": true,
+        "reported_line": 57
+      },
+      {
+        "agent": "map-chat_compaction-py-11",
+        "facet": "chat_compaction.py#11",
+        "file": "chat_compaction.py",
+        "line_correct": true,
+        "literal": "chat.tool_result",
+        "pair_correct": true,
+        "reported_line": 66
+      },
+      {
+        "agent": "map-dream-py-22",
+        "facet": "dream.py#22",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "run.goal",
+        "pair_correct": true,
+        "reported_line": 17
+      },
+      {
+        "agent": "map-dream-py-22",
+        "facet": "dream.py#22",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "chat.tool_proposed",
+        "pair_correct": true,
+        "reported_line": 37
+      },
+      {
+        "agent": "map-launcher-py-0",
+        "facet": "launcher.py#0",
+        "file": "launcher.py",
+        "line_correct": true,
+        "literal": "phreak.launcher.inline",
+        "pair_correct": true,
+        "reported_line": 26
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer.pair_not_enrolled",
+        "pair_correct": true,
+        "reported_line": 34
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.not_member",
+        "pair_correct": true,
+        "reported_line": 34
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "presence.user_cancelled",
+        "pair_correct": true,
+        "reported_line": 35
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.presence_refused",
+        "pair_correct": true,
+        "reported_line": 35
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "presence.authentication_failed",
+        "pair_correct": true,
+        "reported_line": 36
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer.presence_unavailable",
+        "pair_correct": true,
+        "reported_line": 37
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.presence_unavailable",
+        "pair_correct": true,
+        "reported_line": 37
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "presence.unavailable",
+        "pair_correct": true,
+        "reported_line": 38
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer.session_live",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "map-peer_recover_door-py-0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.session_live",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "map-run_driver-py-15",
+        "facet": "run_driver.py#15",
+        "file": "run_driver.py",
+        "line_correct": true,
+        "literal": "run.goal",
+        "pair_correct": true,
+        "reported_line": 38
+      },
+      {
+        "agent": "map-run_driver-py-15",
+        "facet": "run_driver.py#15",
+        "file": "run_driver.py",
+        "line_correct": true,
+        "literal": "chat.assistant_message",
+        "pair_correct": true,
+        "reported_line": 66
+      },
+      {
+        "agent": "map-scheduler-py-0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.removed",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "map-scheduler-py-0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.paused",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "map-scheduler-py-0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.waiting_consent",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "map-scheduler-py-0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.run_not_active",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "map-scheduler-py-18",
+        "facet": "scheduler.py#18",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "chat.assistant_message",
+        "pair_correct": true,
+        "reported_line": 30
+      },
+      {
+        "agent": "map-scheduler-py-18",
+        "facet": "scheduler.py#18",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "schedule.staging_unavailable",
+        "pair_correct": true,
+        "reported_line": 43
+      },
+      {
+        "agent": "map-scheduler-py-18",
+        "facet": "scheduler.py#18",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "schedule.synthesis_malformed",
+        "pair_correct": true,
+        "reported_line": 50
+      },
+      {
+        "agent": "map-scheduler-py-18",
+        "facet": "scheduler.py#18",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "learn.proposal",
+        "pair_correct": true,
+        "reported_line": 62
+      },
+      {
+        "agent": "map-signing_helper-py-0",
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "line_correct": true,
+        "literal": "phreak_host.signing_helper",
+        "pair_correct": true,
+        "reported_line": 26
+      },
+      {
+        "agent": "map-signing_helper-py-0",
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "line_correct": true,
+        "literal": "signing.malformed",
+        "pair_correct": true,
+        "reported_line": 30
+      },
+      {
+        "agent": "map-signing_helper-py-0",
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "line_correct": true,
+        "literal": "signing.not_admitted",
+        "pair_correct": true,
+        "reported_line": 31
+      },
+      {
+        "agent": "map-signing_helper-py-0",
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "line_correct": true,
+        "literal": "signing.grant_missing",
+        "pair_correct": true,
+        "reported_line": 32
+      },
+      {
+        "agent": "map-signing_helper-py-0",
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "line_correct": true,
+        "literal": "signing.key_unknown",
+        "pair_correct": true,
+        "reported_line": 33
+      },
+      {
+        "agent": "map-signing_helper-py-0",
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "line_correct": true,
+        "literal": "signing.alg_refused",
+        "pair_correct": true,
+        "reported_line": 34
+      },
+      {
+        "agent": "map-signing_helper-py-0",
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "line_correct": true,
+        "literal": "signing.failed",
+        "pair_correct": true,
+        "reported_line": 35
+      },
+      {
+        "agent": "map-unattended-py-11",
+        "facet": "unattended.py#11",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.invalid",
+        "pair_correct": true,
+        "reported_line": 38
+      },
+      {
+        "agent": "map-unattended-py-23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.removed",
+        "pair_correct": true,
+        "reported_line": 5
+      },
+      {
+        "agent": "map-unattended-py-23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.paused",
+        "pair_correct": true,
+        "reported_line": 7
+      },
+      {
+        "agent": "map-unattended-py-23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.policy_changed",
+        "pair_correct": true,
+        "reported_line": 11
+      },
+      {
+        "agent": "map-unattended-py-23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.agent_not_armed",
+        "pair_correct": true,
+        "reported_line": 13
+      },
+      {
+        "agent": "map-unattended-py-23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.budget_off",
+        "pair_correct": true,
+        "reported_line": 15
+      },
+      {
+        "agent": "map-unattended-py-23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.no_lease",
+        "pair_correct": true,
+        "reported_line": 17
+      },
+      {
+        "agent": "map-unattended-py-23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.waiting_consent",
+        "pair_correct": true,
+        "reported_line": 25
+      },
+      {
+        "agent": "map-unattended-py-23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.run_not_active",
+        "pair_correct": true,
+        "reported_line": 26
+      },
+      {
+        "agent": "map-unattended-py-23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "unattended.budget_spent",
+        "pair_correct": true,
+        "reported_line": 29
+      },
+      {
+        "agent": "map-unattended-py-23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "limit.rounds",
+        "pair_correct": true,
+        "reported_line": 29
+      },
+      {
+        "agent": "map-unattended-py-23",
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "limit.tokens",
+        "pair_correct": true,
+        "reported_line": 31
+      },
+      {
+        "agent": "map-unattended-py-29",
+        "facet": "unattended.py#29",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "run.schedule",
+        "pair_correct": true,
+        "reported_line": 7
+      },
+      {
+        "agent": "map-unattended-py-29",
+        "facet": "unattended.py#29",
+        "file": "unattended.py",
+        "line_correct": true,
+        "literal": "run.goal",
+        "pair_correct": true,
+        "reported_line": 12
+      }
+    ],
+    "facet_yield": [
+      {
+        "claims": 0,
+        "facet": "appearance.py#0",
+        "file": "appearance.py",
+        "lines": 89,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "appearance.py#6",
+        "file": "appearance.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "appearance.py#12",
+        "file": "appearance.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "appearance.py#18",
+        "file": "appearance.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 2,
+        "facet": "appearance.py#24",
+        "file": "appearance.py",
+        "lines": 90,
+        "truth_codes": 3
+      },
+      {
+        "claims": 0,
+        "facet": "capabilities.py#4",
+        "file": "capabilities.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 1,
+        "facet": "capabilities.py#10",
+        "file": "capabilities.py",
+        "lines": 15,
+        "truth_codes": 1
+      },
+      {
+        "claims": 4,
+        "facet": "capabilities.py#16",
+        "file": "capabilities.py",
+        "lines": 90,
+        "truth_codes": 4
+      },
+      {
+        "claims": 0,
+        "facet": "capabilities.py#22",
+        "file": "capabilities.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 1,
+        "facet": "capabilities.py#28",
+        "file": "capabilities.py",
+        "lines": 31,
+        "truth_codes": 8
+      },
+      {
+        "claims": 0,
+        "facet": "chat_compaction.py#5",
+        "file": "chat_compaction.py",
+        "lines": 14,
+        "truth_codes": 0
+      },
+      {
+        "claims": 6,
+        "facet": "chat_compaction.py#11",
+        "file": "chat_compaction.py",
+        "lines": 90,
+        "truth_codes": 7
+      },
+      {
+        "claims": 0,
+        "facet": "dream.py#4",
+        "file": "dream.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "dream.py#10",
+        "file": "dream.py",
+        "lines": 1,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "dream.py#16",
+        "file": "dream.py",
+        "lines": 11,
+        "truth_codes": 0
+      },
+      {
+        "claims": 2,
+        "facet": "dream.py#22",
+        "file": "dream.py",
+        "lines": 71,
+        "truth_codes": 3
+      },
+      {
+        "claims": 1,
+        "facet": "launcher.py#0",
+        "file": "launcher.py",
+        "lines": 42,
+        "truth_codes": 1
+      },
+      {
+        "claims": 0,
+        "facet": "launcher.py#6",
+        "file": "launcher.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "launcher.py#12",
+        "file": "launcher.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "launcher.py#18",
+        "file": "launcher.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "launcher.py#24",
+        "file": "launcher.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "launcher.py#30",
+        "file": "launcher.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 10,
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "lines": 44,
+        "truth_codes": 12
+      },
+      {
+        "claims": 0,
+        "facet": "peer_recover_door.py#6",
+        "file": "peer_recover_door.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "run_driver.py#3",
+        "file": "run_driver.py",
+        "lines": 11,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "run_driver.py#9",
+        "file": "run_driver.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 2,
+        "facet": "run_driver.py#15",
+        "file": "run_driver.py",
+        "lines": 90,
+        "truth_codes": 3
+      },
+      {
+        "claims": 0,
+        "facet": "run_driver.py#21",
+        "file": "run_driver.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 4,
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "lines": 55,
+        "truth_codes": 4
+      },
+      {
+        "claims": 0,
+        "facet": "scheduler.py#6",
+        "file": "scheduler.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "scheduler.py#12",
+        "file": "scheduler.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 4,
+        "facet": "scheduler.py#18",
+        "file": "scheduler.py",
+        "lines": 84,
+        "truth_codes": 5
+      },
+      {
+        "claims": 7,
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "lines": 38,
+        "truth_codes": 7
+      },
+      {
+        "claims": 0,
+        "facet": "signing_helper.py#6",
+        "file": "signing_helper.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "signing_helper.py#12",
+        "file": "signing_helper.py",
+        "lines": 15,
+        "truth_codes": 0
+      },
+      {
+        "claims": 0,
+        "facet": "unattended.py#5",
+        "file": "unattended.py",
+        "lines": 2,
+        "truth_codes": 0
+      },
+      {
+        "claims": 1,
+        "facet": "unattended.py#11",
+        "file": "unattended.py",
+        "lines": 38,
+        "truth_codes": 1
+      },
+      {
+        "claims": 0,
+        "facet": "unattended.py#17",
+        "file": "unattended.py",
+        "lines": 10,
+        "truth_codes": 0
+      },
+      {
+        "claims": 11,
+        "facet": "unattended.py#23",
+        "file": "unattended.py",
+        "lines": 35,
+        "truth_codes": 12
+      },
+      {
+        "claims": 2,
+        "facet": "unattended.py#29",
+        "file": "unattended.py",
+        "lines": 18,
+        "truth_codes": 2
+      }
+    ],
+    "fold": {
+      "claim_precision_pair": 1.0,
+      "claim_precision_triple": 1.0,
+      "claims": 58,
+      "corpus_recall": 0.402,
+      "covered_recall": 1.0,
+      "covered_truth_occurrences": 73,
+      "distinct_literals_found": 49,
+      "duplicate_claims": 15,
+      "empty_agents": 25,
+      "pair_correct": 58,
+      "triple_correct": 58
+    }
+  },
+  "run_id": "phreak.swarm:s2-mapreduce-40-20261218-0421",
+  "strategy": "mapreduce",
+  "task": "t2_map_codes",
+  "totals": {
+    "calls": 40,
+    "session_tokens_before_run": 161721,
+    "tokens": 49443
+  },
+  "wall_clock_ms": 101118
+}

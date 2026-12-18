@@ -1,0 +1,143 @@
+{
+  "agents": [
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n16-a3",
+      "latency_ms": 4091,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 4434,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n16-a2",
+      "latency_ms": 4276,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 4456,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n16-a4",
+      "latency_ms": 5220,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 4681,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py",
+      "id": "n16-a1",
+      "latency_ms": 6002,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 65,
+      "request_bytes": 16861,
+      "role": "finder",
+      "tokens": 4922,
+      "verdict": {
+        "count": 9,
+        "verdict": "correct"
+      }
+    }
+  ],
+  "config": {
+    "early_termination": "chunk granularity at the worker bound",
+    "ns": [
+      16
+    ],
+    "same_prompt_for_every_agent": true,
+    "workers": 4
+  },
+  "created_utc": "2026-12-18T04:21:23Z",
+  "format": "phreak.swarm-run/v1",
+  "ground_truth": {
+    "corpus_digest": "sha256:7b1dbde5a3423376c64dbcbec762a7aaed8753de895f90d36fe7f725ab8560df",
+    "counts": {
+      "t1_distinct_literals": 9
+    },
+    "digest": "sha256:0eb308f381ca8a06dc228cbe709a3d5ec6c076c04cf0d43777f75649f5a6a274"
+  },
+  "limits": [
+    "Every agent sees the whole file in its prompt, so the task measures fan out redundancy and not context growth.",
+    "The full fan out cost is a counterfactual computed from the measured tokens per agent of the same run.",
+    "The curve stops early when the shared spend file crosses its soft stop."
+  ],
+  "model": {
+    "bridge_sha256": "sha256:63a36239f4664c7f858a79d9de72d2c6acbbf178fd06c43ca8ca05105565b5f0",
+    "client": "phreak.model.http",
+    "id": "zai-org/GLM-5.3-Flash",
+    "mode": "live",
+    "provider": "api-llm-factory.ai.uky.edu"
+  },
+  "node": {
+    "concurrency_bound": 4,
+    "executor": "bridge-subprocess",
+    "platform": "windows"
+  },
+  "results": {
+    "curve": [
+      {
+        "calls": 4,
+        "correct_found": true,
+        "counterfactual_full_fanout_tokens": 73972,
+        "distinct_answers": [
+          9
+        ],
+        "duplicate_agents": 3,
+        "first_correct_call_index": 1,
+        "majority_answer": 9,
+        "majority_correct": true,
+        "n": 16,
+        "skipped_by_early_stop": 12,
+        "spawned": 4,
+        "tokens": 18493,
+        "tokens_per_agent": 4623.2,
+        "truth_count": 9,
+        "wall_clock_ms": 6068,
+        "waste_tokens_after_first_correct": 14059
+      }
+    ]
+  },
+  "run_id": "phreak.swarm:s1-fanout-ext-20261218-0421",
+  "strategy": "fanout-find",
+  "task": "t1_find_count",
+  "totals": {
+    "calls": 4,
+    "session_tokens_before_run": 143228,
+    "tokens": 18493
+  },
+  "wall_clock_ms": 6116
+}

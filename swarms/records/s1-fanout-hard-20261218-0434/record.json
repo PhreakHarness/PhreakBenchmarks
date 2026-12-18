@@ -1,0 +1,229 @@
+{
+  "agents": [
+    {
+      "answer": null,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py",
+      "id": "n1-a1",
+      "latency_ms": 20256,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 66,
+      "request_bytes": 15322,
+      "role": "finder",
+      "tokens": 5237,
+      "verdict": {
+        "count": 23,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "unattended.py",
+      "id": "n2-a1",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 15322,
+      "role": "finder",
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "unattended.py",
+      "id": "n2-a2",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 15322,
+      "role": "finder",
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "unattended.py",
+      "id": "n4-a2",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 15322,
+      "role": "finder",
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "unattended.py",
+      "id": "n4-a3",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 15322,
+      "role": "finder",
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "unattended.py",
+      "id": "n4-a4",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 15322,
+      "role": "finder",
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    },
+    {
+      "answer": null,
+      "attempts": 3,
+      "code": "model.no_response",
+      "facet": "unattended.py",
+      "id": "n4-a1",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 15322,
+      "role": "finder",
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    }
+  ],
+  "config": {
+    "early_termination": "chunk granularity at the worker bound",
+    "ns": [
+      1,
+      2,
+      4
+    ],
+    "same_prompt_for_every_agent": true,
+    "workers": 4
+  },
+  "created_utc": "2026-12-18T04:38:18Z",
+  "format": "phreak.swarm-run/v1",
+  "ground_truth": {
+    "corpus_digest": "sha256:7b1dbde5a3423376c64dbcbec762a7aaed8753de895f90d36fe7f725ab8560df",
+    "counts": {
+      "t1_distinct_literals": 9
+    },
+    "digest": "sha256:0eb308f381ca8a06dc228cbe709a3d5ec6c076c04cf0d43777f75649f5a6a274"
+  },
+  "limits": [
+    "Every agent sees the whole file in its prompt, so the task measures fan out redundancy and not context growth.",
+    "The full fan out cost is a counterfactual computed from the measured tokens per agent of the same run.",
+    "The curve stops early when the shared spend file crosses its soft stop."
+  ],
+  "model": {
+    "bridge_sha256": "sha256:63a36239f4664c7f858a79d9de72d2c6acbbf178fd06c43ca8ca05105565b5f0",
+    "client": "phreak.model.http",
+    "id": "zai-org/GLM-5.3-Flash",
+    "mode": "live",
+    "provider": "api-llm-factory.ai.uky.edu"
+  },
+  "node": {
+    "concurrency_bound": 4,
+    "executor": "bridge-subprocess",
+    "platform": "windows"
+  },
+  "results": {
+    "curve": [
+      {
+        "calls": 1,
+        "correct_found": true,
+        "counterfactual_full_fanout_tokens": 5237,
+        "distinct_answers": [
+          23
+        ],
+        "duplicate_agents": 0,
+        "first_correct_call_index": 1,
+        "majority_answer": 23,
+        "majority_correct": true,
+        "n": 1,
+        "skipped_by_early_stop": 0,
+        "spawned": 1,
+        "tokens": 5237,
+        "tokens_per_agent": 5237.0,
+        "truth_count": 23,
+        "wall_clock_ms": 20864,
+        "waste_tokens_after_first_correct": 0
+      },
+      {
+        "calls": 2,
+        "correct_found": false,
+        "counterfactual_full_fanout_tokens": 0,
+        "distinct_answers": [],
+        "duplicate_agents": 0,
+        "first_correct_call_index": null,
+        "majority_answer": null,
+        "majority_correct": false,
+        "n": 2,
+        "skipped_by_early_stop": 0,
+        "spawned": 2,
+        "tokens": 0,
+        "tokens_per_agent": 0.0,
+        "truth_count": 23,
+        "wall_clock_ms": 110424,
+        "waste_tokens_after_first_correct": null
+      },
+      {
+        "calls": 4,
+        "correct_found": false,
+        "counterfactual_full_fanout_tokens": 0,
+        "distinct_answers": [],
+        "duplicate_agents": 0,
+        "first_correct_call_index": null,
+        "majority_answer": null,
+        "majority_correct": false,
+        "n": 4,
+        "skipped_by_early_stop": 0,
+        "spawned": 4,
+        "tokens": 0,
+        "tokens_per_agent": 0.0,
+        "truth_count": 23,
+        "wall_clock_ms": 110372,
+        "waste_tokens_after_first_correct": null
+      }
+    ]
+  },
+  "run_id": "phreak.swarm:s1-fanout-hard-20261218-0434",
+  "strategy": "fanout-find",
+  "task": "t1_find_count",
+  "totals": {
+    "calls": 7,
+    "session_tokens_before_run": 214462,
+    "tokens": 5237
+  },
+  "wall_clock_ms": 241815
+}

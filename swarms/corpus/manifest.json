@@ -1,0 +1,72 @@
+{
+  "corpus_digest": "sha256:7b1dbde5a3423376c64dbcbec762a7aaed8753de895f90d36fe7f725ab8560df",
+  "files": {
+    "appearance.py": {
+      "bytes": 15215,
+      "lines": 387,
+      "sha256": "sha256:bd4468c866aa4af2e467d685505527cf0900cab192d01c15fbe409e2d2a46afb"
+    },
+    "capabilities.py": {
+      "bytes": 29430,
+      "lines": 627,
+      "sha256": "sha256:d30689b44733024c11b4dffa53ab81c17a0b50fa3f151d2b502c9fdff88c6e90"
+    },
+    "chat_compaction.py": {
+      "bytes": 20883,
+      "lines": 456,
+      "sha256": "sha256:f938dc5c352a92d2e171d11f2b3fffd03fd4274f87086c226907244f1c9fdd1a"
+    },
+    "dream.py": {
+      "bytes": 29555,
+      "lines": 663,
+      "sha256": "sha256:5d29fd07a224dff3747b622b46e7b6c9cc3fe17ccbc578e9f47f0d44e352a2af"
+    },
+    "launcher.py": {
+      "bytes": 13783,
+      "lines": 347,
+      "sha256": "sha256:e9b0fec5a84734c6437e60cad3bb6b27f464a33c2eac993ae27674ba2ec7977c"
+    },
+    "operator_action.py": {
+      "bytes": 5124,
+      "lines": 125,
+      "sha256": "sha256:317102cf36cd628cef996e20d05e6f4b1281c93d4dc52c1ea98de213fa578b04"
+    },
+    "peer_recover_door.py": {
+      "bytes": 5179,
+      "lines": 114,
+      "sha256": "sha256:fac447248123e311d4889ebd8bc48def222a7949eadb6a8bee58a20720988e3c"
+    },
+    "run_driver.py": {
+      "bytes": 27084,
+      "lines": 623,
+      "sha256": "sha256:f760c1d2d1a60d3a592401027203e37d57646873c71d064663f6b65463974ea1"
+    },
+    "scheduler.py": {
+      "bytes": 29398,
+      "lines": 676,
+      "sha256": "sha256:b4663fa66f0a389205d7ba173fa04e0b3c7971e1559b56ea8ba3de71997c96e6"
+    },
+    "signing_helper.py": {
+      "bytes": 9883,
+      "lines": 260,
+      "sha256": "sha256:fde4d1d0edefce51c9171e807af292b03d1250b33cf4468126790c8595a6ffea"
+    },
+    "unattended.py": {
+      "bytes": 13600,
+      "lines": 306,
+      "sha256": "sha256:332a0e9b1ef58c85edd63a64b610363f637d7640c6b1fcb8427883a8f11d5f7d"
+    },
+    "warden.py": {
+      "bytes": 19143,
+      "lines": 423,
+      "sha256": "sha256:5d89e76330d16e28e02961cbc75a118854c207e014df06f616b38928891b783f"
+    }
+  },
+  "format": "phreak.swarm-corpus/v1",
+  "frozen_utc": "2026-12-18T04:02:40Z",
+  "source": {
+    "commit": "74e1d2b8caee9444b2138d1f479ce159429712a5",
+    "package": "python/phreak_host",
+    "repository": "PhreakHarness/PhreakHost"
+  }
+}
