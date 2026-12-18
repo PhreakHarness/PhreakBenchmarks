@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/PhreakHarness/PhreakBenchmarks/main/schema/metrics.v2.json",
   "title": "phreak.eval-run/v2",
-  "description": "The metrics record of one evaluation run of the Phreak harness. Every number comes from journals. The runner folds meter rows, friction classes, delegation events, lane outcomes and run verdicts. No field carries a self-reported score. Version 2 adds the model identity block, the per task environment block, the trajectory block, the held out markers and the paired comparison fields. The v1 schema stays valid for the records that exist.",
+  "description": "The metrics record of one evaluation run of the Phreak harness. Every number comes from journals. The runner folds meter rows, friction classes, delegation events, lane outcomes and run verdicts. No field carries a self-reported score. Version 2 adds the model identity block, the per task environment block, the trajectory block, the held out markers and the paired comparison fields. Version 2 also carries the additive quality layer of 2026-12-18: the delegation decision quality, the efficiency ratios and the responsiveness of a task. The quality members are optional, so no reader breaks. The v1 schema stays valid for the records that exist.",
   "type": "object",
   "required": [
     "format",
@@ -374,6 +374,149 @@
         }
       }
     },
+    "fold_reasons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "The reasons of one quality block, keyed by member name. A reason states why a member is null, or the basis a member rests on when the record itself does not carry that input."
+    },
+    "delegation_quality": {
+      "type": "object",
+      "required": ["should_delegate", "delegated", "decision"],
+      "additionalProperties": false,
+      "description": "The delegation decision quality of one task. The expectation comes from the frozen suite members should_delegate and expected_parallelism of the task stub. A mismatch is a named finding of the run. It is never a failure of the task itself, and the task status stays separate.",
+      "properties": {
+        "should_delegate": {
+          "type": "boolean",
+          "description": "The frozen suite expectation for the task."
+        },
+        "expected_parallelism": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The frozen suite expectation of the parallel workers the task fans out to. Present when the stub declares it."
+        },
+        "delegated": {
+          "type": "boolean",
+          "description": "True when the journal holds at least one delegation.spawn. For a lane exercise, true when the report holds the declared fan out."
+        },
+        "decision": {
+          "enum": ["match", "mismatch"],
+          "description": "match when the run delegated when the suite says it should and refrained when it should not. mismatch carries a finding_code."
+        },
+        "finding_code": {
+          "$ref": "#/$defs/code",
+          "description": "The code of a mismatch. delegation.missed names an expected delegation that never happened. delegation.unwarranted names a spawn the suite expects none of."
+        },
+        "coordination_overhead_ratio": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The parent spend on turns that proposed no tool call and carried no final answer, over the total parent spend. The spend unit rides the spend_unit member."
+        },
+        "spend_unit": {
+          "enum": ["tokens", "bytes"],
+          "description": "The unit of the spend the overhead ratio folds. The fold reads tokens when every meter row of the parent reports one, and canonical bytes otherwise."
+        },
+        "child_productivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "completed", "useful", "redundant"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The delegation node id of the child."
+              },
+              "completed": {
+                "type": "boolean",
+                "description": "True when the delegation.result of the child carries status completed."
+              },
+              "tokens": {
+                "type": ["integer", "null"],
+                "minimum": 0,
+                "description": "The token sum of the meter rows of the child turn. Null when no response of the child reported tokens."
+              },
+              "useful": {
+                "type": ["boolean", "null"],
+                "description": "True when the journaled result of the child carries non empty content."
+              },
+              "redundant": {
+                "type": "boolean",
+                "description": "True when the result of the child duplicated an earlier result of a sibling or of the parent, or when the child produced nothing."
+              }
+            }
+          }
+        },
+        "redundant_spawn_count": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "How many children produced a redundant result."
+        },
+        "fanout_speedup": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "The serial baseline wall clock over the fan out wall clock. Present only for a task whose record carries the declared serial baseline."
+        },
+        "reasons": {
+          "$ref": "#/$defs/fold_reasons"
+        }
+      }
+    },
+    "efficiency": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "description": "The efficiency ratios of one task, folded from the journals. No member carries a self reported score.",
+      "properties": {
+        "tokens_per_outcome": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "The total reported tokens of the task over the count of its passed scoring rules. Null when no response reported tokens."
+        },
+        "passed_assertions": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "The count of passed scoring rules of the representative journal, the end state checks included."
+        },
+        "duplicate_request_ratio": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The share of provider calls whose canonical request digest equals an earlier call of the same task. The digest covers the request the journal determines. A call the journal does not determine stays out of the share."
+        },
+        "peak_request_bytes": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "The largest metered request of the task."
+        },
+        "post_compaction_peak_bytes": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "The largest metered request after the first chat.compaction marker of the feed. Null when the feed holds no compaction marker."
+        },
+        "reasons": {
+          "$ref": "#/$defs/fold_reasons"
+        }
+      }
+    },
+    "responsiveness": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "description": "How fast the run produced its first output, from the feed clocks.",
+      "properties": {
+        "time_to_first_output_ms": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "The clock stamp of the first feed entry that carries result content, a tool result or an assistant answer, minus the run start of the journal."
+        },
+        "reasons": {
+          "$ref": "#/$defs/fold_reasons"
+        }
+      }
+    },
     "task_result": {
       "type": "object",
       "required": [
@@ -657,6 +800,15 @@
         },
         "trajectory": {
           "$ref": "#/$defs/trajectory"
+        },
+        "delegation_quality": {
+          "$ref": "#/$defs/delegation_quality"
+        },
+        "efficiency": {
+          "$ref": "#/$defs/efficiency"
+        },
+        "responsiveness": {
+          "$ref": "#/$defs/responsiveness"
         }
       }
     },

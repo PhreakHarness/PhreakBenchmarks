@@ -18,6 +18,8 @@ The charts show the state of the suite, the harness parts under evaluation and t
 
 ![Eval-run results](docs/assets/eval-run.svg)
 
+![Eval-run efficiency](docs/assets/eval-efficiency.svg)
+
 ![Task coverage by class](docs/assets/tasks-coverage.svg)
 
 ![Roadmap progress](docs/assets/roadmap-progress.svg)
@@ -62,6 +64,10 @@ The provider configuration lives in the workspace env file one level above this 
 
 The record of a live run states the honest gaps: the harness client sends no sampling parameters, so the record sets no temperature and no max tokens. The meter counts the canonical bytes of the port request and of the port response. A live record never compares against a fixture record. A live task failure is a finding and lands in the record with its evidence.
 
+## The quality layer
+
+The record carries three additive blocks per task: `delegation_quality`, `efficiency` and `responsiveness`. They measure whether the harness delegated in an intelligent way, executed quickly and without excessive tokens. The task stubs declare `should_delegate` at suite 0.4, and the fold names a mismatch between that expectation and the spawns the journals hold as a finding of the run, never as a task failure. The efficiency block folds tokens per passed scoring rule, the duplicate request ratio, the peak request bytes and the peak after the first compaction. The responsiveness block folds the time to the first journaled result. Every member is journal derived and deterministic. A member whose journal lacks its input is null with a reason in the record. The members are optional, so the schema version stays v2 and no reader breaks. The chart `eval-efficiency.svg` shows the newest record.
+
 ## The method in one paragraph
 
 A change to the harness is a candidate. Examples are a compaction rule, a delegation policy, a reservation rule or a dream stage. A run boots one composition of the harness on one node. The run executes one task suite. The runner reads only journals. It counts wall clock, meter rows, gate refusals, consent repeats, tool errors, retries, failed checks, compactions, delegation spawns and lane outcomes. Deterministic code folds these counts into one record. The record names the exact composition pins, the suite version, the model and the node. Two runs of one suite version compare through a delta table.
@@ -78,6 +84,7 @@ A change to the harness is a candidate. Examples are a compaction rule, a delega
 - `tools/run_eval.py` is the fixture runner. It resolves the composition, freezes the suite, executes the tasks and emits the record.
 - `tools/fixture_task.py` is the subprocess driver of one repeat. It boots the fixture runtime and writes the journal.
 - `tools/checkers.py` implements the scoring member of each task. Nothing scores that the suite does not declare.
+- `tools/folds.py` implements the quality fold. It computes the delegation decision quality, the efficiency ratios and the responsiveness of a task from the journals. The runner calls it at run time and it re-folds the landed records without re-spending tokens.
 - `tools/check_prose.py` is the prose gate. It refuses semicolons, dashes of the em and en kinds, double hyphens and contractions in the documents.
 - `tools/validate_json.py` validates the schema files, the task stubs, the suite lock and the records by structure.
 - `tools/render_charts.py` renders the chart SVGs from the state file.

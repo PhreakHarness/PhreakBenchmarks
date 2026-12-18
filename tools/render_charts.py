@@ -243,6 +243,80 @@ def render_eval_run(state: dict) -> str:
     return svg_document(y + 74, f"Eval-run results ({mode})", "\n".join(parts))
 
 
+def render_eval_efficiency(state: dict) -> str:
+    """The efficiency panel of the newest record. It shows tokens per outcome per
+    task and, beside each row, the duplicate request ratio and the coordination
+    overhead where the record carries them. A member the record does not carry
+    shows as n a, never as a guess."""
+    eval_run = state["eval_run"]
+    records = eval_run.get("records") or []
+    newest = records[-1]
+    generated = state["generated"]
+    mode = newest.get("mode") or "fixture"
+    efficiency = newest.get("efficiency") or {}
+    rows = [(name, values) for name, values in efficiency.items()]
+    parts = [title(36, f"Eval-run efficiency ({mode})")]
+    parts.append(text(24, 60, f"Run {newest['run_id']}", size=12, mono=True))
+    if mode == "live":
+        model = newest.get("model") or "live model"
+        note = f"Record of {newest['date']}. Live mode. Model {model}. Tokens per passed scoring rule."
+    else:
+        note = f"Record of {newest['date']}. Fixture mode. The stub model reports no tokens."
+    parts.append(text(24, 78, note, size=11, fill=MUTED))
+    parts.append(text(330, 78, "duplicate requests", size=11, fill=MUTED, anchor="middle"))
+    parts.append(text(490, 78, "coordination overhead", size=11, fill=MUTED, anchor="middle"))
+    y = 100
+    scaled = [
+        values.get("tokens_per_outcome")
+        for _, values in rows
+        if isinstance(values.get("tokens_per_outcome"), (int, float))
+    ]
+    top = max(scaled) if scaled else 0.0
+    for name, values in rows:
+        tokens = values.get("tokens_per_outcome")
+        if isinstance(tokens, (int, float)) and top > 0:
+            width = 280 * tokens / top
+            parts.append(rect(24, y + 6, max(width, 2), 14, PARTIAL, rx=3))
+            label = f"{tokens:.0f}"
+        else:
+            parts.append(rect(24, y + 6, 280, 14, TRACK, rx=3))
+            label = "n a"
+        parts.append(text(24, y + 40, name, weight="600"))
+        parts.append(text(24 + 288, y + 17, label, size=11, fill=MUTED))
+        duplicate = values.get("duplicate_request_ratio")
+        duplicate_text = f"{duplicate * 100:.0f}%" if isinstance(duplicate, (int, float)) else "n a"
+        overhead = values.get("coordination_overhead_ratio")
+        overhead_text = f"{overhead * 100:.0f}%" if isinstance(overhead, (int, float)) else "n a"
+        parts.append(text(330, y + 17, duplicate_text, size=12, anchor="middle"))
+        parts.append(text(490, y + 17, overhead_text, size=12, anchor="middle"))
+        decision = values.get("decision")
+        if decision:
+            color = FULL if decision == "match" else "#dc2626"
+            parts.append(rect(620, y + 4, 76, 16, color, rx=8))
+            parts.append(
+                text(658, y + 15, decision, size=10, fill="#ffffff", weight="600", anchor="middle")
+            )
+        parts.append(
+            f'<line x1="24" y1="{y + 50}" x2="{WIDTH - 24}" y2="{y + 50}" '
+            f'stroke="{LINE}" stroke-width="1"/>'
+        )
+        y += 62
+    parts.append(
+        text(
+            24,
+            y + 20,
+            "Tokens per outcome is the token sum over the passed scoring rules. Overhead is the parent spend on turns with no tool call and no answer.",
+            size=11,
+            fill=MUTED,
+        )
+    )
+    parts.append(
+        text(24, y + 38, "Every number folds the journals. A null member shows as n a with its reason in the record.", size=11, fill=MUTED)
+    )
+    parts.append(footer(y + 62, generated))
+    return svg_document(y + 74, f"Eval-run efficiency ({mode})", "\n".join(parts))
+
+
 def write_chart(path: Path, document: str) -> None:
     path.write_bytes(document.encode("utf-8"))
 
@@ -265,6 +339,8 @@ def main() -> int:
     }
     if "eval_run" in state and state["eval_run"].get("records"):
         charts["eval-run.svg"] = render_eval_run(state)
+        if (state["eval_run"]["records"][-1] or {}).get("efficiency"):
+            charts["eval-efficiency.svg"] = render_eval_efficiency(state)
     for name, document in charts.items():
         write_chart(ASSETS_DIR / name, document)
     print(f"rendered {len(charts)} charts from state of {state['generated']}")

@@ -10,8 +10,10 @@ frozen task.
 
 The fixture runtime follows the stand-in runtime pattern of the Host test suite. The
 feed entries carry the turn contract shapes the fold reads. The meter rows carry the
-request bytes of what the model received, the reply bytes of what it answered and no
-token report in fixture mode, because the stub model reports none.
+request bytes of what the model received, the reply bytes of what it answered, the
+digest of the canonical request document and no token report in fixture mode, because
+the stub model reports none. The digest lets the quality fold compare provider calls
+without a replay of the request.
 
 The live mode binds the harness model client instead of the stub script. The bridge
 binary wraps the pinned phreak-model-http HttpModel of the composition, the Model port
@@ -347,6 +349,7 @@ class FixtureRuntime:
             tokens = None
             if self.live is None:
                 request_bytes = len(self._core.canonical_json(json.dumps(messages, sort_keys=True)))
+                request_digest = digest_of(messages)
                 respond = self._respond(state)
             else:
                 request = {
@@ -355,6 +358,7 @@ class FixtureRuntime:
                     "tools": self._port_tools(),
                 }
                 request_bytes = len(self._core.canonical_json(json.dumps(request, sort_keys=True)))
+                request_digest = digest_of(request)
                 answer = self.live.respond(request)
                 if answer.get("error") is not None:
                     # A live model call that failed is a finding. The turn ends with the
@@ -365,7 +369,13 @@ class FixtureRuntime:
                         {"turn": turn, "round": round_number, "code": code, "detail": str(error.get("detail") or "")}
                     )
                     self.meter[turn].append(
-                        {"round": round_number, "request_bytes": request_bytes, "reply_bytes": 0, "tokens": None}
+                        {
+                            "round": round_number,
+                            "request_bytes": request_bytes,
+                            "request_digest": request_digest,
+                            "reply_bytes": 0,
+                            "tokens": None,
+                        }
                     )
                     self.append("chat.turn_end", {"turn": turn, "reason": "failed", "code": code})
                     return json.dumps({"status": "failed", "turn": turn, "pending": None, "code": code})
@@ -382,6 +392,7 @@ class FixtureRuntime:
                     {
                         "round": round_number,
                         "request_bytes": request_bytes,
+                        "request_digest": request_digest,
                         "reply_bytes": reply_bytes,
                         "tokens": tokens,
                     }
@@ -442,6 +453,7 @@ class FixtureRuntime:
                         {
                             "round": round_number,
                             "request_bytes": request_bytes,
+                            "request_digest": request_digest,
                             "reply_bytes": 0,
                             "tokens": None,
                         }
@@ -453,6 +465,7 @@ class FixtureRuntime:
                     {
                         "round": round_number,
                         "request_bytes": request_bytes,
+                        "request_digest": request_digest,
                         "reply_bytes": len(text_reply.encode("utf-8")),
                         "tokens": None,
                     }

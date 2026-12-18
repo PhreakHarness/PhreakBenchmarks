@@ -122,6 +122,18 @@ The record names the model identity and the sampling parameters. The model block
 
 Each task result carries an environment block. The block names the node, the executor class and the provisioning verification result. A failed verification records the code `environment.failed`. The task never ran. Each task result also carries a trajectory block. The block holds the journal digest, the feed reference and the artifact paths. The aggregates stay linked to the raw evidence. The v1 evidence block became the trajectory block in v2.
 
+### 4.11 The quality layer
+
+The extension of 2026-12-18 adds three optional blocks per task result. The schema version stays v2, because the members are optional and no reader breaks.
+
+The delegation_quality block holds the decision of the run against the frozen suite member `should_delegate` of the task stub. A match means the run delegated when the suite says it should and refrained when it should not. A mismatch is a finding with its code, `delegation.missed` or `delegation.unwarranted`. It is never a failure of the task itself, and the task status stays separate. The block holds the coordination overhead ratio, the spend unit, the per child productivity and the redundant spawn count. The overhead ratio is the parent spend on turns that proposed no tool call and carried no final answer, over the total parent spend. The fold reads tokens when every parent meter row reports one, and canonical bytes otherwise. A child counts as redundant when its result duplicated an earlier result of a sibling or of the parent, or when it produced nothing. The lane fan out task carries the `fanout_speedup` member, the serial baseline wall clock over the fan out wall clock.
+
+The efficiency block holds tokens per outcome, the count of passed scoring rules, the duplicate request ratio, the peak request bytes and the peak request after the first compaction marker. Tokens per outcome is the token sum of the task over its passed scoring rules, the end state checks included. The duplicate ratio compares the canonical digests of the request documents of the provider calls. The journals of a fixture run determine every request. The journals of a live run determine the first round of each turn through the frozen task stub, which names the tool set. A later round of a live multi round turn carries an intermediate assistant text the journal does not hold, so the fold compares a skeleton of that request and names the basis in the reasons. A round the journal does not determine stays out of the share.
+
+The responsiveness block holds the time to the first journaled feed entry that carries result content, a tool result or an assistant answer, minus the run start.
+
+A member whose journal lacks its input is null with a reason in the block. The fold never guesses. The fold runs on the standard library alone in `tools/folds.py`. The runner calls it at run time, and the same fold re-folds the landed records without re-spending tokens. The journals keep their request digests in the meter rows from the same date, so future folds read the digest instead of a replay.
+
 ## 5. The runner
 
 The runner is not implemented. This section states its shape.
@@ -256,10 +268,10 @@ The write path into PanAtlas is not deployed. The site accepts proposals through
 
 ## 10. Versioning
 
-- The record format of an existing record is `phreak.eval-run/v1`. The schema file `schema/metrics.v1.json` is the normative copy for it. New runs emit `phreak.eval-run/v2`. The schema file `schema/metrics.v2.json` is the normative copy for it.
+- The record format of an existing record is `phreak.eval-run/v1`. The schema file `schema/metrics.v1.json` is the normative copy for it. New runs emit `phreak.eval-run/v2`. The schema file `schema/metrics.v2.json` is the normative copy for it. An additive optional member does not raise the version. The quality layer of section 4.11 landed inside v2 under that rule.
 - The migration rule: a v1 record stays valid. New runs emit v2. A comparison requires an equal schema version and an equal suite digest.
 - The task format is `phreak.task/v1`. The same rule holds. The extension of 2026-12-17 added `provisioning`, `held_out`, `canary`, `faults` and `scoring` inside the same tag. No v1 task record exists, so the stubs adopt the extension in place. The tasks README states the members a new task must carry. The `checker` member became the `scoring` member in the same change.
-- A suite version is frozen. A change to one task or one checker raises the suite version. The suite digest names the frozen bytes.
+- A suite version is frozen. A change to one task or one checker raises the suite version. The suite digest names the frozen bytes. Suite 0.4 added `should_delegate` to every task stub and `expected_parallelism` to the lane fan out task on 2026-12-18. The quality fold reads the declarations.
 - The record ids follow the house identifier rules. Lowercase letters, digits and single hyphens. Minted once. Never reused.
 
 ## 11. Sources

@@ -64,9 +64,10 @@ TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
 
 from validate_json import validate_instance  # noqa: E402
+import folds  # noqa: E402
 
 SUITE_ID = "phreak.suite:harness-fixture-v1"
-SUITE_VERSION = "0.3"
+SUITE_VERSION = "0.4"
 LOCK_PATH = ROOT / "tasks" / "suite-lock.json"
 RECORDS_DIR = ROOT / "records"
 STATE_PATH = ROOT / "docs" / "state" / "readme-state.json"
@@ -716,6 +717,9 @@ def execute_task(
         {"verified": True},
         variant=variant,
     )
+    result.update(
+        folds.quality_blocks(task, journal_r, verdict=verdict, calls=calls)
+    )
     if verdict is not None:
         passed_rules = [rule for rule in verdict["assertions"] if rule["pass"]]
         print(
@@ -1000,6 +1004,16 @@ def execute_lane_task(
         {"verified": True},
     )
     result["lanes"] = lanes
+    result.update(
+        folds.quality_blocks(
+            task,
+            journal_r,
+            verdict=verdict,
+            calls=calls,
+            fanout_wall_ms=wall,
+            serial_baseline_ms=lanes["serial_baseline_wall_ms"],
+        )
+    )
     if verdict is not None:
         passed_rules = [rule for rule in verdict["assertions"] if rule["pass"]]
         print(
@@ -1247,6 +1261,19 @@ def update_state(record: dict[str, Any], out_dir: Path, pending: list[dict[str, 
                 }
                 for r in results
             ],
+            "efficiency": {
+                r["task_id"].split(":", 1)[1]: {
+                    "tokens_per_outcome": (r.get("efficiency") or {}).get("tokens_per_outcome"),
+                    "duplicate_request_ratio": (r.get("efficiency") or {}).get("duplicate_request_ratio"),
+                    "coordination_overhead_ratio": (r.get("delegation_quality") or {}).get(
+                        "coordination_overhead_ratio"
+                    ),
+                    "decision": (r.get("delegation_quality") or {}).get("decision"),
+                }
+                for r in results
+                if r.get("efficiency") is not None or r.get("delegation_quality") is not None
+            }
+            or None,
         }
     )
     if mode == "live":
