@@ -73,7 +73,13 @@ SUITE_ID = "phreak.suite:harness-fixture-v1"
 # action digest a second time. The consent repeat live scenario registers a content
 # source and directs one read before one write. The task notes and the README record
 # both changes.
-SUITE_VERSION = "0.6"
+# Suite 0.7, 2026-12-18, is the deliberate relock that carries the live briefing
+# fairness pattern. Three live scenarios state in the task text the facts the task
+# presumes and the fixture stub script knows: the two read paths and the workspace
+# policy for tool refusal, the declared folder and the end state for fault recovery,
+# and the delegation policy facts for delegate weekly report. The selector fixes of
+# the same day are runner code and need no relock.
+SUITE_VERSION = "0.7"
 LOCK_PATH = ROOT / "tasks" / "suite-lock.json"
 RECORDS_DIR = ROOT / "records"
 STATE_PATH = ROOT / "docs" / "state" / "readme-state.json"

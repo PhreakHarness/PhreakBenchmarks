@@ -1,0 +1,423 @@
+{
+  "admission": {
+    "parent_scope": {
+      "agent": "swarm-orchestrator",
+      "budget": {
+        "tool_calls": 1
+      },
+      "depth": 0,
+      "expires_s": 1797615062,
+      "lineage": [
+        "swarm-orchestrator"
+      ],
+      "ticket": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "tools": [],
+      "turn": "plan-call-1"
+    },
+    "policy": {
+      "budget_share_percent": 100,
+      "delegates": [
+        "swarm-facet-agent"
+      ],
+      "delegators": [
+        "swarm-orchestrator"
+      ],
+      "format": "phreak.delegation-policy/v1",
+      "max_depth": 1,
+      "max_fan_out": 32
+    },
+    "refusals": [],
+    "remaining_allowance": 0,
+    "spawns": [
+      {
+        "facet": "fallback-whole-task",
+        "id": "sha256:b7b60a71a5b6098fe139190bcb2155dba039fd053dfc3e19abb75751ffff06a1"
+      }
+    ]
+  },
+  "canary": "phreak-canary-2ea8c4-swarm-mixed-codes",
+  "ended_ms": 1797611722855,
+  "first_output_ms": 266837,
+  "fold": {
+    "claims": [],
+    "map": {
+      "claim_precision_pair": null,
+      "claim_precision_triple": null,
+      "claims": 0,
+      "corpus_recall": 0.0,
+      "covered_recall": 0.0,
+      "covered_truth_occurrences": 28,
+      "distinct_literals_found": 0,
+      "duplicate_claims": 0,
+      "empty_agents": 1,
+      "pair_correct": 0,
+      "triple_correct": 0
+    },
+    "strategy": "single",
+    "task_kind": "t_mixed_codes",
+    "waste": {
+      "productive": 0,
+      "spawned": 1,
+      "waste_share": 1.0
+    }
+  },
+  "kind": "swarm_run",
+  "ledger_rows": [
+    {
+      "appended_ms": 260804,
+      "attempts": 5,
+      "code": "model.no_response",
+      "id": "proposer-r1",
+      "latency_ms": null,
+      "ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 3530,
+      "role": "proposer",
+      "tokens": null
+    },
+    {
+      "appended_ms": 266837,
+      "attempts": 1,
+      "code": null,
+      "id": "reprobe-r0-8423",
+      "latency_ms": 1760,
+      "ok": true,
+      "reason": "proposer-call-failed",
+      "reply_bytes": null,
+      "request_bytes": 8423,
+      "role": "probe",
+      "tokens": 1252
+    },
+    {
+      "appended_ms": 266843,
+      "attempts": 1,
+      "code": null,
+      "id": "reprobe-r1-12519",
+      "latency_ms": 1347,
+      "ok": true,
+      "reason": "proposer-call-failed",
+      "reply_bytes": null,
+      "request_bytes": 12519,
+      "role": "probe",
+      "tokens": 1749
+    },
+    {
+      "appended_ms": 266893,
+      "attempts": 1,
+      "code": null,
+      "id": "reprobe-r2-16615",
+      "latency_ms": 1245,
+      "ok": true,
+      "reason": "proposer-call-failed",
+      "reply_bytes": null,
+      "request_bytes": 16615,
+      "role": "probe",
+      "tokens": 2184
+    },
+    {
+      "appended_ms": 266973,
+      "attempts": 1,
+      "code": null,
+      "id": "reprobe-r3-20711",
+      "latency_ms": 1674,
+      "ok": true,
+      "reason": "proposer-call-failed",
+      "reply_bytes": null,
+      "request_bytes": 20711,
+      "role": "probe",
+      "tokens": 2755
+    },
+    {
+      "appended_ms": 527800,
+      "attempts": 5,
+      "code": "model.no_response",
+      "id": "proposer-r2",
+      "latency_ms": null,
+      "ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 3617,
+      "role": "proposer",
+      "tokens": null
+    },
+    {
+      "answer_digest": null,
+      "answer_text": null,
+      "appended_ms": 788209,
+      "attempts": 5,
+      "code": "model.no_response",
+      "facet": "fallback-whole-task",
+      "id": "agent-fallback-whole-task",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 8914,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    }
+  ],
+  "mode": "live",
+  "outcomes": [
+    {
+      "answer": null,
+      "answer_text": null,
+      "attempts": 5,
+      "code": "model.no_response",
+      "facet": "fallback-whole-task",
+      "id": "agent-fallback-whole-task",
+      "latency_ms": null,
+      "ok": false,
+      "parse_ok": false,
+      "reply_bytes": 0,
+      "request_bytes": 8914,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "verdict": "unparsed"
+      }
+    }
+  ],
+  "plan": {
+    "budget_arithmetic": "1 facet x 60000 tokens = 60000, inside the 60000 ceiling",
+    "budget_per_facet": 60000,
+    "budget_total": 60000,
+    "expected_structure": "one agent answer",
+    "facets": [
+      {
+        "context_bound": 9748,
+        "end_line": 306,
+        "file": "unattended.py",
+        "id": "fallback-whole-task",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 154
+      }
+    ],
+    "strategy": "single"
+  },
+  "proposal": {
+    "attempts": [
+      {
+        "plan": null,
+        "refusals": [
+          "model.no_response"
+        ],
+        "source": "model"
+      },
+      {
+        "plan": null,
+        "refusals": [
+          "model.no_response"
+        ],
+        "source": "model"
+      },
+      {
+        "plan": {
+          "budget_arithmetic": "1 facet x 60000 tokens = 60000, inside the 60000 ceiling",
+          "budget_per_facet": 60000,
+          "budget_total": 60000,
+          "expected_structure": "one agent answer",
+          "facets": [
+            {
+              "context_bound": 9748,
+              "end_line": 306,
+              "file": "unattended.py",
+              "id": "fallback-whole-task",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 154
+            }
+          ],
+          "strategy": "single"
+        },
+        "refusals": [
+          "model.no_response"
+        ],
+        "source": "fallback"
+      }
+    ],
+    "fallback": true,
+    "refusal_details": [
+      {
+        "code": "model.no_response",
+        "detail": "the endpoint did not return a bounded response"
+      }
+    ],
+    "refusals": [
+      "model.no_response"
+    ],
+    "source": "fallback"
+  },
+  "provisioning": {
+    "checks": [
+      {
+        "check": "appearance.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "capabilities.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "chat_compaction.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "dream.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "launcher.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "operator_action.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "peer_recover_door.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "run_driver.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "scheduler.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "signing_helper.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "unattended.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "warden.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "the frozen truth file exists",
+        "pass": true
+      }
+    ],
+    "verified": true
+  },
+  "repeat": 2,
+  "resource_view": {
+    "allowance": {
+      "box_guard": {
+        "tokens_ceiling": 400000,
+        "tokens_spent": 511081
+      },
+      "chain": "swarm-live-20261218-1556-suite-swarm-mixed-codes-r2",
+      "delegation_surface": "remaining_allowance",
+      "instrumentation_tokens": 0,
+      "task_token_ceiling": 60000,
+      "tokens_remaining": 60000,
+      "tokens_spent": 0,
+      "tokens_total_ceiling": 400000
+    },
+    "machine": {
+      "concurrency_bound": 4,
+      "executor": "bridge-subprocess",
+      "platform": "windows"
+    },
+    "provider": {
+      "model": "zai-org/GLM-5.3-Flash",
+      "models_discovered": {
+        "count": 1,
+        "models": [
+          "zai-org/GLM-5.3-Flash"
+        ],
+        "ok": true
+      },
+      "reprobes": [
+        {
+          "ceiling_bytes": 20711,
+          "reason": "proposer-call-failed"
+        }
+      ],
+      "request_ceiling_bytes": 20711,
+      "request_size_probe": {
+        "ceiling_bytes": 20711,
+        "rows": [
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1760,
+            "ok": true,
+            "request_bytes": 8423,
+            "tokens": 1252
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1347,
+            "ok": true,
+            "request_bytes": 12519,
+            "tokens": 1749
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1245,
+            "ok": true,
+            "request_bytes": 16615,
+            "tokens": 2184
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1674,
+            "ok": true,
+            "request_bytes": 20711,
+            "tokens": 2755
+          }
+        ],
+        "sizes": [
+          8192,
+          12288,
+          16384,
+          20480
+        ]
+      }
+    },
+    "task": {
+      "deadline_declared": null,
+      "facet_rule": "at most 90 source lines, a top level block never splits",
+      "subjects": [
+        {
+          "bytes": 7700,
+          "end_line": 306,
+          "file": "unattended.py",
+          "kind": "find",
+          "start_line": 154
+        },
+        {
+          "bytes": 29398,
+          "end_line": 676,
+          "file": "scheduler.py",
+          "kind": "map",
+          "start_line": 1
+        }
+      ],
+      "task_kind": "t_mixed_codes"
+    }
+  },
+  "started_ms": 1797610934612,
+  "task": "phreak.task:swarm-mixed-codes",
+  "totals": {
+    "calls": 7,
+    "chain": "swarm-live-20261218-1556-suite-swarm-mixed-codes-r2",
+    "chain_tokens": 7940,
+    "tokens": 7940
+  },
+  "v": 1
+}

@@ -110,10 +110,15 @@ def probe_request_size(client: Any, sizes: tuple[int, ...] = PROBE_SIZES) -> dic
     One attempt per size. The ladder stops at the first failure. The ceiling is
     the largest size every attempt of which succeeded. The measurement is a path
     fact at one time, never a contract constant.
+
+    The probe answers with one small JSON object, the shape the answering calls
+    of the selector use. A filler probe that asks for one word measures a
+    different generation path and passes inside windows where every JSON
+    answering call fails, which the recorded runs of 2026-12-18 show.
     """
     filler_base = (
-        "You audit source text for a code inventory. Reply with the single word ok "
-        "and nothing else.\n\nThe text:\n"
+        "You audit source text for a code inventory. Answer with one JSON object"
+        " and nothing else.\n\nThe text:\n"
     )
     rows: list[dict[str, Any]] = []
     ceiling: int | None = None
@@ -153,7 +158,10 @@ def build_resource_view(
     The allowance names the chain it counts: the per chain ledger carries the
     spend of this selector run, the box guard carries the whole box spend, and
     the remaining headroom the planner plans against is the task ceiling minus
-    the chain spend.
+    the agent work spend of the chain. The proposer and the probe calls are the
+    instrumentation of the selector, so their tokens ride the chain total and
+    the box guard, never the task allowance: a plan competes against the budget
+    of the work it shapes, not against the cost of the planning calls.
     """
     config = task["fixture"]["orchestration"]
     ceiling = None
@@ -162,13 +170,15 @@ def build_resource_view(
     else:
         ceiling = config.get("request_ceiling_default")
     chain_tokens = spend.chain_tokens()
+    agent_tokens = spend.chain_agent_tokens()
     task_ceiling = config["token_ceiling"]
     return {
         "allowance": {
             "chain": chain_id,
             "tokens_total_ceiling": lib.HARD_CEILING_TOKENS,
-            "tokens_spent": chain_tokens,
-            "tokens_remaining": max(0, task_ceiling - chain_tokens),
+            "tokens_spent": agent_tokens,
+            "instrumentation_tokens": chain_tokens - agent_tokens,
+            "tokens_remaining": max(0, task_ceiling - agent_tokens),
             "task_token_ceiling": task_ceiling,
             "box_guard": {
                 "tokens_spent": spend.total_tokens(),
@@ -592,7 +602,7 @@ def propose_plan(
                 key: row[key] for key in ("ok", "code", "tokens", "request_bytes", "reply_bytes", "latency_ms", "attempts")
             }})
             if isinstance(row.get("tokens"), int) and spend is not None:
-                spend.add(row["tokens"])
+                spend.add(row["tokens"], role="proposer")
         if not row["ok"]:
             failed_call = True
             if reprobe is not None and not reprobed:
@@ -860,7 +870,7 @@ def frontier_pick(
         key: row[key] for key in ("ok", "code", "tokens", "request_bytes", "reply_bytes", "latency_ms", "attempts")
     }})
     if isinstance(row.get("tokens"), int):
-        spend.add(row["tokens"])
+        spend.add(row["tokens"], role="proposer")
     answer = lib.parse_answer(row.get("text"))
     ids = (answer or {}).get("facets")
     valid = {facet["id"] for facet in candidates}
@@ -1030,7 +1040,11 @@ def run_swarm_once(
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest, truth = load_corpus()
     slug = task["id"].split(":", 1)[1]
-    chain_id = f"swarm-{slug}-r{repeat}"
+    # The chain identity carries the record directory of its evaluation, so a new
+    # recorded evaluation never inherits the chain spend of an earlier one. The
+    # record directory name is minted once per run, which makes the chain file
+    # unique to this evaluation, this task and this repeat.
+    chain_id = f"swarm-{out_dir.parent.name}-{slug}-r{repeat}"
     chain_path = lib.TEMP_ROOT / "chains" / f"{chain_id}.json"
     spend = lib.Spend(chain_path=chain_path)
     ledger = StampLedger(out_dir / f"repeat-{repeat}.calls.journal.json", started_ms)
@@ -1070,7 +1084,7 @@ def run_swarm_once(
                 **{key_: row.get(key_) for key_ in ("ok", "code", "tokens", "request_bytes", "reply_bytes", "latency_ms", "attempts")},
             })
             if isinstance(row.get("tokens"), int):
-                spend.add(row["tokens"])
+                spend.add(row["tokens"], role="probe")
         probe = fresh
         view["provider"]["request_size_probe"] = fresh
         if fresh.get("ceiling_bytes"):

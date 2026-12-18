@@ -42,8 +42,11 @@ HARD_CEILING_TOKENS = 400_000
 SOFT_STOP_TOKENS = 380_000
 MODEL_NAME = "zai-org/GLM-5.3-Flash"
 BRIDGE_TIMEOUT_S = 300
-CLIENT_ATTEMPTS = 3
-CLIENT_PAUSES_S = (5.0, 15.0)
+# Five attempts with the rising pauses ride out a dead provider window of about
+# two minutes. The pauses stay bounded, so a window that outlives them fails the
+# call and the repeat records it, exactly as before.
+CLIENT_ATTEMPTS = 5
+CLIENT_PAUSES_S = (5.0, 15.0, 30.0, 60.0)
 TRANSIENT_CODES = {"model.no_response"}
 # A bridge process crash under concurrent load is treated as transient with one
 # extra attempt, and the attempts count of the row records every retry.
@@ -96,7 +99,16 @@ class Spend:
     is one selector run sequence, so a resource view that serves more than one
     chain names the chain its numbers count. The files carry no provider values,
     only counts.
+
+    Every add names the role of its call. The roles split the spend of a chain
+    into the agent work the task budget plans for and the instrumentation of the
+    selector itself, the proposer and the probes. The task allowance counts the
+    agent work only: a plan competes against the budget of the work it shapes,
+    never against the cost of the planning calls that shaped it. The box guard
+    counts every token either way.
     """
+
+    INSTRUMENTATION_ROLES = ("proposer", "probe")
 
     def __init__(
         self,
@@ -113,7 +125,7 @@ class Spend:
         self._started = self.total_tokens()
 
     @staticmethod
-    def _read(path: Path) -> dict[str, int]:
+    def _read(path: Path) -> dict[str, Any]:
         if not path.exists():
             return {}
         try:
@@ -123,12 +135,13 @@ class Spend:
             return {}
 
     @staticmethod
-    def _write(path: Path, tokens_total: int, calls_total: int) -> None:
+    def _write(path: Path, tokens_total: int, calls_total: int, roles: dict[str, int]) -> None:
         path.write_bytes(
             json.dumps(
                 {
                     "tokens_total": tokens_total,
                     "calls_total": calls_total,
+                    "roles": roles,
                     "updated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 },
                 indent=2,
@@ -136,6 +149,15 @@ class Spend:
             ).encode("utf-8")
             + b"\n"
         )
+
+    @staticmethod
+    def _roles(path: Path) -> dict[str, int]:
+        roles = Spend._read(path).get("roles")
+        return dict(roles) if isinstance(roles, dict) else {}
+
+    @staticmethod
+    def _instrumentation(roles: dict[str, int]) -> int:
+        return sum(int(roles.get(role, 0)) for role in Spend.INSTRUMENTATION_ROLES)
 
     def total_tokens(self) -> int:
         return int(self._read(SPEND_PATH).get("tokens_total", 0))
@@ -145,16 +167,33 @@ class Spend:
             return self.total_tokens()
         return int(self._read(self.chain_path).get("tokens_total", 0))
 
-    def add(self, tokens: int) -> None:
+    def chain_agent_tokens(self) -> int:
+        """The chain spend of the agent work, the instrumentation roles removed.
+
+        The planner plans against this number. The proposer and the probe calls
+        of the selector are the harness overhead of the planning, so the task
+        allowance never charges them to the plan.
+        """
+        path = self.chain_path if self.chain_path is not None else SPEND_PATH
+        return max(0, self.chain_tokens() - self._instrumentation(self._roles(path)))
+
+    def add(self, tokens: int, role: str | None = None) -> None:
         amount = max(0, int(tokens))
         box = self._read(SPEND_PATH)
-        self._write(SPEND_PATH, int(box.get("tokens_total", 0)) + amount, int(box.get("calls_total", 0)) + 1)
+        box_roles = self._roles(SPEND_PATH)
+        if role is not None:
+            box_roles[role] = int(box_roles.get(role, 0)) + amount
+        self._write(SPEND_PATH, int(box.get("tokens_total", 0)) + amount, int(box.get("calls_total", 0)) + 1, box_roles)
         if self.chain_path is not None:
             chain = self._read(self.chain_path)
+            chain_roles = self._roles(self.chain_path)
+            if role is not None:
+                chain_roles[role] = int(chain_roles.get(role, 0)) + amount
             self._write(
                 self.chain_path,
                 int(chain.get("tokens_total", 0)) + amount,
                 int(chain.get("calls_total", 0)) + 1,
+                chain_roles,
             )
 
     def projected_over_soft_stop(self, estimate_per_agent: int) -> bool:
@@ -478,7 +517,7 @@ def run_pool(jobs: list[dict[str, Any]], client: BridgeClient, ledger: Ledger, s
             }
         )
         if isinstance(row.get("tokens"), int):
-            spend.add(row["tokens"])
+            spend.add(row["tokens"], role=job["role"])
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         list(pool.map(one, range(len(jobs))))

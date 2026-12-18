@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="224" viewBox="0 0 720 224" role="img" aria-label="Eval-run results (fixture)">
 <text x="24.00" y="36" font-size="16" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Eval-run results (fixture)</text>
-<text x="24.00" y="60" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="ui-monospace, Consolas, Menlo, monospace">Run phreak.eval:fixture-20261218-1519-lane-fanout-reserved</text>
+<text x="24.00" y="60" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="ui-monospace, Consolas, Menlo, monospace">Run phreak.eval:fixture-20261218-1645-lane-fanout-reserved</text>
 <text x="24.00" y="78" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Record of 2026-12-18. Fixture mode. The stub model reports no tokens.</text>
 <text x="24.00" y="121" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">lane-fanout-reserved</text>
-<text x="24.00" y="138" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 11149 ms, request 0 bytes</text>
+<text x="24.00" y="138" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 11309 ms, request 0 bytes</text>
 <rect x="620" y="106" width="76.00" height="18" rx="9" fill="#16a34a"/>
 <text x="658.00" y="119" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">pass</text>
 <line x1="24" y1="148" x2="696" y2="148" stroke="#f3f4f6" stroke-width="1"/>

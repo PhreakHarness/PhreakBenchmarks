@@ -1,0 +1,2713 @@
+{
+  "admission": {
+    "parent_scope": {
+      "agent": "swarm-orchestrator",
+      "budget": {
+        "tool_calls": 32
+      },
+      "depth": 0,
+      "expires_s": 1797613464,
+      "lineage": [
+        "swarm-orchestrator"
+      ],
+      "ticket": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "tools": [],
+      "turn": "plan-call-1"
+    },
+    "policy": {
+      "budget_share_percent": 100,
+      "delegates": [
+        "swarm-facet-agent"
+      ],
+      "delegators": [
+        "swarm-orchestrator"
+      ],
+      "format": "phreak.delegation-policy/v1",
+      "max_depth": 1,
+      "max_fan_out": 32
+    },
+    "refusals": [],
+    "remaining_allowance": 0,
+    "spawns": [
+      {
+        "facet": "appearance.py#0",
+        "id": "sha256:eb6dc7ca2d60b04cd05b90664d668aa2ccfcb21c02341234a70df0cbf1d8eb04"
+      },
+      {
+        "facet": "appearance.py#8",
+        "id": "sha256:e8ed07a8e2738a69bce47da450a9ad6b4fd1f1a9b842a4d55d028fd3e1dc6960"
+      },
+      {
+        "facet": "appearance.py#16",
+        "id": "sha256:5d60b9c07cb183958aaea9bed850dfe359526387cb8e8cb41bb8f7f1648a0492"
+      },
+      {
+        "facet": "capabilities.py#0",
+        "id": "sha256:5c16ac6864f201da434bae5eddd6f5d1e0d5eea54c51d8598d8fc7c037a36899"
+      },
+      {
+        "facet": "capabilities.py#9",
+        "id": "sha256:de621aecd75da6c6c57cfc5e1b83564bfd562d8147c3de3cb56b866ff85c83f3"
+      },
+      {
+        "facet": "capabilities.py#18",
+        "id": "sha256:04e7816719025b1df4039f71dfbf0f09a3200cc0a4990d246ea4407c36b00443"
+      },
+      {
+        "facet": "chat_compaction.py#0",
+        "id": "sha256:cc556b2b822f8759289b7ec1ca694f3c4a20830efe4ca8ffc7000e101dc06f93"
+      },
+      {
+        "facet": "chat_compaction.py#6",
+        "id": "sha256:4a75e5b8723b3e40c48b82d0b405cc68f3e8a8443f0628a9129ae2e884fe9820"
+      },
+      {
+        "facet": "dream.py#0",
+        "id": "sha256:96fed6d3ad51bc0214c98b653091b86ad207da4584e9b7cabc677ea0743c61f6"
+      },
+      {
+        "facet": "dream.py#9",
+        "id": "sha256:7eb885e75eeab6d5f776072054022b408167d053f915a24ac1dbf2e756ccda3b"
+      },
+      {
+        "facet": "dream.py#18",
+        "id": "sha256:23bbf9d16ec737b0697ea0efba4dd502a881c4602a021c64cd30cee9e0efdfd2"
+      },
+      {
+        "facet": "launcher.py#0",
+        "id": "sha256:1c3d9480fb57b679ced9d9237ae4b20a6665614e91dac20b3838ea6b0b4e8acd"
+      },
+      {
+        "facet": "launcher.py#8",
+        "id": "sha256:5e1c74e05e283b2e32f02594a80df2cef436fa8490787030a1721433c4fd8397"
+      },
+      {
+        "facet": "launcher.py#16",
+        "id": "sha256:960803e3940f4098d89341a8ccb17c4ca528a71d01740a4075cfa2e342e07eaa"
+      },
+      {
+        "facet": "launcher.py#24",
+        "id": "sha256:a00000e0d3c8087dfac86749a245d9edd057406a2fd86b3a955f404a8d4ad63e"
+      },
+      {
+        "facet": "operator_action.py#0",
+        "id": "sha256:71ab6657ed3c01a1b27b4ecdc6b788e3fe9a5ba3b7249efe9d053db0dda97479"
+      },
+      {
+        "facet": "peer_recover_door.py#0",
+        "id": "sha256:31f4e9dd0ccd96af6a125596d72a9d83a65466c83feb514d37aa2769f030cb85"
+      },
+      {
+        "facet": "run_driver.py#0",
+        "id": "sha256:09bc6e581ae0d320b64188cc0325756bd6520978c770c2f093521b42668af2ce"
+      },
+      {
+        "facet": "run_driver.py#9",
+        "id": "sha256:fca50f83dae96081a705563e69c9e2aba45812724d328855bbca9505fdfb8a7b"
+      },
+      {
+        "facet": "run_driver.py#18",
+        "id": "sha256:2bec4dff4fe2cf4dbcf95b54ee2407c1c1b8e32dd93857bcb09e8d0e91afb1b6"
+      },
+      {
+        "facet": "scheduler.py#0",
+        "id": "sha256:2063576f071f487c9e7220c06b74f76a724b30583940496977cf5f04e13559ab"
+      },
+      {
+        "facet": "scheduler.py#8",
+        "id": "sha256:c16fc5a42e30faa503a95cfa92ff4687f00c0f42e82ec05bd16f0f6a66c82b65"
+      },
+      {
+        "facet": "scheduler.py#16",
+        "id": "sha256:e5ea48917d73978fda2663005da4c59b3db2bbedc3f6c49f7034cedf9292109f"
+      },
+      {
+        "facet": "signing_helper.py#0",
+        "id": "sha256:648b38676425b71c26a47dd91971298e94f2973e458d130b8023d173334b26de"
+      },
+      {
+        "facet": "signing_helper.py#6",
+        "id": "sha256:9f191181b6e82586ee00a73f7f90263f61b32b98359287b6598cc39b079bff55"
+      },
+      {
+        "facet": "unattended.py#0",
+        "id": "sha256:8844856352e2f810c8616d97b797d8b1098e5ecb2a6952a05e856f9bc1a337d7"
+      },
+      {
+        "facet": "unattended.py#8",
+        "id": "sha256:66cc54c19fded44405875471bdbcdc5bde3acc90f09705e989130506da24110c"
+      },
+      {
+        "facet": "unattended.py#16",
+        "id": "sha256:a8641b935da3308c833fe0ca73b85509fcae4d98e94f477a6007713f0104badb"
+      },
+      {
+        "facet": "unattended.py#24",
+        "id": "sha256:86c7db0b3aeaa331ca82487389ce32b617df889621a1c957134e05f82d606255"
+      },
+      {
+        "facet": "warden.py#0",
+        "id": "sha256:e70f1c10bfe8bde1d72232b02c40370c77761c178da363455856eff087ba7517"
+      },
+      {
+        "facet": "warden.py#8",
+        "id": "sha256:29fc1f567141bfbd0d3d264e983829fdb3b7e52134f93a73b966694dfd008f03"
+      },
+      {
+        "facet": "warden.py#16",
+        "id": "sha256:a877202d4d05b555854de821134ed0e04da646a6f64e16a740dce4e63c95e73b"
+      }
+    ]
+  },
+  "canary": "phreak-canary-5d77b1-swarm-map-codes",
+  "ended_ms": 1797609952984,
+  "first_output_ms": 172100,
+  "fold": {
+    "claims": [
+      {
+        "agent": "agent-capabilities.py#18",
+        "facet": "capabilities.py#18",
+        "file": "capabilities.py",
+        "line_correct": true,
+        "literal": "capability.index_stale",
+        "pair_correct": true,
+        "reported_line": 12
+      },
+      {
+        "agent": "agent-capabilities.py#18",
+        "facet": "capabilities.py#18",
+        "file": "capabilities.py",
+        "line_correct": true,
+        "literal": "capability.index_rollback",
+        "pair_correct": true,
+        "reported_line": 18
+      },
+      {
+        "agent": "agent-dream.py#0",
+        "facet": "dream.py#0",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "dream.entry",
+        "pair_correct": true,
+        "reported_line": 51
+      },
+      {
+        "agent": "agent-dream.py#0",
+        "facet": "dream.py#0",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "dream.refusal_evidence",
+        "pair_correct": true,
+        "reported_line": 54
+      },
+      {
+        "agent": "agent-dream.py#0",
+        "facet": "dream.py#0",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "dream.foreign_evidence",
+        "pair_correct": true,
+        "reported_line": 55
+      },
+      {
+        "agent": "agent-dream.py#9",
+        "facet": "dream.py#9",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "chat.tool_proposed",
+        "pair_correct": true,
+        "reported_line": 35
+      },
+      {
+        "agent": "agent-dream.py#9",
+        "facet": "dream.py#9",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "chat.tool_result",
+        "pair_correct": true,
+        "reported_line": 39
+      },
+      {
+        "agent": "agent-dream.py#9",
+        "facet": "dream.py#9",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "auth.consent_requested",
+        "pair_correct": true,
+        "reported_line": 52
+      },
+      {
+        "agent": "agent-dream.py#9",
+        "facet": "dream.py#9",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "chat.turn_end",
+        "pair_correct": true,
+        "reported_line": 61
+      },
+      {
+        "agent": "agent-dream.py#9",
+        "facet": "dream.py#9",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "chat.turn_start",
+        "pair_correct": true,
+        "reported_line": 67
+      },
+      {
+        "agent": "agent-dream.py#18",
+        "facet": "dream.py#18",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "dream.propose_failed",
+        "pair_correct": true,
+        "reported_line": 26
+      },
+      {
+        "agent": "agent-dream.py#18",
+        "facet": "dream.py#18",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "chat.assistant_message",
+        "pair_correct": true,
+        "reported_line": 34
+      },
+      {
+        "agent": "agent-dream.py#18",
+        "facet": "dream.py#18",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "dream.propose_malformed",
+        "pair_correct": true,
+        "reported_line": 42
+      },
+      {
+        "agent": "agent-dream.py#18",
+        "facet": "dream.py#18",
+        "file": "dream.py",
+        "line_correct": true,
+        "literal": "dream.staging_failed",
+        "pair_correct": true,
+        "reported_line": 68
+      },
+      {
+        "agent": "agent-launcher.py#0",
+        "facet": "launcher.py#0",
+        "file": "launcher.py",
+        "line_correct": true,
+        "literal": "phreak.launcher.inline",
+        "pair_correct": true,
+        "reported_line": 26
+      },
+      {
+        "agent": "agent-operator_action.py#0",
+        "facet": "operator_action.py#0",
+        "file": "operator_action.py",
+        "line_correct": true,
+        "literal": "host_user_action.unavailable",
+        "pair_correct": true,
+        "reported_line": 55
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer.pair_not_enrolled",
+        "pair_correct": true,
+        "reported_line": 31
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.not_member",
+        "pair_correct": true,
+        "reported_line": 31
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "presence.user_cancelled",
+        "pair_correct": true,
+        "reported_line": 32
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.presence_refused",
+        "pair_correct": true,
+        "reported_line": 32
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "presence.authentication_failed",
+        "pair_correct": true,
+        "reported_line": 33
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer.presence_unavailable",
+        "pair_correct": true,
+        "reported_line": 34
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.presence_unavailable",
+        "pair_correct": true,
+        "reported_line": 34
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "presence.unavailable",
+        "pair_correct": true,
+        "reported_line": 35
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer.session_live",
+        "pair_correct": true,
+        "reported_line": 38
+      },
+      {
+        "agent": "agent-peer_recover_door.py#0",
+        "facet": "peer_recover_door.py#0",
+        "file": "peer_recover_door.py",
+        "line_correct": true,
+        "literal": "peer_recover.session_live",
+        "pair_correct": true,
+        "reported_line": 38
+      },
+      {
+        "agent": "agent-run_driver.py#18",
+        "facet": "run_driver.py#18",
+        "file": "run_driver.py",
+        "line_correct": true,
+        "literal": "run.goal",
+        "pair_correct": true,
+        "reported_line": 29
+      },
+      {
+        "agent": "agent-run_driver.py#18",
+        "facet": "run_driver.py#18",
+        "file": "run_driver.py",
+        "line_correct": true,
+        "literal": "chat.compaction_marker_unavailable",
+        "pair_correct": true,
+        "reported_line": 53
+      },
+      {
+        "agent": "agent-run_driver.py#18",
+        "facet": "run_driver.py#18",
+        "file": "run_driver.py",
+        "line_correct": true,
+        "literal": "chat.compaction_marker_failed",
+        "pair_correct": true,
+        "reported_line": 61
+      },
+      {
+        "agent": "agent-scheduler.py#0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.removed",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "agent-scheduler.py#0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.paused",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "agent-scheduler.py#0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.waiting_consent",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "agent-scheduler.py#0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.run_not_active",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "agent-scheduler.py#16",
+        "facet": "scheduler.py#16",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.budget_spent",
+        "pair_correct": true,
+        "reported_line": 21
+      },
+      {
+        "agent": "agent-signing_helper.py#0",
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "line_correct": true,
+        "literal": "phreak_host.signing_helper",
+        "pair_correct": true,
+        "reported_line": 26
+      },
+      {
+        "agent": "agent-signing_helper.py#0",
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "line_correct": true,
+        "literal": "signing.malformed",
+        "pair_correct": true,
+        "reported_line": 30
+      },
+      {
+        "agent": "agent-signing_helper.py#0",
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "line_correct": true,
+        "literal": "signing.not_admitted",
+        "pair_correct": true,
+        "reported_line": 31
+      },
+      {
+        "agent": "agent-signing_helper.py#0",
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "line_correct": true,
+        "literal": "signing.grant_missing",
+        "pair_correct": true,
+        "reported_line": 32
+      },
+      {
+        "agent": "agent-signing_helper.py#0",
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "line_correct": true,
+        "literal": "signing.key_unknown",
+        "pair_correct": true,
+        "reported_line": 33
+      },
+      {
+        "agent": "agent-signing_helper.py#0",
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "line_correct": true,
+        "literal": "signing.alg_refused",
+        "pair_correct": true,
+        "reported_line": 34
+      },
+      {
+        "agent": "agent-signing_helper.py#0",
+        "facet": "signing_helper.py#0",
+        "file": "signing_helper.py",
+        "line_correct": true,
+        "literal": "signing.failed",
+        "pair_correct": true,
+        "reported_line": 35
+      },
+      {
+        "agent": "agent-warden.py#0",
+        "facet": "warden.py#0",
+        "file": "warden.py",
+        "line_correct": true,
+        "literal": "phreak.warden.embedded",
+        "pair_correct": true,
+        "reported_line": 26
+      },
+      {
+        "agent": "agent-warden.py#0",
+        "facet": "warden.py#0",
+        "file": "warden.py",
+        "line_correct": true,
+        "literal": "phreak.warden.remote",
+        "pair_correct": true,
+        "reported_line": 27
+      }
+    ],
+    "map": {
+      "claim_precision_pair": 1.0,
+      "claim_precision_triple": 1.0,
+      "claims": 43,
+      "corpus_recall": 0.352,
+      "covered_recall": 1.0,
+      "covered_truth_occurrences": 47,
+      "distinct_literals_found": 43,
+      "duplicate_claims": 4,
+      "empty_agents": 20,
+      "pair_correct": 43,
+      "triple_correct": 43
+    },
+    "strategy": "mapreduce",
+    "task_kind": "t2_map_codes",
+    "waste": {
+      "productive": 12,
+      "spawned": 32,
+      "waste_share": 0.625
+    }
+  },
+  "kind": "swarm_run",
+  "ledger_rows": [
+    {
+      "appended_ms": 170196,
+      "attempts": 4,
+      "code": null,
+      "id": "proposer-r1",
+      "latency_ms": 29799,
+      "ok": true,
+      "reply_bytes": 1409,
+      "request_bytes": 4461,
+      "role": "proposer",
+      "tokens": 3013
+    },
+    {
+      "answer_digest": "sha256:4354c9ba023c6bb66707683f03d137a1207c49909b06ff586f4176359d2e791b",
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice is empty; no string literals present.\"}",
+      "appended_ms": 172100,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#8",
+      "id": "agent-appearance.py#8",
+      "latency_ms": 1869,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 125,
+      "request_bytes": 1047,
+      "role": "map",
+      "round": null,
+      "tokens": 355,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:4354c9ba023c6bb66707683f03d137a1207c49909b06ff586f4176359d2e791b",
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice is empty; no string literals present.\"}",
+      "appended_ms": 172217,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#16",
+      "id": "agent-appearance.py#16",
+      "latency_ms": 1986,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 125,
+      "request_bytes": 1048,
+      "role": "map",
+      "round": null,
+      "tokens": 375,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:95a562ed07efed5da0be2f6c855036accab567d3652dbb09af0a9d47a87ea3a1",
+      "answer_text": "{\"codes\": [], \"notes\": \"The provided slice contains no source content, so no dotted code string literals were found.\"}",
+      "appended_ms": 173282,
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#9",
+      "id": "agent-capabilities.py#9",
+      "latency_ms": 1097,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 174,
+      "request_bytes": 1051,
+      "role": "map",
+      "round": null,
+      "tokens": 312,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:7c8a0f460ae47d63c475c56b9e9847bd97a8b0935488d9a44cad5108e12bcdbf",
+      "answer_text": "{\"codes\": [], \"notes\": \"No dotted code string literals in this slice; dotted names like approval.capability_install and capability.not_approved appear only inside the module docstring prose, not as standalone string literals.\"}",
+      "appended_ms": 175192,
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#0",
+      "id": "agent-capabilities.py#0",
+      "latency_ms": 4960,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 284,
+      "request_bytes": 2565,
+      "role": "map",
+      "round": null,
+      "tokens": 1214,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:508674a2de6d8aff46cbe7c3b78e488de28cb2484d9b8e0dfddb5323da7f0cda",
+      "answer_text": "{\"codes\": [], \"notes\": \"No string literals in the slice match the dotted code shape; dotted text like phreak.host appears only inside the module docstring, not as a standalone literal.\"}",
+      "appended_ms": 175831,
+      "attempts": 1,
+      "code": null,
+      "facet": "chat_compaction.py#0",
+      "id": "agent-chat_compaction.py#0",
+      "latency_ms": 2497,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 243,
+      "request_bytes": 3577,
+      "role": "map",
+      "round": null,
+      "tokens": 1134,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:50e3b88e14fcd2d10c2bc1f25edbb9f59c8e36e7baf265b6d3ecc5bf0466134b",
+      "answer_text": "{\"codes\": [], \"notes\": \"The provided slice for chat_compaction.py lines 77-78 contains no visible content, so no dotted code string literals were found.\"}",
+      "appended_ms": 176709,
+      "attempts": 1,
+      "code": null,
+      "facet": "chat_compaction.py#6",
+      "id": "agent-chat_compaction.py#6",
+      "latency_ms": 1453,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 210,
+      "request_bytes": 1055,
+      "role": "map",
+      "round": null,
+      "tokens": 399,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:11ad9fdaeac5e6eb4e766dc5c48a9b620faba28696266a2b3a4c3164ab5bb642",
+      "answer_text": "{\"codes\": [], \"notes\": \"No dotted code string literals found. String literals are preset/color key names and hex color codes without dots; 'collections.abc' is a dotted import name, not a string literal.\"}",
+      "appended_ms": 178111,
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#0",
+      "id": "agent-appearance.py#0",
+      "latency_ms": 7881,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 262,
+      "request_bytes": 3877,
+      "role": "map",
+      "round": null,
+      "tokens": 2446,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:cd39f52d1fd199887f28cab4610d3d79141e8b1f31e00e0da22b2de2d108a1cd",
+      "answer_text": "{\"codes\": [{\"literal\": \"capability.index_stale\", \"line\": 12}, {\"literal\": \"capability.index_rollback\", \"line\": 18}, {\"literal\": \"capability.index_stale\", \"line\": 31}], \"notes\": \"Only the ExecutorError code arguments match the dotted-lowercase shape; f-string URLs, dict keys, and comment text contain no such string literals.\"}",
+      "appended_ms": 180395,
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#18",
+      "id": "agent-capabilities.py#18",
+      "latency_ms": 8121,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 402,
+      "request_bytes": 5907,
+      "role": "map",
+      "round": null,
+      "tokens": 3041,
+      "verdict": {
+        "claim_count": 3,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:5e213290cb579598eb3e7df6d06405acbc008bdfd2da9a7073fc64a04c39b4c4",
+      "answer_text": "{\"codes\": [{\"literal\": \"phreak.launcher.inline\", \"line\": 26}], \"notes\": \"Only ADAPTER's value matches the dotted-code shape; \\\"phreak.module-pq/v1\\\" fails due to hyphen and slash, and _PQ_FIELDS values contain no dots.\"}",
+      "appended_ms": 184775,
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#0",
+      "id": "agent-launcher.py#0",
+      "latency_ms": 4315,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 287,
+      "request_bytes": 2014,
+      "role": "map",
+      "round": null,
+      "tokens": 1544,
+      "verdict": {
+        "claim_count": 1,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:6c2621ca1e3f12b5b8da408e4c9145d08d4b6134ea9086aa1d0375876a54dff1",
+      "answer_text": "{\"codes\": [{\"literal\": \"dream.propose_failed\", \"line\": 26}, {\"literal\": \"chat.assistant_message\", \"line\": 34}, {\"literal\": \"dream.propose_malformed\", \"line\": 42}, {\"literal\": \"dream.propose_failed\", \"line\": 45}, {\"literal\": \"dream.staging_failed\", \"line\": 68}], \"notes\": \"dream.propose_failed appears twice (lines 26 and 45). All literals start lowercase with dot-separated lowercase/underscore segments; no version-like literals present.\"}",
+      "appended_ms": 185073,
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py#18",
+      "id": "agent-dream.py#18",
+      "latency_ms": 6897,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 527,
+      "request_bytes": 4371,
+      "role": "map",
+      "round": null,
+      "tokens": 2677,
+      "verdict": {
+        "claim_count": 5,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:4354c9ba023c6bb66707683f03d137a1207c49909b06ff586f4176359d2e791b",
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice is empty; no string literals present.\"}",
+      "appended_ms": 186403,
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#16",
+      "id": "agent-launcher.py#16",
+      "latency_ms": 1285,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 125,
+      "request_bytes": 1044,
+      "role": "map",
+      "round": null,
+      "tokens": 325,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:a43e70c6e1fc41f434846bec34ee1cd5fc26169451ff21404f48b85f326229e9",
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice for lines 80-81 contains no source text, so no dotted code string literals were found.\"}",
+      "appended_ms": 186714,
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#8",
+      "id": "agent-launcher.py#8",
+      "latency_ms": 1874,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 178,
+      "request_bytes": 1041,
+      "role": "map",
+      "round": null,
+      "tokens": 370,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:d465d378a88d41821dec32de755e6c59389ee6005e94ca98ec7378779ba3f38d",
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice for launcher.py lines 183-184 contains no content, so no dotted string literals are present.\"}",
+      "appended_ms": 188030,
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#24",
+      "id": "agent-launcher.py#24",
+      "latency_ms": 1581,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 184,
+      "request_bytes": 1044,
+      "role": "map",
+      "round": null,
+      "tokens": 361,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:b6881c560c01ae2604448a4f661ea7b491c872a59fb3de5f5c0e25f00d2d466c",
+      "answer_text": "{\"codes\": [{\"literal\": \"host_user_action.unavailable\", \"line\": 55}], \"notes\": \"Only one dotted code string literal found; the ValueError message matches the dotted lowercase/underscore segment shape. Import paths and dotted attribute accesses were ignored since they are not string literals.\"}",
+      "appended_ms": 192714,
+      "attempts": 1,
+      "code": null,
+      "facet": "operator_action.py#0",
+      "id": "agent-operator_action.py#0",
+      "latency_ms": 5930,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 356,
+      "request_bytes": 4293,
+      "role": "map",
+      "round": null,
+      "tokens": 2321,
+      "verdict": {
+        "claim_count": 1,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:ed2afb431bca2ff83faacc52f6bb99a094cbc310543e511983d08bc42b64a59a",
+      "answer_text": "{\"codes\": [{\"literal\": \"chat.tool_proposed\", \"line\": 35}, {\"literal\": \"chat.tool_result\", \"line\": 39}, {\"literal\": \"auth.consent_requested\", \"line\": 52}, {\"literal\": \"chat.turn_end\", \"line\": 61}, {\"literal\": \"chat.turn_start\", \"line\": 67}], \"notes\": \"Five dotted event-kind literals found; other strings like \\\"refused\\\" or \\\"security\\\" lack dots, and backticked docstring text is not a separate literal.\"}",
+      "appended_ms": 194936,
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py#9",
+      "id": "agent-dream.py#9",
+      "latency_ms": 18158,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 501,
+      "request_bytes": 5857,
+      "role": "map",
+      "round": null,
+      "tokens": 3295,
+      "verdict": {
+        "claim_count": 5,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:740e83dfa754b85e434c037ece2378927252a5cdc130ba6776dff97c7d9b6bf7",
+      "answer_text": "{\"codes\": [{\"literal\": \"dream.entry\", \"line\": 51}, {\"literal\": \"dream.refusal_evidence\", \"line\": 54}, {\"literal\": \"dream.foreign_evidence\", \"line\": 55}], \"notes\": \"Only PURPOSE and the two evidence-key string literals match the dotted code shape; docstring backtick names and import paths are not string literals.\"}",
+      "appended_ms": 195359,
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py#0",
+      "id": "agent-dream.py#0",
+      "latency_ms": 19441,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 390,
+      "request_bytes": 3733,
+      "role": "map",
+      "round": null,
+      "tokens": 3123,
+      "verdict": {
+        "claim_count": 3,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:4bf87342086fd841e550efb2b95203ffca7eb13d7313ff08bb1ce7e945b1692a",
+      "answer_text": "{\"codes\": [], \"notes\": \"No string literal in the slice has a whole value of dot-separated lowercase segments; the docstring and task strings are prose, and dict values lack dots.\"}",
+      "appended_ms": 195827,
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py#0",
+      "id": "agent-run_driver.py#0",
+      "latency_ms": 3050,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 237,
+      "request_bytes": 3534,
+      "role": "map",
+      "round": null,
+      "tokens": 1310,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:1042c7abb30ea3fb41a1591b67b007d478f4c27c816fe8e652aa959519b98113",
+      "answer_text": "{\"codes\": [], \"notes\": \"No dotted code string literals in this slice; the only string literal is a docstring that does not match the required shape.\"}",
+      "appended_ms": 197086,
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py#9",
+      "id": "agent-run_driver.py#9",
+      "latency_ms": 2087,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 206,
+      "request_bytes": 1174,
+      "role": "map",
+      "round": null,
+      "tokens": 452,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:2c2aae00ffef4590e639aad7ea5a3df9190ca0273fe69adbeaffdfa87ea6b5e9",
+      "answer_text": "{\"codes\": [], \"notes\": \"No source lines were provided in the slice, so no dotted code string literals were found.\"}",
+      "appended_ms": 198300,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#8",
+      "id": "agent-scheduler.py#8",
+      "latency_ms": 1144,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 171,
+      "request_bytes": 1043,
+      "role": "map",
+      "round": null,
+      "tokens": 368,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:746fc668d43e7f7e2d20a8a0b1b2002503926f5c64a9de1a27d00366611012bb",
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.removed\", \"line\": 41}, {\"literal\": \"unattended.paused\", \"line\": 41}, {\"literal\": \"unattended.waiting_consent\", \"line\": 41}, {\"literal\": \"unattended.run_not_active\", \"line\": 41}], \"notes\": \"Only the four QUIET tuple entries match the dotted lowercase-segment shape. Dotted names inside the module docstring (phreak_core.runs_call, unattended.admit) are not standalone string literals, the regex pattern on line 42 is not itself a dotted code, and no other string literal qualifies.\"}",
+      "appended_ms": 205417,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#0",
+      "id": "agent-scheduler.py#0",
+      "latency_ms": 9517,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 598,
+      "request_bytes": 3900,
+      "role": "map",
+      "round": null,
+      "tokens": 3181,
+      "verdict": {
+        "claim_count": 4,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:4c4d23f9d396d8e787bd4eb79f4fd753ceba42f0c8ca4fbfe0a6805f83a7cc1a",
+      "answer_text": "{\"codes\": [{\"literal\": \"run.goal\", \"line\": 29}, {\"literal\": \"chat.compaction_marker_unavailable\", \"line\": 53}, {\"literal\": \"chat.compaction_marker_failed\", \"line\": 61}], \"notes\": \"Three dotted code literals found; other strings like run_compact_plan and record_compaction lack dots, and docstring text is not a standalone literal.\"}",
+      "appended_ms": 213249,
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py#18",
+      "id": "agent-run_driver.py#18",
+      "latency_ms": 17834,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 407,
+      "request_bytes": 5828,
+      "role": "map",
+      "round": null,
+      "tokens": 3202,
+      "verdict": {
+        "claim_count": 3,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:9d4beea192e2352f8e27c0a8359686b00c5be729835d234ec707806026498bdc",
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice (signing_helper.py lines 76-77) contains no visible source content, so no dotted code string literals are present.\"}",
+      "appended_ms": 215033,
+      "attempts": 1,
+      "code": null,
+      "facet": "signing_helper.py#6",
+      "id": "agent-signing_helper.py#6",
+      "latency_ms": 1734,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 206,
+      "request_bytes": 1053,
+      "role": "map",
+      "round": null,
+      "tokens": 371,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:2dc4e7f0e9cfc50dc0ac1f938b9406d1e8290802a4bcf8332d6f5d735a1c62be",
+      "answer_text": "{\"codes\": [], \"notes\": \"No string literal in the slice has a whole value matching the dotted lowercase/digit/underscore shape; dotted names like phreak.runs/v1 appear only inside docstring prose and contain slashes, and the remaining literals are regexes, flags, or plain identifiers without dots.\"}",
+      "appended_ms": 219844,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#0",
+      "id": "agent-unattended.py#0",
+      "latency_ms": 4749,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 356,
+      "request_bytes": 2767,
+      "role": "map",
+      "round": null,
+      "tokens": 1379,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:dec1c5880b45a203f93e32061cbabe8116186c88f6bf16b0e8eb6597c3ab0cf9",
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice contains no source lines (lines 58-59 appear empty), so there are no dotted code string literals.\"}",
+      "appended_ms": 221869,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#8",
+      "id": "agent-unattended.py#8",
+      "latency_ms": 1966,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 189,
+      "request_bytes": 1045,
+      "role": "map",
+      "round": null,
+      "tokens": 350,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:55edc40de357f85d16baaa1fbf0de41d790e81fd515f01f277d5dc17030a8af6",
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice is empty; no string literals present.\"}",
+      "appended_ms": 222932,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#16",
+      "id": "agent-unattended.py#16",
+      "latency_ms": 982,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 129,
+      "request_bytes": 1048,
+      "role": "map",
+      "round": null,
+      "tokens": 285,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:0ef691d9922ed6118beaea54d89b5e96dfd032e0709ba358d67c7e2cd2ff2b0d",
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice contains no source lines, so no dotted string literals found.\"}",
+      "appended_ms": 224765,
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#24",
+      "id": "agent-unattended.py#24",
+      "latency_ms": 1733,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 149,
+      "request_bytes": 1048,
+      "role": "map",
+      "round": null,
+      "tokens": 325,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:1d34ccfbeb6c0f90118daa73f781f323c4ec3a62677dfca4b3d26c54b5ef1b0b",
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.budget_spent\", \"line\": 21}], \"notes\": \"Only one dotted code literal present; other dotted names like error.code or unattended.admit are attribute accesses, not string literals.\"}",
+      "appended_ms": 224767,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#16",
+      "id": "agent-scheduler.py#16",
+      "latency_ms": 26390,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 276,
+      "request_bytes": 4526,
+      "role": "map",
+      "round": null,
+      "tokens": 2184,
+      "verdict": {
+        "claim_count": 1,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:929475f98316e0cf36c0e55438b3107e54c04df788fc66edba3aa0d0df7b2d9e",
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice contains no source lines, so no dotted code string literals found.\"}",
+      "appended_ms": 226050,
+      "attempts": 1,
+      "code": null,
+      "facet": "warden.py#8",
+      "id": "agent-warden.py#8",
+      "latency_ms": 1200,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 154,
+      "request_bytes": 1037,
+      "role": "map",
+      "round": null,
+      "tokens": 329,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:ff8feb9541f4508255f5b72143261ccd6d004413b13492414ffefbd5d32fa253",
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice contains no content (lines 112-113 are empty), so no dotted code string literals were found.\"}",
+      "appended_ms": 227932,
+      "attempts": 1,
+      "code": null,
+      "facet": "warden.py#16",
+      "id": "agent-warden.py#16",
+      "latency_ms": 1812,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 184,
+      "request_bytes": 1040,
+      "role": "map",
+      "round": null,
+      "tokens": 391,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:a936de7ade82caa4ceabee15812733852d557970fb6348d048d6a74717575dc9",
+      "answer_text": "{\"codes\": [{\"literal\": \"phreak.warden.embedded\", \"line\": 26}, {\"literal\": \"phreak.warden.remote\", \"line\": 27}], \"notes\": \"Dotted backticked names in the docstring are not string literals; budget-spend-ledger.sqlite3 contains hyphens, so it does not match the shape.\"}",
+      "appended_ms": 229129,
+      "attempts": 1,
+      "code": null,
+      "facet": "warden.py#0",
+      "id": "agent-warden.py#0",
+      "latency_ms": 4280,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 336,
+      "request_bytes": 2509,
+      "role": "map",
+      "round": null,
+      "tokens": 1284,
+      "verdict": {
+        "claim_count": 2,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:62db6b3e22b2810c200ebfee0d4f8629bd5b53859129c5b2584352e98864625c",
+      "answer_text": "{\"codes\": [{\"literal\": \"peer.pair_not_enrolled\", \"line\": 31}, {\"literal\": \"peer_recover.not_member\", \"line\": 31}, {\"literal\": \"presence.user_cancelled\", \"line\": 32}, {\"literal\": \"peer_recover.presence_refused\", \"line\": 32}, {\"literal\": \"presence.authentication_failed\", \"line\": 33}, {\"literal\": \"peer_recover.presence_refused\", \"line\": 33}, {\"literal\": \"peer.presence_unavailable\", \"line\": 34}, {\"literal\": \"peer_recover.presence_unavailable\", \"line\": 34}, {\"literal\": \"presence.unavailable\", \"line\": 35}, {\"literal\": \"peer_recover.presence_unavailable\", \"line\": 35}, {\"literal\": \"peer.session_live\", \"line\": 38}, {\"literal\": \"peer_recover.session_live\", \"line\": 38}], \"notes\": \"Dotted codes taken from the NATIVE_CODES dict keys and status values. peer_recover.no_failed_session in the module docstring and peer.recovery_failed in a comment are not standalone string literals; regex and bytes literals do not match the shape.\"}",
+      "appended_ms": 240681,
+      "attempts": 2,
+      "code": null,
+      "facet": "peer_recover_door.py#0",
+      "id": "agent-peer_recover_door.py#0",
+      "latency_ms": 17496,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 1057,
+      "request_bytes": 3273,
+      "role": "map",
+      "round": null,
+      "tokens": 2280,
+      "verdict": {
+        "claim_count": 12,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:51b6cb596fbcce336e353eea42c1986f9e31a7d780dde90fe6d9e98e353ab5b5",
+      "answer_text": "{\"codes\": [{\"literal\": \"phreak_host.signing_helper\", \"line\": 26}, {\"literal\": \"signing.malformed\", \"line\": 30}, {\"literal\": \"signing.not_admitted\", \"line\": 31}, {\"literal\": \"signing.grant_missing\", \"line\": 32}, {\"literal\": \"signing.key_unknown\", \"line\": 33}, {\"literal\": \"signing.alg_refused\", \"line\": 34}, {\"literal\": \"signing.failed\", \"line\": 35}], \"notes\": \"All matching string literals follow the lowercase dotted-segment shape: the logger name on line 26 and the six TEXTS refusal-code keys. Dotted module names in imports are not string literals and are excluded; the docstring does not match the shape.\"}",
+      "appended_ms": 258652,
+      "attempts": 2,
+      "code": null,
+      "facet": "signing_helper.py#0",
+      "id": "agent-signing_helper.py#0",
+      "latency_ms": 18047,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 710,
+      "request_bytes": 2638,
+      "role": "map",
+      "round": null,
+      "tokens": 2706,
+      "verdict": {
+        "claim_count": 7,
+        "verdict": "parsed"
+      }
+    }
+  ],
+  "mode": "live",
+  "outcomes": [
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"No dotted code string literals found. String literals are preset/color key names and hex color codes without dots; 'collections.abc' is a dotted import name, not a string literal.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#0",
+      "id": "agent-appearance.py#0",
+      "latency_ms": 7881,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 262,
+      "request_bytes": 3877,
+      "role": "map",
+      "tokens": 2446,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice is empty; no string literals present.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#8",
+      "id": "agent-appearance.py#8",
+      "latency_ms": 1869,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 125,
+      "request_bytes": 1047,
+      "role": "map",
+      "tokens": 355,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice is empty; no string literals present.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "appearance.py#16",
+      "id": "agent-appearance.py#16",
+      "latency_ms": 1986,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 125,
+      "request_bytes": 1048,
+      "role": "map",
+      "tokens": 375,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"No dotted code string literals in this slice; dotted names like approval.capability_install and capability.not_approved appear only inside the module docstring prose, not as standalone string literals.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#0",
+      "id": "agent-capabilities.py#0",
+      "latency_ms": 4960,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 284,
+      "request_bytes": 2565,
+      "role": "map",
+      "tokens": 1214,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The provided slice contains no source content, so no dotted code string literals were found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#9",
+      "id": "agent-capabilities.py#9",
+      "latency_ms": 1097,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 174,
+      "request_bytes": 1051,
+      "role": "map",
+      "tokens": 312,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"capability.index_stale\", \"line\": 12}, {\"literal\": \"capability.index_rollback\", \"line\": 18}, {\"literal\": \"capability.index_stale\", \"line\": 31}], \"notes\": \"Only the ExecutorError code arguments match the dotted-lowercase shape; f-string URLs, dict keys, and comment text contain no such string literals.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "capabilities.py#18",
+      "id": "agent-capabilities.py#18",
+      "latency_ms": 8121,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 402,
+      "request_bytes": 5907,
+      "role": "map",
+      "tokens": 3041,
+      "verdict": {
+        "claim_count": 3,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"No string literals in the slice match the dotted code shape; dotted text like phreak.host appears only inside the module docstring, not as a standalone literal.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "chat_compaction.py#0",
+      "id": "agent-chat_compaction.py#0",
+      "latency_ms": 2497,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 243,
+      "request_bytes": 3577,
+      "role": "map",
+      "tokens": 1134,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The provided slice for chat_compaction.py lines 77-78 contains no visible content, so no dotted code string literals were found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "chat_compaction.py#6",
+      "id": "agent-chat_compaction.py#6",
+      "latency_ms": 1453,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 210,
+      "request_bytes": 1055,
+      "role": "map",
+      "tokens": 399,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"dream.entry\", \"line\": 51}, {\"literal\": \"dream.refusal_evidence\", \"line\": 54}, {\"literal\": \"dream.foreign_evidence\", \"line\": 55}], \"notes\": \"Only PURPOSE and the two evidence-key string literals match the dotted code shape; docstring backtick names and import paths are not string literals.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py#0",
+      "id": "agent-dream.py#0",
+      "latency_ms": 19441,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 390,
+      "request_bytes": 3733,
+      "role": "map",
+      "tokens": 3123,
+      "verdict": {
+        "claim_count": 3,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"chat.tool_proposed\", \"line\": 35}, {\"literal\": \"chat.tool_result\", \"line\": 39}, {\"literal\": \"auth.consent_requested\", \"line\": 52}, {\"literal\": \"chat.turn_end\", \"line\": 61}, {\"literal\": \"chat.turn_start\", \"line\": 67}], \"notes\": \"Five dotted event-kind literals found; other strings like \\\"refused\\\" or \\\"security\\\" lack dots, and backticked docstring text is not a separate literal.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py#9",
+      "id": "agent-dream.py#9",
+      "latency_ms": 18158,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 501,
+      "request_bytes": 5857,
+      "role": "map",
+      "tokens": 3295,
+      "verdict": {
+        "claim_count": 5,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"dream.propose_failed\", \"line\": 26}, {\"literal\": \"chat.assistant_message\", \"line\": 34}, {\"literal\": \"dream.propose_malformed\", \"line\": 42}, {\"literal\": \"dream.propose_failed\", \"line\": 45}, {\"literal\": \"dream.staging_failed\", \"line\": 68}], \"notes\": \"dream.propose_failed appears twice (lines 26 and 45). All literals start lowercase with dot-separated lowercase/underscore segments; no version-like literals present.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "dream.py#18",
+      "id": "agent-dream.py#18",
+      "latency_ms": 6897,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 527,
+      "request_bytes": 4371,
+      "role": "map",
+      "tokens": 2677,
+      "verdict": {
+        "claim_count": 5,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"phreak.launcher.inline\", \"line\": 26}], \"notes\": \"Only ADAPTER's value matches the dotted-code shape; \\\"phreak.module-pq/v1\\\" fails due to hyphen and slash, and _PQ_FIELDS values contain no dots.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#0",
+      "id": "agent-launcher.py#0",
+      "latency_ms": 4315,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 287,
+      "request_bytes": 2014,
+      "role": "map",
+      "tokens": 1544,
+      "verdict": {
+        "claim_count": 1,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice for lines 80-81 contains no source text, so no dotted code string literals were found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#8",
+      "id": "agent-launcher.py#8",
+      "latency_ms": 1874,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 178,
+      "request_bytes": 1041,
+      "role": "map",
+      "tokens": 370,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice is empty; no string literals present.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#16",
+      "id": "agent-launcher.py#16",
+      "latency_ms": 1285,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 125,
+      "request_bytes": 1044,
+      "role": "map",
+      "tokens": 325,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice for launcher.py lines 183-184 contains no content, so no dotted string literals are present.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "launcher.py#24",
+      "id": "agent-launcher.py#24",
+      "latency_ms": 1581,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 184,
+      "request_bytes": 1044,
+      "role": "map",
+      "tokens": 361,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"host_user_action.unavailable\", \"line\": 55}], \"notes\": \"Only one dotted code string literal found; the ValueError message matches the dotted lowercase/underscore segment shape. Import paths and dotted attribute accesses were ignored since they are not string literals.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "operator_action.py#0",
+      "id": "agent-operator_action.py#0",
+      "latency_ms": 5930,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 356,
+      "request_bytes": 4293,
+      "role": "map",
+      "tokens": 2321,
+      "verdict": {
+        "claim_count": 1,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"peer.pair_not_enrolled\", \"line\": 31}, {\"literal\": \"peer_recover.not_member\", \"line\": 31}, {\"literal\": \"presence.user_cancelled\", \"line\": 32}, {\"literal\": \"peer_recover.presence_refused\", \"line\": 32}, {\"literal\": \"presence.authentication_failed\", \"line\": 33}, {\"literal\": \"peer_recover.presence_refused\", \"line\": 33}, {\"literal\": \"peer.presence_unavailable\", \"line\": 34}, {\"literal\": \"peer_recover.presence_unavailable\", \"line\": 34}, {\"literal\": \"presence.unavailable\", \"line\": 35}, {\"literal\": \"peer_recover.presence_unavailable\", \"line\": 35}, {\"literal\": \"peer.session_live\", \"line\": 38}, {\"literal\": \"peer_recover.session_live\", \"line\": 38}], \"notes\": \"Dotted codes taken from the NATIVE_CODES dict keys and status values. peer_recover.no_failed_session in the module docstring and peer.recovery_failed in a comment are not standalone string literals; regex and bytes literals do not match the shape.\"}",
+      "attempts": 2,
+      "code": null,
+      "facet": "peer_recover_door.py#0",
+      "id": "agent-peer_recover_door.py#0",
+      "latency_ms": 17496,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 1057,
+      "request_bytes": 3273,
+      "role": "map",
+      "tokens": 2280,
+      "verdict": {
+        "claim_count": 12,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"No string literal in the slice has a whole value of dot-separated lowercase segments; the docstring and task strings are prose, and dict values lack dots.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py#0",
+      "id": "agent-run_driver.py#0",
+      "latency_ms": 3050,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 237,
+      "request_bytes": 3534,
+      "role": "map",
+      "tokens": 1310,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"No dotted code string literals in this slice; the only string literal is a docstring that does not match the required shape.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py#9",
+      "id": "agent-run_driver.py#9",
+      "latency_ms": 2087,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 206,
+      "request_bytes": 1174,
+      "role": "map",
+      "tokens": 452,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"run.goal\", \"line\": 29}, {\"literal\": \"chat.compaction_marker_unavailable\", \"line\": 53}, {\"literal\": \"chat.compaction_marker_failed\", \"line\": 61}], \"notes\": \"Three dotted code literals found; other strings like run_compact_plan and record_compaction lack dots, and docstring text is not a standalone literal.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "run_driver.py#18",
+      "id": "agent-run_driver.py#18",
+      "latency_ms": 17834,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 407,
+      "request_bytes": 5828,
+      "role": "map",
+      "tokens": 3202,
+      "verdict": {
+        "claim_count": 3,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.removed\", \"line\": 41}, {\"literal\": \"unattended.paused\", \"line\": 41}, {\"literal\": \"unattended.waiting_consent\", \"line\": 41}, {\"literal\": \"unattended.run_not_active\", \"line\": 41}], \"notes\": \"Only the four QUIET tuple entries match the dotted lowercase-segment shape. Dotted names inside the module docstring (phreak_core.runs_call, unattended.admit) are not standalone string literals, the regex pattern on line 42 is not itself a dotted code, and no other string literal qualifies.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#0",
+      "id": "agent-scheduler.py#0",
+      "latency_ms": 9517,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 598,
+      "request_bytes": 3900,
+      "role": "map",
+      "tokens": 3181,
+      "verdict": {
+        "claim_count": 4,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"No source lines were provided in the slice, so no dotted code string literals were found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#8",
+      "id": "agent-scheduler.py#8",
+      "latency_ms": 1144,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 171,
+      "request_bytes": 1043,
+      "role": "map",
+      "tokens": 368,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"unattended.budget_spent\", \"line\": 21}], \"notes\": \"Only one dotted code literal present; other dotted names like error.code or unattended.admit are attribute accesses, not string literals.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#16",
+      "id": "agent-scheduler.py#16",
+      "latency_ms": 26390,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 276,
+      "request_bytes": 4526,
+      "role": "map",
+      "tokens": 2184,
+      "verdict": {
+        "claim_count": 1,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"phreak_host.signing_helper\", \"line\": 26}, {\"literal\": \"signing.malformed\", \"line\": 30}, {\"literal\": \"signing.not_admitted\", \"line\": 31}, {\"literal\": \"signing.grant_missing\", \"line\": 32}, {\"literal\": \"signing.key_unknown\", \"line\": 33}, {\"literal\": \"signing.alg_refused\", \"line\": 34}, {\"literal\": \"signing.failed\", \"line\": 35}], \"notes\": \"All matching string literals follow the lowercase dotted-segment shape: the logger name on line 26 and the six TEXTS refusal-code keys. Dotted module names in imports are not string literals and are excluded; the docstring does not match the shape.\"}",
+      "attempts": 2,
+      "code": null,
+      "facet": "signing_helper.py#0",
+      "id": "agent-signing_helper.py#0",
+      "latency_ms": 18047,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 710,
+      "request_bytes": 2638,
+      "role": "map",
+      "tokens": 2706,
+      "verdict": {
+        "claim_count": 7,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice (signing_helper.py lines 76-77) contains no visible source content, so no dotted code string literals are present.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "signing_helper.py#6",
+      "id": "agent-signing_helper.py#6",
+      "latency_ms": 1734,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 206,
+      "request_bytes": 1053,
+      "role": "map",
+      "tokens": 371,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"No string literal in the slice has a whole value matching the dotted lowercase/digit/underscore shape; dotted names like phreak.runs/v1 appear only inside docstring prose and contain slashes, and the remaining literals are regexes, flags, or plain identifiers without dots.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#0",
+      "id": "agent-unattended.py#0",
+      "latency_ms": 4749,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 356,
+      "request_bytes": 2767,
+      "role": "map",
+      "tokens": 1379,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice contains no source lines (lines 58-59 appear empty), so there are no dotted code string literals.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#8",
+      "id": "agent-unattended.py#8",
+      "latency_ms": 1966,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 189,
+      "request_bytes": 1045,
+      "role": "map",
+      "tokens": 350,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice is empty; no string literals present.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#16",
+      "id": "agent-unattended.py#16",
+      "latency_ms": 982,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 129,
+      "request_bytes": 1048,
+      "role": "map",
+      "tokens": 285,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice contains no source lines, so no dotted string literals found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "unattended.py#24",
+      "id": "agent-unattended.py#24",
+      "latency_ms": 1733,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 149,
+      "request_bytes": 1048,
+      "role": "map",
+      "tokens": 325,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"literal\": \"phreak.warden.embedded\", \"line\": 26}, {\"literal\": \"phreak.warden.remote\", \"line\": 27}], \"notes\": \"Dotted backticked names in the docstring are not string literals; budget-spend-ledger.sqlite3 contains hyphens, so it does not match the shape.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "warden.py#0",
+      "id": "agent-warden.py#0",
+      "latency_ms": 4280,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 336,
+      "request_bytes": 2509,
+      "role": "map",
+      "tokens": 1284,
+      "verdict": {
+        "claim_count": 2,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"Slice contains no source lines, so no dotted code string literals found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "warden.py#8",
+      "id": "agent-warden.py#8",
+      "latency_ms": 1200,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 154,
+      "request_bytes": 1037,
+      "role": "map",
+      "tokens": 329,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"The slice contains no content (lines 112-113 are empty), so no dotted code string literals were found.\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "warden.py#16",
+      "id": "agent-warden.py#16",
+      "latency_ms": 1812,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 184,
+      "request_bytes": 1040,
+      "role": "map",
+      "tokens": 391,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    }
+  ],
+  "plan": {
+    "budget_arithmetic": "32 facets x 2800 tokens = 89600, inside the 90000 ceiling",
+    "budget_per_facet": 2800,
+    "budget_total": 90000,
+    "expected_structure": "Each map facet returns {literal, line} pairs for dotted code string literals in its slice; the deterministic fold dedupes and merges all facet lists into one corpus-wide table sorted by file then line, with per-file facet counts allocated proportionally to the frozen supply under the 32-facet cap and 20711-byte context bound per facet.",
+    "facets": [
+      {
+        "context_bound": 8192,
+        "end_line": 89,
+        "file": "appearance.py",
+        "id": "appearance.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 122,
+        "file": "appearance.py",
+        "id": "appearance.py#8",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 121
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 162,
+        "file": "appearance.py",
+        "id": "appearance.py#16",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 161
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 38,
+        "file": "capabilities.py",
+        "id": "capabilities.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 206,
+        "file": "capabilities.py",
+        "id": "capabilities.py#9",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 205
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 515,
+        "file": "capabilities.py",
+        "id": "capabilities.py#18",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 426
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 53,
+        "file": "chat_compaction.py",
+        "id": "chat_compaction.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 78,
+        "file": "chat_compaction.py",
+        "id": "chat_compaction.py#6",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 77
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 60,
+        "file": "dream.py",
+        "id": "dream.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 208,
+        "file": "dream.py",
+        "id": "dream.py#9",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 119
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 334,
+        "file": "dream.py",
+        "id": "dream.py#18",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 265
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 42,
+        "file": "launcher.py",
+        "id": "launcher.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 81,
+        "file": "launcher.py",
+        "id": "launcher.py#8",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 80
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 140,
+        "file": "launcher.py",
+        "id": "launcher.py#16",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 139
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 184,
+        "file": "launcher.py",
+        "id": "launcher.py#24",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 183
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 90,
+        "file": "operator_action.py",
+        "id": "operator_action.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 44,
+        "file": "peer_recover_door.py",
+        "id": "peer_recover_door.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 49,
+        "file": "run_driver.py",
+        "id": "run_driver.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 86,
+        "file": "run_driver.py",
+        "id": "run_driver.py#9",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 85
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 508,
+        "file": "run_driver.py",
+        "id": "run_driver.py#18",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 419
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 55,
+        "file": "scheduler.py",
+        "id": "scheduler.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 86,
+        "file": "scheduler.py",
+        "id": "scheduler.py#8",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 85
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 459,
+        "file": "scheduler.py",
+        "id": "scheduler.py#16",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 370
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 38,
+        "file": "signing_helper.py",
+        "id": "signing_helper.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 77,
+        "file": "signing_helper.py",
+        "id": "signing_helper.py#6",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 76
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 37,
+        "file": "unattended.py",
+        "id": "unattended.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 59,
+        "file": "unattended.py",
+        "id": "unattended.py#8",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 58
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 117,
+        "file": "unattended.py",
+        "id": "unattended.py#16",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 116
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 220,
+        "file": "unattended.py",
+        "id": "unattended.py#24",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 219
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 30,
+        "file": "warden.py",
+        "id": "warden.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 66,
+        "file": "warden.py",
+        "id": "warden.py#8",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 65
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 113,
+        "file": "warden.py",
+        "id": "warden.py#16",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 112
+      }
+    ],
+    "strategy": "mapreduce"
+  },
+  "proposal": {
+    "attempts": [
+      {
+        "plan": {
+          "budget_arithmetic": "32 facets x 2800 tokens = 89600, inside the 90000 ceiling",
+          "budget_per_facet": 2800,
+          "budget_total": 90000,
+          "expected_structure": "Each map facet returns {literal, line} pairs for dotted code string literals in its slice; the deterministic fold dedupes and merges all facet lists into one corpus-wide table sorted by file then line, with per-file facet counts allocated proportionally to the frozen supply under the 32-facet cap and 20711-byte context bound per facet.",
+          "facets": [
+            {
+              "context_bound": 8192,
+              "end_line": 89,
+              "file": "appearance.py",
+              "id": "appearance.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 122,
+              "file": "appearance.py",
+              "id": "appearance.py#8",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 121
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 162,
+              "file": "appearance.py",
+              "id": "appearance.py#16",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 161
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 38,
+              "file": "capabilities.py",
+              "id": "capabilities.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 206,
+              "file": "capabilities.py",
+              "id": "capabilities.py#9",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 205
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 515,
+              "file": "capabilities.py",
+              "id": "capabilities.py#18",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 426
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 53,
+              "file": "chat_compaction.py",
+              "id": "chat_compaction.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 78,
+              "file": "chat_compaction.py",
+              "id": "chat_compaction.py#6",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 77
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 60,
+              "file": "dream.py",
+              "id": "dream.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 208,
+              "file": "dream.py",
+              "id": "dream.py#9",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 119
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 334,
+              "file": "dream.py",
+              "id": "dream.py#18",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 265
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 42,
+              "file": "launcher.py",
+              "id": "launcher.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 81,
+              "file": "launcher.py",
+              "id": "launcher.py#8",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 80
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 140,
+              "file": "launcher.py",
+              "id": "launcher.py#16",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 139
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 184,
+              "file": "launcher.py",
+              "id": "launcher.py#24",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 183
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 90,
+              "file": "operator_action.py",
+              "id": "operator_action.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 44,
+              "file": "peer_recover_door.py",
+              "id": "peer_recover_door.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 49,
+              "file": "run_driver.py",
+              "id": "run_driver.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 86,
+              "file": "run_driver.py",
+              "id": "run_driver.py#9",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 85
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 508,
+              "file": "run_driver.py",
+              "id": "run_driver.py#18",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 419
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 55,
+              "file": "scheduler.py",
+              "id": "scheduler.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 86,
+              "file": "scheduler.py",
+              "id": "scheduler.py#8",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 85
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 459,
+              "file": "scheduler.py",
+              "id": "scheduler.py#16",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 370
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 38,
+              "file": "signing_helper.py",
+              "id": "signing_helper.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 77,
+              "file": "signing_helper.py",
+              "id": "signing_helper.py#6",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 76
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 37,
+              "file": "unattended.py",
+              "id": "unattended.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 59,
+              "file": "unattended.py",
+              "id": "unattended.py#8",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 58
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 117,
+              "file": "unattended.py",
+              "id": "unattended.py#16",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 116
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 220,
+              "file": "unattended.py",
+              "id": "unattended.py#24",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 219
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 30,
+              "file": "warden.py",
+              "id": "warden.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 66,
+              "file": "warden.py",
+              "id": "warden.py#8",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 65
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 113,
+              "file": "warden.py",
+              "id": "warden.py#16",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 112
+            }
+          ],
+          "strategy": "mapreduce"
+        },
+        "refusals": [],
+        "source": "model"
+      }
+    ],
+    "expanded": true,
+    "fallback": false,
+    "refusal_details": [],
+    "refusals": [],
+    "source": "model"
+  },
+  "provisioning": {
+    "checks": [
+      {
+        "check": "appearance.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "capabilities.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "chat_compaction.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "dream.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "launcher.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "operator_action.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "peer_recover_door.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "run_driver.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "scheduler.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "signing_helper.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "unattended.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "warden.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "the frozen truth file exists",
+        "pass": true
+      }
+    ],
+    "verified": true
+  },
+  "repeat": 2,
+  "resource_view": {
+    "allowance": {
+      "box_guard": {
+        "tokens_ceiling": 400000,
+        "tokens_spent": 366743
+      },
+      "chain": "swarm-live-20261218-1556-suite-swarm-map-codes-r2",
+      "delegation_surface": "remaining_allowance",
+      "instrumentation_tokens": 0,
+      "task_token_ceiling": 90000,
+      "tokens_remaining": 90000,
+      "tokens_spent": 0,
+      "tokens_total_ceiling": 400000
+    },
+    "machine": {
+      "concurrency_bound": 4,
+      "executor": "bridge-subprocess",
+      "platform": "windows"
+    },
+    "provider": {
+      "model": "zai-org/GLM-5.3-Flash",
+      "models_discovered": {
+        "count": 1,
+        "models": [
+          "zai-org/GLM-5.3-Flash"
+        ],
+        "ok": true
+      },
+      "request_ceiling_bytes": 20711,
+      "request_size_probe": {
+        "ceiling_bytes": 20711,
+        "rows": [
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 6505,
+            "ok": true,
+            "request_bytes": 8423,
+            "tokens": 2388
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1504,
+            "ok": true,
+            "request_bytes": 12519,
+            "tokens": 1826
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 2715,
+            "ok": true,
+            "request_bytes": 16615,
+            "tokens": 2599
+          },
+          {
+            "attempts": 1,
+            "code": null,
+            "latency_ms": 1226,
+            "ok": true,
+            "request_bytes": 20711,
+            "tokens": 2757
+          }
+        ],
+        "sizes": [
+          8192,
+          12288,
+          16384,
+          20480
+        ]
+      }
+    },
+    "task": {
+      "deadline_declared": null,
+      "facet_rule": "at most 90 source lines, a top level block never splits",
+      "subjects": [
+        {
+          "bytes": 0,
+          "end_line": 387,
+          "file": "appearance.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 627,
+          "file": "capabilities.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 456,
+          "file": "chat_compaction.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 663,
+          "file": "dream.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 347,
+          "file": "launcher.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 125,
+          "file": "operator_action.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 114,
+          "file": "peer_recover_door.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 623,
+          "file": "run_driver.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 676,
+          "file": "scheduler.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 260,
+          "file": "signing_helper.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 306,
+          "file": "unattended.py",
+          "kind": "map",
+          "start_line": 1
+        },
+        {
+          "bytes": 0,
+          "end_line": 423,
+          "file": "warden.py",
+          "kind": "map",
+          "start_line": 1
+        }
+      ],
+      "task_kind": "t2_map_codes"
+    }
+  },
+  "started_ms": 1797609694257,
+  "task": "phreak.task:swarm-map-codes",
+  "totals": {
+    "calls": 33,
+    "chain": "swarm-live-20261218-1556-suite-swarm-map-codes-r2",
+    "chain_tokens": 44518,
+    "tokens": 46702
+  },
+  "v": 1
+}

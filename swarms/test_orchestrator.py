@@ -275,6 +275,28 @@ def test_the_resource_view_names_the_chain_and_reads_its_ledger(tmp_path: Path) 
         lib.SPEND_PATH = held
 
 
+def test_the_task_allowance_never_charges_the_selector_instrumentation(tmp_path: Path) -> None:
+    held = lib.SPEND_PATH
+    lib.SPEND_PATH = tmp_path / "spend.json"
+    try:
+        chain = tmp_path / "chains" / "swarm-task-r1.json"
+        spend = lib.Spend(chain_path=chain)
+        spend.add(21000, role="proposer")
+        spend.add(2000, role="probe")
+        spend.add(5000, role="map")
+        task = json.loads((ROOT / "tasks" / "swarm" / "swarm-map-codes.json").read_text(encoding="utf-8"))
+        view = orch.build_resource_view(spend, task, None, None, chain_id="swarm-swarm-map-codes-r1")
+        allowance = view["allowance"]
+        assert allowance["tokens_spent"] == 5000, "only the agent work consumes the task allowance"
+        assert allowance["instrumentation_tokens"] == 23000
+        assert allowance["tokens_remaining"] == 85000
+        assert allowance["box_guard"]["tokens_spent"] == 28000, "the box guard counts every token"
+        assert spend.chain_tokens() == 28000
+        assert spend.chain_agent_tokens() == 5000
+    finally:
+        lib.SPEND_PATH = held
+
+
 def test_the_fallback_plan_validates_clean() -> None:
     task = json.loads((ROOT / "tasks" / "swarm" / "swarm-find-count.json").read_text(encoding="utf-8"))
     view = _view(ceiling=16384, task_ceiling=30000)

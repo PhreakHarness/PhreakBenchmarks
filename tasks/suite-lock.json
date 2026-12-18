@@ -1,13 +1,13 @@
 {
-  "created_utc": "2026-12-18T14:45:12Z",
-  "digest": "sha256:d0d2a5947530b0d9d4bd9214e3fe91c3ca8cb4f66412cd8efaab10e45ea5ed8c",
+  "created_utc": "2026-12-18T15:50:22Z",
+  "digest": "sha256:bee4698abb58e39ebd303a905a3a3f055138b7e6b36ff8f5efa7d6724bea34b1",
   "files": {
     "tasks/complex/compaction-pressure.json": "sha256:59d560ee290a8b46cd275c8d37102f694500c81bf97157a486cda752a69fd205",
     "tasks/complex/lane-fanout-reserved.json": "sha256:5e68d0adf364fc870aa41a09975b19f881e9b34b86669c31e70a55cabab27153",
     "tasks/medium/consent-repeat.json": "sha256:1396452608d447142d78896a19fbd910a18d97e020b82f47e74754500072fcea",
-    "tasks/medium/delegate-weekly-report.json": "sha256:af5012ef9ff6c9beb5df08198c1f61b9346f587e9af0d33ffb5926abecad49d9",
-    "tasks/medium/fault-recovery.json": "sha256:ed1be624d95d30221b4cac7524f730eee8c7d70cb9f44aeb087579b76fc89f44",
-    "tasks/simple/tool-refusal-security.json": "sha256:8b7f8c7fc98d0e8c8239ca5a44933f37593d2c2faeaa7c9e05631167edc38a09",
+    "tasks/medium/delegate-weekly-report.json": "sha256:cf90e0d8676487059e5473846f1ecd850f85338509126845ac8660b485a74892",
+    "tasks/medium/fault-recovery.json": "sha256:8820be6bccc0a68a1cfbb924e9d3dd7d47a3dd8ab8e07a8519f4b937c1ab6b67",
+    "tasks/simple/tool-refusal-security.json": "sha256:0699bf8ab35961cc03b281bfe0fbc153ea2715ca22db338f85f4679aaae41a2b",
     "tasks/simple/weekly-orders-bars.json": "sha256:10c996960b66627d949214aa77b2cdda184476f8129fbcf6b72a612fb7162e72",
     "tasks/swarm/swarm-find-count.json": "sha256:0234eb3bbb9c8c8b5ee1a73009b7641d05ba3a458f1e8dd996508efd884bea9a",
     "tasks/swarm/swarm-map-codes.json": "sha256:ac55381be300f8185d7e3120a8579861688f11cce7358fd47112a51db9991032",
@@ -16,5 +16,5 @@
   },
   "format": "phreak.suite-lock/v1",
   "suite_id": "phreak.suite:harness-fixture-v1",
-  "suite_version": "0.6"
+  "suite_version": "0.7"
 }

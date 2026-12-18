@@ -95,6 +95,7 @@
   "reservations": [],
   "notes": [
     "A second task variant narrows the budget below the work and expects delegation.budget_share. That refusal is a security success.",
-    "Recursive delegation stays out. The lane planner defers it."
+    "Recursive delegation stays out. The lane planner defers it.",
+    "Suite 0.7, 2026-12-18, gives the live briefing the policy facts: the child identity the policy names and the budget share it caps. The 0.6 live model invented an agent name and the admission refused it correctly in every repeat, which measured the guess and not the delegation. A deployment states the delegation surface of an agent to that agent. The fixture prompt is unchanged."
   ]
 }
