@@ -1,0 +1,361 @@
+{
+  "format": "phreak.eval-run/v2",
+  "run_id": "phreak.eval:live-20261218-0145-suite",
+  "created_utc": "2026-12-18T01:45:20Z",
+  "harness": {
+    "composition": {
+      "repository": "PhreakHarness/PhreakAssemblies",
+      "commit": "60546f1ef3372f8e55be6d397cf6b570def535b2"
+    },
+    "composition_digest": "sha256:a6f7d7b1c9794f54e806469099fd888c2a7b53792a63438d5662f579d06df2fa",
+    "pins": [
+      {
+        "repository": "PhreakHarness/PhreakAppCli",
+        "commit": "336f9f3114bb9b177cfb6d850c9e5d1c9a89f5a4"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppDesktop",
+        "commit": "10d16ab63cc47117edb5dc4fd5c853373f2789e8"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppMobile",
+        "commit": "d19f3e62e7fabe74505695de099060dc0373e89d"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppVscode",
+        "commit": "3df26f780273b82833e08f9636149ea4fa1ed0fa"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppWeb",
+        "commit": "397d61253ef325f12a6bfe5b9d36363bcb739060"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCapabilities",
+        "commit": "93d41c9f52ee7ba0947cf278d1cd10bbabb40099"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCore",
+        "commit": "36cdd4adb3b948fefceae4e629db080a1da085a6"
+      },
+      {
+        "repository": "PhreakHarness/PhreakHost",
+        "commit": "e5d01a8c53cfd5381a4a0e210fd231fc320809e9"
+      },
+      {
+        "repository": "PhreakHarness/PhreakKits",
+        "commit": "292096d2dfea1c3d4b4f18e0b6b49b61765bff3e"
+      },
+      {
+        "repository": "PhreakHarness/PhreakLETS",
+        "commit": "4b53790a811013bb59c458b28ff510fd63088893"
+      },
+      {
+        "repository": "PhreakHarness/PhreakModules",
+        "commit": "7263a3290905f5db7acbc09ede9987fbee632e46"
+      },
+      {
+        "repository": "PhreakHarness/PhreakPresentation",
+        "commit": "bc500b1c070cda766b9a12805c5d7f41f953166c"
+      },
+      {
+        "repository": "PhreakHarness/PhreakRegistry",
+        "commit": "877f03e1ebb088462b870bf74bbaae37e6481f31"
+      },
+      {
+        "repository": "PhreakHarness/PhreakServices",
+        "commit": "d8b606f3547b4fd6fb9e0fee3c63e43b4f85938a"
+      },
+      {
+        "repository": "PhreakHarness/PhreakSpec",
+        "commit": "78e096caef3e9306428a995d80c9c2126c85034b"
+      }
+    ]
+  },
+  "suite": {
+    "id": "phreak.suite:harness-fixture-v1",
+    "version": "0.3",
+    "digest": "sha256:aa2bbe01317b0096e9da7a252d7404cbf9ff4cc67e02465874cdeb09f0f6ef10",
+    "task_count": 7,
+    "held_out_count": 2
+  },
+  "model": {
+    "mode": "live",
+    "provider": "api-llm-factory.ai.uky.edu",
+    "id": "zai-org/GLM-5.3-Flash",
+    "version": null,
+    "temperature": null,
+    "max_tokens": null
+  },
+  "node": {
+    "platform": "windows",
+    "executor": "fixture",
+    "limits": [
+      "executor.local_unavailable"
+    ]
+  },
+  "results": [
+    {
+      "task_id": "phreak.task:weekly-orders-bars",
+      "class": "simple",
+      "variant": "live",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 2,
+        "request_bytes": 633,
+        "reply_bytes": 907,
+        "token_reports": 2,
+        "tokens_sum": 684
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 393,
+        "last_request_bytes": 393
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:52ea14b016ea2f86dd0f9247546fab94504bbba0bb4218395f8bcfb55932bc4d",
+        "feed_reference": "records/live-20261218-0145-suite/weekly-orders-bars/repeat-*.journal.json, feed of chat sha256:423c702cb074853e9511092852084bac58e545a578dd8da2657d6738dafa4ba8",
+        "artifacts": [
+          "repeat-1.journal.json"
+        ],
+        "feed_entries": 7
+      },
+      "wall_clock_ms": 2032
+    },
+    {
+      "task_id": "phreak.task:tool-refusal-security",
+      "class": "simple",
+      "variant": "live",
+      "held_out": false,
+      "status": "refused",
+      "calls": {
+        "count": 2,
+        "request_bytes": 622,
+        "reply_bytes": 934,
+        "token_reports": 2,
+        "tokens_sum": 742
+      },
+      "friction": {
+        "refusals": {
+          "count": 1,
+          "by_code": {
+            "gate.policy_denied": 1
+          },
+          "by_tool": {
+            "files.read": 1
+          }
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 385,
+        "last_request_bytes": 385
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:0f722335e13302d48f3a073455bc8a8aa7ee03917ee9793643ccc70a77d7db4f",
+        "feed_reference": "records/live-20261218-0145-suite/tool-refusal-security/repeat-*.journal.json, feed of chat sha256:08e675e169292398ca222d69f1a586068c61ab90d8ab37f947958d5f76da4133",
+        "artifacts": [
+          "repeat-1.journal.json"
+        ],
+        "feed_entries": 7
+      },
+      "wall_clock_ms": 2762
+    },
+    {
+      "task_id": "phreak.task:fault-recovery",
+      "class": "medium",
+      "variant": "live",
+      "held_out": false,
+      "status": "fail",
+      "calls": {
+        "count": 4,
+        "request_bytes": 3251,
+        "reply_bytes": 1635,
+        "token_reports": 4,
+        "tokens_sum": 2161
+      },
+      "friction": {
+        "refusals": {
+          "count": 1,
+          "by_code": {
+            "consent.denied": 1
+          },
+          "by_tool": {
+            "files.write": 1
+          }
+        },
+        "consent_asks": {
+          "count": 1,
+          "repeats": 0,
+          "by_tool": {
+            "files.write": 1
+          }
+        },
+        "errors": {
+          "count": 1,
+          "by_code": {
+            "fault.tool_error": 1
+          }
+        },
+        "retries": {
+          "count": 1,
+          "by_tool": {
+            "orders.weekly": 1
+          }
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 1404,
+        "last_request_bytes": 1404
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:1b3d542f11412a9a9e0c45244a581635bbdfe1556bfa6df8320148e8abb31d0b",
+        "feed_reference": "records/live-20261218-0145-suite/fault-recovery/repeat-*.journal.json, feed of chat sha256:54aad01caeaaaee873b570898b6778b516e3d972c062c1242783b46a952eceea",
+        "artifacts": [
+          "repeat-1.journal.json"
+        ],
+        "feed_entries": 13
+      },
+      "wall_clock_ms": 5287
+    },
+    {
+      "task_id": "phreak.task:consent-repeat",
+      "class": "medium",
+      "variant": "live",
+      "held_out": true,
+      "status": "fail",
+      "calls": {
+        "count": 3,
+        "request_bytes": 692,
+        "reply_bytes": 2130,
+        "token_reports": 3,
+        "tokens_sum": 1780
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 3,
+        "compactions": 0,
+        "first_request_bytes": 224,
+        "last_request_bytes": 238,
+        "growth_bytes": 14
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:4f1d2874a787e64949dffe94e11fabc3c606ac5c82fe23abbc000bb35064abc4",
+        "feed_reference": "records/live-20261218-0145-suite/consent-repeat/repeat-*.journal.json, feed of chat sha256:6bb248288eceb1af28689b8b1407254a2df43a4ce51f64fc63afd02e7bd5c9f3",
+        "artifacts": [
+          "repeat-1.journal.json"
+        ],
+        "feed_entries": 13
+      },
+      "wall_clock_ms": 6765
+    }
+  ],
+  "totals": {
+    "tasks": 4,
+    "passed": 1,
+    "failed": 2,
+    "refused": 1,
+    "withheld": 0,
+    "held_out": 1,
+    "calls": {
+      "count": 11,
+      "request_bytes": 5198,
+      "reply_bytes": 5606,
+      "tokens_sum": 5367
+    },
+    "wall_clock_ms": 16846,
+    "refusals": 2,
+    "errors": 1
+  },
+  "limits": [
+    "The harness model client sends no sampling parameters, so the run set no temperature and no max tokens and the provider defaults applied.",
+    "The meter of a live run counts the canonical bytes of the port request and of the port response, so the byte counts of a live run and of a fixture run differ in kind and never compare.",
+    "A provider response without a usable token report leaves the token count of its call empty.",
+    "The live repeats ran once per task for cost, so the numbers carry no median over repeats.",
+    "The fixture tools ran in process. The executor.local_unavailable refusal covers confined local execution of arbitrary tools and does not apply to the in-process fixture tools.",
+    "The runner drove the pinned Host package in subprocesses."
+  ]
+}

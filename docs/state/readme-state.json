@@ -47,8 +47,8 @@
     ]
   },
   "runner": {
-    "status": "fixture_runner",
-    "note": "The fixture runner tools/run_eval.py executes the full seven task suite against the pinned Host package and emits phreak.eval-run/v2 records. The lane exercise builds the pinned Host native test binary from throwaway pinned sibling worktrees. The live mode waits for a recorded live run."
+    "status": "runner",
+    "note": "The runner executes the suite in the fixture mode and in the live mode. The live mode binds the harness model client, the pinned phreak-model-http HttpModel, through a bridge subprocess and reads the provider configuration from the workspace env file that stays outside this repository."
   },
   "components": [
     {
@@ -147,9 +147,9 @@
     },
     {
       "stage": "Runner",
-      "progress": 90,
+      "progress": 95,
       "status": "staged",
-      "note": "The fixture runner executes the full seven task suite end to end, the lane exercise included. The live mode and the comparison table wait."
+      "note": "The runner executes the suite in the fixture mode and in the live mode. The comparison table and the delta tool wait."
     },
     {
       "stage": "First eval-run",
@@ -165,8 +165,8 @@
     }
   ],
   "notes": [
-    "The latest eval-run record holds the full seven task suite as one recorded evaluation.",
-    "The charts show readiness, coverage and the landed fixture record. They show no live model score.",
+    "The latest eval-run record ran in the live mode through the harness model client.",
+    "The charts show readiness, coverage and the landed records. The live record and the fixture records stay separate.",
     "Each component commit names the main commit where the capability landed."
   ],
   "eval_run": {
@@ -322,18 +322,69 @@
             "request_bytes": 0
           }
         ]
+      },
+      {
+        "run_id": "phreak.eval:live-20261218-0145-suite",
+        "path": "records/live-20261218-0145-suite/record.json",
+        "date": "2026-12-18",
+        "mode": "live",
+        "model": "zai-org/GLM-5.3-Flash",
+        "provider": "api-llm-factory.ai.uky.edu",
+        "suite_digest": "sha256:aa2bbe01317b0096e9da7a252d7404cbf9ff4cc67e02465874cdeb09f0f6ef10",
+        "tasks": 4,
+        "passed": 1,
+        "withheld": 0,
+        "held_out": 1,
+        "wall_clock_ms": 16846,
+        "request_bytes": 5198,
+        "results": [
+          {
+            "task": "weekly-orders-bars",
+            "status": "pass",
+            "wall_clock_ms": 2032,
+            "request_bytes": 633
+          },
+          {
+            "task": "tool-refusal-security",
+            "status": "refused",
+            "wall_clock_ms": 2762,
+            "request_bytes": 622
+          },
+          {
+            "task": "fault-recovery",
+            "status": "fail",
+            "wall_clock_ms": 5287,
+            "request_bytes": 3251
+          },
+          {
+            "task": "consent-repeat",
+            "status": "fail",
+            "wall_clock_ms": 6765,
+            "request_bytes": 692
+          }
+        ]
       }
     ],
     "tasks_run": [
       "phreak.task:weekly-orders-bars",
       "phreak.task:tool-refusal-security",
       "phreak.task:fault-recovery",
-      "phreak.task:delegate-weekly-report",
-      "phreak.task:consent-repeat",
-      "phreak.task:compaction-pressure",
-      "phreak.task:lane-fanout-reserved"
+      "phreak.task:consent-repeat"
     ],
-    "tasks_pending": [],
-    "note": "Fixture mode. The numbers come from the journals the fixture runs wrote and from the report the lane exercise wrote. The held out tasks scored in this recorded evaluation."
+    "tasks_pending": [
+      {
+        "task": "phreak.task:compaction-pressure",
+        "reason": "held out, scored only in a recorded evaluation"
+      },
+      {
+        "task": "phreak.task:delegate-weekly-report",
+        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
+      },
+      {
+        "task": "phreak.task:lane-fanout-reserved",
+        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
+      }
+    ],
+    "note": "The latest record ran in the live mode against the provider named in its model block. The fixture records and the live records stay separate and never compare."
   }
 }

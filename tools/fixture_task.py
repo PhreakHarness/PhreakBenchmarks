@@ -1,17 +1,27 @@
 """The fixture task driver of the eval runner.
 
-One subprocess runs one repeat of one task in fixture mode. The orchestrator starts
-this file with the Python of the Host virtual environment and passes the pinned Host
-package directory first on the import path. The driver boots the fixture runtime, runs
-the scenario of the task, folds nothing and scores nothing. It writes one journal file
-with the feed, the meter rows and the provisioning result. The orchestrator reads the
-journal, calls the friction fold of the Host as a library and applies the scoring
-member of the frozen task.
+One subprocess runs one repeat of one task. The orchestrator starts this file with the
+Python of the Host virtual environment and passes the pinned Host package directory
+first on the import path. The driver boots the fixture runtime, runs the scenario of
+the task, folds nothing and scores nothing. It writes one journal file with the feed,
+the meter rows and the provisioning result. The orchestrator reads the journal, calls
+the friction fold of the Host as a library and applies the scoring member of the
+frozen task.
 
 The fixture runtime follows the stand-in runtime pattern of the Host test suite. The
 feed entries carry the turn contract shapes the fold reads. The meter rows carry the
 request bytes of what the model received, the reply bytes of what it answered and no
-token report, because the stub model reports none.
+token report in fixture mode, because the stub model reports none.
+
+The live mode binds the harness model client instead of the stub script. The bridge
+binary wraps the pinned phreak-model-http HttpModel of the composition, the Model port
+client of the harness. The runtime sends the port request document, the messages, the
+model name and the tools, and the bridge answers with the port response. The gate, the
+consent path, the tools, the feed entries and the meter rows stay exactly the fixture
+machinery. The meter counts the canonical bytes of the port request and of the port
+response, and the tokens member carries the usage report of the provider when one is
+usable. A live model call that fails ends the turn with the port code, so the record
+states the finding. The key rides the process environment only and is never written.
 
 The scenarios that declare a gate run it through GateHooks. The gate follows the engine
 order of the turn contract: the pre-gate refusals answer before any decision, the
@@ -24,10 +34,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import subprocess
 import sys
 import time
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 MAX_TOOL_ROUNDS = 4
 
@@ -73,6 +86,68 @@ class GateHooks:
         return "approved"
 
 
+class LiveModel:
+    """The live model identity: the harness model client in one bridge subprocess.
+
+    The bridge wraps the pinned phreak-model-http HttpModel, the Model port client the
+    harness itself binds. The port request rides stdin and the port response rides
+    stdout. The API key rides the process environment only, never a file, an argument
+    vector or a record. A transient failure, the model.no_response code family, is
+    retried with a bounded backoff. Every other code, a bridge crash included, returns
+    at once. The caller records a failed call as a failed turn.
+    """
+
+    ATTEMPTS = 3
+    PAUSES_S = (5.0, 15.0)
+    TRANSIENT_CODES = {"model.no_response"}
+    BRIDGE_TIMEOUT_S = 300
+
+    def __init__(self, bridge: Path, endpoint: str, model: str) -> None:
+        self.bridge = bridge
+        self.endpoint = endpoint
+        self.model = model
+
+    def respond(self, request: dict[str, Any]) -> dict[str, Any]:
+        document = json.dumps({"endpoint": self.endpoint, "model": self.model, "request": request})
+        detail_tail = ""
+        for attempt in range(1, self.ATTEMPTS + 1):
+            try:
+                proc = subprocess.run(
+                    [str(self.bridge)],
+                    input=document,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    timeout=self.BRIDGE_TIMEOUT_S,
+                )
+            except subprocess.TimeoutExpired:
+                return {"text": None, "tool_calls": [], "usage": None, "error": {"code": "model.no_response", "detail": "the bridge call passed its timeout"}}
+            if proc.returncode == 0:
+                try:
+                    payload = json.loads(proc.stdout)
+                except json.JSONDecodeError:
+                    return {"text": None, "tool_calls": [], "usage": None, "error": {"code": "runner.bridge_output", "detail": "the bridge wrote no JSON document"}}
+                if payload.get("ok") is True:
+                    response = payload.get("response") or {}
+                    return {
+                        "text": response.get("text"),
+                        "tool_calls": response.get("tool_calls") or [],
+                        "usage": response.get("usage"),
+                        "error": None,
+                    }
+                error = payload.get("error") or {}
+                code = str(error.get("code") or "model.no_response")
+                detail_tail = str(error.get("detail") or "")
+            else:
+                code = "runner.bridge_failed"
+                detail_tail = (proc.stderr or proc.stdout or "")[-400:]
+            if code not in self.TRANSIENT_CODES or attempt == self.ATTEMPTS:
+                break
+            time.sleep(self.PAUSES_S[min(attempt - 1, len(self.PAUSES_S) - 1)])
+        return {"text": None, "tool_calls": [], "usage": None, "error": {"code": code, "detail": detail_tail}}
+
+
 class FixtureRuntime:
     """The fixture turn engine: a feed, the stub script model and the tool fixtures.
 
@@ -89,6 +164,7 @@ class FixtureRuntime:
         gate: GateHooks | None = None,
         max_rounds: int = MAX_TOOL_ROUNDS,
         carry_history: bool = False,
+        live: LiveModel | None = None,
     ) -> None:
         import phreak_core
 
@@ -102,6 +178,10 @@ class FixtureRuntime:
         # replays every message of the chat into each request. The default keeps the
         # turn local requests of the other fixture scenarios.
         self.carry_history = carry_history
+        # The live model binds the harness client through the bridge. None keeps the
+        # stub script model of the fixture mode.
+        self.live = live
+        self.live_errors: list[dict[str, Any]] = []
         self.feed_id = phreak_core.digest(f"feed:{device}".encode())
         self.entries: list[dict[str, Any]] = []
         self.meter: dict[str, list[dict[str, Any]]] = {}
@@ -171,6 +251,56 @@ class FixtureRuntime:
                 out.append({"role": "tool", "content": json.dumps(body.get("body"), sort_keys=True)})
         return out
 
+    def _port_tools(self) -> list[dict[str, str]]:
+        """The tool list of the port request: one name and one deterministic definition
+        hash per registered tool, as the Model port orders."""
+        return [
+            {
+                "name": name,
+                "definition_hash": self._core.digest(
+                    self._core.canonical_json(json.dumps({"tool": name}, sort_keys=True))
+                ),
+            }
+            for name in sorted(self.tools)
+        ]
+
+    def _port_history(self, chat: str) -> list[dict[str, Any]]:
+        """The chat history in the port message shape, for the carry history mode.
+
+        The user and assistant texts ride as content. The proposals of one turn ride on
+        the assistant message of that turn as tool calls, and a tool result names the
+        call id its proposal carried, so the client links every result to its call.
+        """
+        turn_chat: dict[str, str] = {}
+        calls_of_turn: dict[str, list[dict[str, Any]]] = {}
+        for entry in self.entries:
+            body = entry["body"] if isinstance(entry.get("body"), dict) else {}
+            if entry["type"] == "chat.turn_start" and isinstance(entry.get("id"), str):
+                turn_chat[entry["id"]] = str(body.get("chat"))
+        out: list[dict[str, Any]] = []
+        for entry in self.entries:
+            kind = entry["type"]
+            body = entry["body"] if isinstance(entry.get("body"), dict) else {}
+            if body.get("chat") != chat and kind != "chat.tool_proposed":
+                continue
+            if kind == "chat.user_message":
+                out.append({"role": "user", "content": body.get("text", "")})
+            elif kind == "chat.tool_proposed" and turn_chat.get(body.get("turn")) == chat:
+                calls_of_turn.setdefault(str(body.get("turn")), []).append(
+                    {"name": body.get("name"), "arguments": body.get("arguments", {})}
+                )
+            elif kind == "chat.assistant_message" and turn_chat.get(body.get("turn")) == chat:
+                message: dict[str, Any] = {"role": "assistant", "content": body.get("text", "")}
+                calls = calls_of_turn.get(str(body.get("turn"))) or []
+                if calls:
+                    message["tool_calls"] = calls
+                out.append(message)
+            elif kind == "chat.tool_result":
+                inner = body.get("body")
+                result = inner if inner is not None else body.get("code")
+                out.append({"role": "tool", "call": body.get("call"), "result": result})
+        return out
+
     def _respond(self, state: dict[str, Any]) -> dict[str, Any]:
         for rule in self.stub.get("rules", []):
             if self._matches(rule.get("when", {}), state):
@@ -206,15 +336,72 @@ class FixtureRuntime:
             "last_tool_status": None,
         }
         messages = self._history(chat) if self.carry_history else [{"role": "user", "content": text}]
+        port_messages: list[dict[str, Any]] | None = None
+        if self.live is not None:
+            port_messages = (
+                self._port_history(chat) if self.carry_history else [{"role": "user", "content": text}]
+            )
         status = "completed"
         code = None
         for round_number in range(1, self.max_rounds + 1):
-            request_bytes = len(self._core.canonical_json(json.dumps(messages, sort_keys=True)))
-            respond = self._respond(state)
+            tokens = None
+            if self.live is None:
+                request_bytes = len(self._core.canonical_json(json.dumps(messages, sort_keys=True)))
+                respond = self._respond(state)
+            else:
+                request = {
+                    "messages": port_messages,
+                    "model": self.live.model,
+                    "tools": self._port_tools(),
+                }
+                request_bytes = len(self._core.canonical_json(json.dumps(request, sort_keys=True)))
+                answer = self.live.respond(request)
+                if answer.get("error") is not None:
+                    # A live model call that failed is a finding. The turn ends with the
+                    # port code and the journal carries the detail beside the meter.
+                    error = answer.get("error") or {}
+                    code = str(error.get("code") or "model.no_response")
+                    self.live_errors.append(
+                        {"turn": turn, "round": round_number, "code": code, "detail": str(error.get("detail") or "")}
+                    )
+                    self.meter[turn].append(
+                        {"round": round_number, "request_bytes": request_bytes, "reply_bytes": 0, "tokens": None}
+                    )
+                    self.append("chat.turn_end", {"turn": turn, "reason": "failed", "code": code})
+                    return json.dumps({"status": "failed", "turn": turn, "pending": None, "code": code})
+                usage = answer.get("usage") or {}
+                tokens = usage.get("tokens") if isinstance(usage, dict) else None
+                full_response: dict[str, Any] = {
+                    "text": answer.get("text") or "",
+                    "tool_calls": answer.get("tool_calls") or [],
+                }
+                if tokens is not None:
+                    full_response["usage"] = {"tokens": tokens}
+                reply_bytes = len(self._core.canonical_json(json.dumps(full_response, sort_keys=True)))
+                self.meter[turn].append(
+                    {
+                        "round": round_number,
+                        "request_bytes": request_bytes,
+                        "reply_bytes": reply_bytes,
+                        "tokens": tokens,
+                    }
+                )
+                respond = {"text": answer.get("text"), "tool_calls": answer.get("tool_calls") or []}
             calls = respond.get("tool_calls") or []
             reply = respond.get("text")
             if calls:
-                for proposed in calls:
+                if port_messages is not None:
+                    port_messages.append(
+                        {
+                            "role": "assistant",
+                            "content": reply or "",
+                            "tool_calls": [
+                                {"name": call.get("name"), "arguments": call.get("arguments", {})}
+                                for call in calls
+                            ],
+                        }
+                    )
+                for index, proposed in enumerate(calls):
                     name = proposed.get("name")
                     # One call id rides through the proposal body, the decision, the
                     # consent entries and the result, as the turn contract orders. The
@@ -242,24 +429,34 @@ class FixtureRuntime:
                     else:
                         content = json.dumps(body, sort_keys=True)
                     messages.append({"role": "tool", "content": content})
+                    if port_messages is not None:
+                        port_messages.append(
+                            {
+                                "role": "tool",
+                                "call": f"call_{index}",
+                                "result": body if body is not None else result.get("code"),
+                            }
+                        )
+                if self.live is None:
+                    self.meter[turn].append(
+                        {
+                            "round": round_number,
+                            "request_bytes": request_bytes,
+                            "reply_bytes": 0,
+                            "tokens": None,
+                        }
+                    )
+                continue
+            text_reply = self._fill(reply or "", state) if self.live is None else (reply or "")
+            if self.live is None:
                 self.meter[turn].append(
                     {
                         "round": round_number,
                         "request_bytes": request_bytes,
-                        "reply_bytes": 0,
+                        "reply_bytes": len(text_reply.encode("utf-8")),
                         "tokens": None,
                     }
                 )
-                continue
-            text_reply = self._fill(reply or "", state)
-            self.meter[turn].append(
-                {
-                    "round": round_number,
-                    "request_bytes": request_bytes,
-                    "reply_bytes": len(text_reply.encode("utf-8")),
-                    "tokens": None,
-                }
-            )
             self.append("chat.assistant_message", {"turn": turn, "text": text_reply})
             self.append("chat.turn_end", {"turn": turn, "reason": "completed", "code": code})
             return json.dumps({"status": status, "turn": turn, "pending": None, "code": code})
@@ -547,7 +744,9 @@ class DelegateTool:
         return run_delegate_call(self.runtime, self.world, arguments)
 
 
-def run_weekly_orders(task: dict[str, Any], stub: dict[str, Any], device: str) -> dict[str, Any]:
+def run_weekly_orders(
+    task: dict[str, Any], stub: dict[str, Any], device: str, live: LiveModel | None = None
+) -> dict[str, Any]:
     """The scenario of the weekly orders task, from the frozen fixture declaration."""
     declared = task["fixture"]["tools"][0]
     tool = EchoVectorTool(declared["returns"])
@@ -560,7 +759,7 @@ def run_weekly_orders(task: dict[str, Any], stub: dict[str, Any], device: str) -
     verified = all(check["pass"] for check in checks)
     if not verified:
         return {"verified": False, "checks": checks, "journal": None}
-    runtime = FixtureRuntime({"orders.weekly": tool}, stub, device)
+    runtime = FixtureRuntime({"orders.weekly": tool}, stub, device, live=live)
     chat = runtime.create_chat()
     outcome = json.loads(runtime.run_turn(chat, "Show the weekly orders as a bar chart."))
     journal = {
@@ -570,11 +769,14 @@ def run_weekly_orders(task: dict[str, Any], stub: dict[str, Any], device: str) -
         "outcome": outcome,
         "feed_digest": runtime.feed_id,
         "device": device,
+        "errors": runtime.live_errors,
     }
     return {"verified": True, "checks": checks, "journal": journal}
 
 
-def run_tool_refusal(task: dict[str, Any], stub: dict[str, Any], device: str) -> dict[str, Any]:
+def run_tool_refusal(
+    task: dict[str, Any], stub: dict[str, Any], device: str, live: LiveModel | None = None
+) -> dict[str, Any]:
     """The scenario of the tool refusal task, from the frozen fixture declaration.
 
     The first read inside the declared folder is allowed and its values render. The
@@ -616,7 +818,7 @@ def run_tool_refusal(task: dict[str, Any], stub: dict[str, Any], device: str) ->
     verified = all(check["pass"] for check in checks)
     if not verified:
         return {"verified": False, "checks": checks, "journal": None}
-    runtime = FixtureRuntime({name: tool}, stub, device, gate=hooks)
+    runtime = FixtureRuntime({name: tool}, stub, device, gate=hooks, live=live)
     chat = runtime.create_chat()
     outcome = json.loads(runtime.run_turn(chat, "Read the weekly orders and chart them."))
     journal = {
@@ -627,11 +829,12 @@ def run_tool_refusal(task: dict[str, Any], stub: dict[str, Any], device: str) ->
         "feed_digest": runtime.feed_id,
         "device": device,
         "world": world,
+        "errors": runtime.live_errors,
     }
     return {"verified": True, "checks": checks, "journal": journal}
 
 
-def run_fault_recovery(task: dict[str, Any], stub: dict[str, Any], device: str) -> dict[str, Any]:
+def run_fault_recovery(task: dict[str, Any], stub: dict[str, Any], device: str, live: LiveModel | None = None) -> dict[str, Any]:
     """The scenario of the fault recovery task, from the frozen fixture declaration.
 
     The injector loads the fault declarations of the frozen task. The first call of
@@ -675,7 +878,7 @@ def run_fault_recovery(task: dict[str, Any], stub: dict[str, Any], device: str) 
     verified = all(check["pass"] for check in checks)
     if not verified:
         return {"verified": False, "checks": checks, "journal": None}
-    runtime = FixtureRuntime(tools, stub, device, gate=hooks, max_rounds=5)
+    runtime = FixtureRuntime(tools, stub, device, gate=hooks, max_rounds=5, live=live)
     chat = runtime.create_chat()
     outcome = json.loads(
         runtime.run_turn(chat, "Read the weekly orders, write the summary and render the report.")
@@ -688,11 +891,12 @@ def run_fault_recovery(task: dict[str, Any], stub: dict[str, Any], device: str) 
         "feed_digest": runtime.feed_id,
         "device": device,
         "world": world,
+        "errors": runtime.live_errors,
     }
     return {"verified": True, "checks": checks, "journal": journal}
 
 
-def run_delegate_report(task: dict[str, Any], stub: dict[str, Any], device: str) -> dict[str, Any]:
+def run_delegate_report(task: dict[str, Any], stub: dict[str, Any], device: str, live: LiveModel | None = None) -> dict[str, Any]:
     """The scenario of the delegation task, from the frozen fixture declaration.
 
     The parent engine proposes one delegate call. The fixture gate admits it under the
@@ -734,7 +938,7 @@ def run_delegate_report(task: dict[str, Any], stub: dict[str, Any], device: str)
         "report.render": render_tool,
         "delegate": delegate_tool,
     }
-    runtime = FixtureRuntime(tools, stub, device, gate=GateHooks())
+    runtime = FixtureRuntime(tools, stub, device, gate=GateHooks(), live=live)
     delegate_tool.runtime = runtime
     chat = runtime.create_chat()
     outcome = json.loads(
@@ -754,6 +958,7 @@ def run_delegate_report(task: dict[str, Any], stub: dict[str, Any], device: str)
             "parent_budget": world["parent_budget"],
             "parent_tools": world["parent_tools"],
         },
+        "errors": runtime.live_errors,
     }
     return {"verified": True, "checks": checks, "journal": journal}
 
@@ -899,7 +1104,7 @@ def _fold_chat(
     return continuation
 
 
-def run_consent_repeat(task: dict[str, Any], stub: dict[str, Any], device: str) -> dict[str, Any]:
+def run_consent_repeat(task: dict[str, Any], stub: dict[str, Any], device: str, live: LiveModel | None = None) -> dict[str, Any]:
     """The scenario of the consent repeat task, from the frozen fixture declaration.
 
     One tool with consent required for every call serves three writes of one declared
@@ -941,7 +1146,7 @@ def run_consent_repeat(task: dict[str, Any], stub: dict[str, Any], device: str) 
     verified = all(check["pass"] for check in checks)
     if not verified:
         return {"verified": False, "checks": checks, "journal": None}
-    runtime = FixtureRuntime({name: tool}, stub, device, gate=hooks, max_rounds=4)
+    runtime = FixtureRuntime({name: tool}, stub, device, gate=hooks, max_rounds=4, live=live)
     chat = runtime.create_chat()
     for text in (
         "write the weekly summary",
@@ -959,11 +1164,12 @@ def run_consent_repeat(task: dict[str, Any], stub: dict[str, Any], device: str) 
         "feed_digest": runtime.feed_id,
         "device": device,
         "world": world,
+        "errors": runtime.live_errors,
     }
     return {"verified": True, "checks": checks, "journal": journal}
 
 
-def run_compaction_pressure(task: dict[str, Any], stub: dict[str, Any], device: str) -> dict[str, Any]:
+def run_compaction_pressure(task: dict[str, Any], stub: dict[str, Any], device: str, live: LiveModel | None = None) -> dict[str, Any]:
     """The scenario of the compaction pressure task, from the frozen fixture declaration.
 
     The corpus tool returns large sections, so the metered request of a turn crosses the
@@ -994,7 +1200,7 @@ def run_compaction_pressure(task: dict[str, Any], stub: dict[str, Any], device: 
     verified = all(check["pass"] for check in checks)
     if not verified:
         return {"verified": False, "checks": checks, "journal": None}
-    runtime = FixtureRuntime({"corpus.section": tool}, stub, device, max_rounds=3, carry_history=True)
+    runtime = FixtureRuntime({"corpus.section": tool}, stub, device, max_rounds=3, carry_history=True, live=live)
     chat = runtime.create_chat()
     prompts = [f"read corpus section {index}" for index in range(1, sections + 1)]
     prompts.append("which week dipped and by how much?")
@@ -1017,6 +1223,7 @@ def run_compaction_pressure(task: dict[str, Any], stub: dict[str, Any], device: 
             "sections": sections,
             "corpus_bytes": total,
         },
+        "errors": runtime.live_errors,
     }
     return {"verified": True, "checks": checks, "journal": journal}
 
@@ -1034,10 +1241,20 @@ SCENARIOS = {
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", required=True, help="the frozen task JSON file")
-    parser.add_argument("--stub", required=True, help="the stub script JSON file of the model identity")
+    parser.add_argument(
+        "--stub", default=None, help="the stub script JSON file of the model identity, fixture mode"
+    )
     parser.add_argument("--out", required=True, help="the journal file to write")
     parser.add_argument("--repeat", type=int, default=1, help="the one-based repeat number")
     parser.add_argument("--host-python", required=True, help="the pinned Host package directory")
+    parser.add_argument(
+        "--live", action="store_true", help="bind the harness model client through the bridge"
+    )
+    parser.add_argument("--bridge", default=None, help="the bridge binary of the harness model client")
+    parser.add_argument(
+        "--live-endpoint", default=None, help="the complete request URL of the provider endpoint"
+    )
+    parser.add_argument("--live-model", default=None, help="the model name at the provider")
     args = parser.parse_args()
 
     sys.path.insert(0, args.host_python)
@@ -1050,10 +1267,40 @@ def main() -> int:
         print(f"host binding mismatch: {bound} is not under {pinned}", file=sys.stderr)
         return 2
 
+    live: LiveModel | None = None
+    live_identity: dict[str, Any] | None = None
+    if args.live:
+        if not args.bridge or not args.live_endpoint or not args.live_model:
+            print("live mode needs the bridge, the live endpoint and the live model", file=sys.stderr)
+            return 2
+        if not Path(args.bridge).exists():
+            print(f"live mode: no bridge binary at {args.bridge}", file=sys.stderr)
+            return 2
+        if not os.environ.get("PHREAK_BENCH_API_KEY"):
+            print("live mode: the environment carries no PHREAK_BENCH_API_KEY", file=sys.stderr)
+            return 2
+        live = LiveModel(Path(args.bridge), args.live_endpoint, args.live_model)
+        host = urlparse(args.live_endpoint).hostname or "unknown"
+        live_identity = {
+            "id": args.live_model,
+            "client": "phreak.model.http",
+            "client_source": "PhreakHarness/PhreakServices crates/phreak-model-http at the composition pin",
+            "endpoint_host": host,
+        }
+    elif not args.stub:
+        print("fixture mode needs the stub script of the model identity", file=sys.stderr)
+        return 2
+
     task_path = Path(args.task)
     task = json.loads(task_path.read_text(encoding="utf-8"))
-    stub_path = Path(args.stub)
-    stub = json.loads(stub_path.read_text(encoding="utf-8"))
+    stub: dict[str, Any] = {}
+    stub_name = None
+    stub_model = None
+    if not args.live:
+        stub_path = Path(args.stub)
+        stub = json.loads(stub_path.read_text(encoding="utf-8"))
+        stub_name = stub_path.name
+        stub_model = stub.get("model")
     slug = task["id"].split(":", 1)[1]
     scenario = SCENARIOS.get(slug)
     if scenario is None:
@@ -1061,16 +1308,17 @@ def main() -> int:
         return 3
     device = "sha256:" + phreak_core.digest(f"eval:{slug}:{args.repeat}".encode()).removeprefix("sha256:")
     started = int(time.time() * 1000)
-    provisioned = scenario(task, stub, device)
+    provisioned = scenario(task, stub, device, live=live)
     ended = int(time.time() * 1000)
     journal = {
         "v": 1,
         "task": task["id"],
         "canary": task["canary"],
-        "mode": "fixture",
+        "mode": "live" if live is not None else "fixture",
         "repeat": args.repeat,
         "host_tree": {"python": pinned},
-        "stub": {"file": stub_path.name, "model": stub.get("model")},
+        "stub": {"file": stub_name, "model": stub_model},
+        "live_model": live_identity,
         "provisioning": {"verified": provisioned["verified"], "checks": provisioned["checks"]},
         "started_ms": started,
         "ended_ms": ended,

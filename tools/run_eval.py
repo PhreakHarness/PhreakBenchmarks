@@ -1,4 +1,4 @@
-"""The eval runner of the PhreakBenchmarks repository, fixture mode.
+"""The eval runner of the PhreakBenchmarks repository, fixture and live mode.
 
 The runner resolves one composition, freezes the task suite, executes the tasks
 against the pinned PhreakHost fixture machinery in subprocesses, folds the journals
@@ -13,6 +13,15 @@ repository. When the local Host checkout is dirty or sits at another commit than
 pin, the runner reads the pinned commit through a throwaway git worktree under the
 temp directory and leaves the shared checkout untouched.
 
+The fixture mode binds the stub script model of the task. The live mode binds the
+harness model client instead: the bridge binary wraps the pinned phreak-model-http
+HttpModel, the Model port client of the composition, and the runner passes the
+provider endpoint, the model name and the API key to the subprocesses. The key is
+read from the workspace env file one level above this repository and rides the
+process environment only. It never lands in a record, a journal, a log or this
+repository. The gate, the tools, the folds and the checkers stay the fixture
+machinery in both modes. Only the model differs.
+
 The lane fan out task is the one task the runner builds: it builds the pinned Host
 native test binary from throwaway sibling worktrees at the composition pins and runs
 the on demand exercise in subprocesses. The recipe is in the task file. The build
@@ -25,7 +34,8 @@ suite and the record totals name how many scored tasks carried held out true.
 Steps, in the order of design doc section 5.2:
 1. Resolve the composition. Verify every pin exists in its sibling repository.
 2. Freeze the suite. Compare every frozen file against tasks/suite-lock.json.
-3. The node is this box. Fixture mode needs no boot beyond the pinned package.
+3. The node is this box. Fixture mode needs no boot beyond the pinned package. Live
+   mode reads the provider configuration from the workspace env file.
 4. Provision each task environment inside the driver. A failed verification withholds.
 5. Execute the tasks in suite order, one repeat batch per task.
 6. Fold the journals with the friction fold of the Host.
@@ -47,6 +57,7 @@ import tempfile
 import time
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = Path(__file__).resolve().parent
@@ -64,6 +75,10 @@ LANE_WORK_ROOT = Path(tempfile.gettempdir()) / "kilo" / "phreak" / "fanout-build
 LANE_DISK_FLOOR_BYTES = 5 * 1000 * 1000 * 1000
 LANE_BUILD_TIMEOUT_S = 2400
 LANE_EXERCISE_TIMEOUT_S = 900
+# The workspace env file sits one level above this repository and stays there.
+PROVIDER_ENV_PATH = ROOT.parent / ".env"
+REPEAT_TIMEOUT_FIXTURE_S = 180
+REPEAT_TIMEOUT_LIVE_S = 600
 
 # The stub script of the model identity per task scenario.
 STUBS = {
@@ -84,6 +99,30 @@ DEFAULT_HOST = Path(r"C:\Users\m0klus01\Documents\Repos\Phreak\PhreakHost")
 
 def sha256_bytes(data: bytes) -> str:
     return "sha256:" + hashlib.sha256(data).hexdigest()
+
+
+def read_provider_env(path: Path) -> tuple[str, str]:
+    """The provider base URL and the API key of the workspace env file.
+
+    The file stays where it is, outside this repository. The values print never and
+    land in no file. Only the subprocess environment carries them.
+    """
+    if not path.exists():
+        raise SystemExit(f"live mode: no provider env file at {path}")
+    values: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        name, _, value = line.partition("=")
+        values[name.strip()] = value.strip().strip('"').strip("'")
+    base = values.get("OPENAI_API_PROVIDER")
+    key = values.get("OPENAI_API_KEY")
+    if not base or not key:
+        raise SystemExit(
+            "live mode: the env file carries no OPENAI_API_PROVIDER base URL or no OPENAI_API_KEY"
+        )
+    return base.rstrip("/"), key
 
 
 def git(repo: Path, *args: str) -> str:
@@ -339,33 +378,50 @@ def run_repeats(
     out_dir: Path,
     host_python: Path,
     repeats: int,
+    live: dict[str, Any] | None = None,
 ) -> tuple[list[Path], list[str]]:
     """One subprocess per repeat. Returns the journal paths and the failure notes."""
     journals: list[Path] = []
     notes: list[str] = []
     for number in range(1, repeats + 1):
         out = out_dir / f"repeat-{number}.journal.json"
+        command = [
+            str(python),
+            str(TOOLS / "fixture_task.py"),
+            "--task",
+            str(task_path),
+            "--out",
+            str(out),
+            "--repeat",
+            str(number),
+            "--host-python",
+            str(host_python),
+        ]
+        env = dict(os.environ)
+        if live is None:
+            command += ["--stub", str(stub_path)]
+            timeout = REPEAT_TIMEOUT_FIXTURE_S
+        else:
+            command += [
+                "--live",
+                "--bridge",
+                str(live["bridge"]),
+                "--live-endpoint",
+                live["endpoint"],
+                "--live-model",
+                live["model"],
+            ]
+            env["PHREAK_BENCH_API_KEY"] = live["api_key"]
+            timeout = REPEAT_TIMEOUT_LIVE_S
         proc = subprocess.run(
-            [
-                str(python),
-                str(TOOLS / "fixture_task.py"),
-                "--task",
-                str(task_path),
-                "--stub",
-                str(stub_path),
-                "--out",
-                str(out),
-                "--repeat",
-                str(number),
-                "--host-python",
-                str(host_python),
-            ],
+            command,
             capture_output=True,
             text=True,
             encoding="utf-8",
             errors="replace",
             cwd=str(ROOT),
-            timeout=180,
+            timeout=timeout,
+            env=env,
         )
         if proc.returncode != 0:
             note = out_dir / f"repeat-{number}.failed.txt"
@@ -507,11 +563,12 @@ def task_result(
     feed_entries: int,
     artifacts: list[str],
     provisioning: dict[str, Any],
+    variant: str = "fixture",
 ) -> dict[str, Any]:
     result: dict[str, Any] = {
         "task_id": task["id"],
         "class": task["class"],
-        "variant": "fixture",
+        "variant": variant,
         "held_out": bool(task.get("held_out", False)),
         "status": status,
         "calls": calls,
@@ -543,17 +600,21 @@ def execute_task(
     host_python: Path,
     out_dir: Path,
     repeats: int,
+    live: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """One task batch: run the repeats, fold, score and shape the task result."""
     import checkers
 
+    variant = "live" if live is not None else "fixture"
     task_path = next((ROOT / "tasks").rglob(f"{slug}.json"), None)
     stub_rel = STUBS.get(slug)
     if stub_rel is None or task_path is None:
         raise SystemExit(f"task {slug}: no frozen task file or no stub script registered")
     stub_path = ROOT / stub_rel
     out_dir.mkdir(parents=True, exist_ok=True)
-    journals, notes = run_repeats(python, task_path, stub_path, out_dir, host_python, repeats)
+    journals, notes = run_repeats(
+        python, task_path, stub_path, out_dir, host_python, repeats, live=live
+    )
     if not journals:
         notes_paths = sorted(out_dir.glob("repeat-*.failed.txt"))
         note_digest = sha256_bytes(b"".join(p.read_bytes() for p in notes_paths))
@@ -569,7 +630,7 @@ def execute_task(
             zero_friction(),
             zero_context(),
             note_digest,
-            "none (the fixture runs never wrote a journal)",
+            "none (the runs never wrote a journal)",
             0,
             [p.name for p in notes_paths],
             {
@@ -577,6 +638,7 @@ def execute_task(
                 "status_code": "runner.harness_unavailable",
                 "failures": ["environment.failed"],
             },
+            variant=variant,
         )
     folded = []
     incomplete = None
@@ -612,6 +674,7 @@ def execute_task(
             len((journal.get("journal") or {}).get("feed") or []),
             [path.name],
             provisioning,
+            variant=variant,
         )
     walls = [
         item[2]["friction"]["wall_clock_ms"]
@@ -651,11 +714,12 @@ def execute_task(
         fold_r["window_entries"],
         [p.name for p in journals],
         {"verified": True},
+        variant=variant,
     )
     if verdict is not None:
         passed_rules = [rule for rule in verdict["assertions"] if rule["pass"]]
         print(
-            f"task {slug}: {status} over {len(journals)} repeat(s), "
+            f"task {slug}: {status} over {len(journals)} repeat(s) in {variant} mode, "
             f"{len(passed_rules)}/{len(verdict['assertions'])} assertions pass, "
             f"wall {wall} ms, request bytes {calls['request_bytes']}"
         )
@@ -948,11 +1012,11 @@ def execute_lane_task(
     return result
 
 
-def mint_run_dir(selected: list[str]) -> tuple[str, str, Path]:
+def mint_run_dir(selected: list[str], mode: str = "fixture") -> tuple[str, str, Path]:
     """Mint the run id and create the record directory. A run id is minted once."""
     slugs = "-".join(selected) if len(selected) == 1 else "suite"
     stamp = time.strftime("%Y%m%d-%H%M", time.gmtime())
-    run_slug = f"fixture-{stamp}-{slugs}"
+    run_slug = f"{mode}-{stamp}-{slugs}"
     run_id = f"phreak.eval:{run_slug}"
     out_dir = RECORDS_DIR / run_slug
     if out_dir.exists():
@@ -968,21 +1032,34 @@ def build_record(
     tasks_all: dict[str, dict[str, Any]],
     results: list[dict[str, Any]],
     v2: tuple[dict, dict],
+    mode: str = "fixture",
+    model_id: str | None = None,
+    provider_host: str | None = None,
 ) -> dict[str, Any]:
     stub_slug = results[0]["task_id"].split(":", 1)[1] if len(results) == 1 else None
     stub_rel = STUBS.get(stub_slug) if stub_slug else None
-    model: dict[str, Any] = {
-        "mode": "fixture",
-        "provider": None,
-        "id": "fixture-suite",
-        "version": None,
-        "temperature": None,
-        "max_tokens": None,
-    }
-    if stub_rel:
-        stub = json.loads((ROOT / stub_rel).read_text(encoding="utf-8"))
-        model["id"] = stub.get("model", "fixture-suite")
-        model["stub_digest"] = sha256_bytes((ROOT / stub_rel).read_bytes())
+    if mode == "live":
+        model: dict[str, Any] = {
+            "mode": "live",
+            "provider": provider_host,
+            "id": model_id or "live-model",
+            "version": None,
+            "temperature": None,
+            "max_tokens": None,
+        }
+    else:
+        model = {
+            "mode": "fixture",
+            "provider": None,
+            "id": "fixture-suite",
+            "version": None,
+            "temperature": None,
+            "max_tokens": None,
+        }
+        if stub_rel:
+            stub = json.loads((ROOT / stub_rel).read_text(encoding="utf-8"))
+            model["id"] = stub.get("model", "fixture-suite")
+            model["stub_digest"] = sha256_bytes((ROOT / stub_rel).read_bytes())
     scored = [r for r in results if r["status"] != "withheld"]
     tokens_present = any(r["calls"]["tokens_sum"] is not None for r in scored)
     totals_calls = {
@@ -996,6 +1073,21 @@ def build_record(
         ),
     }
     walls = [r["wall_clock_ms"] for r in scored if r["wall_clock_ms"] is not None]
+    if mode == "live":
+        limits = [
+            "The harness model client sends no sampling parameters, so the run set no temperature and no max tokens and the provider defaults applied.",
+            "The meter of a live run counts the canonical bytes of the port request and of the port response, so the byte counts of a live run and of a fixture run differ in kind and never compare.",
+            "A provider response without a usable token report leaves the token count of its call empty.",
+            "The live repeats ran once per task for cost, so the numbers carry no median over repeats.",
+            "The fixture tools ran in process. The executor.local_unavailable refusal covers confined local execution of arbitrary tools and does not apply to the in-process fixture tools.",
+            "The runner drove the pinned Host package in subprocesses.",
+        ]
+    else:
+        limits = [
+            "The stub model reports no token usage, so the token counts of this run stay empty.",
+            "The lane exercise counts lane tool executions and not provider meter rows: the byte counts of the lane task stay zero and the report carries the execution and token estimate counts.",
+            "The runner drove the pinned Host package in subprocesses. The lane exercise built the pinned Host native test binary from throwaway pinned sibling worktrees.",
+        ]
     record = {
         "format": "phreak.eval-run/v2",
         "run_id": run_id,
@@ -1040,11 +1132,7 @@ def build_record(
             "refusals": sum(r["friction"]["refusals"]["count"] for r in scored),
             "errors": sum(r["friction"]["errors"]["count"] for r in scored),
         },
-        "limits": [
-            "The stub model reports no token usage, so the token counts of this run stay empty.",
-            "The lane exercise counts lane tool executions and not provider meter rows: the byte counts of the lane task stay zero and the report carries the execution and token estimate counts.",
-            "The runner drove the pinned Host package in subprocesses. The lane exercise built the pinned Host native test binary from throwaway pinned sibling worktrees.",
-        ],
+        "limits": limits,
     }
     findings = validate_instance(record, v2[0], v2[1], "record")
     if findings:
@@ -1113,10 +1201,17 @@ def update_state(record: dict[str, Any], out_dir: Path, pending: list[dict[str, 
     state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
     state["suite"]["suite_digest"] = record["suite"]["digest"]
     state["suite"]["digest_note"] = "The runner froze the suite and computed the digest."
-    state["runner"] = {
-        "status": "fixture_runner",
-        "note": "The fixture runner tools/run_eval.py executes the full seven task suite against the pinned Host package and emits phreak.eval-run/v2 records. The lane exercise builds the pinned Host native test binary from throwaway pinned sibling worktrees. The live mode waits for a recorded live run.",
-    }
+    mode = record["model"]["mode"]
+    if mode == "live":
+        state["runner"] = {
+            "status": "runner",
+            "note": "The runner executes the suite in the fixture mode and in the live mode. The live mode binds the harness model client, the pinned phreak-model-http HttpModel, through a bridge subprocess and reads the provider configuration from the workspace env file that stays outside this repository.",
+        }
+    else:
+        state["runner"] = {
+            "status": "fixture_runner",
+            "note": "The fixture runner tools/run_eval.py executes the full seven task suite against the pinned Host package and emits phreak.eval-run/v2 records. The lane exercise builds the pinned Host native test binary from throwaway pinned sibling worktrees. The live mode waits for a recorded live run.",
+        }
     short = {
         pin["repository"].rsplit("/", 1)[-1]: pin["commit"][:7]
         for pin in pins
@@ -1133,6 +1228,9 @@ def update_state(record: dict[str, Any], out_dir: Path, pending: list[dict[str, 
             "run_id": record["run_id"],
             "path": f"{out_dir.relative_to(ROOT).as_posix()}/record.json",
             "date": record["created_utc"][:10],
+            "mode": mode,
+            "model": record["model"]["id"],
+            "provider": record["model"].get("provider"),
             "suite_digest": record["suite"]["digest"],
             "tasks": record["totals"]["tasks"],
             "passed": record["totals"]["passed"],
@@ -1151,19 +1249,33 @@ def update_state(record: dict[str, Any], out_dir: Path, pending: list[dict[str, 
             ],
         }
     )
+    if mode == "live":
+        eval_note = (
+            "The latest record ran in the live mode against the provider named in its model block. "
+            "The fixture records and the live records stay separate and never compare."
+        )
+    else:
+        eval_note = (
+            "Fixture mode. The numbers come from the journals the fixture runs wrote and from the report the lane exercise wrote. The held out tasks scored in this recorded evaluation."
+        )
     state["eval_run"] = {
         "record_schema": "phreak.eval-run/v2",
         "records": prior,
         "tasks_run": [r["task_id"] for r in results if r["status"] != "withheld"],
         "tasks_pending": pending,
-        "note": "Fixture mode. The numbers come from the journals the fixture runs wrote and from the report the lane exercise wrote. The held out tasks scored in this recorded evaluation.",
+        "note": eval_note,
     }
     scored_held_out = record["totals"].get("held_out", 0)
     for stage in state["roadmap"]:
         if stage["stage"] == "Runner":
-            stage["progress"] = 90
-            stage["status"] = "staged"
-            stage["note"] = "The fixture runner executes the full seven task suite end to end, the lane exercise included. The live mode and the comparison table wait."
+            if mode == "live":
+                stage["progress"] = 95
+                stage["status"] = "staged"
+                stage["note"] = "The runner executes the suite in the fixture mode and in the live mode. The comparison table and the delta tool wait."
+            else:
+                stage["progress"] = 90
+                stage["status"] = "staged"
+                stage["note"] = "The fixture runner executes the full seven task suite end to end, the lane exercise included. The live mode and the comparison table wait."
         if stage["stage"] == "First eval-run":
             stage["progress"] = 100
             stage["status"] = "complete"
@@ -1173,11 +1285,18 @@ def update_state(record: dict[str, Any], out_dir: Path, pending: list[dict[str, 
                 if scored_held_out
                 else stage["note"]
             )
-    state["notes"] = [
-        "The latest eval-run record holds the full seven task suite as one recorded evaluation.",
-        "The charts show readiness, coverage and the landed fixture record. They show no live model score.",
-        "Each component commit names the main commit where the capability landed.",
-    ]
+    if mode == "live":
+        state["notes"] = [
+            "The latest eval-run record ran in the live mode through the harness model client.",
+            "The charts show readiness, coverage and the landed records. The live record and the fixture records stay separate.",
+            "Each component commit names the main commit where the capability landed.",
+        ]
+    else:
+        state["notes"] = [
+            "The latest eval-run record holds the full seven task suite as one recorded evaluation.",
+            "The charts show readiness, coverage and the landed fixture record. They show no live model score.",
+            "Each component commit names the main commit where the capability landed.",
+        ]
     STATE_PATH.write_bytes(json.dumps(state, indent=2, sort_keys=False).encode("utf-8") + b"\n")
     print(f"state updated: {STATE_PATH.relative_to(ROOT)}")
 
@@ -1190,6 +1309,11 @@ def main() -> int:
     parser.add_argument("--host-venv", type=Path, default=None)
     parser.add_argument("--task", action="append", default=None, help="the task slug to run, repeatable")
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--mode", choices=["fixture", "live"], default="fixture")
+    parser.add_argument("--model", default=None, help="the model name at the provider, live mode")
+    parser.add_argument(
+        "--bridge", type=Path, default=None, help="the bridge binary of the harness model client, live mode"
+    )
     parser.add_argument("--relock", action="store_true", help="rewrite the suite lock deliberately")
     parser.add_argument("--update-state", action="store_true", help="update the README chart state file")
     parser.add_argument(
@@ -1200,6 +1324,20 @@ def main() -> int:
     args = parser.parse_args()
     if args.repeats < 1:
         raise SystemExit("--repeats must be at least 1")
+    live_config: dict[str, Any] | None = None
+    provider_host = None
+    if args.mode == "live":
+        if not args.model or args.bridge is None:
+            raise SystemExit("live mode needs --model and --bridge")
+        base, key = read_provider_env(PROVIDER_ENV_PATH)
+        provider_host = urlparse(base).hostname or "unknown"
+        live_config = {
+            "endpoint": base + "/chat/completions",
+            "model": args.model,
+            "api_key": key,
+            "bridge": args.bridge,
+        }
+        print(f"live mode: provider host {provider_host}, model {args.model}")
     if args.relock:
         if LOCK_PATH.exists():
             LOCK_PATH.unlink()
@@ -1246,6 +1384,19 @@ def main() -> int:
             f"task: no stub script registered for {', '.join(unregistered)}. "
             "Register the scenario or run the registered tasks."
         )
+    if live_config is not None:
+        lane_selected = [slug for slug in selected if slug in LANE_TASKS]
+        if lane_selected:
+            raise SystemExit(
+                f"task: {', '.join(lane_selected)} carries no model, the live mode runs the turn based tasks only"
+            )
+        not_live = [
+            slug for slug in selected if tasks_all[slug].get("variants", {}).get("live") is not True
+        ]
+        if not_live:
+            raise SystemExit(
+                f"task: {', '.join(not_live)} declares no live variant"
+            )
     print(f"tasks: {', '.join(selected)}")
     if args.include_held_out:
         print("recorded evaluation: the held out tasks run with the rest of the suite")
@@ -1256,7 +1407,7 @@ def main() -> int:
     v2_data = json.loads((ROOT / "schema" / "metrics.v2.json").read_text(encoding="utf-8"))
     v2 = (v2_data, v2_data.get("$defs", {}))
 
-    run_id, run_slug, out_dir = mint_run_dir(selected)
+    run_id, run_slug, out_dir = mint_run_dir(selected, mode=args.mode)
     results = []
     for slug in selected:
         if slug in LANE_TASKS:
@@ -1273,9 +1424,27 @@ def main() -> int:
             )
         else:
             results.append(
-                execute_task(tasks_all[slug], slug, python, host_python, out_dir / slug, args.repeats)
+                execute_task(
+                    tasks_all[slug],
+                    slug,
+                    python,
+                    host_python,
+                    out_dir / slug,
+                    args.repeats,
+                    live=live_config,
+                )
             )
-    record = build_record(run_id, composition, suite, tasks_all, results, v2)
+    record = build_record(
+        run_id,
+        composition,
+        suite,
+        tasks_all,
+        results,
+        v2,
+        mode=args.mode,
+        model_id=args.model,
+        provider_host=provider_host,
+    )
     (out_dir / "record.json").write_bytes(
         json.dumps(record, indent=2, sort_keys=False).encode("utf-8") + b"\n"
     )

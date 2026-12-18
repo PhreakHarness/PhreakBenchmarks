@@ -14,7 +14,7 @@ Phreak is an agentic harness. A model proposes. Deterministic code gates, execut
 
 ## Benchmark stats
 
-The charts show the state of the suite, the harness parts under evaluation and the landed eval-run records. The fixture runner executed the full seven task suite as one recorded evaluation on 2026-12-17, the two held out tasks included. The record names the exact composition pins, the suite digest and the stub model identity. The live variant waits for a recorded live run.
+The charts show the state of the suite, the harness parts under evaluation and the landed eval-run records. The fixture runner executed the full seven task suite as one recorded evaluation on 2026-12-17, the two held out tasks included. The record names the exact composition pins, the suite digest and the stub model identity. The live records sit beside the fixture records in the state file and never compare against them. The chart names the mode of the newest record.
 
 ![Eval-run results](docs/assets/eval-run.svg)
 
@@ -48,6 +48,20 @@ python tools/run_eval.py --include-held-out --update-state
 
 The lane fan out task builds the pinned Host native test binary from throwaway sibling worktrees at the composition pins and runs the on demand exercise of `native/fixtures/lane_fanout.rs`. The recipe is in the task file. The runner needs the Python of the PhreakHost virtual environment, because the fold library imports the built core binding. The full argument set is in the module docstring.
 
+## Live mode
+
+The live mode measures the harness model client, never a side channel request. The bridge binary wraps the pinned `phreak-model-http` `HttpModel` of the composition, the Model port client the harness itself binds. The runner passes the port request to the bridge over stdin and reads the port response over stdout. The gate, the consent path, the fixture tools, the folds and the checkers stay the fixture machinery. Only the model differs.
+
+Run one task batch live:
+
+```powershell
+python tools/run_eval.py --mode live --model <model-id> --bridge <path to phreak-model-cli.exe> --repeats 1 --include-held-out --task weekly-orders-bars --update-state
+```
+
+The provider configuration lives in the workspace env file one level above this repository. The runner reads `OPENAI_API_PROVIDER`, the base URL of the OpenAI compatible provider, and `OPENAI_API_KEY` from that file at run time. The file stays outside this repository and the key rides the process environment only. It never lands in a record, a journal, a log or any committed file. The record names the provider host and the model id, never the key and never the full URL. The `.gitignore` excludes a stray `.env` as defense in depth.
+
+The record of a live run states the honest gaps: the harness client sends no sampling parameters, so the record sets no temperature and no max tokens. The meter counts the canonical bytes of the port request and of the port response. A live record never compares against a fixture record. A live task failure is a finding and lands in the record with its evidence.
+
 ## The method in one paragraph
 
 A change to the harness is a candidate. Examples are a compaction rule, a delegation policy, a reservation rule or a dream stage. A run boots one composition of the harness on one node. The run executes one task suite. The runner reads only journals. It counts wall clock, meter rows, gate refusals, consent repeats, tool errors, retries, failed checks, compactions, delegation spawns and lane outcomes. Deterministic code folds these counts into one record. The record names the exact composition pins, the suite version, the model and the node. Two runs of one suite version compare through a delta table.
@@ -79,6 +93,7 @@ A change to the harness is a candidate. Examples are a compaction rule, a delega
 | Fixture runner | Yes | Yes | Yes | No |
 | First eval-run record, one fixture task | Yes | Yes | Yes | No |
 | Full suite run, seven tasks | Yes | Yes | Yes | No |
+| Live mode through the harness model client | Yes | Yes | Yes | Yes |
 
 ## Check
 

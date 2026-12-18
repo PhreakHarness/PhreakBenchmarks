@@ -200,12 +200,18 @@ def render_eval_run(state: dict) -> str:
     records = eval_run.get("records") or []
     newest = records[-1]
     generated = state["generated"]
+    mode = newest.get("mode") or "fixture"
     rows = newest.get("results") or []
-    parts = [title(36, "Eval-run results (fixture)")]
+    parts = [title(36, f"Eval-run results ({mode})")]
     parts.append(text(24, 60, f"Run {newest['run_id']}", size=12, mono=True))
-    parts.append(
-        text(24, 78, f"Record of {newest['date']}. Fixture mode. The stub model reports no tokens.", size=11, fill=MUTED)
-    )
+    if mode == "live":
+        model = newest.get("model") or "live model"
+        provider = newest.get("provider")
+        place = f" at provider {provider}" if provider else ""
+        note = f"Record of {newest['date']}. Live mode. Model {model}{place}."
+    else:
+        note = f"Record of {newest['date']}. Fixture mode. The stub model reports no tokens."
+    parts.append(text(24, 78, note, size=11, fill=MUTED))
     y = 104
     for row in rows:
         parts.append(text(24, y + 17, row["task"], weight="600"))
@@ -231,10 +237,10 @@ def render_eval_run(state: dict) -> str:
         )
     )
     parts.append(
-        text(24, y + 38, "Every number comes from the journals the fixture runs wrote.", size=11, fill=MUTED)
+        text(24, y + 38, "Every number comes from the journals the runs wrote.", size=11, fill=MUTED)
     )
     parts.append(footer(y + 62, generated))
-    return svg_document(y + 74, "Eval-run results (fixture)", "\n".join(parts))
+    return svg_document(y + 74, f"Eval-run results ({mode})", "\n".join(parts))
 
 
 def write_chart(path: Path, document: str) -> None:

@@ -7,6 +7,10 @@ block holds command syntax and never prose, so its lines carry no banned shape. 
 tool reads every Markdown and JSON file in the tree and refuses a banned shape. It
 states the file, the line and the rule for every finding, so a writer can repair the
 text at once.
+
+The journal files under records/ carry the model output of a run verbatim. That output
+is quoted source text and evidence, never written prose, so the standard does not
+govern it and this gate skips those files. The record files stay gated.
 """
 
 from __future__ import annotations
@@ -66,13 +70,18 @@ def check_file(path: Path) -> list[str]:
     return findings
 
 
+def is_journal(path: Path) -> bool:
+    """A journal file of a run record: verbatim model output, never written prose."""
+    return path.suffix == ".json" and path.name.endswith(".journal.json")
+
+
 def main() -> int:
     root = Path(__file__).resolve().parent.parent
     files = sorted(
         list(root.rglob("*.md"))
         + list(root.rglob("*.json"))
     )
-    files = [path for path in files if ".git" not in path.parts]
+    files = [path for path in files if ".git" not in path.parts and not is_journal(path)]
     findings: list[str] = []
     for path in files:
         findings.extend(check_file(path))
