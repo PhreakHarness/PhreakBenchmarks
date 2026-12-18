@@ -1,13 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="224" viewBox="0 0 720 224" role="img" aria-label="Eval-run results (fixture)">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="684" viewBox="0 0 720 684" role="img" aria-label="Eval-run results (fixture)">
 <text x="24.00" y="36" font-size="16" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Eval-run results (fixture)</text>
-<text x="24.00" y="60" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="ui-monospace, Consolas, Menlo, monospace">Run phreak.eval:fixture-20261218-1902-lane-fanout-reserved</text>
+<text x="24.00" y="60" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" font-family="ui-monospace, Consolas, Menlo, monospace">Run phreak.eval:fixture-20261218-2325-suite</text>
 <text x="24.00" y="78" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Record of 2026-12-18. Fixture mode. The stub model reports no tokens.</text>
-<text x="24.00" y="121" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">lane-fanout-reserved</text>
-<text x="24.00" y="138" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 10407 ms, request 0 bytes</text>
+<text x="24.00" y="121" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">compaction-pressure</text>
+<text x="24.00" y="138" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 388 ms, request 6511888 bytes</text>
 <rect x="620" y="106" width="76.00" height="18" rx="9" fill="#16a34a"/>
 <text x="658.00" y="119" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">pass</text>
 <line x1="24" y1="148" x2="696" y2="148" stroke="#f3f4f6" stroke-width="1"/>
-<text x="24.00" y="170" font-size="12" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Tasks 1, passed 1, withheld 0, request bytes 0.</text>
-<text x="24.00" y="188" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Every number comes from the journals the runs wrote.</text>
-<text x="696.00" y="212" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="end" font-family="system-ui, Segoe UI, sans-serif">State of 2026-12-18. Source: docs/state/readme-state.json</text>
+<text x="24.00" y="167" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">consent-repeat</text>
+<text x="24.00" y="184" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 2 ms, request 744 bytes</text>
+<rect x="620" y="152" width="76.00" height="18" rx="9" fill="#16a34a"/>
+<text x="658.00" y="165" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">pass</text>
+<line x1="24" y1="194" x2="696" y2="194" stroke="#f3f4f6" stroke-width="1"/>
+<text x="24.00" y="213" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">delegate-weekly-report</text>
+<text x="24.00" y="230" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 0 ms, request 1123 bytes</text>
+<rect x="620" y="198" width="76.00" height="18" rx="9" fill="#16a34a"/>
+<text x="658.00" y="211" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">pass</text>
+<line x1="24" y1="240" x2="696" y2="240" stroke="#f3f4f6" stroke-width="1"/>
+<text x="24.00" y="259" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">fault-recovery</text>
+<text x="24.00" y="276" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 1 ms, request 985 bytes</text>
+<rect x="620" y="244" width="76.00" height="18" rx="9" fill="#16a34a"/>
+<text x="658.00" y="257" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">pass</text>
+<line x1="24" y1="286" x2="696" y2="286" stroke="#f3f4f6" stroke-width="1"/>
+<text x="24.00" y="305" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">lane-fanout-reserved</text>
+<text x="24.00" y="322" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 14311 ms, request 0 bytes</text>
+<rect x="620" y="290" width="76.00" height="18" rx="9" fill="#16a34a"/>
+<text x="658.00" y="303" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">pass</text>
+<line x1="24" y1="332" x2="696" y2="332" stroke="#f3f4f6" stroke-width="1"/>
+<text x="24.00" y="351" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">render3d-plate</text>
+<text x="24.00" y="368" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 0 ms, request 1349 bytes</text>
+<rect x="620" y="336" width="76.00" height="18" rx="9" fill="#16a34a"/>
+<text x="658.00" y="349" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">pass</text>
+<line x1="24" y1="378" x2="696" y2="378" stroke="#f3f4f6" stroke-width="1"/>
+<text x="24.00" y="397" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">swarm-find-count</text>
+<text x="24.00" y="414" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 264 ms, request 8713 bytes</text>
+<rect x="620" y="382" width="76.00" height="18" rx="9" fill="#16a34a"/>
+<text x="658.00" y="395" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">pass</text>
+<line x1="24" y1="424" x2="696" y2="424" stroke="#f3f4f6" stroke-width="1"/>
+<text x="24.00" y="443" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">swarm-map-codes</text>
+<text x="24.00" y="460" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 27 ms, request 30495 bytes</text>
+<rect x="620" y="428" width="76.00" height="18" rx="9" fill="#16a34a"/>
+<text x="658.00" y="441" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">pass</text>
+<line x1="24" y1="470" x2="696" y2="470" stroke="#f3f4f6" stroke-width="1"/>
+<text x="24.00" y="489" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">swarm-mixed-codes</text>
+<text x="24.00" y="506" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 24 ms, request 28896 bytes</text>
+<rect x="620" y="474" width="76.00" height="18" rx="9" fill="#16a34a"/>
+<text x="658.00" y="487" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">pass</text>
+<line x1="24" y1="516" x2="696" y2="516" stroke="#f3f4f6" stroke-width="1"/>
+<text x="24.00" y="535" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">tool-refusal-security</text>
+<text x="24.00" y="552" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 0 ms, request 429 bytes</text>
+<rect x="620" y="520" width="76.00" height="18" rx="9" fill="#d97706"/>
+<text x="658.00" y="533" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">refused</text>
+<line x1="24" y1="562" x2="696" y2="562" stroke="#f3f4f6" stroke-width="1"/>
+<text x="24.00" y="581" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">weekly-orders-bars</text>
+<text x="24.00" y="598" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">wall 0 ms, request 193 bytes</text>
+<rect x="620" y="566" width="76.00" height="18" rx="9" fill="#16a34a"/>
+<text x="658.00" y="579" font-size="11" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif">pass</text>
+<line x1="24" y1="608" x2="696" y2="608" stroke="#f3f4f6" stroke-width="1"/>
+<text x="24.00" y="630" font-size="12" fill="#1f2937" font-weight="600" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Tasks 11, passed 10, withheld 0, request bytes 6584815.</text>
+<text x="24.00" y="648" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" font-family="system-ui, Segoe UI, sans-serif">Every number comes from the journals the runs wrote.</text>
+<text x="696.00" y="672" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="end" font-family="system-ui, Segoe UI, sans-serif">State of 2026-12-18. Source: docs/state/readme-state.json</text>
 </svg>

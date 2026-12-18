@@ -21,7 +21,7 @@
       "fixture": "designed",
       "live": "designed"
     },
-    "suite_digest": "sha256:67e306fc09c8c0731b6cec0c13cd2a0abaa4f69ae9385f396069a192cdb45ab6",
+    "suite_digest": "sha256:9de84ea8b3a7058c36d4d653993c96630b5c0b44ff30b4e72e37a9568c0eb9e4",
     "digest_note": "The runner froze the suite and computed the digest."
   },
   "gaps": {
@@ -56,7 +56,7 @@
       "landed": [
         {
           "repository": "PhreakCore",
-          "commit": "5d00339"
+          "commit": "1027c57"
         }
       ],
       "level": "full",
@@ -67,7 +67,7 @@
       "landed": [
         {
           "repository": "PhreakHost",
-          "commit": "47a80f6"
+          "commit": "934264e"
         }
       ],
       "level": "full",
@@ -78,15 +78,15 @@
       "landed": [
         {
           "repository": "PhreakSpec",
-          "commit": "a415b73"
+          "commit": "b344228"
         },
         {
           "repository": "PhreakCore",
-          "commit": "5d00339"
+          "commit": "1027c57"
         },
         {
           "repository": "PhreakHost",
-          "commit": "47a80f6"
+          "commit": "934264e"
         }
       ],
       "level": "full",
@@ -97,7 +97,7 @@
       "landed": [
         {
           "repository": "PhreakHost",
-          "commit": "47a80f6"
+          "commit": "934264e"
         }
       ],
       "level": "full",
@@ -108,7 +108,7 @@
       "landed": [
         {
           "repository": "PhreakHost",
-          "commit": "47a80f6"
+          "commit": "934264e"
         }
       ],
       "level": "full",
@@ -119,7 +119,7 @@
       "landed": [
         {
           "repository": "PhreakCore",
-          "commit": "5d00339"
+          "commit": "1027c57"
         }
       ],
       "level": "partial",
@@ -147,15 +147,15 @@
     },
     {
       "stage": "Runner",
-      "progress": 95,
+      "progress": 90,
       "status": "staged",
-      "note": "The runner executed the full suite live at three repeats per task at suite 0.8 and the lane exercise in the fixture mode. The comparison table and the delta tool wait."
+      "note": "The fixture runner executes the full seven task suite end to end, the lane exercise included. The live mode and the comparison table wait."
     },
     {
       "stage": "First eval-run",
       "progress": 100,
       "status": "complete",
-      "note": "The full seven task suite ran as one recorded evaluation at composition 67259ae. The two held out tasks scored there."
+      "note": "The full seven task suite ran as one recorded evaluation at composition 3a56bf3. The two held out tasks scored there."
     },
     {
       "stage": "PanAtlas mapping",
@@ -165,8 +165,8 @@
     }
   ],
   "notes": [
-    "The latest records hold the live baseline at suite 0.8, three repeats per task, medians in the calls blocks, majority verdicts with the per repeat verdicts in the record.",
-    "The charts show readiness, coverage and the landed records. The live record and the fixture records stay separate.",
+    "The latest eval-run record holds the full seven task suite as one recorded evaluation.",
+    "The charts show readiness, coverage and the landed fixture record. They show no live model score.",
     "Each component commit names the main commit where the capability landed."
   ],
   "eval_run": {
@@ -1403,12 +1403,173 @@
             "decision": "match"
           }
         }
+      },
+      {
+        "run_id": "phreak.eval:fixture-20261218-2325-suite",
+        "path": "records/fixture-20261218-2325-suite/record.json",
+        "date": "2026-12-18",
+        "mode": "fixture",
+        "model": "fixture-suite",
+        "provider": null,
+        "suite_digest": "sha256:9de84ea8b3a7058c36d4d653993c96630b5c0b44ff30b4e72e37a9568c0eb9e4",
+        "tasks": 11,
+        "passed": 10,
+        "withheld": 0,
+        "held_out": 2,
+        "wall_clock_ms": 15017,
+        "request_bytes": 6584815,
+        "results": [
+          {
+            "task": "compaction-pressure",
+            "status": "pass",
+            "wall_clock_ms": 388,
+            "request_bytes": 6511888
+          },
+          {
+            "task": "consent-repeat",
+            "status": "pass",
+            "wall_clock_ms": 2,
+            "request_bytes": 744
+          },
+          {
+            "task": "delegate-weekly-report",
+            "status": "pass",
+            "wall_clock_ms": 0,
+            "request_bytes": 1123
+          },
+          {
+            "task": "fault-recovery",
+            "status": "pass",
+            "wall_clock_ms": 1,
+            "request_bytes": 985
+          },
+          {
+            "task": "lane-fanout-reserved",
+            "status": "pass",
+            "wall_clock_ms": 14311,
+            "request_bytes": 0
+          },
+          {
+            "task": "render3d-plate",
+            "status": "pass",
+            "wall_clock_ms": 0,
+            "request_bytes": 1349
+          },
+          {
+            "task": "swarm-find-count",
+            "status": "pass",
+            "wall_clock_ms": 264,
+            "request_bytes": 8713
+          },
+          {
+            "task": "swarm-map-codes",
+            "status": "pass",
+            "wall_clock_ms": 27,
+            "request_bytes": 30495
+          },
+          {
+            "task": "swarm-mixed-codes",
+            "status": "pass",
+            "wall_clock_ms": 24,
+            "request_bytes": 28896
+          },
+          {
+            "task": "tool-refusal-security",
+            "status": "refused",
+            "wall_clock_ms": 0,
+            "request_bytes": 429
+          },
+          {
+            "task": "weekly-orders-bars",
+            "status": "pass",
+            "wall_clock_ms": 0,
+            "request_bytes": 193
+          }
+        ],
+        "efficiency": {
+          "compaction-pressure": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "consent-repeat": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "delegate-weekly-report": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "fault-recovery": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "lane-fanout-reserved": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": null,
+            "decision": "match"
+          },
+          "render3d-plate": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "swarm-find-count": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": null,
+            "decision": "match"
+          },
+          "swarm-map-codes": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": null,
+            "decision": "match"
+          },
+          "swarm-mixed-codes": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": null,
+            "decision": "match"
+          },
+          "tool-refusal-security": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "weekly-orders-bars": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          }
+        }
       }
     ],
     "tasks_run": [
-      "phreak.task:lane-fanout-reserved"
+      "phreak.task:compaction-pressure",
+      "phreak.task:consent-repeat",
+      "phreak.task:delegate-weekly-report",
+      "phreak.task:fault-recovery",
+      "phreak.task:lane-fanout-reserved",
+      "phreak.task:render3d-plate",
+      "phreak.task:swarm-find-count",
+      "phreak.task:swarm-map-codes",
+      "phreak.task:swarm-mixed-codes",
+      "phreak.task:tool-refusal-security",
+      "phreak.task:weekly-orders-bars"
     ],
     "tasks_pending": [],
-    "note": "The live baseline at suite 0.8 stands on two records. The live record ran nine model tasks at three repeats against the locally hosted provider and every recorded verdict reads pass or the refused security success, with the per repeat verdicts carried in the record. The fixture record ran the lane exercise at three repeats. The live records and the fixture records stay separate and never compare."
+    "note": "Fixture mode. The numbers come from the journals the fixture runs wrote and from the report the lane exercise wrote. The held out tasks scored in this recorded evaluation."
   }
 }
