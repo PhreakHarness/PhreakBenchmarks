@@ -48,6 +48,7 @@
     "fixture": true,
     "live": true
   },
+  "should_delegate": true,
   "scoring": {
     "assertions": [
       {

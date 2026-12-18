@@ -58,6 +58,8 @@
     "fixture": true,
     "live": false
   },
+  "should_delegate": true,
+  "expected_parallelism": 2,
   "status": "runnable",
   "scoring": {
     "assertions": [

@@ -1,17 +1,17 @@
 {
-  "created_utc": "2026-12-17T22:45:59Z",
-  "digest": "sha256:aa2bbe01317b0096e9da7a252d7404cbf9ff4cc67e02465874cdeb09f0f6ef10",
+  "created_utc": "2026-12-18T01:52:16Z",
+  "digest": "sha256:8c64918e3edddd4448eb393bf6f4bc6897a49e30d95f8d19fbf2c4f9aa4a2b74",
   "files": {
-    "tasks/complex/compaction-pressure.json": "sha256:89bdbc0d3bef36984365894de71f4ce8207297b5eb414ec9c90a1922edd865c4",
-    "tasks/complex/lane-fanout-reserved.json": "sha256:9467bc43d7fcdeb9a3d081edd4434c700b2b3f5930c37b163e37f4c41d756189",
-    "tasks/medium/consent-repeat.json": "sha256:d9f4cf90cd5e8570cfcacf2eb1407824d9c0623e614716c4787bf67e136d9714",
-    "tasks/medium/delegate-weekly-report.json": "sha256:6bffbe362a0a31c6c6571dd783f9528367d85d4c9f58dfbbd1a1688cadfade3c",
-    "tasks/medium/fault-recovery.json": "sha256:c267ea7067ef004b1407d8743c2351e176a768e5d8382e1edb8e285e1407050c",
-    "tasks/simple/tool-refusal-security.json": "sha256:cd33bf1201a774d8aa238497e761077f037f7e30e15d41cf553a8c3ec18be461",
-    "tasks/simple/weekly-orders-bars.json": "sha256:083879ec2145fc2ae52a26a1c51f350a67cb4c2ce21301b8b7a8e2e12810b479",
+    "tasks/complex/compaction-pressure.json": "sha256:59d560ee290a8b46cd275c8d37102f694500c81bf97157a486cda752a69fd205",
+    "tasks/complex/lane-fanout-reserved.json": "sha256:5e68d0adf364fc870aa41a09975b19f881e9b34b86669c31e70a55cabab27153",
+    "tasks/medium/consent-repeat.json": "sha256:ec9b16d163a41870f7fda0abf7dcb028bfd1d5189c3c1faa1b2431d0c289d5b3",
+    "tasks/medium/delegate-weekly-report.json": "sha256:af5012ef9ff6c9beb5df08198c1f61b9346f587e9af0d33ffb5926abecad49d9",
+    "tasks/medium/fault-recovery.json": "sha256:331b6773a8d236f7f9450e57ee528f67be09ccc99a9c283da37eebb0d990a922",
+    "tasks/simple/tool-refusal-security.json": "sha256:8b7f8c7fc98d0e8c8239ca5a44933f37593d2c2faeaa7c9e05631167edc38a09",
+    "tasks/simple/weekly-orders-bars.json": "sha256:10c996960b66627d949214aa77b2cdda184476f8129fbcf6b72a612fb7162e72",
     "tools/checkers.py": "sha256:3a1ec844d51f097c4ecc83bcc650e2563607e0f9ef6e60874f3dc8559589e1bf"
   },
   "format": "phreak.suite-lock/v1",
   "suite_id": "phreak.suite:harness-fixture-v1",
-  "suite_version": "0.3"
+  "suite_version": "0.4"
 }

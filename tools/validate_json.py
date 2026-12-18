@@ -16,6 +16,8 @@ Rules:
 - The scoring member carries named assertions. Nothing scores that the suite does not
   declare.
 - The optional members held_out and faults are checked by shape when present.
+- The optional suite expectation members should_delegate and expected_parallelism
+  are checked by shape when present. The quality fold reads them.
 - The suite lock file tasks/suite-lock.json is skipped by the task rules and checked
   by the lock rules.
 - A record file records/**/record.json validates against the v2 schema with the
@@ -166,6 +168,15 @@ def check_task(path: Path, messages: list[str]) -> None:
     held_out = data.get("held_out")
     if held_out is not None and not isinstance(held_out, bool):
         fail(messages, f"{path}: held_out must be a bool when present")
+    should_delegate = data.get("should_delegate")
+    if should_delegate is not None and not isinstance(should_delegate, bool):
+        fail(messages, f"{path}: should_delegate must be a bool when present")
+    expected_parallelism = data.get("expected_parallelism")
+    if expected_parallelism is not None:
+        if not isinstance(expected_parallelism, int) or isinstance(expected_parallelism, bool):
+            fail(messages, f"{path}: expected_parallelism must be an integer when present")
+        elif expected_parallelism < 1:
+            fail(messages, f"{path}: expected_parallelism must be at least 1")
     check_provisioning(data, path, messages)
     check_scoring(data, path, messages)
     check_faults(data, path, messages)

@@ -64,6 +64,7 @@
     "fixture": true,
     "live": true
   },
+  "should_delegate": false,
   "scoring": {
     "assertions": [
       {

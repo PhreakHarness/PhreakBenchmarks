@@ -70,6 +70,8 @@ The structural validator enforces the members marked yes. The other members are 
 | `fixture` | no | The fixture world parts the task needs. |
 | `held_out` | no | True when the task stays out of development runs. False is the default. |
 | `faults` | no | The deterministic fault declarations of a fault injection task. |
+| `should_delegate` | no | The suite expectation the quality fold reads. True when the task should spawn a subagent or fan out lanes. False is the default. The extension of 2026-12-18 added it at suite 0.4. |
+| `expected_parallelism` | no | The count of parallel workers a fan out task expects. Present when the stub declares it. |
 | `owned_paths` | no | The paths the task may touch. The independence analysis reads them. |
 | `reservations` | no | The typed reservations the lanes declare. |
 | `notes` | no | The honest limits of the task. |
