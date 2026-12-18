@@ -861,6 +861,23 @@
               "type": "array",
               "description": "The refusal codes of the last refused proposal."
             },
+            "validator_details": {
+              "type": "array",
+              "description": "The refusal details of the last refused proposal, one entry per refusal with its code and the arithmetic behind it. The member of the second selector iteration.",
+              "items": {
+                "type": "object",
+                "required": ["code", "detail"],
+                "additionalProperties": false,
+                "properties": {
+                  "code": {
+                    "$ref": "#/$defs/code"
+                  },
+                  "detail": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
             "admission_refusals": {
               "type": "array",
               "description": "The refusal codes the delegation admission raised at spawn time, one per refused facet."

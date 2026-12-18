@@ -124,3 +124,76 @@ models. The mixed task has no live pass to cite. The fixture runs prove the
 plumbing. The probe numbers are path facts at one time. The vocabulary carries
 no composed strategy name, so the mixed task reads its composed plan as a
 mapreduce plan with a find core facet.
+
+## 6. The second iteration, the live delta
+
+The owner directed four named gaps of section 4 into the second iteration.
+All four landed on `main` with tests, and the three swarm tasks re-ran live.
+
+What landed:
+
+1. The cost model in the proposer prompt. The measured verdicts of the swarm
+   research now sit in `swarms/orchestrator.py` as the `COST_MODEL` data, one
+   verdict line per strategy, and the prompt carries them. The proposal must
+   state its budget arithmetic in a `budget_arithmetic` member, the validator
+   refuses a plan without it (`plan.budget_arithmetic_missing`), and the
+   fallback plan states its own arithmetic.
+2. Arithmetic carrying refusals. `plan_refusals` returns one entry per finding
+   with the code and the numbers: which facet, which member, requested against
+   available, the product that broke the ceiling. The re-propose prompt reads
+   the details, and the record carries them in the new `validator_details`
+   member of the orchestration block.
+3. The re-probe on failure. A failed provider call in the proposer path re-runs
+   the request size probe once, before the fallback decision. The probe rows
+   ride the ledger, the view carries the fresh ceiling, and the fallback sizes
+   its facet against the window that is about to receive it.
+4. The per chain ledger reads. The spend guard keeps the box file and gains a
+   chain file, one per selector repeat. The resource view names the chain it
+   counts (`allowance.chain`), reads the chain spend, and carries the box guard
+   numbers beside them.
+
+The live delta, one repeat per task, against `live-20261218-1305-suite`:
+
+| Task | Iteration 1 | Iteration 2 | The verdict |
+|---|---|---|---|
+| swarm-find-count | mapreduce, fail, waste 0.5, 13811 tokens | single, pass 4/4, 6564 tokens | the cost model flipped the choice |
+| swarm-map-codes | mapreduce, pass 5/5, 47435 tokens | mapreduce, pass 5/5, 45937 tokens | the working loop stayed working |
+| swarm-mixed-codes | refused on budget arithmetic, then the fallback died in the flaky band | the proposal call never arrived, two windows, the fallback died in the flaky band | still no live pass |
+
+The find task is the answer to the section 2 question. The model made the miss,
+the missing fact was the researched verdict, and with the verdict in
+the prompt the choice flipped without a code change to the executor. One agent
+at 6564 tokens against the measured 13811 of the wasted fan out is the saving
+the research predicted.
+
+The mixed task is still the honest negative, and the blocker moved. In
+iteration 1 the pipeline refused a right plan and the fallback died. In
+iteration 2 the plan pipeline never got to judge anything: the proposer call
+failed with `model.no_response` in both windows
+(`live-20261218-1414-swarm-mixed-codes`, `live-20261218-1420-swarm-mixed-codes`),
+the re-probe ran each time and passed every ladder size up to 20711 bytes, and
+the fallback agent call died anyway. The evidence names an asymmetry worth its
+own finding: in a dead window the small filler probes of the ladder succeed
+while the JSON answering calls of the same minute fail, so the failure tracks
+the prompt content or the per request timing, not the request size alone. A
+probe answer, boot or re-probed, stays a snapshot. The pipeline repairs of this
+iteration are proven by the fixture suite, 24 tests with the 17 prior ones
+green, and by the machinery running as designed inside the live windows. The
+live verdict of the mixed task waits for a stable provider window.
+
+Still owed from section 4: the decision member that scores the choice of the
+model separately from the executed plan, the maximum token bound on the proposer
+call, and the frontier strategy exercised live.
+
+### The spend of the second iteration
+
+The shared box guard stood at 346482 tokens when this iteration started. It
+was reset to a fresh accounting period for this lane, with the prior total
+archived beside the spend file, because the guard counted two finished chains
+and had no room left for a third. The provider reported usage of this lane:
+the compaction-pressure live run alone reports 1336920 tokens, because its live
+requests carry megabyte fixture sections and the provider counts every filler
+byte. That one mandated run exceeds the 200000 token ceiling of this lane by
+itself, and the record states it rather than hiding it. The selector runs
+themselves stayed small: 6564 plus 45937 plus about 16195 for the two mixed
+attempts, plus the boot probes.

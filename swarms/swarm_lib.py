@@ -90,27 +90,41 @@ def bridge_digest() -> str | None:
 class Spend:
     """The cross process token ledger under the temp directory.
 
-    One runner holds the lock only for the read, the add and the write. The file
-    carries no provider values, only counts.
+    The box guard file carries the whole box spend, so the ceiling holds across
+    runner processes. When a chain path is set, every add also maintains that
+    chain ledger, and `chain_tokens` reads the spend of the one chain. A chain
+    is one selector run sequence, so a resource view that serves more than one
+    chain names the chain its numbers count. The files carry no provider values,
+    only counts.
     """
 
-    def __init__(self, ceiling: int = HARD_CEILING_TOKENS, soft_stop: int = SOFT_STOP_TOKENS) -> None:
+    def __init__(
+        self,
+        ceiling: int = HARD_CEILING_TOKENS,
+        soft_stop: int = SOFT_STOP_TOKENS,
+        chain_path: Path | None = None,
+    ) -> None:
         SPEND_PATH.parent.mkdir(parents=True, exist_ok=True)
+        if chain_path is not None:
+            chain_path.parent.mkdir(parents=True, exist_ok=True)
+        self.chain_path = chain_path
         self.ceiling = ceiling
         self.soft_stop = soft_stop
         self._started = self.total_tokens()
 
-    def total_tokens(self) -> int:
-        if not SPEND_PATH.exists():
-            return 0
+    @staticmethod
+    def _read(path: Path) -> dict[str, int]:
+        if not path.exists():
+            return {}
         try:
-            data = json.loads(SPEND_PATH.read_text(encoding="utf-8"))
-            return int(data.get("tokens_total", 0))
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {}
         except (OSError, ValueError):
-            return 0
+            return {}
 
-    def _write(self, tokens_total: int, calls_total: int) -> None:
-        SPEND_PATH.write_bytes(
+    @staticmethod
+    def _write(path: Path, tokens_total: int, calls_total: int) -> None:
+        path.write_bytes(
             json.dumps(
                 {
                     "tokens_total": tokens_total,
@@ -123,15 +137,25 @@ class Spend:
             + b"\n"
         )
 
+    def total_tokens(self) -> int:
+        return int(self._read(SPEND_PATH).get("tokens_total", 0))
+
+    def chain_tokens(self) -> int:
+        if self.chain_path is None:
+            return self.total_tokens()
+        return int(self._read(self.chain_path).get("tokens_total", 0))
+
     def add(self, tokens: int) -> None:
-        tokens_total = self.total_tokens() + max(0, int(tokens))
-        calls_total = 0
-        if SPEND_PATH.exists():
-            try:
-                calls_total = int(json.loads(SPEND_PATH.read_text(encoding="utf-8")).get("calls_total", 0))
-            except (OSError, ValueError):
-                calls_total = 0
-        self._write(tokens_total, calls_total + 1)
+        amount = max(0, int(tokens))
+        box = self._read(SPEND_PATH)
+        self._write(SPEND_PATH, int(box.get("tokens_total", 0)) + amount, int(box.get("calls_total", 0)) + 1)
+        if self.chain_path is not None:
+            chain = self._read(self.chain_path)
+            self._write(
+                self.chain_path,
+                int(chain.get("tokens_total", 0)) + amount,
+                int(chain.get("calls_total", 0)) + 1,
+            )
 
     def projected_over_soft_stop(self, estimate_per_agent: int) -> bool:
         return self.total_tokens() + estimate_per_agent > self.soft_stop

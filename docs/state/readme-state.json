@@ -691,12 +691,127 @@
             "decision": "match"
           }
         }
+      },
+      {
+        "run_id": "phreak.eval:live-20261218-1409-suite",
+        "path": "records/live-20261218-1409-suite/record.json",
+        "date": "2026-12-18",
+        "mode": "live",
+        "model": "zai-org/GLM-5.3-Flash",
+        "provider": "api-llm-factory.ai.uky.edu",
+        "suite_digest": "sha256:6916cee8f7e95694c1b28000a675fc398daaf73c0c44f0ec315df632c86befde",
+        "tasks": 3,
+        "passed": 2,
+        "withheld": 1,
+        "held_out": 0,
+        "wall_clock_ms": 93988,
+        "request_bytes": 98629,
+        "results": [
+          {
+            "task": "swarm-find-count",
+            "status": "pass",
+            "wall_clock_ms": 26376,
+            "request_bytes": 13181
+          },
+          {
+            "task": "swarm-map-codes",
+            "status": "pass",
+            "wall_clock_ms": 67612,
+            "request_bytes": 85448
+          },
+          {
+            "task": "swarm-mixed-codes",
+            "status": "withheld",
+            "wall_clock_ms": null,
+            "request_bytes": 0
+          }
+        ],
+        "efficiency": {
+          "swarm-find-count": {
+            "tokens_per_outcome": 1094.0,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "swarm-map-codes": {
+            "tokens_per_outcome": 6562.4,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          }
+        }
+      },
+      {
+        "run_id": "phreak.eval:live-20261218-1414-swarm-mixed-codes",
+        "path": "records/live-20261218-1414-swarm-mixed-codes/record.json",
+        "date": "2026-12-18",
+        "mode": "live",
+        "model": "zai-org/GLM-5.3-Flash",
+        "provider": "api-llm-factory.ai.uky.edu",
+        "suite_digest": "sha256:6916cee8f7e95694c1b28000a675fc398daaf73c0c44f0ec315df632c86befde",
+        "tasks": 1,
+        "passed": 0,
+        "withheld": 0,
+        "held_out": 0,
+        "wall_clock_ms": 337496,
+        "request_bytes": 74329,
+        "results": [
+          {
+            "task": "swarm-mixed-codes",
+            "status": "fail",
+            "wall_clock_ms": 337496,
+            "request_bytes": 74329
+          }
+        ],
+        "efficiency": {
+          "swarm-mixed-codes": {
+            "tokens_per_outcome": 2046.8,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 1.0,
+            "decision": "mismatch"
+          }
+        }
+      },
+      {
+        "run_id": "phreak.eval:live-20261218-1420-swarm-mixed-codes",
+        "path": "records/live-20261218-1420-swarm-mixed-codes/record.json",
+        "date": "2026-12-18",
+        "mode": "live",
+        "model": "zai-org/GLM-5.3-Flash",
+        "provider": "api-llm-factory.ai.uky.edu",
+        "suite_digest": "sha256:6916cee8f7e95694c1b28000a675fc398daaf73c0c44f0ec315df632c86befde",
+        "tasks": 1,
+        "passed": 0,
+        "withheld": 0,
+        "held_out": 0,
+        "wall_clock_ms": 336373,
+        "request_bytes": 74329,
+        "results": [
+          {
+            "task": "swarm-mixed-codes",
+            "status": "fail",
+            "wall_clock_ms": 336373,
+            "request_bytes": 74329
+          }
+        ],
+        "efficiency": {
+          "swarm-mixed-codes": {
+            "tokens_per_outcome": 2002.0,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": 1.0,
+            "decision": "mismatch"
+          }
+        }
       }
     ],
     "tasks_run": [
-      "phreak.task:compaction-pressure"
+      "phreak.task:swarm-mixed-codes"
     ],
     "tasks_pending": [
+      {
+        "task": "phreak.task:compaction-pressure",
+        "reason": "held out, scored only in a recorded evaluation"
+      },
       {
         "task": "phreak.task:consent-repeat",
         "reason": "held out, scored only in a recorded evaluation"
@@ -719,10 +834,6 @@
       },
       {
         "task": "phreak.task:swarm-map-codes",
-        "reason": "no fixture scenario registered yet, the harness lanes are in flight"
-      },
-      {
-        "task": "phreak.task:swarm-mixed-codes",
         "reason": "no fixture scenario registered yet, the harness lanes are in flight"
       },
       {

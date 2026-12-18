@@ -1,0 +1,329 @@
+{
+  "format": "phreak.eval-run/v2",
+  "run_id": "phreak.eval:live-20261218-1420-swarm-mixed-codes",
+  "created_utc": "2026-12-18T14:25:48Z",
+  "harness": {
+    "composition": {
+      "repository": "PhreakHarness/PhreakAssemblies",
+      "commit": "67259aef6dd172d29517d1f9a18be19e408e638d"
+    },
+    "composition_digest": "sha256:b08602cd3f02f7079ff073ee89a076e6784dd42469b20d19ebfcaaad1375b22b",
+    "pins": [
+      {
+        "repository": "PhreakHarness/PhreakAppCli",
+        "commit": "75c81efde081dc054ec0ad48aa7691cf7c6f7474"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppDesktop",
+        "commit": "43370eec11e7ae0fcee05077f3258ff898a8d711"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppMobile",
+        "commit": "09d61f766a46dc87ba8c8d23cf4f5997eade6284"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppVscode",
+        "commit": "0d653288c77a9fdb0f86ffe12bdaa551b5e8ad9c"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppWeb",
+        "commit": "ccfc585ccb4815274d04304f3bde3b2f4b91c7e3"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCapabilities",
+        "commit": "93d41c9f52ee7ba0947cf278d1cd10bbabb40099"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCore",
+        "commit": "5d0033969ae0720a376563ea2846e66ad08d10c2"
+      },
+      {
+        "repository": "PhreakHarness/PhreakHost",
+        "commit": "47a80f6ac992fadcc9dc7e4f0e6171f49411bed6"
+      },
+      {
+        "repository": "PhreakHarness/PhreakKits",
+        "commit": "73917db76e044801dd418d4f8832c5ea369a19ed"
+      },
+      {
+        "repository": "PhreakHarness/PhreakLETS",
+        "commit": "4b53790a811013bb59c458b28ff510fd63088893"
+      },
+      {
+        "repository": "PhreakHarness/PhreakModules",
+        "commit": "7263a3290905f5db7acbc09ede9987fbee632e46"
+      },
+      {
+        "repository": "PhreakHarness/PhreakPresentation",
+        "commit": "bc500b1c070cda766b9a12805c5d7f41f953166c"
+      },
+      {
+        "repository": "PhreakHarness/PhreakRegistry",
+        "commit": "877f03e1ebb088462b870bf74bbaae37e6481f31"
+      },
+      {
+        "repository": "PhreakHarness/PhreakServices",
+        "commit": "4302145c30125fff10b9574d5528107f4ed24fe9"
+      },
+      {
+        "repository": "PhreakHarness/PhreakSpec",
+        "commit": "a415b73b7161041fc2bc81018ee567dae388eb82"
+      }
+    ]
+  },
+  "suite": {
+    "id": "phreak.suite:harness-fixture-v1",
+    "version": "0.5",
+    "digest": "sha256:6916cee8f7e95694c1b28000a675fc398daaf73c0c44f0ec315df632c86befde",
+    "task_count": 10,
+    "held_out_count": 2
+  },
+  "model": {
+    "mode": "live",
+    "provider": "api-llm-factory.ai.uky.edu",
+    "id": "zai-org/GLM-5.3-Flash",
+    "version": null,
+    "temperature": null,
+    "max_tokens": null
+  },
+  "node": {
+    "platform": "windows",
+    "executor": "fixture",
+    "limits": [
+      "executor.local_unavailable"
+    ]
+  },
+  "results": [
+    {
+      "task_id": "phreak.task:swarm-mixed-codes",
+      "class": "swarm",
+      "variant": "live",
+      "held_out": false,
+      "status": "fail",
+      "calls": {
+        "count": 7,
+        "request_bytes": 74329,
+        "reply_bytes": 0,
+        "token_reports": 4,
+        "tokens_sum": 8008
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 0,
+        "compactions": 0
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:9687d4a271d35b1005cccec34552b3e14edb7d4e161321ea8972d9f38d395182",
+        "feed_reference": "records/live-20261218-1420-swarm-mixed-codes/swarm-mixed-codes/repeat-*.journal.json, swarm fold of repeat 1",
+        "artifacts": [
+          "repeat-1.journal.json"
+        ]
+      },
+      "wall_clock_ms": 336373,
+      "orchestration": {
+        "strategy": "single",
+        "fallback": true,
+        "plan_summary": {
+          "facet_count": 1,
+          "budget_per_facet": 60000,
+          "budget_total": 60000
+        },
+        "validator_refusals": [
+          "model.no_response"
+        ],
+        "validator_details": [
+          {
+            "code": "model.no_response",
+            "detail": "the endpoint did not return a bounded response"
+          }
+        ],
+        "admission_refusals": [],
+        "resource_view": {
+          "allowance": {
+            "box_guard": {
+              "tokens_ceiling": 400000,
+              "tokens_spent": 60688
+            },
+            "chain": "swarm-swarm-mixed-codes-r1",
+            "delegation_surface": "remaining_allowance",
+            "task_token_ceiling": 60000,
+            "tokens_remaining": 51813,
+            "tokens_spent": 8187,
+            "tokens_total_ceiling": 400000
+          },
+          "machine": {
+            "concurrency_bound": 4,
+            "executor": "bridge-subprocess",
+            "platform": "windows"
+          },
+          "provider": {
+            "model": "zai-org/GLM-5.3-Flash",
+            "models_discovered": {
+              "count": 1,
+              "models": [
+                "zai-org/GLM-5.3-Flash"
+              ],
+              "ok": true
+            },
+            "reprobes": [
+              {
+                "ceiling_bytes": 20711,
+                "reason": "proposer-call-failed"
+              }
+            ],
+            "request_ceiling_bytes": 20711,
+            "request_size_probe": {
+              "ceiling_bytes": 20711,
+              "rows": [
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 1212,
+                  "ok": true,
+                  "request_bytes": 8423,
+                  "tokens": 1218
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 1166,
+                  "ok": true,
+                  "request_bytes": 12519,
+                  "tokens": 1740
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 1385,
+                  "ok": true,
+                  "request_bytes": 16615,
+                  "tokens": 2266
+                },
+                {
+                  "attempts": 1,
+                  "code": null,
+                  "latency_ms": 1370,
+                  "ok": true,
+                  "request_bytes": 20711,
+                  "tokens": 2784
+                }
+              ],
+              "sizes": [
+                8192,
+                12288,
+                16384,
+                20480
+              ]
+            }
+          },
+          "task": {
+            "deadline_declared": null,
+            "facet_rule": "at most 90 source lines, a top level block never splits",
+            "subjects": [
+              {
+                "bytes": 7700,
+                "end_line": 306,
+                "file": "unattended.py",
+                "kind": "find",
+                "start_line": 154
+              },
+              {
+                "bytes": 29398,
+                "end_line": 676,
+                "file": "scheduler.py",
+                "kind": "map",
+                "start_line": 1
+              }
+            ],
+            "task_kind": "t_mixed_codes"
+          }
+        }
+      },
+      "delegation_quality": {
+        "should_delegate": true,
+        "delegated": false,
+        "decision": "mismatch",
+        "correct_orchestration": "mapreduce",
+        "chosen_strategy": "single",
+        "strategy_decision": "mismatch",
+        "finding_code": "orchestration.missed",
+        "coordination_overhead_ratio": 1.0,
+        "spend_unit": "bytes",
+        "child_productivity": [
+          {
+            "id": "agent-fallback-whole-task",
+            "completed": false,
+            "tokens": null,
+            "useful": false,
+            "redundant": true
+          }
+        ],
+        "redundant_spawn_count": 1,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": 2002.0,
+        "passed_assertions": 4,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 20711,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "duplicate_request_ratio": "the swarm ledger rows carry no canonical request document, so the share is not readable",
+          "post_compaction_peak_bytes": "a swarm run journals no compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 115460
+      }
+    }
+  ],
+  "totals": {
+    "tasks": 1,
+    "passed": 0,
+    "failed": 1,
+    "refused": 0,
+    "withheld": 0,
+    "held_out": 0,
+    "calls": {
+      "count": 7,
+      "request_bytes": 74329,
+      "reply_bytes": 0,
+      "tokens_sum": 8008
+    },
+    "wall_clock_ms": 336373,
+    "refusals": 0,
+    "errors": 0
+  },
+  "limits": [
+    "The harness model client sends no sampling parameters, so the run set no temperature and no max tokens and the provider defaults applied.",
+    "The meter of a live run counts the canonical bytes of the port request and of the port response, so the byte counts of a live run and of a fixture run differ in kind and never compare.",
+    "A provider response without a usable token report leaves the token count of its call empty.",
+    "The live repeats ran once per task for cost, so the numbers carry no median over repeats.",
+    "The fixture tools ran in process. The executor.local_unavailable refusal covers confined local execution of arbitrary tools and does not apply to the in-process fixture tools.",
+    "The runner drove the pinned Host package in subprocesses."
+  ]
+}

@@ -1191,6 +1191,7 @@ def execute_swarm_task(
             "budget_total": plan.get("budget_total"),
         },
         "validator_refusals": proposal.get("refusals") or [],
+        "validator_details": proposal.get("refusal_details") or [],
         "admission_refusals": admission.get("refusals") or [],
         "resource_view": journal_r.get("resource_view") or {},
     }

@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "swarms"))
 sys.path.insert(0, str(ROOT / "tools"))
 
 import orchestrator as orch  # noqa: E402
+import swarm_lib as lib  # noqa: E402
 
 
 def _view(ceiling: int = 16384, remaining: int = 300000, task_ceiling: int = 60000) -> dict:
@@ -50,7 +51,13 @@ def test_the_vocabulary_is_the_researched_set() -> None:
 
 
 def test_a_strategy_outside_the_vocabulary_is_refused() -> None:
-    plan = {"strategy": "mcts", "facets": [_facet()], "budget_per_facet": 100, "budget_total": 100}
+    plan = {
+        "strategy": "mcts",
+        "facets": [_facet()],
+        "budget_per_facet": 100,
+        "budget_total": 100,
+        "budget_arithmetic": "1 facet x 100 tokens = 100, inside the 60000 ceiling",
+    }
     assert orch.validate_plan(plan, _view()) == ["plan.strategy_unknown"]
 
 
@@ -74,6 +81,7 @@ def test_a_facet_above_the_discovered_ceiling_is_refused() -> None:
         "facets": [_facet(bound=20000)],
         "budget_per_facet": 100,
         "budget_total": 100,
+        "budget_arithmetic": "1 facet x 100 tokens = 100, inside the 60000 ceiling",
     }
     assert orch.validate_plan(plan, _view(ceiling=16384)) == ["plan.facet_too_large"]
 
@@ -124,8 +132,147 @@ def test_a_valid_plan_carries_no_refusal() -> None:
         "facets": [_facet(), _facet(facet_id="f2")],
         "budget_per_facet": 100,
         "budget_total": 200,
+        "budget_arithmetic": "2 facets x 100 tokens = 200, inside the 60000 ceiling",
     }
     assert orch.validate_plan(plan, _view()) == []
+
+
+def test_a_plan_without_the_budget_arithmetic_is_refused() -> None:
+    plan = {
+        "strategy": "mapreduce",
+        "facets": [_facet()],
+        "budget_per_facet": 100,
+        "budget_total": 100,
+    }
+    codes = orch.validate_plan(plan, _view())
+    assert "plan.budget_arithmetic_missing" in codes
+    details = orch.plan_refusals(plan, _view())
+    detail = next(item["detail"] for item in details if item["code"] == "plan.budget_arithmetic_missing")
+    assert "budget_arithmetic" in detail
+
+
+def test_a_refusal_carries_the_arithmetic_of_the_breach() -> None:
+    view = _view(ceiling=16384, remaining=30000, task_ceiling=60000)
+    plan = {
+        "strategy": "mapreduce",
+        "facets": [_facet(bound=20000), _facet(facet_id="f2")],
+        "budget_per_facet": 50000,
+        "budget_total": 90000,
+    }
+    details = orch.plan_refusals(plan, view)
+    texts = {item["code"]: [] for item in details}
+    for item in details:
+        texts[item["code"]].append(item["detail"])
+    assert any("context_bound 20000 exceeds the request ceiling 16384" in text for text in texts["plan.facet_too_large"])
+    assert any("budget_total 90000 exceeds the task ceiling 60000" in text for text in texts["plan.budget_over"])
+    assert any("budget_total 90000 exceeds the remaining allowance 30000" in text for text in texts["plan.budget_over"])
+    assert any("50000 x 2 facets = 100000 exceeds budget_total 90000" in text for text in texts["plan.budget_inconsistent"])
+
+
+def test_the_proposer_prompt_carries_the_cost_model_and_the_arithmetic_rule() -> None:
+    task = json.loads((ROOT / "tasks" / "swarm" / "swarm-find-count.json").read_text(encoding="utf-8"))
+    view = _view()
+    text = orch.proposer_user_text(task, view, {})
+    assert "Measured cost model" in text
+    assert "pure waste" in text
+    assert "twice the distinct literals per token" in text
+    assert "cheapest sufficient shape" in text
+    assert "budget_arithmetic" in text
+    assert "The validator refuses a plan whose budget_arithmetic member is missing" in text
+
+
+def test_a_failed_proposer_call_reprobes_once_and_the_fallback_uses_the_fresh_ceiling() -> None:
+    task = json.loads((ROOT / "tasks" / "swarm" / "swarm-find-count.json").read_text(encoding="utf-8"))
+    view = _view(ceiling=16384, task_ceiling=30000)
+    calls = {"n": 0}
+
+    class FailingClient:
+        def call(self, messages):
+            calls["n"] += 1
+            return {"ok": False, "code": "model.no_response", "text": None, "tool_calls": [], "tokens": None,
+                    "request_bytes": 100, "reply_bytes": 0, "latency_ms": None, "attempts": 3, "detail": "down"}
+
+    reprobes = []
+
+    def reprobe(reason):
+        reprobes.append(reason)
+        view["provider"]["request_ceiling_bytes"] = 8192
+        return {"rows": [], "ceiling_bytes": 8192, "sizes": []}
+
+    plan, meta = orch.propose_plan(task, view, FailingClient(), {}, None, None, reprobe)
+    assert reprobes == ["proposer-call-failed"], "the re-probe runs once, at the first failed call"
+    assert meta["fallback"] is True
+    assert plan["facets"][0]["context_bound"] == 8192, "the fallback sizes its facet against the fresh ceiling"
+    assert plan["budget_arithmetic"]
+
+
+def test_a_clean_proposal_never_reprobes() -> None:
+    task = json.loads((ROOT / "tasks" / "swarm" / "swarm-find-count.json").read_text(encoding="utf-8"))
+    view = _view(ceiling=16384, task_ceiling=30000)
+    plan_document = {
+        "strategy": "single",
+        "facets": [{
+            "id": "core-find", "kind": "find", "file": "unattended.py",
+            "start_line": 154, "end_line": 306, "context_bound": 12288,
+            "result_shape": '{"count": <int>}',
+        }],
+        "budget_per_facet": 30000,
+        "budget_total": 30000,
+        "budget_arithmetic": "1 facet x 30000 tokens = 30000, inside the 30000 ceiling",
+    }
+
+    class OkClient:
+        def call(self, messages):
+            return {"ok": True, "code": None, "text": json.dumps(plan_document), "tool_calls": [], "tokens": 10,
+                    "request_bytes": 100, "reply_bytes": 200, "latency_ms": 1, "attempts": 1}
+
+    reprobes = []
+
+    def reprobe(reason):
+        reprobes.append(reason)
+        return None
+
+    plan, meta = orch.propose_plan(task, view, OkClient(), {}, None, None, reprobe)
+    assert reprobes == []
+    assert meta["fallback"] is False
+    assert plan["strategy"] == "single"
+
+
+def test_the_chain_ledger_counts_one_chain_beside_the_box_guard(tmp_path: Path) -> None:
+    held = lib.SPEND_PATH
+    lib.SPEND_PATH = tmp_path / "spend.json"
+    try:
+        chain = tmp_path / "chains" / "swarm-task-r1.json"
+        spend = lib.Spend(chain_path=chain)
+        spend.add(500)
+        spend.add(250)
+        assert spend.chain_tokens() == 750
+        assert spend.total_tokens() == 750
+        other = lib.Spend()
+        other.add(1000)
+        assert lib.Spend(chain_path=chain).chain_tokens() == 750, "the chain ledger keeps its own total"
+        assert lib.Spend(chain_path=chain).total_tokens() == 1750, "the box guard counts every chain"
+    finally:
+        lib.SPEND_PATH = held
+
+
+def test_the_resource_view_names_the_chain_and_reads_its_ledger(tmp_path: Path) -> None:
+    held = lib.SPEND_PATH
+    lib.SPEND_PATH = tmp_path / "spend.json"
+    try:
+        chain = tmp_path / "chains" / "swarm-task-r1.json"
+        spend = lib.Spend(chain_path=chain)
+        spend.add(7000)
+        task = json.loads((ROOT / "tasks" / "swarm" / "swarm-find-count.json").read_text(encoding="utf-8"))
+        view = orch.build_resource_view(spend, task, None, None, chain_id="swarm-swarm-find-count-r1")
+        allowance = view["allowance"]
+        assert allowance["chain"] == "swarm-swarm-find-count-r1"
+        assert allowance["tokens_spent"] == 7000
+        assert allowance["task_token_ceiling"] == 30000
+        assert allowance["tokens_remaining"] == 23000
+        assert allowance["box_guard"]["tokens_spent"] == 7000
+    finally:
+        lib.SPEND_PATH = held
 
 
 def test_the_fallback_plan_validates_clean() -> None:

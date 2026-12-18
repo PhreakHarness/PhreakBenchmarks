@@ -46,6 +46,36 @@ PROBE_SIZES = (8192, 12288, 16384, 20480)
 FRONTIER_ROUNDS = 3
 FRONTIER_YIELD_FLOOR = 2
 
+# The measured cost model of the recorded swarm research, encoded as data the
+# proposer prompt carries (swarms/README.md section 4). The numbers are path
+# facts of the recorded runs, not contract constants. The verdicts answer the
+# first question of a plan: when does a shape pay for itself.
+COST_MODEL = {
+    "per_agent_tokens": {"map": "2000-4000", "find": "4000-6000"},
+    "verdicts": {
+        "single": (
+            "one agent with a deterministic check is the cheapest sufficient shape "
+            "for a findable answer: the research answer cost 4317 tokens with one agent"
+        ),
+        "fanout": (
+            "pure waste when the per agent success rate is 1.0: the research curve "
+            "paid 18493 tokens at N=16 for an answer one agent already held"
+        ),
+        "best_of_n": (
+            "buys accuracy only when the per agent success rate drops below 1.0, "
+            "otherwise it buys cost only"
+        ),
+        "mapreduce": (
+            "buys coverage recall at a spawn tax: 62 to 70 percent of the blind "
+            "partition spawns held nothing in the research"
+        ),
+        "frontier": (
+            "the highest information per token: twice the distinct literals per "
+            "token of the blind partition at equal precision"
+        ),
+    },
+}
+
 
 def sha256_of_truth() -> str:
     return lib.sha256_bytes((SWARMS / "corpus" / "truth.json").read_bytes())
@@ -116,20 +146,34 @@ def build_resource_view(
     task: dict[str, Any],
     provider: dict[str, Any] | None,
     probe: dict[str, Any] | None,
+    chain_id: str | None = None,
 ) -> dict[str, Any]:
-    """What the harness knows at plan time. Deterministic and queryable."""
+    """What the harness knows at plan time. Deterministic and queryable.
+
+    The allowance names the chain it counts: the per chain ledger carries the
+    spend of this selector run, the box guard carries the whole box spend, and
+    the remaining headroom the planner plans against is the task ceiling minus
+    the chain spend.
+    """
     config = task["fixture"]["orchestration"]
     ceiling = None
     if probe is not None and probe.get("ceiling_bytes") is not None:
         ceiling = probe["ceiling_bytes"]
     else:
         ceiling = config.get("request_ceiling_default")
+    chain_tokens = spend.chain_tokens()
+    task_ceiling = config["token_ceiling"]
     return {
         "allowance": {
+            "chain": chain_id,
             "tokens_total_ceiling": lib.HARD_CEILING_TOKENS,
-            "tokens_spent": spend.total_tokens(),
-            "tokens_remaining": max(0, lib.HARD_CEILING_TOKENS - spend.total_tokens()),
-            "task_token_ceiling": config["token_ceiling"],
+            "tokens_spent": chain_tokens,
+            "tokens_remaining": max(0, task_ceiling - chain_tokens),
+            "task_token_ceiling": task_ceiling,
+            "box_guard": {
+                "tokens_spent": spend.total_tokens(),
+                "tokens_ceiling": lib.HARD_CEILING_TOKENS,
+            },
             "delegation_surface": delegation.remaining_allowance.__name__,
         },
         "provider": {
@@ -155,47 +199,95 @@ def build_resource_view(
 # ----- the deterministic validator -----
 
 
-def validate_plan(plan: dict[str, Any], view: dict[str, Any]) -> list[str]:
-    """The refusal codes of every rule the plan breaks, in the order of the design note."""
-    refusals: list[str] = []
-    if plan.get("strategy") not in STRATEGIES:
-        refusals.append("plan.strategy_unknown")
+def plan_refusals(plan: dict[str, Any], view: dict[str, Any]) -> list[dict[str, str]]:
+    """Every rule the plan breaks, with the arithmetic of the refusal.
+
+    One entry per finding: the code and a detail string that names the facet, the
+    member or the numbers behind the refusal. A bounded re-propose repairs from
+    numbers, so the detail carries requested against available, not a rule name.
+    """
+    refusals: list[dict[str, str]] = []
+
+    def add(code: str, detail: str) -> None:
+        refusals.append({"code": code, "detail": detail})
+
+    strategy = plan.get("strategy")
+    if strategy not in STRATEGIES:
+        add("plan.strategy_unknown", f"strategy {strategy!r} is outside the vocabulary {', '.join(STRATEGIES)}")
     facets = plan.get("facets")
     if not isinstance(facets, list) or not facets:
-        refusals.append("plan.facet_scope_missing")
+        add("plan.facet_scope_missing", "the plan names no facets: every plan carries a facets list")
         facets = []
     ceiling = (view["provider"].get("request_ceiling_bytes")) or 0
     for facet in facets:
         if not isinstance(facet, dict):
-            refusals.append("plan.facet_scope_missing")
+            add("plan.facet_scope_missing", "a facet entry is not an object")
             continue
-        if not isinstance(facet.get("id"), str) or not facet.get("id"):
-            refusals.append("plan.facet_scope_missing")
+        facet_id = facet.get("id")
+        facet_name = facet_id if isinstance(facet_id, str) and facet_id else "?"
+        if not isinstance(facet_id, str) or not facet_id:
+            add("plan.facet_scope_missing", f"facet {facet_name}: the member id is missing or empty")
         bound = facet.get("context_bound")
         if not isinstance(bound, int) or isinstance(bound, bool) or bound <= 0:
-            refusals.append("plan.facet_scope_missing")
+            add(
+                "plan.facet_scope_missing",
+                f"facet {facet_name}: the member context_bound must be a positive integer",
+            )
         elif ceiling and bound > ceiling:
-            refusals.append("plan.facet_too_large")
-    if len(facets) > MAX_FACETS:
-        refusals.append("plan.fan_out")
+            add(
+                "plan.facet_too_large",
+                f"facet {facet_name}: context_bound {bound} exceeds the request ceiling {ceiling} bytes",
+            )
+    if isinstance(facets, list) and len(facets) > MAX_FACETS:
+        add("plan.fan_out", f"{len(facets)} facets exceed the fan out cap {MAX_FACETS}")
     budget_total = plan.get("budget_total")
     allowance = view["allowance"]["tokens_remaining"]
     task_ceiling = view["allowance"]["task_token_ceiling"]
+    per_facet = plan.get("budget_per_facet")
+    facet_count = len(facets) if isinstance(facets, list) else 0
     if not isinstance(budget_total, int) or isinstance(budget_total, bool) or budget_total <= 0:
-        refusals.append("plan.budget_inconsistent")
+        add("plan.budget_inconsistent", "the member budget_total must be a positive integer")
     else:
         if allowance is not None and budget_total > allowance:
-            refusals.append("plan.budget_over")
+            add(
+                "plan.budget_over",
+                f"budget_total {budget_total} exceeds the remaining allowance {allowance} tokens",
+            )
         if task_ceiling is not None and budget_total > task_ceiling:
-            refusals.append("plan.budget_over")
-        per_facet = plan.get("budget_per_facet")
+            add(
+                "plan.budget_over",
+                f"budget_total {budget_total} exceeds the task ceiling {task_ceiling} tokens",
+            )
         if not isinstance(per_facet, int) or isinstance(per_facet, bool) or per_facet <= 0:
-            refusals.append("plan.budget_inconsistent")
-        elif isinstance(facets, list) and per_facet * max(1, len(facets)) > budget_total:
-            refusals.append("plan.budget_inconsistent")
-    if plan.get("strategy") in ("single",) and isinstance(facets, list) and len(facets) != 1:
-        refusals.append("plan.facet_scope_missing")
-    return sorted(set(refusals))
+            add("plan.budget_inconsistent", "the member budget_per_facet must be a positive integer")
+        elif per_facet * max(1, facet_count) > budget_total:
+            add(
+                "plan.budget_inconsistent",
+                f"budget_per_facet {per_facet} x {facet_count} facets = {per_facet * max(1, facet_count)} "
+                f"exceeds budget_total {budget_total}",
+            )
+    if strategy in ("single",) and isinstance(facets, list) and len(facets) != 1:
+        add("plan.facet_scope_missing", f"the single strategy carries exactly one facet, the plan carries {len(facets)}")
+    arithmetic = plan.get("budget_arithmetic")
+    if not isinstance(arithmetic, str) or not arithmetic.strip():
+        add(
+            "plan.budget_arithmetic_missing",
+            "the plan states no budget arithmetic: add a budget_arithmetic string that names the "
+            "facet count, the per facet cost and the total, e.g. "
+            f"'{facet_count} facets x {per_facet if isinstance(per_facet, int) and not isinstance(per_facet, bool) else 4000} "
+            f"tokens = {budget_total if isinstance(budget_total, int) and not isinstance(budget_total, bool) else 0}, "
+            f"inside the {task_ceiling} ceiling'",
+        )
+    unique = sorted({(entry["code"], entry["detail"]) for entry in refusals})
+    return [{"code": code, "detail": detail} for code, detail in unique]
+
+
+def validate_plan(plan: dict[str, Any], view: dict[str, Any]) -> list[str]:
+    """The refusal codes of every rule the plan breaks, in a stable order.
+
+    The detailed form with the arithmetic sits in plan_refusals.
+    """
+    return sorted({entry["code"] for entry in plan_refusals(plan, view)})
 
 
 def fallback_plan(view: dict[str, Any], task: dict[str, Any]) -> dict[str, Any]:
@@ -222,6 +314,10 @@ def fallback_plan(view: dict[str, Any], task: dict[str, Any]) -> dict[str, Any]:
         ],
         "budget_per_facet": config["token_ceiling"],
         "budget_total": config["token_ceiling"],
+        "budget_arithmetic": (
+            f"1 facet x {config['token_ceiling']} tokens = {config['token_ceiling']}, "
+            f"inside the {config['token_ceiling']} ceiling"
+        ),
         "expected_structure": "one agent answer",
     }
 
@@ -323,6 +419,21 @@ def file_summary_rows(facets: list[dict[str, Any]]) -> list[str]:
     return rows
 
 
+def cost_model_rows() -> str:
+    """The cost model block the proposer prompt carries, one line per strategy."""
+    costs = COST_MODEL["per_agent_tokens"]
+    lines = [
+        f"- {name}: {COST_MODEL['verdicts'][name]}"
+        for name in ("single", "fanout", "best_of_n", "mapreduce", "frontier")
+    ]
+    return (
+        "\nMeasured cost model, from the recorded swarm research (swarms/README.md section 4):\n"
+        + "\n".join(lines)
+        + f"\nOne map facet agent costs about {costs['map']} tokens and one find facet agent "
+        f"about {costs['find']}."
+    )
+
+
 def proposer_user_text(task: dict[str, Any], view: dict[str, Any], manifest: dict[str, Any]) -> str:
     config = task["fixture"]["orchestration"]
     ceiling = view["provider"].get("request_ceiling_bytes")
@@ -333,6 +444,12 @@ def proposer_user_text(task: dict[str, Any], view: dict[str, Any], manifest: dic
         for subject in config["subjects"]
     )
     candidates = manifest_facets(config)
+    arithmetic_rule = (
+        "State the budget arithmetic of the plan in the budget_arithmetic member: "
+        "name the facet count, the per facet cost and the total, e.g. "
+        "'3 facets x 4000 tokens = 12000, inside the 30000 ceiling'. "
+        "The validator refuses a plan whose budget_arithmetic member is missing or empty."
+    )
     if len(candidates) > COMPACT_ROW_LIMIT:
         coverage = (
             "\nFrozen facet supply of the corpus, per file:\n"
@@ -350,7 +467,8 @@ def proposer_user_text(task: dict[str, Any], view: dict[str, Any], manifest: dic
             "\nAnswer with one object:\n"
             '{"strategy": "<name>", "facets": [<explicit facet objects, may be empty>], '
             '"coverage": [{"file": "<file>", "facets": <int>, "kind": "map"}], '
-            '"budget_per_facet": <int>, "budget_total": <int>, "expected_structure": "<short>"}'
+            '"budget_per_facet": <int>, "budget_total": <int>, '
+            '"budget_arithmetic": "<short>", "expected_structure": "<short>"}'
         )
     else:
         coverage = (
@@ -361,7 +479,8 @@ def proposer_user_text(task: dict[str, Any], view: dict[str, Any], manifest: dic
             '\n\nAnswer with one object:\n'
             '{"strategy": "<name>", "facets": [{"id": "<facet id>", "kind": "find|map", "file": "<file>", '
             '"start_line": <int>, "end_line": <int>, "context_bound": <int bytes>, "result_shape": "<short>"}], '
-            '"budget_per_facet": <int>, "budget_total": <int>, "expected_structure": "<short>"}'
+            '"budget_per_facet": <int>, "budget_total": <int>, '
+            '"budget_arithmetic": "<short>", "expected_structure": "<short>"}'
         )
     return (
         "Strategies, the fixed vocabulary:\n"
@@ -370,14 +489,15 @@ def proposer_user_text(task: dict[str, Any], view: dict[str, Any], manifest: dic
         "- best_of_n: N agents answer, a deterministic scorer picks.\n"
         "- mapreduce: a partition into facets, one agent per facet, a deterministic fold.\n"
         "- frontier: yield scored rounds over proposed facets with a stop rule on marginal yield.\n"
-        "\nTask goal: " + task["goal"] + "\n"
+        + cost_model_rows()
+        + "\n\nTask goal: " + task["goal"] + "\n"
         "\nSubjects:\n" + subjects + "\n"
         + coverage
         + f"\n\nResources: request size ceiling {ceiling} bytes per facet context. "
         f"Token budget {allowance['task_token_ceiling']} for the task. At most {MAX_FACETS} facets. "
-        "One map facet agent costs about 2000 to 4000 tokens and one find facet agent about 4000 to 6000. "
         "The validator refuses a plan whose budget_per_facet times the facet count exceeds budget_total. "
-        "One find facet asks for the count of distinct dotted code literals in its span. "
+        + arithmetic_rule
+        + "\nOne find facet asks for the count of distinct dotted code literals in its span. "
         "One map facet lists such literals with their line in the slice."
         + ask
     )
@@ -444,20 +564,27 @@ def propose_plan(
     manifest: dict[str, Any],
     ledger: lib.Ledger | None,
     spend: lib.Spend | None,
+    reprobe: Any = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """One model proposal, one bounded re-propose with the refusal named, then the fallback.
+    """One model proposal, one bounded re-propose with the refusals named, then the fallback.
 
-    Returns the plan and the proposal meta: the attempts, the refusals and whether
-    the fallback fired. The proposer of the fixture variant is the frozen stub.
+    Returns the plan and the proposal meta: the attempts, the refusals with their
+    arithmetic details and whether the fallback fired. The proposer of the fixture
+    variant is the frozen stub. A failed provider call re-runs the request size
+    probe through the `reprobe` hook once, and the hook runs again before the
+    fallback decision, because the boot probe goes stale inside a flaky window.
     """
     config = task["fixture"]["orchestration"]
     attempts: list[dict[str, Any]] = []
     if client is None:
         plan = json.loads(json.dumps(config["stub_proposal"]))
         attempts.append({"source": "stub", "plan": plan, "refusals": []})
-        return plan, {"attempts": attempts, "refusals": [], "fallback": False, "source": "stub"}
+        return plan, {"attempts": attempts, "refusals": [], "refusal_details": [], "fallback": False, "source": "stub"}
     messages = lib.agent_messages(PROPOSER_SYSTEM, proposer_user_text(task, view, manifest))
     refusals: list[str] = []
+    refusal_details: list[dict[str, str]] = []
+    reprobed = False
+    failed_call = False
     for round_index in range(2):
         row = client.call(messages)
         if ledger is not None:
@@ -466,32 +593,45 @@ def propose_plan(
             }})
             if isinstance(row.get("tokens"), int) and spend is not None:
                 spend.add(row["tokens"])
+        if not row["ok"]:
+            failed_call = True
+            if reprobe is not None and not reprobed:
+                reprobe("proposer-call-failed")
+                reprobed = True
         parsed = parse_plan(row.get("text"))
         plan = expand_plan(parsed, config) if parsed is not None else None
         if row["ok"] and plan is not None:
-            found = validate_plan(plan, view)
-            attempts.append({"source": "model", "plan": plan, "refusals": found})
+            found = plan_refusals(plan, view)
+            attempts.append({"source": "model", "plan": plan, "refusals": sorted({item["code"] for item in found})})
             if not found:
-                return plan, {"attempts": attempts, "refusals": [], "fallback": False, "source": "model", "expanded": parsed is not plan}
-            refusals = found
+                return plan, {"attempts": attempts, "refusals": [], "refusal_details": [], "fallback": False, "source": "model", "expanded": parsed is not plan}
+            refusals = sorted({item["code"] for item in found})
+            refusal_details = found
+            detail_lines = "\n".join(f"- {item['code']}: {item['detail']}" for item in found)
             messages = lib.agent_messages(
                 PROPOSER_SYSTEM,
                 proposer_user_text(task, view, manifest)
-                + "\n\nYour previous plan was refused by the deterministic validator. The refused rules: "
-                + ", ".join(refusals)
-                + ". Propose one corrected plan that breaks none of them.",
+                + "\n\nYour previous plan was refused by the deterministic validator. The refused rules "
+                "and their arithmetic:\n"
+                + detail_lines
+                + "\nPropose one corrected plan that breaks none of them. State its budget_arithmetic.",
             )
         else:
             attempts.append({"source": "model", "plan": None, "refusals": [row.get("code") or "model.no_response"]})
             refusals = [row.get("code") or "model.no_response"]
+            refusal_details = [
+                {"code": refusals[0], "detail": str(row.get("detail") or "the provider call returned no answer")}
+            ]
             messages = lib.agent_messages(
                 PROPOSER_SYSTEM,
                 proposer_user_text(task, view, manifest)
                 + "\n\nYour previous answer did not parse as one plan object. Answer with one JSON object.",
             )
+    if failed_call and reprobe is not None and not reprobed:
+        reprobe("before-fallback")
     safe = fallback_plan(view, task)
     attempts.append({"source": "fallback", "plan": safe, "refusals": refusals})
-    return safe, {"attempts": attempts, "refusals": refusals, "fallback": True, "source": "fallback"}
+    return safe, {"attempts": attempts, "refusals": refusals, "refusal_details": refusal_details, "fallback": True, "source": "fallback"}
 
 
 # ----- the executor -----
@@ -889,7 +1029,10 @@ def run_swarm_once(
     started_ms = int(time.time() * 1000)
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest, truth = load_corpus()
-    spend = lib.Spend()
+    slug = task["id"].split(":", 1)[1]
+    chain_id = f"swarm-{slug}-r{repeat}"
+    chain_path = lib.TEMP_ROOT / "chains" / f"{chain_id}.json"
+    spend = lib.Spend(chain_path=chain_path)
     ledger = StampLedger(out_dir / f"repeat-{repeat}.calls.journal.json", started_ms)
     client: Any = None
     provider = None
@@ -908,10 +1051,41 @@ def run_swarm_once(
         else:
             provider = discovery["provider"]
             probe = discovery["probe"]
-    view = build_resource_view(spend, task, provider, probe)
+    view = build_resource_view(spend, task, provider, probe, chain_id=chain_id)
+
+    def reprobe(reason: str) -> dict[str, Any] | None:
+        """The request size probe of the current window, not the boot snapshot.
+
+        The probe rows ride the ledger, the tokens ride the spend, and the view
+        carries the fresh ceiling, so a fallback plan sizes against the window
+        that is about to receive it.
+        """
+        nonlocal probe
+        fresh = probe_request_size(client)
+        for index, row in enumerate(fresh["rows"]):
+            ledger.append({
+                "id": f"reprobe-r{index}-{row['request_bytes']}",
+                "role": "probe",
+                "reason": reason,
+                **{key_: row.get(key_) for key_ in ("ok", "code", "tokens", "request_bytes", "reply_bytes", "latency_ms", "attempts")},
+            })
+            if isinstance(row.get("tokens"), int):
+                spend.add(row["tokens"])
+        probe = fresh
+        view["provider"]["request_size_probe"] = fresh
+        if fresh.get("ceiling_bytes"):
+            view["provider"]["request_ceiling_bytes"] = fresh["ceiling_bytes"]
+        reprobes = view["provider"].get("reprobes")
+        if not isinstance(reprobes, list):
+            reprobes = []
+        reprobes.append({"reason": reason, "ceiling_bytes": fresh.get("ceiling_bytes")})
+        view["provider"]["reprobes"] = reprobes
+        return fresh
+
     plan, meta = propose_plan(
         task, view, client if live_config is not None else None, manifest,
         ledger if live_config is not None else None, spend if live_config is not None else None,
+        reprobe if live_config is not None else None,
     )
     executed = execute_plan(plan, task, view, client, manifest, truth, ledger, spend)
     outcomes = []
@@ -951,5 +1125,10 @@ def run_swarm_once(
         "ledger_rows": ledger.rows,
         "fold": executed["fold"],
         "first_output_ms": first_output_ms,
-        "totals": {"calls": ledger.calls(), "tokens": ledger.tokens()},
+        "totals": {
+            "calls": ledger.calls(),
+            "tokens": ledger.tokens(),
+            "chain": chain_id,
+            "chain_tokens": spend.chain_tokens(),
+        },
     }
