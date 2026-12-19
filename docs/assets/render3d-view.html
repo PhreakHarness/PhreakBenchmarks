@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>render3d capability: the test artifacts</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: Consolas, monospace; background: #10141a; color: #cdd6e0; }
+  header { padding: 12px 18px; border-bottom: 1px solid #232b36; }
+  header h1 { font-size: 15px; margin: 0 0 2px; }
+  header p { font-size: 11px; margin: 0; color: #7a8798; }
+  main { display: flex; flex-wrap: wrap; }
+  section { flex: 1 1 460px; min-width: 420px; border-right: 1px solid #232b36; }
+  section h2 { font-size: 12px; margin: 0; padding: 10px 14px; border-bottom: 1px solid #232b36; color: #9fb4cc; }
+  .stage { position: relative; height: 380px; }
+  .stage canvas { display: block; }
+  .views { position: absolute; top: 8px; left: 8px; display: flex; gap: 4px; }
+  .views button { font: 11px Consolas, monospace; padding: 3px 9px; background: #1a2230; color: #9fb4cc;
+                  border: 1px solid #2c3849; border-radius: 3px; cursor: pointer; }
+  .views button.on { background: #2d4a74; color: #e8eef5; }
+  .meta { padding: 8px 14px 14px; font-size: 11px; line-height: 1.7; color: #8fa0b5; }
+  .meta b { color: #cdd6e0; font-weight: normal; }
+  .meta .digest { color: #6f8bab; word-break: break-all; }
+  .ok { color: #7ec98f; }
+</style>
+</head>
+<body>
+<header>
+  <h1>render3d capability &mdash; the test artifacts, rendered</h1>
+  <p>every artifact below carries the phreak.render3d/v1 records that the phreak.render3d module judged
+     through the frozen reference. the view names are the four views of the port contract.</p>
+</header>
+<main id="panels"></main>
+<script type="importmap">
+{"imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
+
+const ARTIFACTS = [
+ {
+  "name": "live",
+  "stl_base64": "cGxhdGUgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAMAAAAAACAvwAAAAAAAAAAAAAgwQAAoMAAACBAAAAgwQAAoEAAACDAAAAgwQAAoMAAACDAAAAAAIC/AAAAAAAAAAAAACDBAACgwAAAIEAAACDBAACgQAAAIEAAACDBAACgQAAAIMAAAAAAgD8AAAAAAAAAAAAAIEEAAKDAAAAgQAAAIEEAAKDAAAAgwAAAIEEAAKBAAAAgwAAAAACAPwAAAIAAAAAAAAAgQQAAoMAAACBAAAAgQQAAoEAAACDAAAAgQQAAoEAAACBAAAAAAAAAAACAvwAAAIAAACBBAACgwAAAIEAAACDBAACgwAAAIMAAACBBAACgwAAAIMAAAAAAAIAAAIC/AAAAAAAAIEEAAKDAAAAgQAAAIMEAAKDAAAAgQAAAIMEAAKDAAAAgwAAAAAAAAAAAgD8AAAAAAAAgQQAAoEAAACBAAAAgQQAAoEAAACDAAAAgwQAAoEAAACDAAAAAAAAAAACAPwAAAAAAACBBAACgQAAAIEAAACDBAACgQAAAIMAAACDBAACgQAAAIEAAAAAAAIAAAAAAAACAvwAAIEEAAKBAAAAgwAAAIMEAAKDAAAAgwAAAIMEAAKBAAAAgwAAAAAAAAAAAAIAAAIC/AAAgQQAAoEAAACDAAAAgQQAAoMAAACDAAAAgwQAAoMAAACDAAAAAAAAAAAAAAAAAgD8AACBBAACgQAAAIEAAACDBAACgQAAAIEAAACDBAACgwAAAIEAAAAAAAAAAAAAAAACAPwAAIEEAAKBAAAAgQAAAIMEAAKDAAAAgQAAAIEEAAKDAAAAgQAAA",
+  "bytes": 684,
+  "faces": 12,
+  "document": "sha256:ce543327baab2f9e957f77a57c7362e6ccc34619314e5e394e90e71d5ae64c94",
+  "record": {
+   "format": "phreak.render3d/v1",
+   "operation": "load",
+   "provider": "text-to-cad",
+   "artifact": "local:live-plate",
+   "revision": "sha256:ef399a18f6d0528eab7abef569c08d80bebc814d8d7e4f214e9ad7865b7d252f",
+   "units": "mm",
+   "bounds": [
+    [
+     "-10",
+     "-5",
+     "-2.5"
+    ],
+    [
+     "10",
+     "5",
+     "2.5"
+    ]
+   ],
+   "faces": 12
+  },
+  "view_record": {
+   "format": "phreak.render3d/v1",
+   "operation": "render",
+   "provider": "text-to-cad",
+   "artifact": "local:live-plate",
+   "revision": "sha256:ef399a18f6d0528eab7abef569c08d80bebc814d8d7e4f214e9ad7865b7d252f",
+   "view": "iso"
+  }
+ },
+ {
+  "name": "fixture",
+  "stl_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAIC/AAAAAAAAAAAAAAAAAAAAAAAAIEEAAAAAAACgQQAAIEEAAAAAAAAAAAAAAAAAAAAAgL8AAAAAAAAAAAAAAAAAAKBBAAAgQQAAAAAAAKBBAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACgQAAAoEEAAAAAAACgQAAAoEEAACBBAACgQAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAKBAAACgQQAAIEEAAKBAAAAAAAAAIEEAAKBAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAAAAAAKBBAAAAAAAAAAAAAKBBAAAAAAAAoEAAAAAAAAAAAIC/AAAAAAAAAAAAAAAAAAAAAAAAoEEAAAAAAACgQAAAAAAAAAAAAACgQAAAAAAAAAAAgD8AAAAAAAAAAAAAIEEAAAAAAAAAAAAAIEEAAKBAAACgQQAAIEEAAKBAAAAAAAAAAACAPwAAAAAAAAAAAAAgQQAAAAAAAKBBAAAgQQAAoEAAAKBBAAAgQQAAAAAAAAAAgL8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgQAAAAAAAACBBAACgQAAAAACAvwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIEEAAKBAAAAAAAAAIEEAAAAAAAAAAIA/AAAAAAAAAAAAAKBBAAAAAAAAAAAAAKBBAAAgQQAAAAAAAKBBAAAgQQAAoEAAAAAAgD8AAAAAAAAAAAAAoEEAAAAAAAAAAAAAoEEAACBBAACgQAAAoEEAAAAAAACgQAAA",
+  "bytes": 684,
+  "faces": 12,
+  "document": "sha256:38ae42595b33b5767c60356a87ed49154f702a06e9739dec52e6a926ab593915",
+  "record": {
+   "format": "phreak.render3d/v1",
+   "operation": "load",
+   "provider": "text-to-cad",
+   "artifact": "local:fixture-plate",
+   "revision": "sha256:ef399a18f6d0528eab7abef569c08d80bebc814d8d7e4f214e9ad7865b7d252f",
+   "units": "mm",
+   "bounds": [
+    [
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "20",
+     "10",
+     "5"
+    ]
+   ],
+   "faces": 12
+  },
+  "view_record": {
+   "format": "phreak.render3d/v1",
+   "operation": "render",
+   "provider": "text-to-cad",
+   "artifact": "local:fixture-plate",
+   "revision": "sha256:ef399a18f6d0528eab7abef569c08d80bebc814d8d7e4f214e9ad7865b7d252f",
+   "view": "iso"
+  }
+ }
+];
+const VIEWS = {
+  iso:   new THREE.Vector3(1, 0.75, 1),
+  front: new THREE.Vector3(0, 0, 1),
+  top:   new THREE.Vector3(0, 1, 0.0001),
+  right: new THREE.Vector3(1, 0, 0),
+};
+
+function b64ToArrayBuffer(b64) {
+  const bin = atob(b64);
+  const buffer = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buffer[i] = bin.charCodeAt(i);
+  return buffer.buffer;
+}
+
+function recordLines(record) {
+  return Object.entries(record).map(([key, value]) => {
+    const text = typeof value === "object" ? JSON.stringify(value) : String(value);
+    return `<div><b>${key}</b> <span class="digest">${text}</span></div>`;
+  }).join("");
+}
+
+for (const artifact of ARTIFACTS) {
+  const section = document.createElement("section");
+  section.innerHTML = `
+    <h2>${artifact.name} plate &mdash; ${artifact.bytes} bytes, ${artifact.faces} triangles</h2>
+    <div class="stage"><div class="views">
+      ${Object.keys(VIEWS).map((name) => `<button data-view="${name}" class="${name === "iso" ? "on" : ""}">${name}</button>`).join("")}
+    </div></div>
+    <div class="meta">
+      <div><b>judged load record</b> <span class="ok">accepted by phreak.render3d</span></div>
+      ${recordLines(artifact.record)}
+      <div><b>judged render record</b> ${recordLines(artifact.view_record).replace(/<div>/, "")}</div>
+      <div><b>document digest</b> <span class="digest">${artifact.document}</span></div>
+    </div>`;
+  document.getElementById("panels").appendChild(section);
+
+  const geometry = new STLLoader().parse(b64ToArrayBuffer(artifact.stl_base64));
+  geometry.computeBoundingBox();
+  const center = new THREE.Vector3();
+  geometry.boundingBox.getCenter(center);
+  const sphere = geometry.boundingBox.getBoundingSphere(new THREE.Sphere());
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x10141a);
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 10000);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const stage = section.querySelector(".stage");
+  stage.appendChild(renderer.domElement);
+
+  const material = new THREE.MeshStandardMaterial({ color: 0x6f9fd8, metalness: 0.25, roughness: 0.55 });
+  const mesh = new THREE.Mesh(geometry, material);
+  const edges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(geometry, 20),
+    new THREE.LineBasicMaterial({ color: 0xa8c4e8, transparent: true, opacity: 0.55 })
+  );
+  const grid = new THREE.GridHelper(80, 16, 0x2c3849, 0x1c2430);
+  grid.position.y = geometry.boundingBox.min.y - 1;
+  scene.add(mesh, edges, grid);
+  scene.add(new THREE.HemisphereLight(0xbfd4ea, 0x1a2230, 1.15));
+  const key = new THREE.DirectionalLight(0xffffff, 1.4);
+  key.position.set(30, 50, 25);
+  scene.add(key);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.copy(center);
+  controls.enableDamping = true;
+
+  function setView(name) {
+    const direction = VIEWS[name].clone().normalize().multiplyScalar(sphere.radius * 3.2);
+    camera.position.copy(center).add(direction);
+    controls.update();
+    section.querySelectorAll(".views button").forEach((button) =>
+      button.classList.toggle("on", button.dataset.view === name));
+  }
+  section.querySelectorAll(".views button").forEach((button) =>
+    button.addEventListener("click", () => setView(button.dataset.view)));
+  setView("iso");
+
+  function frame() {
+    const width = stage.clientWidth, height = stage.clientHeight;
+    renderer.setSize(width, height, false);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  new ResizeObserver(frame).observe(stage);
+  frame();
+}
+</script>
+</body>
+</html>
