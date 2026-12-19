@@ -18,7 +18,7 @@ The capability landed in four merged changes. PhreakSpec PR 499 (main `b344228`)
 
 **The companion-test rule worked under pressure.** The assembly declaration made three recipe tests fail, because they assert how personal-node differs from the desktop and inbox recipes. The lane fixed them inside the same candidate (commit `4861231`) with minimal honest updates, and the updates strengthened the checks: the recipe comparison now also verifies that the pinned render3d module digest equals the sibling package digest. Nothing was weakened to go green.
 
-**The live provider matched the design law.** text-to-cad's own architecture is "the model proposes, deterministic code decides": the agent writes a build123d script, the engine builds it and digests every module. The wrap is a thin port over a provider that already respects the boundary.
+**The live provider matched the design law.** text-to-cad's own architecture is "the model proposes, deterministic code decides": the agent writes a build123d script, the engine builds it and digests every module. The wrap is a thin port over a provider that already respects the boundary. The retro's own live join made the trust boundary concrete: the module judged records derived from the real kernel artifact (the exported STL's digest carried through generate, render and export), refused all six structural tamper classes, and correctly accepted a well-formed digest it cannot verify, because digest-versus-bytes verification lives at the artifact consumer, where the bytes are.
 
 ## What went wrong
 
