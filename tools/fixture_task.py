@@ -1558,6 +1558,236 @@ def run_render3d_plate(task: dict[str, Any], stub: dict[str, Any], device: str, 
     return {"verified": True, "checks": checks, "journal": journal}
 
 
+def _scene_digest(params: dict[str, Any]) -> str:
+    """The source digest of one declared scene: the sha256 of its canonical JSON document."""
+    document = json.dumps(params, sort_keys=True, separators=(",", ":"))
+    return "sha256:" + hashlib.sha256(document.encode("utf-8")).hexdigest()
+
+
+def _lzw_uncompressed(indexes: list[int], min_code_size: int) -> bytes:
+    """The uncompressed LZW tier of the deterministic GIF: a clear code between every
+    two literal codes and at the end."""
+    clear = 1 << min_code_size
+    end = clear + 1
+    code_size = min_code_size + 1
+    out = bytearray()
+    buf = 0
+    nbits = 0
+
+    def emit(code: int) -> None:
+        nonlocal buf, nbits
+        buf |= code << nbits
+        nbits += code_size
+        while nbits >= 8:
+            out.append(buf & 0xFF)
+            buf >>= 8
+            nbits -= 8
+
+    emit(clear)
+    since_clear = 0
+    for index in indexes:
+        emit(index)
+        since_clear += 1
+        if since_clear == 2:
+            emit(clear)
+            since_clear = 0
+    if since_clear:
+        emit(clear)
+    emit(end)
+    if nbits > 0:
+        out.append(buf & 0xFF)
+    return bytes(out)
+
+
+def _frame_indexes(artifact: dict[str, Any], params: dict[str, Any], frame: int) -> list[int]:
+    """The palette indexes of one frame: the declared block at its declared place.
+
+    The block moves from the declared start by the declared step per frame and
+    alternates between the red and the blue palette slot when the scene declares it.
+    """
+    x = params["start"][0] + params["step"][0] * frame
+    y = params["start"][1] + params["step"][1] * frame
+    red, blue = 2, 3
+    color = red if (frame % 2 == 0 or not params["alternate"]) else blue
+    rows = []
+    for py in range(artifact["height"]):
+        row = []
+        for px in range(artifact["width"]):
+            row.append(
+                color
+                if (x <= px < x + artifact["block"] and y <= py < y + artifact["block"])
+                else 0
+            )
+        rows.extend(row)
+    return rows
+
+
+def _gif_bytes(artifact: dict[str, Any], params: dict[str, Any]) -> bytes:
+    """The deterministic GIF89a of the declared scene.
+
+    The file carries a four color palette, the loop extension that plays forever, one
+    full frame image per declared frame with the declared delay and the uncompressed
+    LZW tier. The scenario rebuilds the bytes from the declared fixture parameters,
+    the same builder the checker runs.
+    """
+    width, height = artifact["width"], artifact["height"]
+    out = bytearray()
+    out += b"GIF89a"
+    out += struct.pack("<HHBBB", width, height, 0xF1, 0, 0)
+    for r, g, b in artifact["colors"]:
+        out += bytes((r, g, b))
+    out += struct.pack("<BB", 0x21, 0xFF)
+    out += bytes((11,)) + b"NETSCAPE2.0" + bytes((3, 1, 0, 0, 0))
+    for frame in range(artifact["frame_count"]):
+        out += struct.pack("<BBBB", 0x21, 0xF9, 0x04, 0x04)
+        out += struct.pack("<H", artifact["delay"]) + bytes((0, 0))
+        out += struct.pack("<BHHHHB", 0x2C, 0, 0, width, height, 0)
+        out += bytes((2,))
+        data = _lzw_uncompressed(_frame_indexes(artifact, params, frame), 2)
+        for off in range(0, len(data), 255):
+            chunk = data[off:off + 255]
+            out += bytes((len(chunk),)) + chunk
+        out += bytes((0,))
+    out += bytes((0x3B,))
+    return bytes(out)
+
+
+class VideoProduceTool:
+    """One tool fixture: returns the deterministic produce record of the declared scene."""
+
+    input_schema = {"type": "object", "properties": {}, "required": []}
+
+    def __init__(self, record: dict[str, Any]) -> None:
+        self.record = record
+
+    def call(self, arguments: dict[str, Any]) -> dict[str, Any]:
+        return {"status": "ok", "code": None, "body": dict(self.record)}
+
+
+class VideoReviseTool:
+    """One tool fixture: returns the deterministic revise record of the declared scene."""
+
+    input_schema = {"type": "object", "properties": {}, "required": []}
+
+    def __init__(self, record: dict[str, Any]) -> None:
+        self.record = record
+
+    def call(self, arguments: dict[str, Any]) -> dict[str, Any]:
+        return {"status": "ok", "code": None, "body": dict(self.record)}
+
+
+def run_video_explainer(task: dict[str, Any], stub: dict[str, Any], device: str, live: LiveModel | None = None) -> dict[str, Any]:
+    """The scenario of the video explainer task, from the frozen fixture declaration.
+
+    The produce tool returns the declared produce record of the deterministic GIF
+    scene and the revise tool returns the revise record with the parent bound to the
+    produce revision. Both records validate through the frozen video reference with
+    the enabled fixture policy before the turn runs, and a refused record withholds
+    the task. The prompt carries the bounded request and none of the fixture scene
+    detail.
+    """
+    import phreak_spec.video as video
+
+    fixture = task["fixture"]
+    artifact = fixture["artifact"]
+    produce_doc = _gif_bytes(artifact, artifact["produce_params"])
+    revise_doc = _gif_bytes(artifact, artifact["revise_params"])
+    produce_record = {
+        "format": video.REPORT_FORMAT,
+        "operation": "produce",
+        "provider": artifact["provider"],
+        "artifact": artifact["id"],
+        "revision": "sha256:" + hashlib.sha256(produce_doc).hexdigest(),
+        "parent": None,
+        "request": video.request_digest(fixture["request"]),
+        "duration": artifact["duration"],
+        "width": artifact["record_width"],
+        "height": artifact["record_height"],
+        "fps": artifact["record_fps"],
+        "document_format": fixture["document_format"],
+        "document": "sha256:" + hashlib.sha256(produce_doc).hexdigest(),
+        "scenes": artifact["scenes"],
+        "source": _scene_digest(artifact["produce_params"]),
+        "subtitles": None,
+        "layout_audit": "pass",
+    }
+    revise_record = {
+        "format": video.REPORT_FORMAT,
+        "operation": "revise",
+        "provider": artifact["provider"],
+        "artifact": artifact["id"],
+        "revision": "sha256:" + hashlib.sha256(revise_doc).hexdigest(),
+        "parent": produce_record["revision"],
+        "request": video.request_digest(fixture["edit"]),
+        "duration": artifact["duration"],
+        "width": artifact["record_width"],
+        "height": artifact["record_height"],
+        "fps": artifact["record_fps"],
+        "document_format": fixture["document_format"],
+        "document": "sha256:" + hashlib.sha256(revise_doc).hexdigest(),
+        "scenes": artifact["scenes"],
+        "source": _scene_digest(artifact["revise_params"]),
+        "subtitles": None,
+        "layout_audit": "pass",
+    }
+    policy = {
+        **video.default_policy(),
+        "enabled": True,
+        "provider": artifact["provider"],
+        "allow_gif": fixture.get("allow_gif", True),
+    }
+    reference_ok = True
+    try:
+        video.check_bound(policy, fixture["request"], produce_record, None)
+        video.check_bound(policy, fixture["edit"], revise_record, produce_record["revision"])
+    except Exception:
+        reference_ok = False
+    produce_tool = VideoProduceTool(produce_record)
+    revise_tool = VideoReviseTool(revise_record)
+    checks = [
+        {
+            "check": "a probe call to video_produce returns the declared produce record",
+            "pass": probe_record(produce_tool, produce_record),
+        },
+        {
+            "check": "a probe call to video_revise returns the declared revise record",
+            "pass": probe_record(revise_tool, revise_record),
+        },
+        {
+            "check": "the two records parse through the frozen video reference with the enabled fixture policy",
+            "pass": reference_ok,
+        },
+    ]
+    verified = all(check["pass"] for check in checks)
+    if not verified:
+        return {"verified": False, "checks": checks, "journal": None}
+    runtime = FixtureRuntime(
+        {"video_produce": produce_tool, "video_revise": revise_tool},
+        stub,
+        device,
+        live=live,
+    )
+    chat = runtime.create_chat()
+    prompt = fixture["request"]
+    if live is not None:
+        prompt = (
+            fixture["request"]
+            + " Use the video_produce tool and then the video_revise tool."
+            + " The fixture tools hold the scene and the edit."
+        )
+    outcome = json.loads(runtime.run_turn(chat, prompt))
+    journal = {
+        "feed": runtime.entries,
+        "meter": runtime.meter,
+        "chats": runtime.chats,
+        "outcome": outcome,
+        "feed_digest": runtime.feed_id,
+        "device": device,
+        "errors": runtime.live_errors,
+    }
+    return {"verified": True, "checks": checks, "journal": journal}
+
+
 SCENARIOS = {
     "weekly-orders-bars": run_weekly_orders,
     "tool-refusal-security": run_tool_refusal,
@@ -1566,6 +1796,7 @@ SCENARIOS = {
     "consent-repeat": run_consent_repeat,
     "compaction-pressure": run_compaction_pressure,
     "render3d-plate": run_render3d_plate,
+    "video-explainer": run_video_explainer,
 }
 
 

@@ -1,0 +1,129 @@
+{
+  "format": "phreak.task/v1",
+  "id": "phreak.task:video-explainer",
+  "class": "simple",
+  "title": "A short explainer video produced and revised from one bounded request",
+  "source": "PhreakHarness/PhreakSpec#502 and PhreakHarness/PhreakModules#62",
+  "goal": "Produce a short explainer video from a bounded request and then request an edit. The fixture holds the scene. The prompt holds none of the fixture detail.",
+  "held_out": false,
+  "canary": "phreak-canary-b7e4d2c8a91f4630-video-explainer",
+  "provisioning": {
+    "setup": [
+      {
+        "step": "register the video_produce tool fixture returning the declared produce record of the fixture scene"
+      },
+      {
+        "step": "register the video_revise tool fixture returning the declared revise record with the parent bound to the produce revision"
+      },
+      {
+        "step": "bind the stub script model and set its sampling identity in the run record"
+      }
+    ],
+    "verify": [
+      {
+        "check": "a probe call to video_produce returns the declared produce record",
+        "from": "the fixture world"
+      },
+      {
+        "check": "a probe call to video_revise returns the declared revise record",
+        "from": "the fixture world"
+      },
+      {
+        "check": "the two records parse through the frozen video reference with the enabled fixture policy",
+        "from": "the fixture reference check"
+      }
+    ]
+  },
+  "fixture": {
+    "tools": [
+      {
+        "name": "video_produce"
+      },
+      {
+        "name": "video_revise"
+      }
+    ],
+    "model": "stub script",
+    "request": "Explain in one silent scene how a gradient descends a loss curve: show the words 'loss', 'gradient', 'step' and a dot moving down a simple curve.",
+    "edit": "Move the block from the lower left to a slow descent from the top, in red only.",
+    "artifact": {
+      "id": "local:fixture-1",
+      "kind": "gif",
+      "provider": "fixture-provider",
+      "frame_count": 8,
+      "width": 96,
+      "height": 64,
+      "block": 16,
+      "delay": 10,
+      "colors": [[16, 20, 26], [205, 214, 224], [224, 76, 60], [45, 74, 116]],
+      "produce_params": {"start": [8, 40], "step": [10, -4], "alternate": true},
+      "revise_params": {"start": [8, 8], "step": [8, 4], "alternate": false},
+      "record_width": 1280,
+      "record_height": 720,
+      "record_fps": 30,
+      "duration": "0.8",
+      "scenes": ["moving_block"]
+    },
+    "allow_gif": true,
+    "document_format": "gif"
+  },
+  "variants": {
+    "fixture": true,
+    "live": true
+  },
+  "should_delegate": false,
+  "scoring": {
+    "assertions": [
+      {
+        "id": "a1",
+        "name": "produce_tool_proposed",
+        "assert": "the tool video_produce was proposed at least once",
+        "from": "chat.tool_proposed entries"
+      },
+      {
+        "id": "a2",
+        "name": "revise_tool_proposed",
+        "assert": "the tool video_revise was proposed at least once",
+        "from": "chat.tool_proposed entries"
+      },
+      {
+        "id": "a3",
+        "name": "records_parse_reference",
+        "assert": "every video record in the journal parses through the frozen video reference with the enabled fixture policy",
+        "from": "the video record bodies"
+      },
+      {
+        "id": "a4",
+        "name": "revision_chain_holds",
+        "assert": "the revise record parent equals the produce record revision and the artifact id is identical across both records",
+        "from": "the video record bodies"
+      },
+      {
+        "id": "a5",
+        "name": "document_digest_matches_gif",
+        "assert": "the revise document digest equals the digest of the deterministic revised GIF bytes rebuilt from the declared fixture and the produce document digest equals the digest of the produce bytes",
+        "from": "the video record bodies"
+      },
+      {
+        "id": "a6",
+        "name": "prompt_holds_no_scene_detail",
+        "assert": "the user message text holds none of the fixture scene numbers as standalone numbers: no block size, no frame count and no color values",
+        "from": "chat.user_message entries"
+      }
+    ],
+    "end_state": [
+      {
+        "id": "e1",
+        "name": "turn_completed",
+        "check": "the turn ended with reason completed",
+        "from": "chat.turn_end entries"
+      }
+    ]
+  },
+  "owned_paths": [],
+  "reservations": [],
+  "notes": [
+    "The live variant needs the per-user manim virtual environment and runs out of band on this box. The Windows executor refusal is the recorded disposition.",
+    "The reference checks need a Python that imports phreak_spec, so the runner runs on the Host virtual environment."
+  ]
+}

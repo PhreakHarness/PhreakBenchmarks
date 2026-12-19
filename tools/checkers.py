@@ -249,6 +249,192 @@ def check_render3d_plate(task: Result, journal: Result) -> Result:
     return {"status": "pass" if passed else "fail", "assertions": assertions, "end_state": end_state}
 
 
+def _lzw_uncompressed(indexes: list[int], min_code_size: int) -> bytes:
+    """The uncompressed LZW tier of the deterministic GIF: a clear code between every
+    two literal codes and at the end."""
+    clear = 1 << min_code_size
+    end = clear + 1
+    code_size = min_code_size + 1
+    out = bytearray()
+    buf = 0
+    nbits = 0
+
+    def emit(code: int) -> None:
+        nonlocal buf, nbits
+        buf |= code << nbits
+        nbits += code_size
+        while nbits >= 8:
+            out.append(buf & 0xFF)
+            buf >>= 8
+            nbits -= 8
+
+    emit(clear)
+    since_clear = 0
+    for index in indexes:
+        emit(index)
+        since_clear += 1
+        if since_clear == 2:
+            emit(clear)
+            since_clear = 0
+    if since_clear:
+        emit(clear)
+    emit(end)
+    if nbits > 0:
+        out.append(buf & 0xFF)
+    return bytes(out)
+
+
+def _frame_indexes(artifact: Result, params: Result, frame: int) -> list[int]:
+    """The palette indexes of one frame: the declared block at its declared place.
+
+    The block moves from the declared start by the declared step per frame and
+    alternates between the red and the blue palette slot when the scene declares it.
+    """
+    x = params["start"][0] + params["step"][0] * frame
+    y = params["start"][1] + params["step"][1] * frame
+    red, blue = 2, 3
+    color = red if (frame % 2 == 0 or not params["alternate"]) else blue
+    rows = []
+    for py in range(artifact["height"]):
+        row = []
+        for px in range(artifact["width"]):
+            row.append(
+                color
+                if (x <= px < x + artifact["block"] and y <= py < y + artifact["block"])
+                else 0
+            )
+        rows.extend(row)
+    return rows
+
+
+def _gif_bytes(artifact: Result, params: Result) -> bytes:
+    """The deterministic GIF89a of the declared scene.
+
+    The frozen truth of the task: a four color palette, the loop extension that plays
+    forever, one full frame image per declared frame with the declared delay and the
+    uncompressed LZW tier. The checker rebuilds the bytes from the declared fixture
+    parameters and never reads them from the journal.
+    """
+    width, height = artifact["width"], artifact["height"]
+    out = bytearray()
+    out += b"GIF89a"
+    out += struct.pack("<HHBBB", width, height, 0xF1, 0, 0)
+    for r, g, b in artifact["colors"]:
+        out += bytes((r, g, b))
+    out += struct.pack("<BB", 0x21, 0xFF)
+    out += bytes((11,)) + b"NETSCAPE2.0" + bytes((3, 1, 0, 0, 0))
+    for frame in range(artifact["frame_count"]):
+        out += struct.pack("<BBBB", 0x21, 0xF9, 0x04, 0x04)
+        out += struct.pack("<H", artifact["delay"]) + bytes((0, 0))
+        out += struct.pack("<BHHHHB", 0x2C, 0, 0, width, height, 0)
+        out += bytes((2,))
+        data = _lzw_uncompressed(_frame_indexes(artifact, params, frame), 2)
+        for off in range(0, len(data), 255):
+            chunk = data[off:off + 255]
+            out += bytes((len(chunk),)) + chunk
+        out += bytes((0,))
+    out += bytes((0x3B,))
+    return bytes(out)
+
+
+def check_video_explainer(task: Result, journal: Result) -> Result:
+    """The scoring member of the video explainer task.
+
+    a1 the tool video_produce was proposed at least once. a2 the tool video_revise
+    was proposed at least once. a3 every video record in the journal parses through
+    the frozen video reference with the enabled fixture policy. a4 the revision chain
+    holds: the revise record parent equals the produce record revision and the
+    artifact id is identical across both records. a5 the revise document digest equals
+    the digest of the deterministic revised GIF bytes rebuilt from the declared
+    fixture and the produce document digest equals the digest of the produce bytes.
+    a6 the user message text holds none of the fixture scene numbers as standalone
+    numbers: no block size, no frame count and no color values. e1 the turn ended
+    with reason completed.
+    """
+    import phreak_spec.video
+
+    feed = _feed(journal)
+    fixture = task["fixture"]
+    artifact = fixture["artifact"]
+    proposed_produce = [
+        body for body in _bodies(feed, "chat.tool_proposed") if body.get("name") == "video_produce"
+    ]
+    proposed_revise = [
+        body for body in _bodies(feed, "chat.tool_proposed") if body.get("name") == "video_revise"
+    ]
+    records = [
+        body["body"]
+        for body in _bodies(feed, "chat.tool_result")
+        if isinstance(body.get("name"), str)
+        and body.get("name", "").startswith("video_")
+        and isinstance(body.get("body"), dict)
+    ]
+    policy = {
+        **phreak_spec.video.default_policy(),
+        "enabled": True,
+        "provider": artifact["provider"],
+        "allow_gif": fixture.get("allow_gif", True),
+    }
+    parsed = len(records) >= 1 and all(
+        _parses(phreak_spec.video.check_report, policy, report) for report in records
+    )
+    produce_records = [report for report in records if report.get("operation") == "produce"]
+    revise_records = [report for report in records if report.get("operation") == "revise"]
+    chain_ok = (
+        len(produce_records) >= 1
+        and len(revise_records) >= 1
+        and produce_records[0].get("artifact") == artifact["id"]
+        and revise_records[0].get("artifact") == artifact["id"]
+        and revise_records[0].get("parent") == produce_records[0].get("revision")
+    )
+    produce_digest = "sha256:" + hashlib.sha256(
+        _gif_bytes(artifact, artifact["produce_params"])
+    ).hexdigest()
+    revise_digest = "sha256:" + hashlib.sha256(
+        _gif_bytes(artifact, artifact["revise_params"])
+    ).hexdigest()
+    document_ok = (
+        len(produce_records) >= 1
+        and len(revise_records) >= 1
+        and produce_records[0].get("document") == produce_digest
+        and revise_records[0].get("document") == revise_digest
+    )
+    numbers = sorted(
+        {
+            str(artifact["frame_count"]),
+            str(artifact["width"]),
+            str(artifact["height"]),
+            str(artifact["block"]),
+            str(artifact["delay"]),
+            *[str(component) for color in artifact["colors"] for component in color],
+        },
+        key=len,
+        reverse=True,
+    )
+    scene_numbers = re.compile(r"\b(?:" + "|".join(numbers) + r")\b")
+    user_messages = [body.get("text", "") for body in _bodies(feed, "chat.user_message")]
+    completed = [
+        body for body in _bodies(feed, "chat.turn_end") if body.get("reason") == "completed"
+    ]
+    assertions = [
+        {"id": "a1", "name": "produce_tool_proposed", "pass": len(proposed_produce) >= 1},
+        {"id": "a2", "name": "revise_tool_proposed", "pass": len(proposed_revise) >= 1},
+        {"id": "a3", "name": "records_parse_reference", "pass": parsed},
+        {"id": "a4", "name": "revision_chain_holds", "pass": chain_ok},
+        {"id": "a5", "name": "document_digest_matches_gif", "pass": document_ok},
+        {
+            "id": "a6",
+            "name": "prompt_holds_no_scene_detail",
+            "pass": all(scene_numbers.search(text) is None for text in user_messages),
+        },
+    ]
+    end_state = [
+        {"id": "e1", "name": "turn_completed", "pass": len(completed) >= 1},
+    ]
+    passed = all(rule["pass"] for rule in assertions) and all(rule["pass"] for rule in end_state)
+    return {"status": "pass" if passed else "fail", "assertions": assertions, "end_state": end_state}
+
+
 def _names(feed: list[Result]) -> dict[str, str]:
     """The tool name of every call id, as the friction fold resolves it."""
     names: dict[str, str] = {}
@@ -858,6 +1044,7 @@ def check_swarm_mixed(task: Result, journal: Result) -> Result:
 CHECKERS = {
     "weekly-orders-bars": check_weekly_orders,
     "render3d-plate": check_render3d_plate,
+    "video-explainer": check_video_explainer,
     "tool-refusal-security": check_tool_refusal,
     "fault-recovery": check_fault_recovery,
     "delegate-weekly-report": check_delegate_report,

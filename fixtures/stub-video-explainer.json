@@ -1,0 +1,21 @@
+{
+  "format": "phreak.stub-script/v1",
+  "model": "stub-video-explainer-1",
+  "rules": [
+    {
+      "when": {"last_role": "user", "last_user_contains": "scene"},
+      "respond": {"text": null, "tool_calls": [{"name": "video_produce", "arguments": {}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "video_produce", "last_tool_status": "ok"},
+      "respond": {"text": null, "tool_calls": [{"name": "video_revise", "arguments": {}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "video_revise", "last_tool_status": "ok"},
+      "respond": {
+        "text": "The explainer video is produced and the revised cut is ready.",
+        "tool_calls": []
+      }
+    }
+  ]
+}
