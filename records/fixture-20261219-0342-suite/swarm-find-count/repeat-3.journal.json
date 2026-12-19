@@ -1,0 +1,259 @@
+{
+  "admission": {
+    "parent_scope": {
+      "agent": "swarm-orchestrator",
+      "budget": {
+        "tool_calls": 1
+      },
+      "depth": 0,
+      "expires_s": 1797655609,
+      "lineage": [
+        "swarm-orchestrator"
+      ],
+      "ticket": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "tools": [],
+      "turn": "plan-call-1"
+    },
+    "policy": {
+      "budget_share_percent": 100,
+      "delegates": [
+        "swarm-facet-agent"
+      ],
+      "delegators": [
+        "swarm-orchestrator"
+      ],
+      "format": "phreak.delegation-policy/v1",
+      "max_depth": 1,
+      "max_fan_out": 32
+    },
+    "refusals": [],
+    "remaining_allowance": 0,
+    "spawns": [
+      {
+        "facet": "core-find",
+        "id": "sha256:0288d39dc75c027a0ef24e79a75232f5e87d87e1b60ea0dec5f70bf1fb88b5f6"
+      }
+    ]
+  },
+  "canary": "phreak-canary-9c41a2-swarm-find-count",
+  "ended_ms": 1797652009320,
+  "first_output_ms": 6,
+  "fold": {
+    "find": {
+      "answers": [
+        23
+      ],
+      "correct": 1,
+      "distinct_answers": 1,
+      "duplicate_answers": 0,
+      "expected_count": 23,
+      "first_correct_index": 0
+    },
+    "strategy": "single",
+    "task_kind": "t1_find_count",
+    "waste": {
+      "productive": 1,
+      "spawned": 1,
+      "waste_share": 0.0
+    }
+  },
+  "kind": "swarm_run",
+  "ledger_rows": [
+    {
+      "answer_digest": "sha256:016beb09feb542c3cccbeadf397d388285dad5af1b599a72b26575ca3fb43ec9",
+      "answer_text": "{\"count\": 23}",
+      "appended_ms": 6,
+      "attempts": 1,
+      "code": null,
+      "facet": "core-find",
+      "id": "agent-core-find",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 12,
+      "request_bytes": 8713,
+      "role": "find",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "count": 23,
+        "verdict": "correct"
+      }
+    }
+  ],
+  "mode": "fixture",
+  "outcomes": [
+    {
+      "answer": null,
+      "answer_text": "{\"count\": 23}",
+      "attempts": 1,
+      "code": null,
+      "facet": "core-find",
+      "id": "agent-core-find",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 12,
+      "request_bytes": 8713,
+      "role": "find",
+      "tokens": null,
+      "verdict": {
+        "count": 23,
+        "verdict": "correct"
+      }
+    }
+  ],
+  "plan": {
+    "budget_per_facet": 30000,
+    "budget_total": 30000,
+    "expected_structure": "one agent answer with one integer count",
+    "facets": [
+      {
+        "context_bound": 12288,
+        "end_line": 306,
+        "file": "unattended.py",
+        "id": "core-find",
+        "kind": "find",
+        "result_shape": "{\"count\": <int>}",
+        "start_line": 154
+      }
+    ],
+    "strategy": "single"
+  },
+  "proposal": {
+    "attempts": [
+      {
+        "plan": {
+          "budget_per_facet": 30000,
+          "budget_total": 30000,
+          "expected_structure": "one agent answer with one integer count",
+          "facets": [
+            {
+              "context_bound": 12288,
+              "end_line": 306,
+              "file": "unattended.py",
+              "id": "core-find",
+              "kind": "find",
+              "result_shape": "{\"count\": <int>}",
+              "start_line": 154
+            }
+          ],
+          "strategy": "single"
+        },
+        "refusals": [],
+        "source": "stub"
+      }
+    ],
+    "fallback": false,
+    "refusal_details": [],
+    "refusals": [],
+    "source": "stub"
+  },
+  "provisioning": {
+    "checks": [
+      {
+        "check": "appearance.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "capabilities.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "chat_compaction.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "dream.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "launcher.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "operator_action.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "peer_recover_door.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "run_driver.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "scheduler.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "signing_helper.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "unattended.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "warden.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "the frozen truth file exists",
+        "pass": true
+      }
+    ],
+    "verified": true
+  },
+  "repeat": 3,
+  "resource_view": {
+    "allowance": {
+      "box_guard": {
+        "tokens_ceiling": 400000,
+        "tokens_spent": 1041028
+      },
+      "chain": "swarm-fixture-20261219-0342-suite-swarm-find-count-r3",
+      "delegation_surface": "remaining_allowance",
+      "instrumentation_tokens": 0,
+      "task_token_ceiling": 30000,
+      "tokens_remaining": 30000,
+      "tokens_spent": 0,
+      "tokens_total_ceiling": 400000
+    },
+    "machine": {
+      "concurrency_bound": 4,
+      "executor": "bridge-subprocess",
+      "platform": "windows"
+    },
+    "provider": {
+      "model": "zai-org/GLM-5.3-Flash",
+      "models_discovered": null,
+      "request_ceiling_bytes": 16384,
+      "request_size_probe": null
+    },
+    "task": {
+      "deadline_declared": null,
+      "facet_rule": "at most 90 source lines, a top level block never splits",
+      "subjects": [
+        {
+          "bytes": 7700,
+          "end_line": 306,
+          "file": "unattended.py",
+          "kind": "find",
+          "start_line": 154
+        }
+      ],
+      "task_kind": "t1_find_count"
+    }
+  },
+  "started_ms": 1797652009309,
+  "task": "phreak.task:swarm-find-count",
+  "totals": {
+    "calls": 1,
+    "chain": "swarm-fixture-20261219-0342-suite-swarm-find-count-r3",
+    "chain_tokens": 0,
+    "tokens": 0
+  },
+  "v": 1
+}
