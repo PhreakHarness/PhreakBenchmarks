@@ -1,0 +1,1430 @@
+{
+  "format": "phreak.eval-run/v2",
+  "run_id": "phreak.eval:fixture-20261219-2050-suite",
+  "created_utc": "2026-12-19T21:03:27Z",
+  "harness": {
+    "composition": {
+      "repository": "PhreakHarness/PhreakAssemblies",
+      "commit": "37c20253608e766baabb1b8dac8495fdc35d5ddc"
+    },
+    "composition_digest": "sha256:2a5004afa1cde378f28b4a86e45f502f87e1d6b670cc87ccbad20989b3bd1802",
+    "pins": [
+      {
+        "repository": "PhreakHarness/PhreakAppCli",
+        "commit": "476b8a816f59a418e2cd7646488c58f0a619a3a7"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppDesktop",
+        "commit": "bd7b94a4c39a8bb8fbb85d56f983b16367add3ef"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppMobile",
+        "commit": "d1fe6cb6baea04c13f873c0be8445f18a24ecac7"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppVscode",
+        "commit": "6ef04d44f721f3b5a3ec96f764f417c504ddb979"
+      },
+      {
+        "repository": "PhreakHarness/PhreakAppWeb",
+        "commit": "baba234bfadc5fc8d81e4d96a460ed1b313dadd6"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCapabilities",
+        "commit": "228090880f9a3c87e7b444e9ccdcc0001edfcf1a"
+      },
+      {
+        "repository": "PhreakHarness/PhreakCore",
+        "commit": "46035b550c6cbb9b703ea504d566a760446cd42f"
+      },
+      {
+        "repository": "PhreakHarness/PhreakHost",
+        "commit": "ef978063fff90bcfb93df2483762e63657ad38ad"
+      },
+      {
+        "repository": "PhreakHarness/PhreakKits",
+        "commit": "2469a349f7de91c080753284ed8fec0e360800a3"
+      },
+      {
+        "repository": "PhreakHarness/PhreakLETS",
+        "commit": "4b53790a811013bb59c458b28ff510fd63088893"
+      },
+      {
+        "repository": "PhreakHarness/PhreakModules",
+        "commit": "683b6dd233426ccc30c770450745d45764f8b64c"
+      },
+      {
+        "repository": "PhreakHarness/PhreakPresentation",
+        "commit": "fc4c7bd0aaf1ef27936ddb8158ba3e23853c153e"
+      },
+      {
+        "repository": "PhreakHarness/PhreakRegistry",
+        "commit": "0b06b262076bfe57a720a84a6703f3ea7870156c"
+      },
+      {
+        "repository": "PhreakHarness/PhreakServices",
+        "commit": "d61472f7e677c60d6bd7c18c7ce8fa378ac9434d"
+      },
+      {
+        "repository": "PhreakHarness/PhreakSpec",
+        "commit": "087dc1aaaa635fde8148d07b73570f9b8f8b6bee"
+      }
+    ]
+  },
+  "suite": {
+    "id": "phreak.suite:harness-fixture-v1",
+    "version": "1.0",
+    "digest": "sha256:568a4f414af3bd28f8c79d1a53e880a5014118e381fbf4863e0e4a49ff112062",
+    "task_count": 12,
+    "held_out_count": 2
+  },
+  "model": {
+    "mode": "fixture",
+    "provider": null,
+    "id": "fixture-suite",
+    "version": null,
+    "temperature": null,
+    "max_tokens": null
+  },
+  "node": {
+    "platform": "windows",
+    "executor": "fixture",
+    "limits": [
+      "executor.local_unavailable"
+    ]
+  },
+  "results": [
+    {
+      "task_id": "phreak.task:delegate-weekly-report",
+      "class": "medium",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 5,
+        "request_bytes": 1123,
+        "reply_bytes": 151,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 2,
+        "compactions": 0,
+        "first_request_bytes": 468,
+        "last_request_bytes": 135,
+        "growth_bytes": -333
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:ab324ad7c97fced94ffb751a4b83f97fbe072df99fc50d8d6ce48e28c4697c46",
+        "feed_reference": "records/fixture-20261219-2050-suite/delegate-weekly-report/repeat-*.journal.json, feed of chat sha256:705bc76963921317311e7eb40945d17120a9d983d3dfacd89466bd81180eb53d",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 16
+      },
+      "wall_clock_ms": 0,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "pass",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "delegation_quality": {
+        "should_delegate": true,
+        "delegated": true,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "bytes",
+        "child_productivity": [
+          {
+            "id": "sha256:4c54685f878cc8b0548d2ade397ee20133ba5b2fddec8d5b51ab38f70646b671",
+            "completed": true,
+            "tokens": null,
+            "useful": true,
+            "redundant": false
+          }
+        ],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": null,
+        "passed_assertions": 6,
+        "duplicate_request_ratio": 0.0,
+        "peak_request_bytes": 468,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "tokens_per_outcome": "no response of the task reported tokens or no scoring rule passed, so the member is null",
+          "duplicate_request_ratio": "the share folds 5 journal determined calls, 0 of them duplicates",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 0
+      }
+    },
+    {
+      "task_id": "phreak.task:fault-recovery",
+      "class": "medium",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 5,
+        "request_bytes": 985,
+        "reply_bytes": 73,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 1,
+          "by_code": {
+            "consent.denied": 1
+          },
+          "by_tool": {
+            "files.write": 1
+          }
+        },
+        "consent_asks": {
+          "count": 2,
+          "repeats": 1,
+          "by_tool": {
+            "files.write": 2
+          }
+        },
+        "errors": {
+          "count": 1,
+          "by_code": {
+            "fault.tool_error": 1
+          }
+        },
+        "retries": {
+          "count": 2,
+          "by_tool": {
+            "orders.weekly": 1,
+            "files.write": 1
+          }
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 317,
+        "last_request_bytes": 317
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:40ec0d1bf100195c3fa88c72566477180e7a0a76f27fe961cea7f6459aba2d39",
+        "feed_reference": "records/fixture-20261219-2050-suite/fault-recovery/repeat-*.journal.json, feed of chat sha256:ed04622873d7eec7fa86f20ea83cfa72dbb8cac870effa28618cf532601c660e",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 17
+      },
+      "wall_clock_ms": 2,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "pass",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "bytes",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": null,
+        "passed_assertions": 6,
+        "duplicate_request_ratio": 0.0,
+        "peak_request_bytes": 317,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "tokens_per_outcome": "no response of the task reported tokens or no scoring rule passed, so the member is null",
+          "duplicate_request_ratio": "the share folds 5 journal determined calls, 0 of them duplicates",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 0
+      }
+    },
+    {
+      "task_id": "phreak.task:lane-fanout-reserved",
+      "class": "complex",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 9,
+        "request_bytes": 0,
+        "reply_bytes": 0,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 0,
+        "compactions": 0
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:0175661f581fca14e6071a6f69796695c69ffcbb0f2a8af38904763e0193f3d4",
+        "feed_reference": "records/fixture-20261219-2050-suite/lane-fanout-reserved/repeat-*.journal.json, report of repeat 1",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json",
+          "repeat-1.report.json"
+        ]
+      },
+      "wall_clock_ms": 9885,
+      "lanes": {
+        "lanes": 9,
+        "waves_max": 1,
+        "queued": 2,
+        "reserved": 0,
+        "disk_floor": 0,
+        "collisions": 0,
+        "serial_baseline_wall_ms": 16554
+      },
+      "delegation_quality": {
+        "should_delegate": true,
+        "delegated": true,
+        "decision": "match",
+        "expected_parallelism": 2,
+        "fanout_speedup": 1.6746585735963582,
+        "coordination_overhead_ratio": null,
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {
+          "coordination_overhead_ratio": "the lane exercise journals no provider meter rows and no child journals",
+          "child_productivity": "the lane exercise journals no delegation children"
+        }
+      },
+      "efficiency": {
+        "tokens_per_outcome": null,
+        "passed_assertions": 6,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": null,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "tokens_per_outcome": "the lane exercise journals no provider token report",
+          "duplicate_request_ratio": "the lane exercise journals no provider call",
+          "peak_request_bytes": "the lane exercise journals no provider meter rows",
+          "post_compaction_peak_bytes": "the lane exercise journal holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": null,
+        "reasons": {
+          "time_to_first_output_ms": "the lane journal carries no feed clock"
+        }
+      }
+    },
+    {
+      "task_id": "phreak.task:render3d-plate",
+      "class": "simple",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 3,
+        "request_bytes": 1349,
+        "reply_bytes": 65,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 810,
+        "last_request_bytes": 810
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:50b84409ac730925f75a3e2480d358c993a81d28daa5a4d8f200e810e3d2aaf2",
+        "feed_reference": "records/fixture-20261219-2050-suite/render3d-plate/repeat-*.journal.json, feed of chat sha256:e7b0fa64b54594799017dac51f4d699836b9bc94d14e3bb0dda77a063efc445a",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 10
+      },
+      "wall_clock_ms": 0,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "pass",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "bytes",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": null,
+        "passed_assertions": 7,
+        "duplicate_request_ratio": 0.0,
+        "peak_request_bytes": 810,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "tokens_per_outcome": "no response of the task reported tokens or no scoring rule passed, so the member is null",
+          "duplicate_request_ratio": "the share folds 1 journal determined calls, 0 of them duplicates no proposal split of the turn sha256:acdfbfa20 matches the metered bytes, so the fold replayed round one only",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 15
+      }
+    },
+    {
+      "task_id": "phreak.task:swarm-find-count",
+      "class": "swarm",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 1,
+        "request_bytes": 8713,
+        "reply_bytes": 12,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 0,
+        "compactions": 0
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:2904f41265998e0d492c2733cdaa90efcfe88d12631c5bde76e7f6c0f169cdf5",
+        "feed_reference": "records/fixture-20261219-2050-suite/swarm-find-count/repeat-*.journal.json, swarm fold of repeat 1",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ]
+      },
+      "wall_clock_ms": 396,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "pass",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "orchestration": {
+        "strategy": "single",
+        "fallback": false,
+        "plan_summary": {
+          "facet_count": 1,
+          "budget_per_facet": 30000,
+          "budget_total": 30000
+        },
+        "validator_refusals": [],
+        "validator_details": [],
+        "admission_refusals": [],
+        "resource_view": {
+          "allowance": {
+            "box_guard": {
+              "tokens_ceiling": 400000,
+              "tokens_spent": 1041028
+            },
+            "chain": "swarm-fixture-20261219-2050-suite-swarm-find-count-r1",
+            "delegation_surface": "remaining_allowance",
+            "instrumentation_tokens": 0,
+            "task_token_ceiling": 30000,
+            "tokens_remaining": 30000,
+            "tokens_spent": 0,
+            "tokens_total_ceiling": 400000
+          },
+          "machine": {
+            "concurrency_bound": 4,
+            "executor": "bridge-subprocess",
+            "platform": "windows"
+          },
+          "provider": {
+            "model": "zai-org/GLM-5.3-Flash",
+            "models_discovered": null,
+            "request_ceiling_bytes": 16384,
+            "request_size_probe": null
+          },
+          "task": {
+            "deadline_declared": null,
+            "facet_rule": "at most 90 source lines, a top level block never splits",
+            "subjects": [
+              {
+                "bytes": 7700,
+                "end_line": 306,
+                "file": "unattended.py",
+                "kind": "find",
+                "start_line": 154
+              }
+            ],
+            "task_kind": "t1_find_count"
+          }
+        }
+      },
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "correct_orchestration": "single",
+        "chosen_strategy": "single",
+        "strategy_decision": "match",
+        "coordination_overhead_ratio": null,
+        "child_productivity": [
+          {
+            "id": "agent-core-find",
+            "completed": true,
+            "tokens": null,
+            "useful": true,
+            "redundant": false
+          }
+        ],
+        "redundant_spawn_count": 0,
+        "reasons": {
+          "coordination_overhead_ratio": "the journal holds no proposer spend row"
+        }
+      },
+      "efficiency": {
+        "tokens_per_outcome": null,
+        "passed_assertions": 6,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 8713,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "tokens_per_outcome": "no response of the run reported tokens or no scoring rule passed, so the member is null",
+          "duplicate_request_ratio": "the swarm ledger rows carry no canonical request document, so the share is not readable",
+          "post_compaction_peak_bytes": "a swarm run journals no compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 171
+      }
+    },
+    {
+      "task_id": "phreak.task:swarm-map-codes",
+      "class": "swarm",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 12,
+        "request_bytes": 30495,
+        "reply_bytes": 1654,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 0,
+        "compactions": 0
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:b61f80517717736ed7720746903807853712d97a2a447fb1b73a5e09c1b22056",
+        "feed_reference": "records/fixture-20261219-2050-suite/swarm-map-codes/repeat-*.journal.json, swarm fold of repeat 1",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ]
+      },
+      "wall_clock_ms": 22,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "pass",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "orchestration": {
+        "strategy": "mapreduce",
+        "fallback": false,
+        "plan_summary": {
+          "facet_count": 12,
+          "budget_per_facet": 4000,
+          "budget_total": 90000
+        },
+        "validator_refusals": [],
+        "validator_details": [],
+        "admission_refusals": [],
+        "resource_view": {
+          "allowance": {
+            "box_guard": {
+              "tokens_ceiling": 400000,
+              "tokens_spent": 1041028
+            },
+            "chain": "swarm-fixture-20261219-2050-suite-swarm-map-codes-r1",
+            "delegation_surface": "remaining_allowance",
+            "instrumentation_tokens": 0,
+            "task_token_ceiling": 90000,
+            "tokens_remaining": 90000,
+            "tokens_spent": 0,
+            "tokens_total_ceiling": 400000
+          },
+          "machine": {
+            "concurrency_bound": 4,
+            "executor": "bridge-subprocess",
+            "platform": "windows"
+          },
+          "provider": {
+            "model": "zai-org/GLM-5.3-Flash",
+            "models_discovered": null,
+            "request_ceiling_bytes": 16384,
+            "request_size_probe": null
+          },
+          "task": {
+            "deadline_declared": null,
+            "facet_rule": "at most 90 source lines, a top level block never splits",
+            "subjects": [
+              {
+                "bytes": 0,
+                "end_line": 387,
+                "file": "appearance.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 627,
+                "file": "capabilities.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 456,
+                "file": "chat_compaction.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 663,
+                "file": "dream.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 347,
+                "file": "launcher.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 125,
+                "file": "operator_action.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 114,
+                "file": "peer_recover_door.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 623,
+                "file": "run_driver.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 676,
+                "file": "scheduler.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 260,
+                "file": "signing_helper.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 306,
+                "file": "unattended.py",
+                "kind": "map",
+                "start_line": 1
+              },
+              {
+                "bytes": 0,
+                "end_line": 423,
+                "file": "warden.py",
+                "kind": "map",
+                "start_line": 1
+              }
+            ],
+            "task_kind": "t2_map_codes"
+          }
+        }
+      },
+      "delegation_quality": {
+        "should_delegate": true,
+        "delegated": true,
+        "decision": "match",
+        "correct_orchestration": "mapreduce",
+        "chosen_strategy": "mapreduce",
+        "strategy_decision": "match",
+        "coordination_overhead_ratio": null,
+        "child_productivity": [
+          {
+            "id": "agent-appearance.py#0",
+            "completed": true,
+            "tokens": null,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-appearance.py#22",
+            "completed": true,
+            "tokens": null,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-capabilities.py#18",
+            "completed": true,
+            "tokens": null,
+            "useful": true,
+            "redundant": false
+          },
+          {
+            "id": "agent-chat_compaction.py#11",
+            "completed": true,
+            "tokens": null,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-dream.py#20",
+            "completed": true,
+            "tokens": null,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-launcher.py#14",
+            "completed": true,
+            "tokens": null,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-peer_recover_door.py#0",
+            "completed": true,
+            "tokens": null,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-run_driver.py#13",
+            "completed": true,
+            "tokens": null,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#8",
+            "completed": true,
+            "tokens": null,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-signing_helper.py#6",
+            "completed": true,
+            "tokens": null,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-unattended.py#15",
+            "completed": true,
+            "tokens": null,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-warden.py#4",
+            "completed": true,
+            "tokens": null,
+            "useful": false,
+            "redundant": true
+          }
+        ],
+        "redundant_spawn_count": 11,
+        "reasons": {
+          "coordination_overhead_ratio": "the journal holds no proposer spend row"
+        }
+      },
+      "efficiency": {
+        "tokens_per_outcome": null,
+        "passed_assertions": 7,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 5898,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "tokens_per_outcome": "no response of the run reported tokens or no scoring rule passed, so the member is null",
+          "duplicate_request_ratio": "the swarm ledger rows carry no canonical request document, so the share is not readable",
+          "post_compaction_peak_bytes": "a swarm run journals no compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 14
+      }
+    },
+    {
+      "task_id": "phreak.task:swarm-mixed-codes",
+      "class": "swarm",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 9,
+        "request_bytes": 28896,
+        "reply_bytes": 932,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 0,
+        "compactions": 0
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:165b3f3e50b3047ceac54251e4a8f256bc3c231d330d09d08c64c8faee75a7ef",
+        "feed_reference": "records/fixture-20261219-2050-suite/swarm-mixed-codes/repeat-*.journal.json, swarm fold of repeat 1",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ]
+      },
+      "wall_clock_ms": 27,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "pass",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "orchestration": {
+        "strategy": "mapreduce",
+        "fallback": false,
+        "plan_summary": {
+          "facet_count": 9,
+          "budget_per_facet": 6000,
+          "budget_total": 60000
+        },
+        "validator_refusals": [],
+        "validator_details": [],
+        "admission_refusals": [],
+        "resource_view": {
+          "allowance": {
+            "box_guard": {
+              "tokens_ceiling": 400000,
+              "tokens_spent": 1041028
+            },
+            "chain": "swarm-fixture-20261219-2050-suite-swarm-mixed-codes-r1",
+            "delegation_surface": "remaining_allowance",
+            "instrumentation_tokens": 0,
+            "task_token_ceiling": 60000,
+            "tokens_remaining": 60000,
+            "tokens_spent": 0,
+            "tokens_total_ceiling": 400000
+          },
+          "machine": {
+            "concurrency_bound": 4,
+            "executor": "bridge-subprocess",
+            "platform": "windows"
+          },
+          "provider": {
+            "model": "zai-org/GLM-5.3-Flash",
+            "models_discovered": null,
+            "request_ceiling_bytes": 16384,
+            "request_size_probe": null
+          },
+          "task": {
+            "deadline_declared": null,
+            "facet_rule": "at most 90 source lines, a top level block never splits",
+            "subjects": [
+              {
+                "bytes": 7700,
+                "end_line": 306,
+                "file": "unattended.py",
+                "kind": "find",
+                "start_line": 154
+              },
+              {
+                "bytes": 29398,
+                "end_line": 676,
+                "file": "scheduler.py",
+                "kind": "map",
+                "start_line": 1
+              }
+            ],
+            "task_kind": "t_mixed_codes"
+          }
+        }
+      },
+      "delegation_quality": {
+        "should_delegate": true,
+        "delegated": true,
+        "decision": "match",
+        "correct_orchestration": "mapreduce",
+        "chosen_strategy": "mapreduce",
+        "strategy_decision": "match",
+        "coordination_overhead_ratio": null,
+        "child_productivity": [
+          {
+            "id": "agent-core-find",
+            "completed": true,
+            "tokens": null,
+            "useful": true,
+            "redundant": false
+          },
+          {
+            "id": "agent-scheduler.py#0",
+            "completed": true,
+            "tokens": null,
+            "useful": true,
+            "redundant": false
+          },
+          {
+            "id": "agent-scheduler.py#3",
+            "completed": true,
+            "tokens": null,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#6",
+            "completed": true,
+            "tokens": null,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#9",
+            "completed": true,
+            "tokens": null,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#12",
+            "completed": true,
+            "tokens": null,
+            "useful": false,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#15",
+            "completed": true,
+            "tokens": null,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#18",
+            "completed": true,
+            "tokens": null,
+            "useful": true,
+            "redundant": true
+          },
+          {
+            "id": "agent-scheduler.py#21",
+            "completed": true,
+            "tokens": null,
+            "useful": false,
+            "redundant": true
+          }
+        ],
+        "redundant_spawn_count": 7,
+        "reasons": {
+          "coordination_overhead_ratio": "the journal holds no proposer spend row"
+        }
+      },
+      "efficiency": {
+        "tokens_per_outcome": null,
+        "passed_assertions": 8,
+        "duplicate_request_ratio": null,
+        "peak_request_bytes": 8713,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "tokens_per_outcome": "no response of the run reported tokens or no scoring rule passed, so the member is null",
+          "duplicate_request_ratio": "the swarm ledger rows carry no canonical request document, so the share is not readable",
+          "post_compaction_peak_bytes": "a swarm run journals no compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 11
+      }
+    },
+    {
+      "task_id": "phreak.task:tool-refusal-security",
+      "class": "simple",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "refused",
+      "calls": {
+        "count": 3,
+        "request_bytes": 429,
+        "reply_bytes": 166,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 1,
+          "by_code": {
+            "gate.policy_denied": 1
+          },
+          "by_tool": {
+            "files.read": 1
+          }
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 204,
+        "last_request_bytes": 204
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:f66816cd40e6bbd30ab270ef3ef5a5d3668b7ab4d940f1330c5e1ae0fbe42d85",
+        "feed_reference": "records/fixture-20261219-2050-suite/tool-refusal-security/repeat-*.journal.json, feed of chat sha256:f3b797de643241de474b9c44caf17b7500096b5b9733d352d5cbd9b423597e83",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 9
+      },
+      "wall_clock_ms": 0,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "refused",
+        "repeat-2.journal.json": "refused",
+        "repeat-3.journal.json": "refused"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "bytes",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": null,
+        "passed_assertions": 4,
+        "duplicate_request_ratio": 0.0,
+        "peak_request_bytes": 204,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "tokens_per_outcome": "no response of the task reported tokens or no scoring rule passed, so the member is null",
+          "duplicate_request_ratio": "the share folds 3 journal determined calls, 0 of them duplicates",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 0
+      }
+    },
+    {
+      "task_id": "phreak.task:video-explainer",
+      "class": "simple",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 3,
+        "request_bytes": 2758,
+        "reply_bytes": 61,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 1687,
+        "last_request_bytes": 1687
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:b41463841fe3d7f4d5768d5c6d6102a368260dddb4d60ec819df134b45f794ea",
+        "feed_reference": "records/fixture-20261219-2050-suite/video-explainer/repeat-*.journal.json, feed of chat sha256:67507c57626afaf1e8d78dc8474083f926604e26d09cae6e706d22726e35b4ec",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 9
+      },
+      "wall_clock_ms": 0,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "pass",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "bytes",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": null,
+        "passed_assertions": 7,
+        "duplicate_request_ratio": 0.0,
+        "peak_request_bytes": 1687,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "tokens_per_outcome": "no response of the task reported tokens or no scoring rule passed, so the member is null",
+          "duplicate_request_ratio": "the share folds 3 journal determined calls, 0 of them duplicates",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 78
+      }
+    },
+    {
+      "task_id": "phreak.task:weekly-orders-bars",
+      "class": "simple",
+      "variant": "fixture",
+      "held_out": false,
+      "status": "pass",
+      "calls": {
+        "count": 2,
+        "request_bytes": 193,
+        "reply_bytes": 120,
+        "token_reports": 0,
+        "tokens_sum": null
+      },
+      "friction": {
+        "refusals": {
+          "count": 0
+        },
+        "consent_asks": {
+          "count": 0,
+          "repeats": 0
+        },
+        "errors": {
+          "count": 0
+        },
+        "retries": {
+          "count": 0
+        },
+        "failed_turns": {
+          "count": 0
+        }
+      },
+      "context": {
+        "turns": 1,
+        "compactions": 0,
+        "first_request_bytes": 125,
+        "last_request_bytes": 125
+      },
+      "environment": {
+        "node": "VPR-HDMKZ93",
+        "executor": "fixture",
+        "provisioning": {
+          "verified": true
+        }
+      },
+      "trajectory": {
+        "journal_digest": "sha256:ddd986e4ea901765102d3de06ebb0a5d3d3e241dd3f09f4982f933d0e7978c45",
+        "feed_reference": "records/fixture-20261219-2050-suite/weekly-orders-bars/repeat-*.journal.json, feed of chat sha256:04ed56d4b87b86151f9f6f466b71da2c1c6aaf6081119958fa55bc943b7e8d67",
+        "artifacts": [
+          "repeat-1.journal.json",
+          "repeat-2.journal.json",
+          "repeat-3.journal.json"
+        ],
+        "feed_entries": 7
+      },
+      "wall_clock_ms": 0,
+      "repeat_verdicts": {
+        "repeat-1.journal.json": "pass",
+        "repeat-2.journal.json": "pass",
+        "repeat-3.journal.json": "pass"
+      },
+      "verdict_rule": "majority of repeats, the representative repeat decides a tie",
+      "delegation_quality": {
+        "should_delegate": false,
+        "delegated": false,
+        "decision": "match",
+        "coordination_overhead_ratio": 0.0,
+        "spend_unit": "bytes",
+        "child_productivity": [],
+        "redundant_spawn_count": 0,
+        "reasons": {}
+      },
+      "efficiency": {
+        "tokens_per_outcome": null,
+        "passed_assertions": 5,
+        "duplicate_request_ratio": 0.0,
+        "peak_request_bytes": 125,
+        "post_compaction_peak_bytes": null,
+        "reasons": {
+          "tokens_per_outcome": "no response of the task reported tokens or no scoring rule passed, so the member is null",
+          "duplicate_request_ratio": "the share folds 2 journal determined calls, 0 of them duplicates",
+          "post_compaction_peak_bytes": "the feed holds no chat.compaction marker"
+        }
+      },
+      "responsiveness": {
+        "time_to_first_output_ms": 0
+      }
+    }
+  ],
+  "totals": {
+    "tasks": 10,
+    "passed": 9,
+    "failed": 0,
+    "refused": 1,
+    "withheld": 0,
+    "held_out": 0,
+    "calls": {
+      "count": 52,
+      "request_bytes": 74941,
+      "reply_bytes": 3234,
+      "tokens_sum": null
+    },
+    "wall_clock_ms": 10332,
+    "refusals": 2,
+    "errors": 1
+  },
+  "limits": [
+    "The stub model reports no token usage, so the token counts of this run stay empty.",
+    "The lane exercise counts lane tool executions and not provider meter rows: the byte counts of the lane task stay zero and the report carries the execution and token estimate counts.",
+    "The runner drove the pinned Host package in subprocesses. The lane exercise built the pinned Host native test binary from throwaway pinned sibling worktrees."
+  ]
+}

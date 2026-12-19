@@ -21,7 +21,7 @@
       "fixture": "designed",
       "live": "designed"
     },
-    "suite_digest": "sha256:9de84ea8b3a7058c36d4d653993c96630b5c0b44ff30b4e72e37a9568c0eb9e4",
+    "suite_digest": "sha256:568a4f414af3bd28f8c79d1a53e880a5014118e381fbf4863e0e4a49ff112062",
     "digest_note": "The runner froze the suite and computed the digest."
   },
   "gaps": {
@@ -56,7 +56,7 @@
       "landed": [
         {
           "repository": "PhreakCore",
-          "commit": "1027c57"
+          "commit": "46035b5"
         }
       ],
       "level": "full",
@@ -67,7 +67,7 @@
       "landed": [
         {
           "repository": "PhreakHost",
-          "commit": "934264e"
+          "commit": "ef97806"
         }
       ],
       "level": "full",
@@ -78,15 +78,15 @@
       "landed": [
         {
           "repository": "PhreakSpec",
-          "commit": "b344228"
+          "commit": "087dc1a"
         },
         {
           "repository": "PhreakCore",
-          "commit": "1027c57"
+          "commit": "46035b5"
         },
         {
           "repository": "PhreakHost",
-          "commit": "934264e"
+          "commit": "ef97806"
         }
       ],
       "level": "full",
@@ -97,7 +97,7 @@
       "landed": [
         {
           "repository": "PhreakHost",
-          "commit": "934264e"
+          "commit": "ef97806"
         }
       ],
       "level": "full",
@@ -108,7 +108,7 @@
       "landed": [
         {
           "repository": "PhreakHost",
-          "commit": "934264e"
+          "commit": "ef97806"
         }
       ],
       "level": "full",
@@ -119,7 +119,7 @@
       "landed": [
         {
           "repository": "PhreakCore",
-          "commit": "1027c57"
+          "commit": "46035b5"
         }
       ],
       "level": "partial",
@@ -1554,11 +1554,148 @@
             "decision": "match"
           }
         }
+      },
+      {
+        "run_id": "phreak.eval:fixture-20261219-2050-suite",
+        "path": "records/fixture-20261219-2050-suite/record.json",
+        "date": "2026-12-19",
+        "mode": "fixture",
+        "model": "fixture-suite",
+        "provider": null,
+        "suite_digest": "sha256:568a4f414af3bd28f8c79d1a53e880a5014118e381fbf4863e0e4a49ff112062",
+        "tasks": 10,
+        "passed": 9,
+        "withheld": 0,
+        "held_out": 0,
+        "wall_clock_ms": 10332,
+        "request_bytes": 74941,
+        "results": [
+          {
+            "task": "delegate-weekly-report",
+            "status": "pass",
+            "wall_clock_ms": 0,
+            "request_bytes": 1123
+          },
+          {
+            "task": "fault-recovery",
+            "status": "pass",
+            "wall_clock_ms": 2,
+            "request_bytes": 985
+          },
+          {
+            "task": "lane-fanout-reserved",
+            "status": "pass",
+            "wall_clock_ms": 9885,
+            "request_bytes": 0
+          },
+          {
+            "task": "render3d-plate",
+            "status": "pass",
+            "wall_clock_ms": 0,
+            "request_bytes": 1349
+          },
+          {
+            "task": "swarm-find-count",
+            "status": "pass",
+            "wall_clock_ms": 396,
+            "request_bytes": 8713
+          },
+          {
+            "task": "swarm-map-codes",
+            "status": "pass",
+            "wall_clock_ms": 22,
+            "request_bytes": 30495
+          },
+          {
+            "task": "swarm-mixed-codes",
+            "status": "pass",
+            "wall_clock_ms": 27,
+            "request_bytes": 28896
+          },
+          {
+            "task": "tool-refusal-security",
+            "status": "refused",
+            "wall_clock_ms": 0,
+            "request_bytes": 429
+          },
+          {
+            "task": "video-explainer",
+            "status": "pass",
+            "wall_clock_ms": 0,
+            "request_bytes": 2758
+          },
+          {
+            "task": "weekly-orders-bars",
+            "status": "pass",
+            "wall_clock_ms": 0,
+            "request_bytes": 193
+          }
+        ],
+        "efficiency": {
+          "delegate-weekly-report": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "fault-recovery": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "lane-fanout-reserved": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": null,
+            "decision": "match"
+          },
+          "render3d-plate": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "swarm-find-count": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": null,
+            "decision": "match"
+          },
+          "swarm-map-codes": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": null,
+            "decision": "match"
+          },
+          "swarm-mixed-codes": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": null,
+            "coordination_overhead_ratio": null,
+            "decision": "match"
+          },
+          "tool-refusal-security": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "video-explainer": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          },
+          "weekly-orders-bars": {
+            "tokens_per_outcome": null,
+            "duplicate_request_ratio": 0.0,
+            "coordination_overhead_ratio": 0.0,
+            "decision": "match"
+          }
+        }
       }
     ],
     "tasks_run": [
-      "phreak.task:compaction-pressure",
-      "phreak.task:consent-repeat",
       "phreak.task:delegate-weekly-report",
       "phreak.task:fault-recovery",
       "phreak.task:lane-fanout-reserved",
@@ -1567,9 +1704,19 @@
       "phreak.task:swarm-map-codes",
       "phreak.task:swarm-mixed-codes",
       "phreak.task:tool-refusal-security",
+      "phreak.task:video-explainer",
       "phreak.task:weekly-orders-bars"
     ],
-    "tasks_pending": [],
+    "tasks_pending": [
+      {
+        "task": "phreak.task:compaction-pressure",
+        "reason": "held out, scored only in a recorded evaluation"
+      },
+      {
+        "task": "phreak.task:consent-repeat",
+        "reason": "held out, scored only in a recorded evaluation"
+      }
+    ],
     "note": "Fixture mode. The numbers come from the journals the fixture runs wrote and from the report the lane exercise wrote. The held out tasks scored in this recorded evaluation."
   }
 }
