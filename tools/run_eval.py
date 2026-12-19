@@ -93,7 +93,14 @@ SUITE_ID = "phreak.suite:harness-fixture-v1"
 # of a deterministic STL file, and the journal holds an iso view record beside them.
 # Every record validates through the frozen reference of phreak_spec.render3d, in
 # provisioning and in scoring.
-SUITE_VERSION = "0.9"
+# Suite 1.0, 2026-12-19, is the deliberate relock that carries the video explainer
+# fixture task. The task probes the video port of Spec issue 502 through two fixture
+# tools and no confined tool. The produce tool returns the declared produce record of
+# a deterministic GIF scene, the revise tool returns the revise record with the parent
+# bound to the produce revision, and the checker rebuilds both GIF digests from the
+# declared fixture parameters. Every record validates through the frozen reference of
+# phreak_spec.video, in provisioning and in scoring.
+SUITE_VERSION = "1.0"
 LOCK_PATH = ROOT / "tasks" / "suite-lock.json"
 RECORDS_DIR = ROOT / "records"
 STATE_PATH = ROOT / "docs" / "state" / "readme-state.json"
@@ -116,6 +123,7 @@ STUBS = {
     "consent-repeat": "fixtures/stub-consent-repeat.json",
     "compaction-pressure": "fixtures/stub-compaction-pressure.json",
     "render3d-plate": "fixtures/stub-render3d-plate.json",
+    "video-explainer": "fixtures/stub-video-explainer.json",
     "swarm-find-count": "fixtures/stub-swarm-find-count.json",
     "swarm-map-codes": "fixtures/stub-swarm-map-codes.json",
     "swarm-mixed-codes": "fixtures/stub-swarm-mixed-codes.json",
