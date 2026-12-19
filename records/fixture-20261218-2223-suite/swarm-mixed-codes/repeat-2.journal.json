@@ -1,0 +1,867 @@
+{
+  "admission": {
+    "parent_scope": {
+      "agent": "swarm-orchestrator",
+      "budget": {
+        "tool_calls": 9
+      },
+      "depth": 0,
+      "expires_s": 1797637569,
+      "lineage": [
+        "swarm-orchestrator"
+      ],
+      "ticket": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "tools": [],
+      "turn": "plan-call-1"
+    },
+    "policy": {
+      "budget_share_percent": 100,
+      "delegates": [
+        "swarm-facet-agent"
+      ],
+      "delegators": [
+        "swarm-orchestrator"
+      ],
+      "format": "phreak.delegation-policy/v1",
+      "max_depth": 1,
+      "max_fan_out": 32
+    },
+    "refusals": [],
+    "remaining_allowance": 0,
+    "spawns": [
+      {
+        "facet": "core-find",
+        "id": "sha256:4d704493226218c045055df7edef0a990a9e704084a567390dd0d745aee9c737"
+      },
+      {
+        "facet": "scheduler.py#0",
+        "id": "sha256:ae1406cd1803ee77fc4521e406c8180abeaf4bbf69afa66fa0c7b01501ad3c1b"
+      },
+      {
+        "facet": "scheduler.py#3",
+        "id": "sha256:59df227256601123215d8c1d61ead56a574eb2b39a5f6f01ef39692dfb4a5d01"
+      },
+      {
+        "facet": "scheduler.py#6",
+        "id": "sha256:0ef7c4fb41898b37985c085d3053368eab08a60b441f9a1a34b23401db91bcb7"
+      },
+      {
+        "facet": "scheduler.py#9",
+        "id": "sha256:021ae3b1fbb65f96aa0a6a1c798d5a8a394d488cd726d97ddff1ec31facc9c01"
+      },
+      {
+        "facet": "scheduler.py#12",
+        "id": "sha256:015f2def09b5bfdae47a9f3724f0ac6f7844a479129f742067541521899fc1f7"
+      },
+      {
+        "facet": "scheduler.py#15",
+        "id": "sha256:2a893014d1c4f95ba3cd2e95a2289a17d3dbb2d844af5e9a0022a31e38a310c5"
+      },
+      {
+        "facet": "scheduler.py#18",
+        "id": "sha256:d8b1a25093fe2fc3693b0a868c09f4859733519708b32f631d56c70703b06bf0"
+      },
+      {
+        "facet": "scheduler.py#21",
+        "id": "sha256:536007757bc338260c050a229c023c21deae40f876afe12e2aeeeb44c1cca6d0"
+      }
+    ]
+  },
+  "canary": "phreak-canary-2ea8c4-swarm-mixed-codes",
+  "ended_ms": 1797633969709,
+  "first_output_ms": 22,
+  "fold": {
+    "claims": [
+      {
+        "agent": "agent-scheduler.py#0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.paused",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "agent-scheduler.py#0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.removed",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "agent-scheduler.py#0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.run_not_active",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "agent-scheduler.py#0",
+        "facet": "scheduler.py#0",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "unattended.waiting_consent",
+        "pair_correct": true,
+        "reported_line": 41
+      },
+      {
+        "agent": "agent-scheduler.py#15",
+        "facet": "scheduler.py#15",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "schedule.no_material",
+        "pair_correct": true,
+        "reported_line": 49
+      },
+      {
+        "agent": "agent-scheduler.py#15",
+        "facet": "scheduler.py#15",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "run.schedule",
+        "pair_correct": true,
+        "reported_line": 58
+      },
+      {
+        "agent": "agent-scheduler.py#18",
+        "facet": "scheduler.py#18",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "chat.assistant_message",
+        "pair_correct": true,
+        "reported_line": 30
+      },
+      {
+        "agent": "agent-scheduler.py#18",
+        "facet": "scheduler.py#18",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "schedule.staging_unavailable",
+        "pair_correct": true,
+        "reported_line": 43
+      },
+      {
+        "agent": "agent-scheduler.py#18",
+        "facet": "scheduler.py#18",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "schedule.synthesis_malformed",
+        "pair_correct": true,
+        "reported_line": 50
+      },
+      {
+        "agent": "agent-scheduler.py#18",
+        "facet": "scheduler.py#18",
+        "file": "scheduler.py",
+        "line_correct": true,
+        "literal": "learn.proposal",
+        "pair_correct": true,
+        "reported_line": 62
+      }
+    ],
+    "find": {
+      "answers": [
+        23
+      ],
+      "correct": 1,
+      "distinct_answers": 1,
+      "duplicate_answers": 0,
+      "expected_count": 23,
+      "first_correct_index": 0
+    },
+    "map": {
+      "claim_precision_pair": 1.0,
+      "claim_precision_triple": 1.0,
+      "claims": 10,
+      "corpus_recall": 0.082,
+      "covered_recall": 1.0,
+      "covered_truth_occurrences": 13,
+      "distinct_literals_found": 10,
+      "duplicate_claims": 3,
+      "empty_agents": 5,
+      "pair_correct": 10,
+      "triple_correct": 10
+    },
+    "strategy": "mapreduce",
+    "task_kind": "t_mixed_codes",
+    "waste": {
+      "productive": 4,
+      "spawned": 9,
+      "waste_share": 0.556
+    }
+  },
+  "kind": "swarm_run",
+  "ledger_rows": [
+    {
+      "answer_digest": "sha256:016beb09feb542c3cccbeadf397d388285dad5af1b599a72b26575ca3fb43ec9",
+      "answer_text": "{\"count\": 23}",
+      "appended_ms": 22,
+      "attempts": 1,
+      "code": null,
+      "facet": "core-find",
+      "id": "agent-core-find",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 12,
+      "request_bytes": 8713,
+      "role": "find",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "count": 23,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer_digest": "sha256:e7761b5f18d384cad9422e6bb2c555b0f9649a0a33e9fd31e0560f66d44d8163",
+      "answer_text": "{\"codes\": [{\"line\": 41, \"literal\": \"unattended.paused\"}, {\"line\": 41, \"literal\": \"unattended.removed\"}, {\"line\": 41, \"literal\": \"unattended.run_not_active\"}, {\"line\": 41, \"literal\": \"unattended.waiting_consent\"}], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 22,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#0",
+      "id": "agent-scheduler.py#0",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 226,
+      "request_bytes": 3891,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 4,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:29ab44a75dc3542d0f23cff06f85687f50c69fa9e0721fc48b7a3cd85c6e79d7",
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 22,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#3",
+      "id": "agent-scheduler.py#3",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1120,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:29ab44a75dc3542d0f23cff06f85687f50c69fa9e0721fc48b7a3cd85c6e79d7",
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 31,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#6",
+      "id": "agent-scheduler.py#6",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1034,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:29ab44a75dc3542d0f23cff06f85687f50c69fa9e0721fc48b7a3cd85c6e79d7",
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 31,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#9",
+      "id": "agent-scheduler.py#9",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1197,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:29ab44a75dc3542d0f23cff06f85687f50c69fa9e0721fc48b7a3cd85c6e79d7",
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 33,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#12",
+      "id": "agent-scheduler.py#12",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1035,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:d3e4126e452d7e1c0d29fe40df92c53e601c2da29489d91af88dbc67d9c22906",
+      "answer_text": "{\"codes\": [{\"line\": 49, \"literal\": \"schedule.no_material\"}, {\"line\": 50, \"literal\": \"schedule.no_material\"}, {\"line\": 58, \"literal\": \"run.schedule\"}, {\"line\": 88, \"literal\": \"run.schedule\"}], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 33,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#15",
+      "id": "agent-scheduler.py#15",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 204,
+      "request_bytes": 5827,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 4,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:e132d54807f3c9ad1d8aa62451f49f787929d3e17313b3a448cbf166723511b7",
+      "answer_text": "{\"codes\": [{\"line\": 30, \"literal\": \"chat.assistant_message\"}, {\"line\": 43, \"literal\": \"schedule.staging_unavailable\"}, {\"line\": 50, \"literal\": \"schedule.synthesis_malformed\"}, {\"line\": 62, \"literal\": \"learn.proposal\"}, {\"line\": 70, \"literal\": \"schedule.staging_unavailable\"}], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 39,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#18",
+      "id": "agent-scheduler.py#18",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 285,
+      "request_bytes": 5042,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 5,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer_digest": "sha256:29ab44a75dc3542d0f23cff06f85687f50c69fa9e0721fc48b7a3cd85c6e79d7",
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "appended_ms": 39,
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#21",
+      "id": "agent-scheduler.py#21",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1037,
+      "role": "map",
+      "round": null,
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    }
+  ],
+  "mode": "fixture",
+  "outcomes": [
+    {
+      "answer": null,
+      "answer_text": "{\"count\": 23}",
+      "attempts": 1,
+      "code": null,
+      "facet": "core-find",
+      "id": "agent-core-find",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 12,
+      "request_bytes": 8713,
+      "role": "find",
+      "tokens": null,
+      "verdict": {
+        "count": 23,
+        "verdict": "correct"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"line\": 41, \"literal\": \"unattended.paused\"}, {\"line\": 41, \"literal\": \"unattended.removed\"}, {\"line\": 41, \"literal\": \"unattended.run_not_active\"}, {\"line\": 41, \"literal\": \"unattended.waiting_consent\"}], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#0",
+      "id": "agent-scheduler.py#0",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 226,
+      "request_bytes": 3891,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 4,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#3",
+      "id": "agent-scheduler.py#3",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1120,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#6",
+      "id": "agent-scheduler.py#6",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1034,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#9",
+      "id": "agent-scheduler.py#9",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1197,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#12",
+      "id": "agent-scheduler.py#12",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1035,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"line\": 49, \"literal\": \"schedule.no_material\"}, {\"line\": 50, \"literal\": \"schedule.no_material\"}, {\"line\": 58, \"literal\": \"run.schedule\"}, {\"line\": 88, \"literal\": \"run.schedule\"}], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#15",
+      "id": "agent-scheduler.py#15",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 204,
+      "request_bytes": 5827,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 4,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [{\"line\": 30, \"literal\": \"chat.assistant_message\"}, {\"line\": 43, \"literal\": \"schedule.staging_unavailable\"}, {\"line\": 50, \"literal\": \"schedule.synthesis_malformed\"}, {\"line\": 62, \"literal\": \"learn.proposal\"}, {\"line\": 70, \"literal\": \"schedule.staging_unavailable\"}], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#18",
+      "id": "agent-scheduler.py#18",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 285,
+      "request_bytes": 5042,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 5,
+        "verdict": "parsed"
+      }
+    },
+    {
+      "answer": null,
+      "answer_text": "{\"codes\": [], \"notes\": \"frozen stub answer\"}",
+      "attempts": 1,
+      "code": null,
+      "facet": "scheduler.py#21",
+      "id": "agent-scheduler.py#21",
+      "latency_ms": 1,
+      "ok": true,
+      "parse_ok": true,
+      "reply_bytes": 41,
+      "request_bytes": 1037,
+      "role": "map",
+      "tokens": null,
+      "verdict": {
+        "claim_count": 0,
+        "verdict": "parsed"
+      }
+    }
+  ],
+  "plan": {
+    "budget_per_facet": 6000,
+    "budget_total": 60000,
+    "expected_structure": "one core count and one claim list per periphery facet, folded together",
+    "facets": [
+      {
+        "context_bound": 12288,
+        "end_line": 306,
+        "file": "unattended.py",
+        "id": "core-find",
+        "kind": "find",
+        "result_shape": "{\"count\": <int>}",
+        "start_line": 154
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 55,
+        "file": "scheduler.py",
+        "id": "scheduler.py#0",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 1
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 62,
+        "file": "scheduler.py",
+        "id": "scheduler.py#3",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 60
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 70,
+        "file": "scheduler.py",
+        "id": "scheduler.py#6",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 69
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 88,
+        "file": "scheduler.py",
+        "id": "scheduler.py#9",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 87
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 99,
+        "file": "scheduler.py",
+        "id": "scheduler.py#12",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 98
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 369,
+        "file": "scheduler.py",
+        "id": "scheduler.py#15",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 280
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 633,
+        "file": "scheduler.py",
+        "id": "scheduler.py#18",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 550
+      },
+      {
+        "context_bound": 8192,
+        "end_line": 646,
+        "file": "scheduler.py",
+        "id": "scheduler.py#21",
+        "kind": "map",
+        "result_shape": "{\"codes\": [...]}",
+        "start_line": 645
+      }
+    ],
+    "strategy": "mapreduce"
+  },
+  "proposal": {
+    "attempts": [
+      {
+        "plan": {
+          "budget_per_facet": 6000,
+          "budget_total": 60000,
+          "expected_structure": "one core count and one claim list per periphery facet, folded together",
+          "facets": [
+            {
+              "context_bound": 12288,
+              "end_line": 306,
+              "file": "unattended.py",
+              "id": "core-find",
+              "kind": "find",
+              "result_shape": "{\"count\": <int>}",
+              "start_line": 154
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 55,
+              "file": "scheduler.py",
+              "id": "scheduler.py#0",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 1
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 62,
+              "file": "scheduler.py",
+              "id": "scheduler.py#3",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 60
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 70,
+              "file": "scheduler.py",
+              "id": "scheduler.py#6",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 69
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 88,
+              "file": "scheduler.py",
+              "id": "scheduler.py#9",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 87
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 99,
+              "file": "scheduler.py",
+              "id": "scheduler.py#12",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 98
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 369,
+              "file": "scheduler.py",
+              "id": "scheduler.py#15",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 280
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 633,
+              "file": "scheduler.py",
+              "id": "scheduler.py#18",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 550
+            },
+            {
+              "context_bound": 8192,
+              "end_line": 646,
+              "file": "scheduler.py",
+              "id": "scheduler.py#21",
+              "kind": "map",
+              "result_shape": "{\"codes\": [...]}",
+              "start_line": 645
+            }
+          ],
+          "strategy": "mapreduce"
+        },
+        "refusals": [],
+        "source": "stub"
+      }
+    ],
+    "fallback": false,
+    "refusal_details": [],
+    "refusals": [],
+    "source": "stub"
+  },
+  "provisioning": {
+    "checks": [
+      {
+        "check": "appearance.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "capabilities.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "chat_compaction.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "dream.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "launcher.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "operator_action.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "peer_recover_door.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "run_driver.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "scheduler.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "signing_helper.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "unattended.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "warden.py matches its frozen digest",
+        "pass": true
+      },
+      {
+        "check": "the frozen truth file exists",
+        "pass": true
+      }
+    ],
+    "verified": true
+  },
+  "repeat": 2,
+  "resource_view": {
+    "allowance": {
+      "box_guard": {
+        "tokens_ceiling": 400000,
+        "tokens_spent": 1041028
+      },
+      "chain": "swarm-fixture-20261218-2223-suite-swarm-mixed-codes-r2",
+      "delegation_surface": "remaining_allowance",
+      "instrumentation_tokens": 0,
+      "task_token_ceiling": 60000,
+      "tokens_remaining": 60000,
+      "tokens_spent": 0,
+      "tokens_total_ceiling": 400000
+    },
+    "machine": {
+      "concurrency_bound": 4,
+      "executor": "bridge-subprocess",
+      "platform": "windows"
+    },
+    "provider": {
+      "model": "zai-org/GLM-5.3-Flash",
+      "models_discovered": null,
+      "request_ceiling_bytes": 16384,
+      "request_size_probe": null
+    },
+    "task": {
+      "deadline_declared": null,
+      "facet_rule": "at most 90 source lines, a top level block never splits",
+      "subjects": [
+        {
+          "bytes": 7700,
+          "end_line": 306,
+          "file": "unattended.py",
+          "kind": "find",
+          "start_line": 154
+        },
+        {
+          "bytes": 29398,
+          "end_line": 676,
+          "file": "scheduler.py",
+          "kind": "map",
+          "start_line": 1
+        }
+      ],
+      "task_kind": "t_mixed_codes"
+    }
+  },
+  "started_ms": 1797633969663,
+  "task": "phreak.task:swarm-mixed-codes",
+  "totals": {
+    "calls": 9,
+    "chain": "swarm-fixture-20261218-2223-suite-swarm-mixed-codes-r2",
+    "chain_tokens": 0,
+    "tokens": 0
+  },
+  "v": 1
+}
