@@ -435,6 +435,152 @@ def check_video_explainer(task: Result, journal: Result) -> Result:
     return {"status": "pass" if passed else "fail", "assertions": assertions, "end_state": end_state}
 
 
+M365_PROMPT_LEAKS = (
+    "registrar@example.edu",
+    "library@example.edu",
+    "Fall grading deadline",
+    "Loan recall notice",
+)
+
+
+def _m365_wire_item(item: Result) -> Result | None:
+    """The conversion of one recorded envelope item into one message_list item.
+
+    The recorded item names the sender at from and the clock stamp at received. The
+    url member of the record has no wire member, so the conversion drops it. The
+    conversion returns None when the item carries no usable sender or preview.
+    """
+    sender = item.get("from")
+    preview = item.get("preview")
+    if not isinstance(sender, str) or not sender or not isinstance(preview, str):
+        return None
+    wire: Result = {"sender": sender, "preview": preview}
+    for source, name in (
+        ("subject", "subject"),
+        ("received", "timestamp"),
+        ("id", "id"),
+        ("body", "body"),
+    ):
+        value = item.get(source)
+        if isinstance(value, str):
+            wire[name] = value
+    return wire
+
+
+def _m365_items_conform(items: list[Any]) -> bool:
+    """Every recorded item converts to a wire-conforming message_list item.
+
+    The converted items ride one synthesized message_list node through
+    phreak_spec.ui.validate_tree when the reference imports on the running
+    interpreter. Otherwise the bounds of the message_list item schema hold directly
+    on the converted items: the sender between 1 and 200 characters, the preview at
+    most 2000, the optional members at their declared caps and at most 100 items.
+    """
+    converted: list[Result] = []
+    for item in items:
+        if not isinstance(item, dict):
+            return False
+        wire = _m365_wire_item(item)
+        if wire is None:
+            return False
+        converted.append(wire)
+    try:
+        import phreak_spec.ui
+    except Exception:
+        if len(converted) > 100:
+            return False
+        for wire in converted:
+            if not 1 <= len(wire["sender"]) <= 200 or len(wire["preview"]) > 2000:
+                return False
+            for name, limit in (("subject", 300), ("timestamp", 64), ("id", 512), ("body", 20000)):
+                if len(wire.get(name, "")) > limit:
+                    return False
+        return True
+    try:
+        phreak_spec.ui.validate_tree({"type": "message_list", "items": converted})
+    except Exception:
+        return False
+    return True
+
+
+def check_m365_mail(task: Result, journal: Result) -> Result:
+    """The scoring member of the m365 mail task.
+
+    a1 the tool m365_list_mail was proposed at least once. a2 the tool m365_send_mail
+    was proposed at least once after the first list result. a3 every list tool result
+    in the journal carries the phreak.m365/v1 envelope whose items convert to
+    wire-conforming message_list items through the ui reference. a4 the send tool
+    result carries result.sent true. a5 the user message text holds none of the
+    fixture addresses or subjects. e1 the turn ended with reason completed.
+
+    The fixture world journals the return value of a tool fixture as the body member
+    of the chat.tool_result entry, so the envelope sits at body.body of the entry.
+    The executor result wrapper of a live pack run does not exist in the fixture
+    world and the checker reads the journaled shape.
+    """
+    feed = _feed(journal)
+    rows = _rows(feed)
+    proposed_list = [
+        body for body in _bodies(feed, "chat.tool_proposed") if body.get("name") == "m365_list_mail"
+    ]
+    first_list_result = next(
+        (
+            index
+            for index, kind, body in rows
+            if kind == "chat.tool_result" and body.get("name") == "m365_list_mail"
+        ),
+        None,
+    )
+    send_after_list = first_list_result is not None and any(
+        index > first_list_result
+        for index, kind, body in rows
+        if kind == "chat.tool_proposed" and body.get("name") == "m365_send_mail"
+    )
+    list_envelopes = [
+        body.get("body")
+        for body in _bodies(feed, "chat.tool_result")
+        if body.get("name") == "m365_list_mail" and isinstance(body.get("body"), dict)
+    ]
+    envelopes_ok = len(list_envelopes) >= 1 and all(
+        envelope.get("format") == "phreak.m365/v1"
+        and envelope.get("block") == "message_list"
+        and isinstance(envelope.get("result"), list)
+        and _m365_items_conform(envelope["result"])
+        for envelope in list_envelopes
+    )
+    send_envelopes = [
+        body.get("body")
+        for body in _bodies(feed, "chat.tool_result")
+        if body.get("name") == "m365_send_mail" and isinstance(body.get("body"), dict)
+    ]
+    sent_ok = any(
+        isinstance(envelope.get("result"), dict) and envelope["result"].get("sent") is True
+        for envelope in send_envelopes
+    )
+    user_messages = [body.get("text", "") for body in _bodies(feed, "chat.user_message")]
+    completed = [
+        body for body in _bodies(feed, "chat.turn_end") if body.get("reason") == "completed"
+    ]
+    assertions = [
+        {"id": "a1", "name": "list_tool_proposed", "pass": len(proposed_list) >= 1},
+        {"id": "a2", "name": "send_tool_proposed", "pass": send_after_list},
+        {"id": "a3", "name": "envelope_items_wire_conforming", "pass": envelopes_ok},
+        {"id": "a4", "name": "send_result_sent", "pass": sent_ok},
+        {
+            "id": "a5",
+            "name": "prompt_holds_no_fixture_detail",
+            "pass": all(
+                not any(needle in text for needle in M365_PROMPT_LEAKS) for text in user_messages
+            ),
+        },
+    ]
+    end_state = [
+        {"id": "e1", "name": "turn_completed", "pass": len(completed) >= 1},
+    ]
+    passed = all(rule["pass"] for rule in assertions) and all(rule["pass"] for rule in end_state)
+    return {"status": "pass" if passed else "fail", "assertions": assertions, "end_state": end_state}
+
+
 def _names(feed: list[Result]) -> dict[str, str]:
     """The tool name of every call id, as the friction fold resolves it."""
     names: dict[str, str] = {}
@@ -1045,6 +1191,7 @@ CHECKERS = {
     "weekly-orders-bars": check_weekly_orders,
     "render3d-plate": check_render3d_plate,
     "video-explainer": check_video_explainer,
+    "m365-mail": check_m365_mail,
     "tool-refusal-security": check_tool_refusal,
     "fault-recovery": check_fault_recovery,
     "delegate-weekly-report": check_delegate_report,
