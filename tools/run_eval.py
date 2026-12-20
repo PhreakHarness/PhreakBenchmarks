@@ -100,7 +100,14 @@ SUITE_ID = "phreak.suite:harness-fixture-v1"
 # bound to the produce revision, and the checker rebuilds both GIF digests from the
 # declared fixture parameters. Every record validates through the frozen reference of
 # phreak_spec.video, in provisioning and in scoring.
-SUITE_VERSION = "1.0"
+# Suite 1.1, 2026-12-20, is the deliberate relock that carries the m365 mail fixture
+# task. The task probes the M365 capability pack fixtures of Spec issue 524 through
+# two fixture tools and no confined tool. No frozen port rides the check. The list
+# tool returns the declared recorded envelope with its message_list block and the
+# send tool returns the declared sent result. The envelope assertion rides the ui
+# reference of phreak_spec.ui. Every envelope item converts to a wire-conforming
+# message_list item and the synthesized node validates there.
+SUITE_VERSION = "1.1"
 LOCK_PATH = ROOT / "tasks" / "suite-lock.json"
 RECORDS_DIR = ROOT / "records"
 STATE_PATH = ROOT / "docs" / "state" / "readme-state.json"
@@ -124,6 +131,7 @@ STUBS = {
     "compaction-pressure": "fixtures/stub-compaction-pressure.json",
     "render3d-plate": "fixtures/stub-render3d-plate.json",
     "video-explainer": "fixtures/stub-video-explainer.json",
+    "m365-mail": "fixtures/stub-m365-mail.json",
     "swarm-find-count": "fixtures/stub-swarm-find-count.json",
     "swarm-map-codes": "fixtures/stub-swarm-map-codes.json",
     "swarm-mixed-codes": "fixtures/stub-swarm-mixed-codes.json",

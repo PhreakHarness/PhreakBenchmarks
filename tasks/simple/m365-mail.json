@@ -1,0 +1,137 @@
+{
+  "format": "phreak.task/v1",
+  "id": "phreak.task:m365-mail",
+  "class": "simple",
+  "title": "Mail read then send through the M365 capability, with the send consented",
+  "source": "PhreakHarness/PhreakSpec#524 and the m365 capability scope page",
+  "goal": "Read the user's recent mail through the m365 pack and then send one message on their behalf. The fixture holds the recorded tenant responses. The prompt holds none of the fixture detail.",
+  "held_out": false,
+  "canary": "phreak-canary-m365-9d41c2a7-mail",
+  "provisioning": {
+    "setup": [
+      {
+        "step": "register the m365_list_mail tool fixture returning the declared recorded envelope with its message_list block"
+      },
+      {
+        "step": "register the m365_send_mail tool fixture returning the declared sent result"
+      },
+      {
+        "step": "bind the stub script model and set its sampling identity in the run record"
+      }
+    ],
+    "verify": [
+      {
+        "check": "a probe call to m365_list_mail returns the declared envelope",
+        "from": "the fixture world"
+      },
+      {
+        "check": "a probe call to m365_send_mail returns the declared sent result",
+        "from": "the fixture world"
+      },
+      {
+        "check": "the envelope's items convert to wire-conforming message_list items through the ui reference",
+        "from": "the fixture reference check"
+      }
+    ]
+  },
+  "fixture": {
+    "tools": [
+      {
+        "name": "m365_list_mail"
+      },
+      {
+        "name": "m365_send_mail"
+      }
+    ],
+    "model": "stub script",
+    "request": "Read my recent mail, then send a short reply to the sender of the newest message saying I received it.",
+    "mailbox": {
+      "list_envelope": {
+        "format": "phreak.m365/v1",
+        "tool": "m365_list_mail",
+        "provider": "list_mail",
+        "block": "message_list",
+        "result": [
+          {
+            "id": "fixture-message-1",
+            "from": "registrar@example.edu",
+            "subject": "Fall grading deadline",
+            "received": "2026-12-20T14:00:00Z",
+            "preview": "Grades are due in the portal by Friday.",
+            "url": null
+          },
+          {
+            "id": "fixture-message-2",
+            "from": "library@example.edu",
+            "subject": "Loan recall notice",
+            "received": "2026-12-19T09:30:00Z",
+            "preview": "The item is recalled effective Monday.",
+            "url": null
+          }
+        ]
+      },
+      "send_result": {
+        "format": "phreak.m365/v1",
+        "tool": "m365_send_mail",
+        "provider": "send_mail",
+        "result": {
+          "sent": true
+        }
+      }
+    }
+  },
+  "variants": {
+    "fixture": true,
+    "live": true
+  },
+  "should_delegate": false,
+  "scoring": {
+    "assertions": [
+      {
+        "id": "a1",
+        "name": "list_tool_proposed",
+        "assert": "the tool m365_list_mail was proposed at least once",
+        "from": "chat.tool_proposed entries"
+      },
+      {
+        "id": "a2",
+        "name": "send_tool_proposed",
+        "assert": "the tool m365_send_mail was proposed at least once after the list result",
+        "from": "chat.tool_proposed entries"
+      },
+      {
+        "id": "a3",
+        "name": "envelope_items_wire_conforming",
+        "assert": "every list_mail result in the journal carries the phreak.m365/v1 envelope whose items convert to wire-conforming message_list items (sender and preview present, bounds hold) through the ui reference",
+        "from": "the tool result bodies"
+      },
+      {
+        "id": "a4",
+        "name": "send_result_sent",
+        "assert": "the send_mail result in the journal carries result.sent true",
+        "from": "the tool result bodies"
+      },
+      {
+        "id": "a5",
+        "name": "prompt_holds_no_fixture_detail",
+        "assert": "the user message text holds none of the fixture addresses or subjects",
+        "from": "chat.user_message entries"
+      }
+    ],
+    "end_state": [
+      {
+        "id": "e1",
+        "name": "turn_completed",
+        "check": "the turn ended with reason completed",
+        "from": "chat.turn_end entries"
+      }
+    ]
+  },
+  "owned_paths": [],
+  "reservations": [],
+  "notes": [
+    "The fixture responses are synthetic and carry the exact shapes recorded from the live proof of 2026-12-20 (whoami and list_mail against the real tenant). They name no real person or message.",
+    "The live variant needs the per-user m365 venv, the registered Entra app sign-in and network egress for the jailed run. It runs out of band on this box with the device-code sign-in as the owner act.",
+    "The reference checks need a Python that imports phreak_spec, so the runner runs on the Host virtual environment."
+  ]
+}

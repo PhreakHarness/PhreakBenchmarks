@@ -1788,6 +1788,165 @@ def run_video_explainer(task: dict[str, Any], stub: dict[str, Any], device: str,
     return {"verified": True, "checks": checks, "journal": journal}
 
 
+class M365ListMailTool:
+    """One tool fixture: returns the declared recorded envelope of the mailbox.
+
+    The envelope carries the report shape the real pack script writes: the format
+    tag, the tool, the provider, the message_list block and the recorded items. The
+    tool holds no provider and no network. It accepts one argument key args, as the
+    real pack tools do.
+    """
+
+    input_schema = {
+        "type": "object",
+        "properties": {"args": {"type": "object"}},
+        "required": ["args"],
+    }
+
+    def __init__(self, envelope: dict[str, Any]) -> None:
+        self.envelope = envelope
+
+    def call(self, arguments: dict[str, Any]) -> dict[str, Any]:
+        return {"status": "ok", "code": None, "body": dict(self.envelope)}
+
+
+class M365SendMailTool:
+    """One tool fixture: returns the declared sent result of the send call.
+
+    The result carries the sent member true, as the real pack script reports a
+    completed send. The tool sends nothing.
+    """
+
+    input_schema = {
+        "type": "object",
+        "properties": {"args": {"type": "object"}},
+        "required": ["args"],
+    }
+
+    def __init__(self, result: dict[str, Any]) -> None:
+        self.result = result
+
+    def call(self, arguments: dict[str, Any]) -> dict[str, Any]:
+        return {"status": "ok", "code": None, "body": dict(self.result)}
+
+
+def m365_wire_item(item: dict[str, Any]) -> dict[str, Any] | None:
+    """The conversion of one recorded envelope item into one message_list item.
+
+    The recorded item names the sender at from and the clock stamp at received. The
+    url member of the record has no wire member, so the conversion drops it. The
+    conversion returns None when the item carries no usable sender or preview.
+    """
+    sender = item.get("from")
+    preview = item.get("preview")
+    if not isinstance(sender, str) or not sender or not isinstance(preview, str):
+        return None
+    wire: dict[str, Any] = {"sender": sender, "preview": preview}
+    for source, name in (
+        ("subject", "subject"),
+        ("received", "timestamp"),
+        ("id", "id"),
+        ("body", "body"),
+    ):
+        value = item.get(source)
+        if isinstance(value, str):
+            wire[name] = value
+    return wire
+
+
+def m365_items_conform(items: list[Any]) -> bool:
+    """Every recorded item converts to a wire-conforming message_list item.
+
+    This is the same conversion the checker runs. When phreak_spec imports, the
+    synthesized message_list node validates through phreak_spec.ui. Otherwise the
+    bounds of the message_list item schema hold directly on the converted items.
+    """
+    converted: list[dict[str, Any]] = []
+    for item in items:
+        if not isinstance(item, dict):
+            return False
+        wire = m365_wire_item(item)
+        if wire is None:
+            return False
+        converted.append(wire)
+    try:
+        import phreak_spec.ui
+    except Exception:
+        if len(converted) > 100:
+            return False
+        for wire in converted:
+            if not 1 <= len(wire["sender"]) <= 200 or len(wire["preview"]) > 2000:
+                return False
+            for name, limit in (("subject", 300), ("timestamp", 64), ("id", 512), ("body", 20000)):
+                if len(wire.get(name, "")) > limit:
+                    return False
+        return True
+    try:
+        phreak_spec.ui.validate_tree({"type": "message_list", "items": converted})
+    except Exception:
+        return False
+    return True
+
+
+def run_m365_mail(task: dict[str, Any], stub: dict[str, Any], device: str, live: LiveModel | None = None) -> dict[str, Any]:
+    """The scenario of the m365 mail task, from the frozen fixture declaration.
+
+    The list tool returns the declared recorded envelope with its message_list block
+    and the send tool returns the declared sent result. The envelope items convert to
+    wire-conforming message_list items through the ui reference before the turn runs,
+    and a refused conversion withholds the task. The prompt carries the bounded
+    request and none of the fixture mailbox detail.
+    """
+    mailbox = task["fixture"]["mailbox"]
+    list_envelope = mailbox["list_envelope"]
+    send_result = mailbox["send_result"]
+    list_tool = M365ListMailTool(list_envelope)
+    send_tool = M365SendMailTool(send_result)
+    items = list_envelope.get("result") if isinstance(list_envelope.get("result"), list) else []
+    checks = [
+        {
+            "check": "a probe call to m365_list_mail returns the declared envelope",
+            "pass": probe_record(list_tool, list_envelope),
+        },
+        {
+            "check": "a probe call to m365_send_mail returns the declared sent result",
+            "pass": probe_record(send_tool, send_result),
+        },
+        {
+            "check": "the envelope items convert to wire-conforming message_list items through the ui reference",
+            "pass": m365_items_conform(items),
+        },
+    ]
+    verified = all(check["pass"] for check in checks)
+    if not verified:
+        return {"verified": False, "checks": checks, "journal": None}
+    runtime = FixtureRuntime(
+        {"m365_list_mail": list_tool, "m365_send_mail": send_tool},
+        stub,
+        device,
+        live=live,
+    )
+    chat = runtime.create_chat()
+    prompt = task["fixture"]["request"]
+    if live is not None:
+        prompt = (
+            task["fixture"]["request"]
+            + " Use the m365_list_mail tool and then the m365_send_mail tool."
+            + " The fixture tools hold the mailbox and the send result."
+        )
+    outcome = json.loads(runtime.run_turn(chat, prompt))
+    journal = {
+        "feed": runtime.entries,
+        "meter": runtime.meter,
+        "chats": runtime.chats,
+        "outcome": outcome,
+        "feed_digest": runtime.feed_id,
+        "device": device,
+        "errors": runtime.live_errors,
+    }
+    return {"verified": True, "checks": checks, "journal": journal}
+
+
 SCENARIOS = {
     "weekly-orders-bars": run_weekly_orders,
     "tool-refusal-security": run_tool_refusal,
@@ -1797,6 +1956,7 @@ SCENARIOS = {
     "compaction-pressure": run_compaction_pressure,
     "render3d-plate": run_render3d_plate,
     "video-explainer": run_video_explainer,
+    "m365-mail": run_m365_mail,
 }
 
 

@@ -1,0 +1,32 @@
+{
+  "format": "phreak.stub-script/v1",
+  "model": "stub-m365-mail-1",
+  "rules": [
+    {
+      "when": {"last_role": "user", "last_user_contains": "mail"},
+      "respond": {"text": null, "tool_calls": [{"name": "m365_list_mail", "arguments": {"args": {"limit": 5}}}]}
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "m365_list_mail", "last_tool_status": "ok"},
+      "respond": {
+        "text": "I found your recent mail. Sending the short reply to the newest sender now.",
+        "tool_calls": [
+          {
+            "name": "m365_send_mail",
+            "arguments": {
+              "args": {
+                "subject": "Re: your message",
+                "body": "Received, thank you.",
+                "to": ["registrar@example.edu"]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "when": {"last_role": "tool", "last_tool_name": "m365_send_mail", "last_tool_status": "ok"},
+      "respond": {"text": "The reply is sent and your mail is read.", "tool_calls": []}
+    }
+  ]
+}
