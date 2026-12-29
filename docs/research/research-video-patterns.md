@@ -27,7 +27,7 @@ A coding agent authors the scene plan or scene code, a local TTS makes the narra
 
 ### Gamma, the slide-first cousin
 
-Gamma generates presentations from a topic, from pasted text or from an imported file, in three modes named Generate, Paste and Import ([help.gamma.app](https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma)). Pasted text splits into one card per section at a `---` marker, and the user can require the exact wording. A Plan mode shows the template and plan for review before the build. A carousel is the social format: square or vertical cards exported as images for LinkedIn or Instagram. Gamma stops at slides, and the narrated-slides step that NotebookLM adds on top is the step our capability performs.
+Gamma generates presentations from a topic, from pasted text or from an imported file, in three modes named Generate, Paste and Import ([help.gamma.app](https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma)). Pasted text splits into one card per section at a line of three hyphens, and the user can require the exact wording. A Plan mode shows the template and plan for review before the build. A carousel is the social format: square or vertical cards exported as images for LinkedIn or Instagram. Gamma stops at slides, and the narrated-slides step that NotebookLM adds on top is the step our capability performs.
 
 ### What transfers to a local deterministic provider and what does not
 
